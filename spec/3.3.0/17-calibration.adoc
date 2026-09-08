@@ -84,4 +84,4 @@ ____
 
 §1.6の基準に従い採用した集約関数（調和平均か幾何平均か）と、その一文根拠を、calibration manifestに付随するmethods documentへ必須記載する。事後的な集約関数の変更は§19.3のresult-dependent rule change禁止の対象に含まれる。
 
-'''''
+'''

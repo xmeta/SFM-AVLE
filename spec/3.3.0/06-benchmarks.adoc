@@ -72,7 +72,7 @@ OPEN itemはsemantic graphの規模・関係の入れ子・scope数等によっ�
 
 C2/C3はitem数の多い簡単な層に支配されないよう、原則としてstratum macro-averageまたは事前規定weightを使用する。意味複雑度の定義・weightはbenchmark versionに固定する。
 
-*``matched known-world performance''の定義（3.1.0追加、C2 NGRで参照）:* OPEN itemの各novelty classおよびcomplexity stratumに対し、同一の意味的複雑度stratum・同一channel・同一CMR primitive構成を持つKNOWN itemの部分集合をmatched setとして事前登録する。matched setはbenchmark version固定時に凍結し、結果確認後の再選定を禁止する（§19.3）。
+*"`matched known-world performance`"の定義（3.1.0追加、C2 NGRで参照）:* OPEN itemの各novelty classおよびcomplexity stratumに対し、同一の意味的複雑度stratum・同一channel・同一CMR primitive構成を持つKNOWN itemの部分集合をmatched setとして事前登録する。matched setはbenchmark version固定時に凍結し、結果確認後の再選定を禁止する（§19.3）。
 
 [#sec-6-4]
 === 6.4 不可能な課題を作らない
@@ -190,7 +190,7 @@ V3測定用のbenchmark family。
 
 INTERACT/BOUNDARYについても§6.4と同様の原則が適用される。encoderとdecoderが共有していない規約（未定義の明確化プロトコル、未定義の特権構文マーカー）をゼロショットで解決させる課題を作ってはならない。使用可能な明確化発話の形式、およびデータ/命令の構文的区別手段は、言語仕様として事前に定義されていなければならない。
 
-'''''
+'''
 
 [#sec-6-13]
 === 6.13 CROSSMODAL — Text–Speech Interoperability Suite（3.3.0新規）

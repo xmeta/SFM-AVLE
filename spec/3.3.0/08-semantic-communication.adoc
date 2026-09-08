@@ -436,7 +436,7 @@ q_{C4}=
 [#sec-8-5-1]
 ==== 8.5.1 目的
 
-標準名にある ``Co-reasoning'' は、単発の一方向伝達ではなく、聞き返し・訂正を伴う反復的なやり取りを前提とする。C5はone-shotとinteractive条件のfidelity-constrained costを比較する。
+標準名にある "`Co-reasoning`" は、単発の一方向伝達ではなく、聞き返し・訂正を伴う反復的なやり取りを前提とする。C5はone-shotとinteractive条件のfidelity-constrained costを比較する。
 
 [#sec-8-5-2]
 ==== 8.5.2 測定手続き
@@ -522,7 +522,7 @@ q_{C5}=
 
 とする。
 
-interactive条件を仕様上サポートしない言語では、profileの事前宣言によりC5全体をN/Aとしてよい。ただし当該認証結果を無条件に ``interactive co-reasoning language'' と表示してはならない。
+interactive条件を仕様上サポートしない言語では、profileの事前宣言によりC5全体をN/Aとしてよい。ただし当該認証結果を無条件に "`interactive co-reasoning language`" と表示してはならない。
 
 [#sec-8-5-5]
 ==== 8.5.5 turn数と診断値

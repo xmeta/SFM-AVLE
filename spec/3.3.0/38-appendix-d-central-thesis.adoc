@@ -21,6 +21,6 @@ ____
 
 さらに3.3.0では、textとspeechを単なる別々のsurfaceとしてではなく、**同じ意味を相互に運べるsurface pair**として評価する。表記が変わること自体は欠陥ではない。欠陥なのは、変換によって意味・scope・reference・quotationその他のsemantic distinctionが失われることである。*同じ文字列へ戻ることではなく、同じ意味へ戻ることを要求する。*
 
-'''''
+'''
 
 *End of SFM-AVLE 3.3.0 Complete Specification*

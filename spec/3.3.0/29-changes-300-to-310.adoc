@@ -12,14 +12,14 @@
 §1.6を新設し、調和平均（F型）と幾何平均のどちらを使うかの選択基準を明記した。既存の全metric定義に選択根拠の一文を追記した（§4.4、§7 F1、§8 C2/C4）。この選択は§19.3のresult-dependent rule change禁止の対象に追加された。
 
 [#sec-27b-3]
-=== 27B.3 NGRの”matched known-world performance”を定義
+=== 27B.3 NGRの"`matched known-world performance`"を定義
 
 §6.3・§8 C2に、matched setの選定基準（同一complexity stratum・同一channel・同一CMR primitive構成、事前登録・凍結）を明記した。3.0.0では未定義だった。
 
 [#sec-27b-4]
 === 27B.4 Interactive Repair Efficiency（C5）をCore Measureへ追加
 
-標準名の ``Co-reasoning'' が実際に対話的修復を反映するよう、one-shotとinteractive条件のコスト比較によるC5を新設した（§6.10, §8.5）。明確化要求も通信コストへ算入し、「聞き返しはタダ」にしない設計とした。
+標準名の "`Co-reasoning`" が実際に対話的修復を反映するよう、one-shotとinteractive条件のコスト比較によるC5を新設した（§6.10, §8.5）。明確化要求も通信コストへ算入し、「聞き返しはタダ」にしない設計とした。
 
 [#sec-27b-5]
 === 27B.5 Instruction–Data Boundary Integrity（V3）をVerification Moduleへ追加
@@ -42,6 +42,6 @@ AI-first用途における安全性主張が論理的無矛盾性（V1/V2）に�
 [#sec-27b-8]
 === 27B.8 表示制限の拡張
 
-C5をN/Aとしたprofileについて、§8.5.4・§15.5に、``interactive co-reasoning language'' という一般的表示を無条件に用いてはならない旨を追加した（closed-world profileの表示制限と同様の扱い）。
+C5をN/Aとしたprofileについて、§8.5.4・§15.5に、"`interactive co-reasoning language`" という一般的表示を無条件に用いてはならない旨を追加した（closed-world profileの表示制限と同様の扱い）。
 
-'''''
+'''
