@@ -17,7 +17,7 @@ Do not directly edit `main` during normal development.
 
 ## Released specification files
 
-A released `SFM-AVLE_X.Y.Z.md` file is treated as immutable history. Normative corrections should normally be published as a new complete version rather than by rewriting an old version.
+A released `SFM-AVLE_X.Y.Z.adoc` entry file and its included `spec/X.Y.Z/` tree are treated as immutable history. Normative corrections should normally be published as a new complete version tree rather than by rewriting an old version.
 
 ## Pull Requests
 
