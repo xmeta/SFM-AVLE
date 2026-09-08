@@ -1,0 +1,21 @@
+# SFM-AVLE
+
+Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages.
+
+人工言語・論理言語・制御自然言語・人間–AI共推論言語を、再現可能な形式試験・人間実験・AI実験・統計的手続きによって評価するための研究候補標準です。
+
+## Current specification
+
+The current specification is maintained in this private repository.
+
+## Development workflow
+
+This repository uses **GitHub Flow**.
+
+- `main` is the stable branch.
+- Changes are made on short-lived `feature/*`, `fix/*`, or `docs/*` branches.
+- Every substantive revision is proposed through a Pull Request.
+- The specification version, normative changes, rationale, and validation impact must be described in the Pull Request.
+- Direct changes to `main` are avoided after repository bootstrap.
+
+See `AGENTS.md` and `CONTRIBUTING.md` for repository rules.
