@@ -1,3 +1,4 @@
+[#sec-20]
 == 20. Human-study Requirements
 
 * 主要仮説に対するpower analysis

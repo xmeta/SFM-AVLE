@@ -1,11 +1,15 @@
+[#sec-13]
 == 13. D Module — Discourse Coherence（3.1.0新規・Optional）
 
+[#metric-d1]
 === D1. Cross-utterance Reference & State Tracking — CRST
 
+[#sec-13-1]
 ==== 13.1 目的
 
 C3a（Amortized Novel-Concept Cost）は「同じ概念を再び呼ぶコスト」を測るが、複数ターンにわたる談話で照応・状態を文脈から正しく復元できるかは別の課題である。実務上の共推論用途は単発の一文ではなく長い対話であることが多いため、3.1.0ではこれをOptional Conditional Moduleとして正式化する（3.0.0のAppendix C「将来課題」からの格上げ）。
 
+[#sec-13-2]
 ==== 13.2 測定手続き
 
 N発話からなる談話benchmarkを構成し、談話中で導入された entity・state・以前の新概念（O3/O4で導入されたもの含む）への照応を、decoderが後続発話で正しく復元できるかを測る。
@@ -19,6 +23,7 @@ q_{D1}=\mathbb E_{d,t}[F_s(M_t,\hat M_t)]
 
 とする。発話位置間の距離（何ターン前に導入されたか）ごとの性能減衰カーブを診断値として併記する。
 
+[#sec-13-3]
 ==== 13.3 Profileへの位置づけ
 
 CR-T/CR-SではOptionalとして推奨する。単発文のみを対象とするprofileではN/Aとしてよい。

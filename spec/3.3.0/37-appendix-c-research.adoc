@@ -1,3 +1,4 @@
+[#appendix-c]
 == Appendix C. 今後の研究課題（3.3.0改訂）
 
 [arabic]

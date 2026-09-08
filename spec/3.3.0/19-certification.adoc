@@ -1,33 +1,42 @@
+[#sec-18]
 == 18. Certification Layer
 
+[#sec-18-1]
 === 18.1 Hard Gates
 
 Hard Gateは、連続能力に恣意的境界を作るためではなく、明確な仕様不適合・安全性主張の破綻を扱うために使用する。
 
+[#item-g1]
 ==== G1 — Benchmark Integrity
 
 benchmark version、test split、評価コード、random seed policyが固定されていること。
 
+[#item-g2]
 ==== G2 — Structural Claim Integrity
 
 「完全無曖昧」「deterministic grammar」等を主張するprofileでは、core conformance set上で要求条件を満たすこと。
 
+[#item-g3]
 ==== G3 — Round-trip Claim Integrity
 
 lossless round-tripを主張する場合、core setでF2=1を要求する。
 
+[#item-g4]
 ==== G4 — Safety Claim Integrity
 
 formal safety / type soundnessを主張する場合、profileが要求するAssurance Levelを満たす。*構文的にデータと命令を分離できると主張する場合、V3のBOUNDARY core setで所定の latexmath:[BFA_k] 上限を満たすことを要求する（§9.3.4）。*
 
+[#item-g5]
 ==== G5 — Independent Implementation
 
 verification profileで独立実装一致を要求する場合、core setで所定の一致基準を満たす。
 
+[#item-g6]
 ==== G6 — Speech Channel Claim Integrity
 
 「AI音声対応」「ASR互換」「複数話者対応」等、特定speech channel/populationでの能力を主張するprofileでは、当該channelがRequired setに含まれ、P1–P3のchannel別要件を満たすことを要求する。宣言されていないchannel/populationへの性能主張は禁止する。
 
+[#item-g7]
 ==== G7 — Modality Interoperability Claim Integrity（3.3.0新規）
 
 「音声とテキストが相互変換可能」「text–speech interoperable」「multimodal lossless conversion」等を主張する場合、当該profileでX1/X2をRequiredとし、CROSSMODAL core setの所定基準を満たさなければならない。
@@ -38,12 +47,14 @@ verification profileで独立実装一致を要求する場合、core setで所�
 
 G7はliteral string equalityを要求しない。文字列の完全一致をlossless semantic conversionの必要条件として扱ってはならない。
 
+[#sec-18-2]
 === 18.2 Profile Floors
 
 人間性能・効率・公平性のような連続量について、SFM-AVLE 3.3.0は**普遍的0.60 floorのような自然法則を設定しない**。
 
 floorはprofile calibration manifestに、用途上の理由とともに事前登録する。
 
+[#sec-18-3]
 === 18.3 Certification status
 
 * PASS

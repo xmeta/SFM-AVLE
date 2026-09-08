@@ -1,5 +1,7 @@
+[#sec-10]
 == 10. H Module — Human Usability
 
+[#metric-h1]
 === H1. Acquisition Efficiency — AE
 
 訓練時間 latexmath:[t\in[0,T\]]、能力score latexmath:[A(t)] に対し、
@@ -20,6 +22,7 @@ q_{H1}=\frac1T\int_0^TA(t)dt
 
 規則数を学習容易性の直接代理としない。
 
+[#metric-h2]
 === H2. Online Processing Efficiency — OPE
 
 matched semantic taskで、
@@ -58,6 +61,7 @@ q_{H2}=
 
 を標準品質値とする。raw fidelity–time frontierは必ず併記する。
 
+[#metric-h3]
 === H3. Human Auditability — HA
 
 valid/invalid inferenceのsignal-detection taskを用いる。

@@ -1,11 +1,14 @@
+[#sec-11a]
 == 11A. X Module — Modality Interoperability（3.3.0新規）
 
 本Moduleは、テキストと音声が個別に高性能であることと、両者が**同じ意味を保って相互変換可能であること**を区別する。
 
 P Moduleは主にspoken surfaceそのもののaccessibility/intelligibilityを測る。X Moduleは、Text SurfaceとPhonological/Acoustic Surfaceの間を移動した際の**cross-modal invariance**を測る。
 
+[#metric-x1]
 === X1. Formal Cross-Modal Equivalence — FCME
 
+[#sec-11a-1-1]
 ==== 11A.1.1 目的
 
 canonical Text Surfaceとcanonical Phonological Surfaceが、同一のmodality-neutral structureおよびgold CMRへ収束することを検証する。これはTTS/ASR、人間の発音・聴取を含まないformal propertyである。
@@ -39,14 +42,17 @@ q_{X1}=\sqrt{A_{X1}S_{X1}}
 
 とする。neutral structureの一致とsemantic correctnessは異なる必要条件であるため幾何平均を用いる（§1.6）。component値は必ず別々に報告する。
 
+[#sec-11a-1-2]
 ==== 11A.1.2 Unsupported / undefined
 
 あるgold meaningが一方のsurfaceで表現不能な場合、そのitemを結果確認後に除外してはならない。事前登録されたcoverage subspace外なら`N/A-SUBSPACE`、内ならfailureとして数える。
 
 `UNDECIDED` semantic equivalenceは成功に数えない。
 
+[#metric-x2]
 === X2. Cross-Modal Semantic Round-trip Integrity — CMSRI
 
+[#sec-11a-2-1]
 ==== 11A.2.1 目的
 
 Text→Phonology→TextおよびPhonology→Text→Phonologyの往復で、**surface stringではなく意味が保持されること**を測る。
@@ -84,6 +90,7 @@ q_{X2}=\sqrt{R_T R_\Phi}
 
 とし、双方向を異なる必要条件として幾何平均する。
 
+[#sec-11a-2-2]
 ==== 11A.2.2 Canonicalization rule
 
 次はfailureではない。
@@ -100,18 +107,22 @@ literal surface equalityは診断値として報告してよいが、標準の l
 
 中間または最終surfaceがparser-invalid、変換operatorが未定義、またはsemantic equivalenceが`UNDECIDED`となったitemはround-trip failureとして数える。事前登録されたcoverage subspace外のみ`N/A-SUBSPACE`を許す。
 
+[#sec-11a-2-3]
 ==== 11A.2.3 Structural diagnostic
 
 意味は同じだがneutral structureが変化する場合を検出するため、latexmath:[N_T], latexmath:[N_\Phi] のround-trip agreementを別diagnosticとして報告することをSHOULDとする。profileが「構造もlossless」と主張する場合はこのdiagnosticをGateへ昇格してよい。
 
+[#metric-x3]
 === X3. Empirical Cross-Modal Transfer Fidelity — ECTF
 
+[#sec-11a-3-1]
 ==== 11A.3.1 目的
 
 X1/X2のformal mappingが、実際のhuman speech、TTS、ASR、human transcriptionを介したときにも意味を保持するかを測る。
 
 X3はP3と異なり、単にspoken meaningが聞き取れるかではなく、*Text→Acoustic SpeechおよびAcoustic Speech→Textという変換タスクを明示的に実行する。*
 
+[#sec-11a-3-2]
 ==== 11A.3.2 Direction別fidelity
 
 Required empirical speech channel/population cell latexmath:[c] ごとに、Text→Acoustic Speech側を、
@@ -162,6 +173,7 @@ Required empirical cell集合は latexmath:[\mathcal C_X^{emp}\subseteq\mathcal 
 
 「相互変換」を主張する場合、片方向のみを評価してX3を算出してはならない。
 
+[#sec-11a-3-3]
 ==== 11A.3.3 Literal transcription diagnostic
 
 次はdiagnosticとして報告してよい。
@@ -173,20 +185,24 @@ Required empirical cell集合は latexmath:[\mathcal C_X^{emp}\subseteq\mathcal 
 
 しかし、これらをX3 primary scoreとしてはならない。例えば同義のcanonical paraphraseや表記正規化でliteral textが変わっても、CMRが保持されるならsemantic transferは成功し得る。
 
+[#sec-11a-3-4]
 ==== 11A.3.4 P3との分業
 
 P3はspoken inputからmeaningへのintelligibilityを測る。X3はsurface変換タスクを通じた双方向transferを測る。同じtrialを共有してよいが、同じraw outcomeをP3とX3へ無批判に二重計上してはならない。
 
 profileがP3とX3の両方をCLQI-3へ含める場合、benchmark trialの共有率とmetric correlationを必須報告し、§22でX3除外時のsensitivity analysisを行う。
 
+[#metric-x4]
 === X4. Cross-Modal Conversion Overhead — CCO
 
+[#sec-11a-4-1]
 ==== 11A.4.1 位置づけ
 
 相互変換が可能でも、大量の補助発話、手修正、特殊なverbalization、長い変換待ち時間が必要なら実用性は低下する。しかしhuman timeはH2、machine resourceはM1、surface transmission costはC3ですでに測るため、X4を無条件にscore化するとdouble countingが生じる。
 
 したがってX4は**標準ではdiagnostic**とする。
 
+[#sec-11a-4-2]
 ==== 11A.4.2 Overhead vector
 
 同一fidelity threshold latexmath:[\tau] に対して、変換固有のoverheadをvectorで保持する。
@@ -205,6 +221,7 @@ profileがP3とX3の両方をCLQI-3へ含める場合、benchmark trialの共有
 
 各成分はraw unitのまま報告する。
 
+[#sec-11a-4-3]
 ==== 11A.4.3 条件付きscore化
 
 profileがX4をscore化する場合は、評価前にprimary overhead axis、budget、latexmath:[\gamma]、およびC3/H2/M1との**overlap exclusion policy**を宣言しなければならない。
@@ -216,6 +233,7 @@ q_{X4}=q_{cost}(O_{\tau};B^X_{\tau},\gamma)
 
 等のcalibrationを用いてよいが、同一costをX4と他domainで二重に集約してはならない。overlap exclusion policyがないX4 scalarはCLQI-3へ算入禁止とする。
 
+[#sec-11a-5]
 === 11A.5 X domain score
 
 標準のModality Interoperability domainは、RequiredであるX1–X3のみを用いる。

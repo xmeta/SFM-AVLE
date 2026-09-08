@@ -1,5 +1,7 @@
+[#sec-17]
 == 17. Aggregation Layer
 
+[#sec-17-1]
 === 17.1 Domain scores
 
 profileのRequired metrics latexmath:[q_j] を加重幾何平均する。
@@ -18,6 +20,7 @@ Q_d=\prod_{j\in d}q_j^{w_j}
 
 *この乗法的集約は、単一の壊滅的欠陥を平均の中に隠さないという利点を持つ一方、測定ノイズによる一時的な0近傍の値にも同じ強さで反応するという脆弱性を持つ。§17.4のConservative CLQIおよび§22の不確実性区間は、この脆弱性を緩和するための必須の対の手続きであり、省略してはならない。*
 
+[#sec-17-2]
 === 17.2 Primary comparison: Pareto dominance
 
 言語Aが、Required domainすべてでB以上、少なくとも一つでBより良いなら、
@@ -31,6 +34,7 @@ A\succ_P B
 
 可能な限り、単一scoreより先にPareto relationを報告する。
 
+[#sec-17-3]
 === 17.3 CLQI-3
 
 profile-required domain集合を latexmath:[D] とし、
@@ -61,6 +65,7 @@ Speech Accessibility domainを含むCLQI-3を引用する場合、Required speec
 
 Modality Interoperability domainを含むCLQI-3を引用する場合、Required formal direction、Required empirical speech channel/population coverage、X4のscored/diagnostic状態を併記しなければならない。
 
+[#sec-17-4]
 === 17.4 Conservative CLQI
 
 bootstrap / posterior replicateごとにCLQI-3を再計算し、5th percentileを

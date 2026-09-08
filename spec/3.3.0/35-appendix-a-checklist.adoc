@@ -1,3 +1,4 @@
+[#appendix-a]
 == Appendix A. Normative Checklist（3.3.0改訂）
 
 * ☐ LEU versionを固定した

@@ -1,3 +1,4 @@
+[#appendix-b]
 == Appendix B. 推奨表示形式（3.3.0改訂）
 
 [source,text]

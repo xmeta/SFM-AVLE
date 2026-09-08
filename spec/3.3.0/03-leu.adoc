@@ -1,3 +1,4 @@
+[#sec-3]
 == 3. Language Evaluation Unit — LEU
 
 評価対象は単なる言語名ではない。

@@ -1,5 +1,7 @@
+[#sec-15]
 == 15. Profile System
 
+[#sec-15-1]
 === 15.1 CR-T — Human–AI Text Co-reasoning
 
 C3 primary transmission cost: *Unicode grapheme clusters*。UTF-8 bytesをsecondaryとして必須報告する。
@@ -26,6 +28,7 @@ Required channels:
 * AH
 * AA
 
+[#sec-15-2]
 === 15.2 CR-S — Human–AI Spoken/Multimodal Co-reasoning
 
 C3 spoken primary transmission cost: *実発話時間seconds*。
@@ -52,6 +55,7 @@ X3の標準Required empirical cell集合は latexmath:[\mathcal C_X^{emp}=\mathc
 
 宣言されていないchannelについて「検証済み」と表示してはならない。
 
+[#sec-15-3]
 === 15.3 AV-M — Machine-first Verification
 
 Open-world C3を使用する場合のprimary transmission cost: *transport bytes*。
@@ -72,6 +76,7 @@ Open-worldを仕様上サポートすると主張する場合、C2–C3もRequir
 
 Human/Speech/Equity/Discourseは標準ではN/A。AI音声インターフェースを併用する場合は§5.1・§11・§15.2のspeech channel規定を準用する。*textとspeech/phonological surfaceの双方を外部interfaceとして主張する場合、X1–X2をRequiredとする。実音声/TTS/ASRを介した相互変換まで主張する場合はX3もRequiredとする。*
 
+[#sec-15-4]
 === 15.4 IL-A — International Auxiliary / Human Language
 
 C3 primary transmission cost: *実発話時間seconds*。文字利用を主要用途とする派生profileはgrapheme axisを追加できる。
@@ -105,6 +110,7 @@ Optional:
 * C5
 * D1
 
+[#sec-15-5]
 === 15.5 Closed Ontology Profile
 
 固定語彙・固定意味領域だけを意図する言語は、C2–C3のopen-world部分をN/Aにできる。

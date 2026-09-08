@@ -1,9 +1,12 @@
+[#sec-11]
 == 11. P Module — Speech Accessibility（3.2.1改訂）
 
 P1–P3は§5.1のspeech channelとspeaker/listener populationを明示して測定する。異なるchannelまたはpopulation cellを暗黙に混合してはならない。
 
+[#metric-p1]
 === P1. Lexical/Boundary Recoverability — LBR
 
+[#sec-11-1-1]
 ==== 11.1.1 P1-formal（S-TT上の形式的性質）
 
 言語のphonological codebookが規範的音素列上で一意分節可能かを確認する。
@@ -37,6 +40,7 @@ q_{P1,formal}=\sqrt{USR(1-HCP)}
 
 これはS-TT上の形式的性質であり、実際の人間・AI知覚下でのrecoverabilityを保証しない。
 
+[#sec-11-1-2]
 ==== 11.1.2 P1-empirical（channel・population cell別の経験的boundary / lexical recovery）
 
 Required empirical speech channel latexmath:[c\in\mathcal C_S\setminus\{\mathrm{S\!\!\!-TT}\}] ごとに、§5.1.3のspeaker population latexmath:[g_s]、listener population latexmath:[g_l]、音響条件 latexmath:[a] のcellを保持したまま、gold token boundary列・gold lexical item列に対する実際の復元を測る。
@@ -95,6 +99,7 @@ q_{P1,empirical}=
 
 とする。§5.1.5により latexmath:[|\mathcal C_S^E|\ge1] をSpeech Accessibility認証の条件とする。
 
+[#sec-11-1-3]
 ==== 11.1.3 統合スコア
 
 [latexmath]
@@ -104,14 +109,17 @@ q_{P1}=\sqrt{q_{P1,formal}\cdot q_{P1,empirical}}
 
 形式的保証と経験的到達は異なる必要条件であり、一方が0なら統合値も0とする。component値を必ず別々に報告し、統合値だけを提示してはならない。
 
+[#metric-p2]
 === P2. Articulatory Accessibility — AA
 
+[#sec-11-2-1]
 ==== 11.2.1 スコープ
 
 P2は**人間speakerの調音容易性**を測る。したがってspeakerがHumanであるS-HH / S-HAにのみ適用される。listenerがHumanかAIかはP2のconstructではないため、同じproduction sampleをS-HH/S-HA用に共有した場合、それを二重に人数・trial数へ算入してはならない。
 
 AI speaker（S-AH / S-AA）のTTS品質はP2へ含めない。Required speech channelにhuman speakerが存在しないprofileではP2=N/Aとする。
 
+[#sec-11-2-2]
 ==== 11.2.2 測定
 
 複数human speaker population latexmath:[g_s] に対して、少なくとも、
@@ -132,18 +140,22 @@ q_{P2}=\frac1G\sum_{g_s}a_{g_s}
 
 を基本macro scoreとする。各成分からlatexmath:[a_{g_s}]を構成する規則はprofile calibrationで事前固定する。「CVだから1.0」のような理論点は与えない。
 
+[#sec-11-2-3]
 ==== 11.2.3 AI音声合成診断値
 
 AI speaker channel（S-AH / S-AA）が**Required**の場合、そのcanonical realizationがphonological codebookに適合する割合（synthesis conformance rate）を**必須診断値**として報告する。AI speaker channelがOptionalまたは未評価の場合、この診断値はMAYとする。
 
 この値はP2 core scoreへ算入しない。
 
+[#metric-p3]
 === P3. Spoken Intelligibility — SI
 
+[#sec-11-3-1]
 ==== 11.3.1 目的とP1との分業
 
 P3は最終的な**semantic intelligibility**を測る。P1がboundary/lexical recoveryをscore化するため、P3のword recoveryは診断値としてのみ報告し、P3 core scoreへ再度入れない。
 
+[#sec-11-3-2]
 ==== 11.3.2 Speaker × Listener population matrix
 
 Required empirical speech channel latexmath:[c\in\mathcal C_S^E] について、speaker population/system family集合を latexmath:[\mathcal G^S_c]、listener population/system family集合を latexmath:[\mathcal G^L_c]、音響条件集合を latexmath:[\mathcal A_c] とする。
@@ -190,10 +202,12 @@ q_{P3}=
 
 S-HHではspeaker L1群とlistener L1群を別軸にしなければならない。単一のlatexmath:[g]へ潰してはならない。
 
+[#sec-11-3-3]
 ==== 11.3.3 AI channel要件
 
 S-HA/S-AAのAI listener、およびS-AH/S-AAのAI speakerをscoreへ含める場合、§21のmodel-family要件を適用する。原則として少なくとも3独立familyを用い、family macro-averageをpopulation dimensionへ反映する。満たせない場合は`LIMITED-MODEL-COVERAGE`と表示する。
 
+[#sec-11-3-4]
 ==== 11.3.4 report要件
 
 必ず次を個別報告する。
