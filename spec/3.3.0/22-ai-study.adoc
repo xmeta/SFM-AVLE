@@ -1,4 +1,3 @@
-[[21-ai-study-requirements]]
 == 21. AI-study Requirements
 
 必須記録:

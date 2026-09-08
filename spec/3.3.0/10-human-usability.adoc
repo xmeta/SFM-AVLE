@@ -1,25 +1,25 @@
-[[10-h-module--human-usability]]
 == 10. H Module — Human Usability
 
-[[h1-acquisition-efficiency--ae]]
 === H1. Acquisition Efficiency — AE
 
-訓練時間 (t\in[0,T])、能力score (A(t)) に対し、
+訓練時間 latexmath:[t\in[0,T\]]、能力score latexmath:[A(t)] に対し、
 
-{empty}[ q_\{H1}=\frac1T\int_0^TA(t)dt ]
+[latexmath]
+++++
+q_{H1}=\frac1T\int_0^TA(t)dt
+++++
 
 を用いる。
 
 補助値:
 
-* (T_\{80})
-* (T_\{90})
+* latexmath:[T_{80}]
+* latexmath:[T_{90}]
 * delayed retention
 * comprehension/generation split
 
 規則数を学習容易性の直接代理としない。
 
-[[h2-online-processing-efficiency--ope]]
 === H2. Online Processing Efficiency — OPE
 
 matched semantic taskで、
@@ -36,24 +36,36 @@ Dependency distance、open dependency count等は説明変数・診断値であ�
 
 特定統語理論に依存するprojectionは事前登録する。
 
-主要profileは理解fidelity threshold集合 (\mathcal T_H) とresponse-time budget (B^H_\tau) を事前規定する。
+主要profileは理解fidelity threshold集合 latexmath:[\mathcal T_H] とresponse-time budget latexmath:[B^H_\tau] を事前規定する。
 
-各thresholdでの最小観測response timeを (T_\tau) とし、
+各thresholdでの最小観測response timeを latexmath:[T_\tau] とし、
 
-{empty}[ q^H_\tau= \exp\left[-\ln2\frac\{T_\tau}\{B^H_\tau}\right] ]
+[latexmath]
+++++
+q^H_\tau=
+\exp\left[-\ln2\frac{T_\tau}{B^H_\tau}\right]
+++++
 
 到達不能thresholdは0とする。
 
-{empty}[ q_\{H2}= \left( \prod_\{\tau\in\mathcal T_H}q^H_\tau \right)^\{1/|\mathcal T_H|} ]
+[latexmath]
+++++
+q_{H2}=
+\left(
+\prod_{\tau\in\mathcal T_H}q^H_\tau
+\right)^{1/|\mathcal T_H|}
+++++
 
 を標準品質値とする。raw fidelity–time frontierは必ず併記する。
 
-[[h3-human-auditability--ha]]
 === H3. Human Auditability — HA
 
 valid/invalid inferenceのsignal-detection taskを用いる。
 
-{empty}[ d'=z(H)-z(F) ]
+[latexmath]
+++++
+d'=z(H)-z(F)
+++++
 
 を主要感度指標とする。
 
@@ -61,11 +73,17 @@ valid/invalid inferenceのsignal-detection taskを用いる。
 
 AUC変換:
 
-{empty}[ AUC=\Phi\left(\frac\{d'}\{\sqrt2}\right) ]
+[latexmath]
+++++
+AUC=\Phi\left(\frac{d'}{\sqrt2}\right)
+++++
 
 を用い、chance levelを0、perfect sensitivityを1へ写像して、
 
-{empty}[ q_\{H3}=\operatorname\{clip}_\{[0,1]}(2AUC-1) ]
+[latexmath]
+++++
+q_{H3}=\operatorname{clip}_{[0,1]}(2AUC-1)
+++++
 
 とする。
 

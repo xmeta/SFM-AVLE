@@ -1,18 +1,25 @@
-[[14-e-overlay--cross-population-equity]]
 == 14. E Overlay — Cross-population Equity
 
-[[e1-cross-population-equity--cpe]]
 === E1. Cross-population Equity — CPE
 
-人間性能metric (x) について各population群の平均を (\mu_g) とする。
+人間性能metric latexmath:[x] について各population群の平均を latexmath:[\mu_g] とする。
 
 主要raw indicators:
 
-{empty}[ Worst=\min_g\mu_g ]
+[latexmath]
+++++
+Worst=\min_g\mu_g
+++++
 
-{empty}[ Gap=\max_g\mu_g-\min_g\mu_g ]
+[latexmath]
+++++
+Gap=\max_g\mu_g-\min_g\mu_g
+++++
 
-{empty}[ Ratio=\frac\{\min_g\mu_g}\{\bar\mu} ]
+[latexmath]
+++++
+Ratio=\frac{\min_g\mu_g}{\bar\mu}
+++++
 
 を報告する。
 
@@ -22,19 +29,27 @@ Equityはoverall usabilityと分離する。全群が同じように低性能で
 
 標準品質値は、overall performanceとは分離した公平性比として、
 
-{empty}[ q_\{E1}=\begin\{cases} \operatorname\{clip}_\{[0,1]}(Ratio), & \bar\mu>0\ 0, & \bar\mu=0 \end\{cases} ]
+[latexmath]
+++++
+q_{E1}=\begin{cases}
+\operatorname{clip}_{[0,1]}(Ratio), & \bar\mu>0\\
+0, & \bar\mu=0
+\end{cases}
+++++
 
 を用いる。
 
-全群が低性能でも (q_\{E1}) が高くなり得る問題は、H/P/C領域のabsolute performanceと同時に報告・集約することで扱う。
+全群が低性能でも latexmath:[q_{E1}] が高くなり得る問題は、H/P/C領域のabsolute performanceと同時に報告・集約することで扱う。
 
 *代替診断指標:* Atkinson不平等指数
 
-{empty}[ A_\epsilon = 1-\frac\{1}\{\bar\mu}\left(\frac1G\sum_g\mu_g^\{1-\epsilon}\right)^\{1/(1-\epsilon)} ]
+[latexmath]
+++++
+A_\epsilon = 1-\frac{1}{\bar\mu}\left(\frac1G\sum_g\mu_g^{1-\epsilon}\right)^{1/(1-\epsilon)}
+++++
 
-（(\epsilon>0)、(\epsilon=1)では幾何平均を用いる）を診断値として併記することをSHOULDとする。
+（latexmath:[\epsilon>0]、latexmath:[\epsilon=1]では幾何平均を用いる）を診断値として併記することをSHOULDとする。
 
-[[141-音声population-equityのrole分離]]
 ==== 14.1 音声population equityのrole分離
 
 音声由来のE1は、**どのhuman roleの公平性を測るか**を明記する。

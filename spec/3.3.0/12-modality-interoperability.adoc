@@ -1,68 +1,89 @@
-[[11a-x-module--modality-interoperability330新規]]
 == 11A. X Module — Modality Interoperability（3.3.0新規）
 
 本Moduleは、テキストと音声が個別に高性能であることと、両者が**同じ意味を保って相互変換可能であること**を区別する。
 
 P Moduleは主にspoken surfaceそのもののaccessibility/intelligibilityを測る。X Moduleは、Text SurfaceとPhonological/Acoustic Surfaceの間を移動した際の**cross-modal invariance**を測る。
 
-[[x1-formal-cross-modal-equivalence--fcme]]
 === X1. Formal Cross-Modal Equivalence — FCME
 
-[[11a11-目的]]
 ==== 11A.1.1 目的
 
 canonical Text Surfaceとcanonical Phonological Surfaceが、同一のmodality-neutral structureおよびgold CMRへ収束することを検証する。これはTTS/ASR、人間の発音・聴取を含まないformal propertyである。
 
-CROSSMODAL item (i) のgold CMRを (M_i)、neutral source structureを (z_i)、canonical textを (t_i=G_T(z_i))、canonical phonological formを (\phi_i=G_\Phi(z_i)) とする。
+CROSSMODAL item latexmath:[i] のgold CMRを latexmath:[M_i]、neutral source structureを latexmath:[z_i]、canonical textを latexmath:[t_i=G_T(z_i)]、canonical phonological formを latexmath:[\phi_i=G_\Phi(z_i)] とする。
 
 neutral-structure agreementを、
 
-{empty}[ A_\{X1}=\frac1N\sum_i \mathbf 1[C^A(N_T(t_i))=C^A(z_i)=C^A(N_\Phi(\phi_i))] ]
+[latexmath]
+++++
+A_{X1}=\frac1N\sum_i
+\mathbf 1[C^A(N_T(t_i))=C^A(z_i)=C^A(N_\Phi(\phi_i))]
+++++
 
 semantic correctnessを、
 
-{empty}[ S_\{X1}=\frac1N\sum_i \mathbf 1[\mu_T(t_i)\equiv M_i\ \land\ \mu_\Phi(\phi_i)\equiv M_i] ]
+[latexmath]
+++++
+S_{X1}=\frac1N\sum_i
+\mathbf 1[\mu_T(t_i)\equiv M_i\ \land\ \mu_\Phi(\phi_i)\equiv M_i]
+++++
 
-とする。ここで (\mu_m) はsurface (m) の意味解析をCMRへ写すversion-fixed mappingである。
+とする。ここで latexmath:[\mu_m] はsurface latexmath:[m] の意味解析をCMRへ写すversion-fixed mappingである。
 
 標準品質値は、
 
-{empty}[ q_\{X1}=\sqrt\{A_\{X1}S_\{X1}} ]
+[latexmath]
+++++
+q_{X1}=\sqrt{A_{X1}S_{X1}}
+++++
 
 とする。neutral structureの一致とsemantic correctnessは異なる必要条件であるため幾何平均を用いる（§1.6）。component値は必ず別々に報告する。
 
-[[11a12-unsupported--undefined]]
 ==== 11A.1.2 Unsupported / undefined
 
 あるgold meaningが一方のsurfaceで表現不能な場合、そのitemを結果確認後に除外してはならない。事前登録されたcoverage subspace外なら`N/A-SUBSPACE`、内ならfailureとして数える。
 
 `UNDECIDED` semantic equivalenceは成功に数えない。
 
-[[x2-cross-modal-semantic-round-trip-integrity--cmsri]]
 === X2. Cross-Modal Semantic Round-trip Integrity — CMSRI
 
-[[11a21-目的]]
 ==== 11A.2.1 目的
 
 Text→Phonology→TextおよびPhonology→Text→Phonologyの往復で、**surface stringではなく意味が保持されること**を測る。
 
-formal conversion operatorは§5.2.1の (K_\{T\rightarrow\Phi}), (K_\{\Phi\rightarrow T}) を用いる。
+formal conversion operatorは§5.2.1の latexmath:[K_{T\rightarrow\Phi}], latexmath:[K_{\Phi\rightarrow T}] を用いる。
 
 Text始点について、
 
-{empty}[ R_T=\frac1N\sum_t \mathbf 1[ \mu_T(t)\equiv \mu_T(K_\{\Phi\rightarrow T}(K_\{T\rightarrow\Phi}(t))) ] ]
+[latexmath]
+++++
+R_T=\frac1N\sum_t
+\mathbf 1[
+\mu_T(t)\equiv
+\mu_T(K_{\Phi\rightarrow T}(K_{T\rightarrow\Phi}(t)))
+]
+++++
 
 Phonological始点について、
 
-{empty}[ R_\Phi=\frac1N\sum_\phi \mathbf 1[ \mu_\Phi(\phi)\equiv \mu_\Phi(K_\{T\rightarrow\Phi}(K_\{\Phi\rightarrow T}(\phi))) ] ]
+[latexmath]
+++++
+R_\Phi=\frac1N\sum_\phi
+\mathbf 1[
+\mu_\Phi(\phi)\equiv
+\mu_\Phi(K_{T\rightarrow\Phi}(K_{\Phi\rightarrow T}(\phi)))
+]
+++++
 
 とする。
 
-{empty}[ q_\{X2}=\sqrt\{R_T R_\Phi} ]
+[latexmath]
+++++
+q_{X2}=\sqrt{R_T R_\Phi}
+++++
 
 とし、双方向を異なる必要条件として幾何平均する。
 
-[[11a22-canonicalization-rule]]
 ==== 11A.2.2 Canonicalization rule
 
 次はfailureではない。
@@ -75,60 +96,72 @@ Phonological始点について、
 
 ただし、negation、scope、quotation、reference binding、number/unit、modality等のsemantic featureが失われた場合はfailureである。
 
-literal surface equalityは診断値として報告してよいが、標準の (q_\{X2}) には算入しない。
+literal surface equalityは診断値として報告してよいが、標準の latexmath:[q_{X2}] には算入しない。
 
 中間または最終surfaceがparser-invalid、変換operatorが未定義、またはsemantic equivalenceが`UNDECIDED`となったitemはround-trip failureとして数える。事前登録されたcoverage subspace外のみ`N/A-SUBSPACE`を許す。
 
-[[11a23-structural-diagnostic]]
 ==== 11A.2.3 Structural diagnostic
 
-意味は同じだがneutral structureが変化する場合を検出するため、(N_T), (N_\Phi) のround-trip agreementを別diagnosticとして報告することをSHOULDとする。profileが「構造もlossless」と主張する場合はこのdiagnosticをGateへ昇格してよい。
+意味は同じだがneutral structureが変化する場合を検出するため、latexmath:[N_T], latexmath:[N_\Phi] のround-trip agreementを別diagnosticとして報告することをSHOULDとする。profileが「構造もlossless」と主張する場合はこのdiagnosticをGateへ昇格してよい。
 
-[[x3-empirical-cross-modal-transfer-fidelity--ectf]]
 === X3. Empirical Cross-Modal Transfer Fidelity — ECTF
 
-[[11a31-目的]]
 ==== 11A.3.1 目的
 
 X1/X2のformal mappingが、実際のhuman speech、TTS、ASR、human transcriptionを介したときにも意味を保持するかを測る。
 
 X3はP3と異なり、単にspoken meaningが聞き取れるかではなく、*Text→Acoustic SpeechおよびAcoustic Speech→Textという変換タスクを明示的に実行する。*
 
-[[11a32-direction別fidelity]]
 ==== 11A.3.2 Direction別fidelity
 
-Required empirical speech channel/population cell (c) ごとに、Text→Acoustic Speech側を、
+Required empirical speech channel/population cell latexmath:[c] ごとに、Text→Acoustic Speech側を、
 
-{empty}[ F_\{T\rightarrow A,c} =\mathbb E[F_s(M_T,\hat M_\{A,c})] ]
+[latexmath]
+++++
+F_{T\rightarrow A,c}
+=\mathbb E[F_s(M_T,\hat M_{A,c})]
+++++
 
 Acoustic Speech→Text側を、
 
-{empty}[ F_\{A\rightarrow T,c} =\mathbb E[F_s(M_A,\mu_T(\hat t_c))] ]
+[latexmath]
+++++
+F_{A\rightarrow T,c}
+=\mathbb E[F_s(M_A,\mu_T(\hat t_c))]
+++++
 
 とする。
 
-* (M_T): source textのgold CMR
-* (\hat M_\{A,c}): rendered speechをlistenerが復元したCMR
-* (M_A): source acoustic utteranceのgold CMR
-* (\hat t_c): human transcriber / ASR等が生成したtext
+* latexmath:[M_T]: source textのgold CMR
+* latexmath:[\hat M_{A,c}]: rendered speechをlistenerが復元したCMR
+* latexmath:[M_A]: source acoustic utteranceのgold CMR
+* latexmath:[\hat t_c]: human transcriber / ASR等が生成したtext
 
-生成textがparser-invalidの場合、そのitemの (F_s) は0とする。意味を部分的に保持するvalid textは§4.4のgraded fidelityで評価してよい。
+生成textがparser-invalidの場合、そのitemの latexmath:[F_s] は0とする。意味を部分的に保持するvalid textは§4.4のgraded fidelityで評価してよい。
 
 channel cellごとに、
 
-{empty}[ q_\{X3,c}=\sqrt\{F_\{T\rightarrow A,c}F_\{A\rightarrow T,c}} ]
+[latexmath]
+++++
+q_{X3,c}=\sqrt{F_{T\rightarrow A,c}F_{A\rightarrow T,c}}
+++++
 
-Required cell集合 (\mathcal C_X^\{emp}) に対して、
+Required cell集合 latexmath:[\mathcal C_X^{emp}] に対して、
 
-{empty}[ q_\{X3}= \left( \prod_\{c\in\mathcal C_X^\{emp}}q_\{X3,c} \right)^\{1/|\mathcal C_X^\{emp}|} ]
+[latexmath]
+++++
+q_{X3}=
+\left(
+\prod_{c\in\mathcal C_X^{emp}}q_{X3,c}
+\right)^{1/|\mathcal C_X^{emp}|}
+++++
 
 とする。
 
-Required empirical cell集合は (\mathcal C_X^\{emp}\subseteq\mathcal C_S\setminus\{\mathrm\{S!!!-TT}}) とし、X3をRequiredとするprofileでは空集合を禁止する。
+Required empirical cell集合は latexmath:[\mathcal C_X^{emp}\subseteq\mathcal C_S\setminus\{\mathrm{S\!\!\!-TT}\}] とし、X3をRequiredとするprofileでは空集合を禁止する。
 
 「相互変換」を主張する場合、片方向のみを評価してX3を算出してはならない。
 
-[[11a33-literal-transcription-diagnostic]]
 ==== 11A.3.3 Literal transcription diagnostic
 
 次はdiagnosticとして報告してよい。
@@ -140,53 +173,58 @@ Required empirical cell集合は (\mathcal C_X^\{emp}\subseteq\mathcal C_S\setmi
 
 しかし、これらをX3 primary scoreとしてはならない。例えば同義のcanonical paraphraseや表記正規化でliteral textが変わっても、CMRが保持されるならsemantic transferは成功し得る。
 
-[[11a34-p3との分業]]
 ==== 11A.3.4 P3との分業
 
 P3はspoken inputからmeaningへのintelligibilityを測る。X3はsurface変換タスクを通じた双方向transferを測る。同じtrialを共有してよいが、同じraw outcomeをP3とX3へ無批判に二重計上してはならない。
 
 profileがP3とX3の両方をCLQI-3へ含める場合、benchmark trialの共有率とmetric correlationを必須報告し、§22でX3除外時のsensitivity analysisを行う。
 
-[[x4-cross-modal-conversion-overhead--cco]]
 === X4. Cross-Modal Conversion Overhead — CCO
 
-[[11a41-位置づけ]]
 ==== 11A.4.1 位置づけ
 
 相互変換が可能でも、大量の補助発話、手修正、特殊なverbalization、長い変換待ち時間が必要なら実用性は低下する。しかしhuman timeはH2、machine resourceはM1、surface transmission costはC3ですでに測るため、X4を無条件にscore化するとdouble countingが生じる。
 
 したがってX4は**標準ではdiagnostic**とする。
 
-[[11a42-overhead-vector]]
 ==== 11A.4.2 Overhead vector
 
-同一fidelity threshold (\tau) に対して、変換固有のoverheadをvectorで保持する。
+同一fidelity threshold latexmath:[\tau] に対して、変換固有のoverheadをvectorで保持する。
 
-{empty}[ \mathbf o_\{X,\tau,c} =(T_\{conv},N_\{repair},L_\{aux},E_\{manual},R_\{compute}) ]
+[latexmath]
+++++
+\mathbf o_{X,\tau,c}
+=(T_{conv},N_{repair},L_{aux},E_{manual},R_{compute})
+++++
 
-* (T_\{conv}): conversion wall-clock latency
-* (N_\{repair}): conversion-specific clarification/repair count
-* (L_\{aux}): 意味保持のため追加されたauxiliary markers / verbalizationのtransmission cost
-* (E_\{manual}): manual correction / editing effort
-* (R_\{compute}): conversion-specific compute resource
+* latexmath:[T_{conv}]: conversion wall-clock latency
+* latexmath:[N_{repair}]: conversion-specific clarification/repair count
+* latexmath:[L_{aux}]: 意味保持のため追加されたauxiliary markers / verbalizationのtransmission cost
+* latexmath:[E_{manual}]: manual correction / editing effort
+* latexmath:[R_{compute}]: conversion-specific compute resource
 
 各成分はraw unitのまま報告する。
 
-[[11a43-条件付きscore化]]
 ==== 11A.4.3 条件付きscore化
 
-profileがX4をscore化する場合は、評価前にprimary overhead axis、budget、(\gamma)、およびC3/H2/M1との**overlap exclusion policy**を宣言しなければならない。
+profileがX4をscore化する場合は、評価前にprimary overhead axis、budget、latexmath:[\gamma]、およびC3/H2/M1との**overlap exclusion policy**を宣言しなければならない。
 
-{empty}[ q_\{X4}=q_\{cost}(O_\{\tau};B^X_\{\tau},\gamma) ]
+[latexmath]
+++++
+q_{X4}=q_{cost}(O_{\tau};B^X_{\tau},\gamma)
+++++
 
 等のcalibrationを用いてよいが、同一costをX4と他domainで二重に集約してはならない。overlap exclusion policyがないX4 scalarはCLQI-3へ算入禁止とする。
 
-[[11a5-x-domain-score]]
 === 11A.5 X domain score
 
 標準のModality Interoperability domainは、RequiredであるX1–X3のみを用いる。
 
-{empty}[ Q_X= \prod_\{j\in\{X1,X2,X3}_\{required}}q_j^\{w_j} ]
+[latexmath]
+++++
+Q_X=
+\prod_{j\in\{X1,X2,X3\}_{required}}q_j^{w_j}
+++++
 
 X4はdefaultでは含めない。X4を含めるprofileでは§11A.4.3の条件を満たし、weightsとoverlap exclusion policyを事前登録する。
 

@@ -1,10 +1,9 @@
-[[appendix-c-今後の研究課題330改訂]]
 == Appendix C. 今後の研究課題（3.3.0改訂）
 
 [arabic]
 . CMR ontologyの言語類型中立性検証
 . semantic proposition weightの妥当性研究
-. fidelity threshold (\tau) の用途別較正
+. fidelity threshold latexmath:[\tau] の用途別較正
 . C3/C5 cost budgetの国際的benchmark calibration
 . multimodal concept grounding
 . sign-language modality

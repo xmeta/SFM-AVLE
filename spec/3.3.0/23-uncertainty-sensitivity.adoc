@@ -1,7 +1,5 @@
-[[22-uncertainty--sensitivity]]
 == 22. Uncertainty & Sensitivity
 
-[[221-confidence--uncertainty-interval]]
 === 22.1 Confidence / uncertainty interval
 
 以下に95% intervalを付ける。
@@ -17,7 +15,6 @@
 * X3 channel/population別cross-modal fidelity
 * CLQI-3
 
-[[222-sensitivity-analysis]]
 === 22.2 Sensitivity analysis
 
 最低限、
@@ -25,7 +22,7 @@
 [arabic]
 . metric weights
 . domain weights
-. cost calibration (\gamma)
+. cost calibration latexmath:[\gamma]
 . fidelity thresholds
 . exclusion of one metric
 . semantic partial-credit rule
@@ -43,7 +40,6 @@ ____
 
 と表示する。
 
-[[223-estimator-sensitivity]]
 === 22.3 Estimator sensitivity
 
 MI・entropy等の推定法で結論が変わる場合、
@@ -54,7 +50,6 @@ ____
 
 と表示する。
 
-[[224-診断値の必須併記310新規]]
 === 22.4 診断値の必須併記（3.1.0新規）
 
 次はCLQI-3や domain scoreへは算入しないが、報告書には必須で併記する。

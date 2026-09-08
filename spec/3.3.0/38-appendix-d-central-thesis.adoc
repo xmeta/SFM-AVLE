@@ -1,4 +1,3 @@
-[[appendix-d-sfm-avle-330の中心命題]]
 == Appendix D. SFM-AVLE 3.3.0の中心命題
 
 SFM-AVLE 3.3.0が高く評価する言語は、単に「論理的」「規則的」「短い」言語ではない。

@@ -1,7 +1,5 @@
-[[4-canonical-meaning-representation--cmr]]
 == 4. Canonical Meaning Representation — CMR
 
-[[41-目的]]
 === 4.1 目的
 
 異なる言語を「同じ意味課題」で比較するには、言語外部の意味基準が必要である。
@@ -10,7 +8,6 @@ SFM-AVLEでは、benchmarkごとに *Canonical Meaning Representation (CMR)* を
 
 CMRは特定人工言語の文法構造を模倣してはならない。
 
-[[42-最低表現要素]]
 === 4.2 最低表現要素
 
 適用可能なbenchmarkでは、CMRは少なくとも以下を区別できることが望ましい。
@@ -29,12 +26,16 @@ CMRは特定人工言語の文法構造を模倣してはならない。
 * uncertainty
 * logical connection
 
-[[43-cmr同値]]
 === 4.3 CMR同値
 
-意味表現 (m_1,m_2) の同値は、version固定されたcanonicalizer (C^S) により、
+意味表現 latexmath:[m_1,m_2] の同値は、version固定されたcanonicalizer latexmath:[C^S] により、
 
-{empty}[ m_1 \equiv m_2 \iff C^S(m_1)=C^S(m_2) ]
+[latexmath]
+++++
+m_1 \equiv m_2
+\iff
+C^S(m_1)=C^S(m_2)
+++++
 
 とする。
 
@@ -48,29 +49,41 @@ CMRは特定人工言語の文法構造を模倣してはならない。
 
 `UNDECIDED` を成功として数えてはならない。
 
-[[44-graded-semantic-fidelity310-未定義ケースを明記]]
 === 4.4 Graded Semantic Fidelity（3.1.0: 未定義ケースを明記）
 
 完全一致だけでは部分的誤解の大きさを扱えない場合、CMRを事前規定されたsemantic propositionsに分解する。
 
-gold proposition集合を (A)、復元集合を (\hat A) とし、重み (w(a)) を用いて、
+gold proposition集合を latexmath:[A]、復元集合を latexmath:[\hat A] とし、重み latexmath:[w(a)] を用いて、
 
-{empty}[ P_s = \frac\{\sum_\{a\in A\cap \hat A}w(a)} \{\sum_\{a\in \hat A}w(a)} ]
+[latexmath]
+++++
+P_s =
+\frac{\sum_{a\in A\cap \hat A}w(a)}
+{\sum_{a\in \hat A}w(a)}
+++++
 
-{empty}[ R_s = \frac\{\sum_\{a\in A\cap \hat A}w(a)} \{\sum_\{a\in A}w(a)} ]
+[latexmath]
+++++
+R_s =
+\frac{\sum_{a\in A\cap \hat A}w(a)}
+{\sum_{a\in A}w(a)}
+++++
 
-{empty}[ F_s = \frac\{2P_sR_s}\{P_s+R_s} ]
+[latexmath]
+++++
+F_s = \frac{2P_sR_s}{P_s+R_s}
+++++
 
 とする。ここでP/Rは「同じ復元結果の二側面」であり、片方の高さでもう片方の低さを相殺すべきでないため、§1.6の基準により**調和平均**を採用する。
 
 *未定義ケースの規約（3.1.0追加、必須）:*
 
-[cols=",",options="header",]
+[width="100%",cols="50%,50%",options="header",]
 |===
 |ケース |規約
-|(\hat A=\emptyset)（何も復元されなかった） |(P_s) は未定義。この場合 (F_s := 0) とする。
-|(A\cap\hat A=\emptyset) かつ (\hat A\neq\emptyset)（復元されたが全て誤り） |(P_s=R_s=0) となり (F_s) は0/0で未定義。この場合も (F_s := 0) とする。
-|(\sum_\{a\in A}w(a)=0)（gold命題集合が空、通常は仕様エラー） |当該itemをbenchmarkから除外し、除外率を報告する。
+|latexmath:[\hat A=\emptyset]（何も復元されなかった） |latexmath:[P_s] は未定義。この場合 latexmath:[F_s := 0] とする。
+|latexmath:[A\cap\hat A=\emptyset] かつ latexmath:[\hat A\neq\emptyset]（復元されたが全て誤り） |latexmath:[P_s=R_s=0] となり latexmath:[F_s] は0/0で未定義。この場合も latexmath:[F_s := 0] とする。
+|latexmath:[\sum_{a\in A}w(a)=0]（gold命題集合が空、通常は仕様エラー） |当該itemをbenchmarkから除外し、除外率を報告する。
 |===
 
 この規約はbenchmark実装が独自に補完してはならず、report時に上記の場合分けが発生した件数を必須報告する。
@@ -79,7 +92,6 @@ gold proposition集合を (A)、復元集合を (\hat A) とし、重み (w(a)) 
 
 critical featureを誤ったitemは、benchmark仕様により最大fidelityを制限してよい。
 
-[[45-semantic-coverage-matrix310新規診断値]]
 === 4.5 Semantic Coverage Matrix（3.1.0新規・診断値）
 
 C1/C2の集約fidelityは、§4.2に列挙されたCMR primitive typeごとの性能差を平均の中に隠してしまう。3.1.0では、次を**診断値**として必須報告する（集約スコアには算入しない）。

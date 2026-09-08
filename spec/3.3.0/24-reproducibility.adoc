@@ -1,4 +1,3 @@
-[[23-reproducibility-levels]]
 == 23. Reproducibility Levels
 
 [cols=",",options="header",]

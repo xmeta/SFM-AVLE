@@ -1,7 +1,5 @@
-[[12-m-module--machine-resource-efficiency]]
 == 12. M Module — Machine Resource Efficiency
 
-[[m1-computational-resource-efficiency--cre]]
 === M1. Computational Resource Efficiency — CRE
 
 以下を必須報告する。
@@ -14,13 +12,22 @@
 * peak memory/token
 * scaling curve
 
-profile budget (B_t,B_m) を用いる場合、
+profile budget latexmath:[B_t,B_m] を用いる場合、
 
-{empty}[ q_t=\exp\left[-\ln2\frac\{T_\{p95}}\{B_t}\right] ]
+[latexmath]
+++++
+q_t=\exp\left[-\ln2\frac{T_{p95}}{B_t}\right]
+++++
 
-{empty}[ q_m=\exp\left[-\ln2\frac\{M_\{p95}}\{B_m}\right] ]
+[latexmath]
+++++
+q_m=\exp\left[-\ln2\frac{M_{p95}}{B_m}\right]
+++++
 
-{empty}[ q_\{M1}=\sqrt\{q_tq_m} ]
+[latexmath]
+++++
+q_{M1}=\sqrt{q_tq_m}
+++++
 
 とする。
 

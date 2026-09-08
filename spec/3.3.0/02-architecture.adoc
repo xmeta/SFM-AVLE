@@ -1,14 +1,12 @@
-[[2-sfm-avle-330のアーキテクチャ]]
 == 2. SFM-AVLE 3.3.0のアーキテクチャ
 
 3.3.0も固定個数の指標を作ること自体を目的にしない。
 
 評価項目は、*Core Measures* と *Conditional Modules* に分かれる。
 
-[[21-core-measures]]
 === 2.1 Core Measures
 
-[cols=",,",options="header",]
+[width="100%",cols="34%,33%,33%",options="header",]
 |===
 |ID |名称 |主対象
 |F1 |Structural Determinacy |構文決定性
@@ -22,7 +20,6 @@
 |*C5* |*Interactive Repair Efficiency* |*対話的修復による効率向上（3.1.0新規）*
 |===
 
-[[22-conditional-modules]]
 === 2.2 Conditional Modules
 
 ==== Verification Module
@@ -37,14 +34,12 @@
 * H2 Online Processing Efficiency
 * H3 Human Auditability
 
-[[speech-module32系でchannel-parameterization]]
 ==== Speech Module（3.2系でchannel parameterization）
 
 * P1 Lexical/Boundary Recoverability — *formal component と empirical component（channel別）に分離*
 * P2 Articulatory Accessibility — *human speaker側の調音容易性に限定*
 * P3 Spoken Intelligibility — *speaker population × listener population × acoustic conditionで測定*
 
-[[modality-interoperability-module330新規]]
 ==== Modality Interoperability Module（3.3.0新規）
 
 * X1 Formal Cross-Modal Equivalence — *canonical Text / Phonological Surfaceが共通のmodality-neutral structureとCMRへ収束するか*
@@ -56,7 +51,6 @@
 
 * M1 Computational Resource Efficiency
 
-[[discourse-module310新規optional]]
 ==== Discourse Module（3.1.0新規・Optional）
 
 * D1 Cross-utterance Reference & State Tracking
