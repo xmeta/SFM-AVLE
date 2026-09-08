@@ -10,7 +10,7 @@ The primary artifact is the complete SFM-AVLE specification. Treat the specifica
 
 ## Source of truth
 
-- The latest released `SFM-AVLE_X.Y.Z.md` file on `main` is the normative source of truth.
+- The latest released `SFM-AVLE_X.Y.Z.adoc` entry file on `main`, together with the files it includes under `spec/X.Y.Z/`, is the normative source of truth.
 - Older released specification files are historical records and MUST NOT be silently rewritten.
 - A normative correction to an already released version SHOULD be made by creating a new version file.
 - Draft work belongs on a non-`main` branch until merged through a Pull Request.
@@ -88,7 +88,7 @@ For the Modality Interoperability Module:
 
 ## Specification completeness
 
-Every released specification file SHOULD be usable without requiring a reader to reconstruct normative requirements from superseded versions.
+Every released AsciiDoc specification entry and its included files SHOULD be usable without requiring a reader to reconstruct normative requirements from superseded versions.
 
 When adding or changing a metric/module, update all affected normative surfaces in the same PR, including as applicable:
 
@@ -148,7 +148,7 @@ Use version changes intentionally.
 
 If there is doubt about whether a change alters previously obtained scores or certification meaning, describe that impact explicitly in the PR rather than relying on the label alone.
 
-Released version files are immutable by default. Prefer adding a new complete version file over editing the previous released file.
+Released version trees are immutable by default. Prefer adding a new complete `SFM-AVLE_X.Y.Z.adoc` entry file and its included `spec/X.Y.Z/` tree over editing the previous released version.
 
 ## GitHub Flow
 
@@ -195,7 +195,7 @@ A normative PR is not ready to merge if any of the following is true:
 
 ## Working style for AI agents
 
-- Read the relevant complete specification before editing.
+- Read the relevant complete AsciiDoc specification entry and all included section files before editing.
 - Search all references to an affected metric/ID before changing it.
 - Prefer a small coherent change over broad stylistic rewriting.
 - Do not reformat unrelated sections in a normative PR.
