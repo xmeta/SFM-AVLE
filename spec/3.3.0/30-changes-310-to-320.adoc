@@ -1,0 +1,32 @@
+[[27c-sfm-avle-310から320への変更再掲]]
+== 27C. SFM-AVLE 3.1.0から3.2.0への変更（再掲）
+
+[[27c1-音声チャネルの新設]]
+=== 27C.1 音声チャネルの新設
+
+SpeakerとListenerの組合せを`S-HH`, `S-HA`, `S-AH`, `S-AA`, `S-TT`として定義し、テキストチャネルと区別した。
+
+[[27c2-p1のformalempirical分離]]
+=== 27C.2 P1のformal/empirical分離
+
+理想音素列上の一意分節可能性と実際の発声・知覚下のrecoverabilityを分けた。
+
+[[27c3-p2のhuman-speaker限定]]
+=== 27C.3 P2のhuman-speaker限定
+
+P2を人間の調音容易性へ限定し、TTS出力品質を別diagnosticへ分離した。
+
+[[27c4-p3のchannel-matrix化]]
+=== 27C.4 P3のchannel matrix化
+
+Human/AI speaker/listenerを区別し、AI listener/speakerに§21を適用した。
+
+[[27c5-profile宣言とg6]]
+=== 27C.5 Profile宣言とG6
+
+Required speech channelsの事前宣言とSpeech Channel Claim Integrityを導入した。
+
+[[27c6-v3-claim-scope-clarification]]
+=== 27C.6 V3 claim-scope clarification
+
+3.2.0ではSpeech以外にも、V3がsemantic/social-engineering injectionまで保証しないという必須caveatが追加された。したがって「V moduleは完全に非変更」という3.2.0の記述は正確ではなかった。

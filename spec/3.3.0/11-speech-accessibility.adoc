@@ -1,0 +1,162 @@
+[[11-p-module--speech-accessibility321改訂]]
+== 11. P Module — Speech Accessibility（3.2.1改訂）
+
+P1–P3は§5.1のspeech channelとspeaker/listener populationを明示して測定する。異なるchannelまたはpopulation cellを暗黙に混合してはならない。
+
+[[p1-lexicalboundary-recoverability--lbr]]
+=== P1. Lexical/Boundary Recoverability — LBR
+
+[[1111-p1-formals-tt上の形式的性質]]
+==== 11.1.1 P1-formal（S-TT上の形式的性質）
+
+言語のphonological codebookが規範的音素列上で一意分節可能かを確認する。
+
+連続音素列 (a) に対し、
+
+{empty}[ USR= \frac\{|\{a:|Seg(a)|=1}|}\{|B_A|} ]
+
+を測る。
+
+語 (w) の使用確率を (p(w))、標準音形を (\phi(w)) とする。
+
+{empty}[ HCP= \sum_\{\varphi} \left[ \left(\sum_\{w:\phi(w)=\varphi}p(w)\right)^2- \sum_\{w:\phi(w)=\varphi}p(w)^2 \right] ]
+
+{empty}[ q_\{P1,formal}=\sqrt\{USR(1-HCP)} ]
+
+これはS-TT上の形式的性質であり、実際の人間・AI知覚下でのrecoverabilityを保証しない。
+
+[[1112-p1-empiricalchannelpopulation-cell別の経験的boundary--lexical-recovery]]
+==== 11.1.2 P1-empirical（channel・population cell別の経験的boundary / lexical recovery）
+
+Required empirical speech channel (c\in\mathcal C_S\setminus\{\mathrm\{S!!!-TT}}) ごとに、§5.1.3のspeaker population (g_s)、listener population (g_l)、音響条件 (a) のcellを保持したまま、gold token boundary列・gold lexical item列に対する実際の復元を測る。
+
+*Boundary Recovery F1:* 各cellについて、benchmark内のcandidate boundary positionsをpoolし、gold boundary event集合を (B_\{g_s,g_l,a,c})、listenerが復元したboundary集合を (\hat B_\{g_s,g_l,a,c}) とする。boundary precision/recallから、
+
+{empty}[ BRF_\{g_s,g_l,a,c}=F1(B_\{g_s,g_l,a,c},\hat B_\{g_s,g_l,a,c}) ]
+
+を求める。予測boundaryが0件ならF1を0とする。gold boundaryがcell全体で0件になるbenchmarkは禁止し、発生した場合は`INVALID-SPEECH-BENCHMARK-CELL`としてscoreを算出しない。これによりboundaryless item上のfalse positiveもpoolされたprecisionへ反映される。
+
+*Lexical Recovery Accuracy:* gold lexical token列とbenchmark固定のsequence alignment ruleで対応付けた復元列について、cellごとに、
+
+{empty}[ LRA_\{g_s,g_l,a,c}= \frac\{\text\{correct aligned lexical tokens}} \{\text\{gold tokens + penalized insertions according to the fixed rule}} ]
+
+を用いる。挿入・脱落・置換の扱いはbenchmark versionで固定し、結果確認後に変更してはならない。
+
+各cellの品質値は、boundary recoveryとlexical identity recoveryを異なる必要条件として、
+
+{empty}[ q_\{P1,cell}=\sqrt\{BRF_\{g_s,g_l,a,c},LRA_\{g_s,g_l,a,c}} ]
+
+とする。
+
+channel値は§11.3.2と同様、標準defaultでは事前登録されたspeaker population × listener population × acoustic conditionのcell macro-averageとする。
+
+{empty}[ q_\{P1,empirical,c}= \frac\{1}\{|\mathcal G^S_c|,|\mathcal G^L_c|,|\mathcal A_c|} \sum_\{g_s,g_l,a}q_\{P1,cell} ]
+
+不均等weightを用いる場合は評価前に固定する。
+
+実測lexical confusion matrix、pairwise confusion probability、phoneme confusion等はcell/channel別の診断値として必須報告するが、P3との二重計上を避けるためP1 scoreへ追加のsemantic/word-recovery成分として重複加算しない。
+
+Required empirical channel集合 (\mathcal C_S^E=\mathcal C_S\setminus\{\mathrm\{S!!!-TT}}) に対して、
+
+{empty}[ q_\{P1,empirical}= \left( \prod_\{c\in\mathcal C_S^E}q_\{P1,empirical,c} \right)^\{1/|\mathcal C_S^E|} ]
+
+とする。§5.1.5により (|\mathcal C_S^E|\ge1) をSpeech Accessibility認証の条件とする。
+
+[[1113-統合スコア]]
+==== 11.1.3 統合スコア
+
+{empty}[ q_\{P1}=\sqrt\{q_\{P1,formal}\cdot q_\{P1,empirical}} ]
+
+形式的保証と経験的到達は異なる必要条件であり、一方が0なら統合値も0とする。component値を必ず別々に報告し、統合値だけを提示してはならない。
+
+[[p2-articulatory-accessibility--aa]]
+=== P2. Articulatory Accessibility — AA
+
+[[1121-スコープ]]
+==== 11.2.1 スコープ
+
+P2は**人間speakerの調音容易性**を測る。したがってspeakerがHumanであるS-HH / S-HAにのみ適用される。listenerがHumanかAIかはP2のconstructではないため、同じproduction sampleをS-HH/S-HA用に共有した場合、それを二重に人数・trial数へ算入してはならない。
+
+AI speaker（S-AH / S-AA）のTTS品質はP2へ含めない。Required speech channelにhuman speakerが存在しないprofileではP2=N/Aとする。
+
+[[1122-測定]]
+==== 11.2.2 測定
+
+複数human speaker population (g_s) に対して、少なくとも、
+
+* phoneme accuracy
+* word production accuracy
+* production latency
+* repair count
+
+を測る。
+
+各群の事前規定performance scoreを (a_\{g_s}) とし、
+
+{empty}[ q_\{P2}=\frac1G\sum_\{g_s}a_\{g_s} ]
+
+を基本macro scoreとする。各成分から(a_\{g_s})を構成する規則はprofile calibrationで事前固定する。「CVだから1.0」のような理論点は与えない。
+
+[[1123-ai音声合成診断値]]
+==== 11.2.3 AI音声合成診断値
+
+AI speaker channel（S-AH / S-AA）が**Required**の場合、そのcanonical realizationがphonological codebookに適合する割合（synthesis conformance rate）を**必須診断値**として報告する。AI speaker channelがOptionalまたは未評価の場合、この診断値はMAYとする。
+
+この値はP2 core scoreへ算入しない。
+
+[[p3-spoken-intelligibility--si]]
+=== P3. Spoken Intelligibility — SI
+
+[[1131-目的とp1との分業]]
+==== 11.3.1 目的とP1との分業
+
+P3は最終的な**semantic intelligibility**を測る。P1がboundary/lexical recoveryをscore化するため、P3のword recoveryは診断値としてのみ報告し、P3 core scoreへ再度入れない。
+
+[[1132-speaker--listener-population-matrix]]
+==== 11.3.2 Speaker × Listener population matrix
+
+Required empirical speech channel (c\in\mathcal C_S^E) について、speaker population/system family集合を (\mathcal G^S_c)、listener population/system family集合を (\mathcal G^L_c)、音響条件集合を (\mathcal A_c) とする。
+
+* Human side: L1群等の事前登録population
+* AI side: 独立model familyを基本単位とする
+
+意味復元accuracyまたはgraded semantic fidelityを (A_\{g_s,g_l,a,c}) とする。
+
+標準defaultはcell macro-average:
+
+{empty}[ q_\{P3,c}= \frac\{1}\{|\mathcal G^S_c|,|\mathcal G^L_c|,|\mathcal A_c|} \sum_\{g_s\in\mathcal G^S_c} \sum_\{g_l\in\mathcal G^L_c} \sum_\{a\in\mathcal A_c} A_\{g_s,g_l,a,c} ]
+
+とする。
+
+population cellを不均等weightにする用途では、評価前に (w_\{g_s,g_l,a,c}) を固定し、
+
+{empty}[ q_\{P3,c}=\sum w_\{g_s,g_l,a,c}A_\{g_s,g_l,a,c},\qquad \sum w=1 ]
+
+としてよい。
+
+Required channel全体では、
+
+{empty}[ q_\{P3}= \left( \prod_\{c\in\mathcal C_S^E}q_\{P3,c} \right)^\{1/|\mathcal C_S^E|} ]
+
+とする。
+
+S-HHではspeaker L1群とlistener L1群を別軸にしなければならない。単一の(g)へ潰してはならない。
+
+[[1133-ai-channel要件]]
+==== 11.3.3 AI channel要件
+
+S-HA/S-AAのAI listener、およびS-AH/S-AAのAI speakerをscoreへ含める場合、§21のmodel-family要件を適用する。原則として少なくとも3独立familyを用い、family macro-averageをpopulation dimensionへ反映する。満たせない場合は`LIMITED-MODEL-COVERAGE`と表示する。
+
+[[1134-report要件]]
+==== 11.3.4 report要件
+
+必ず次を個別報告する。
+
+* (q_\{P3,c}) channel別値
+* speaker population × listener population cell値または十分な要約
+* acoustic condition別値
+* semantic recovery（P3 score対象）
+* word/token recovery（診断値、P3 score非算入）
+* AI family coverage（該当時）
+
+人間listenerとAI listener、または異なるpopulation roleを単一値へ暗黙に混合してはならない。

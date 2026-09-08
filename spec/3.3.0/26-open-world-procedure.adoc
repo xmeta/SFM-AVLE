@@ -1,0 +1,88 @@
+[[25-open-world-benchmarkの推奨実験手順]]
+== 25. Open-world Benchmarkの推奨実験手順
+
+[[251-phase-a--shared-primitives]]
+=== 25.1 Phase A — Shared primitives
+
+被験者・AIに、意味原子・基本関係・必要な文法規則を学習させる。
+
+[[252-phase-b--matched-known-test]]
+=== 25.2 Phase B — Matched known test
+
+学習済み構造に近いknown-world setを測定する。
+
+[[253-phase-c--hidden-novel-composition]]
+=== 25.3 Phase C — Hidden novel composition
+
+未知の組合せを生成する。
+
+encoderとdecoderは直接通信しない。
+
+encoderは意味刺激だけを見る。
+
+decoderは生成された言語表現だけを見る。
+
+[[254-phase-d--defined-novel-primitive]]
+=== 25.4 Phase D — Defined novel primitive
+
+新しい原子概念を言語外groundingで一度導入する。
+
+その後、未知の組合せに使用させる。
+
+[[255-phase-e--reuse-episode]]
+=== 25.5 Phase E — Reuse episode
+
+同一新概念を複数回参照する。
+
+encoderは必要なら短い名称を導入できる。
+
+初回定義コストも必ず総コストに含める。
+
+[[256-phase-f--cost-constraint]]
+=== 25.6 Phase F — Cost constraint
+
+同じconcept setについて複数のcommunication budgetを設定し、fidelity–cost frontierを推定する。
+
+これにより、
+
+____
+正確だが長い
+____
+
+と
+
+____
+同じくらい正確で短い
+____
+
+を区別できる。
+
+[[257-phase-g--interactive-repair-episode310新規]]
+=== 25.7 Phase G — Interactive repair episode（3.1.0新規）
+
+同じconcept setをone-shot条件とinteractive条件の両方で実施する。interactive条件ではdecoderにturn数上限内での明確化要求を許可し、encoderは応答する。全turnのtransmission costを累積し、§8.5のIRGを算出する。
+
+[[258-phase-h--boundary-probing]]
+=== 25.8 Phase H — Boundary probing
+
+V3測定のため、データ位置に埋め込まれた疑似命令文字列と、同一文字列が正規の命令位置に置かれた対照条件を、language-author非依存の生成者によって作成し、parser/verifierへ提示する。
+
+[[259-phase-i--speech-channel-matrix-probing]]
+=== 25.9 Phase I — Speech channel matrix probing
+
+音声モダリティを評価するprofileでは、音声で実施する課題を§5.1のRequired speech channelごとに独立して実施する。S-HHではspeaker population × listener populationを交差させ、S-HA/S-AH/S-AAでは人間populationとAI model familyを対応するroleへ割り当てる。同一意味課題でもchannel/population cellを混合しない。S-TTはP1-formal検証専用の規範パイプラインとして扱う。
+
+'''''
+
+[[2510-phase-j--cross-modal-interoperability-probing330新規]]
+=== 25.10 Phase J — Cross-modal interoperability probing（3.3.0新規）
+
+Text Surfaceとspoken/phonological surfaceの双方を持つprofileでは、CROSSMODAL benchmarkを用いて次を順に実施する。
+
+[arabic]
+. *Formal paired generation:* 同一neutral structure/CMRからTとΦを生成しX1を測る。
+. *Formal bidirectional round-trip:* T→Φ→T、Φ→T→ΦでX2を測る。
+. *Empirical conversion:* Required speech channel/population cellごとにText→Acoustic SpeechおよびAcoustic Speech→Textを実施しX3を測る。
+. *Overhead logging:* repair、auxiliary verbalization、manual correction、conversion latency等をX4 vectorとして記録する。
+
+Phase Jではliteral text equalityをprimary success criterionにしてはならない。canonicalizationによる表記変化を許し、CMR/neutral structureの保存を判定基準とする。

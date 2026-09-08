@@ -1,0 +1,47 @@
+[[3-language-evaluation-unit--leu]]
+== 3. Language Evaluation Unit — LEU
+
+評価対象は単なる言語名ではない。
+
+{empty}[ LEU = (L,G,\Lambda,\Sigma,P,U,C^A,C^S,V,X,B) ]
+
+ここで、
+
+* (L): 言語仕様version
+* (G): grammar
+* (\Lambda): lexicon / morphology
+* (\Sigma): semantic specification
+* (P=\{P_m}): modality-indexed parser family（例: text, canonical phonological surface）
+* (U=\{U_m}): modality-indexed canonical generator / unparser family
+* (C^A): AST canonicalizer
+* (C^S): semantic canonicalizer
+* (V): verifier / constraint checker
+* (X): modality interoperability specification（supported modality set、modality-neutral projection、cross-modal conversion rules）
+* (B): benchmark configuration
+
+である。
+
+評価報告は少なくとも以下を固定する。
+
+[source,yaml]
+----
+language_version: ""
+grammar_version: ""
+lexicon_version: ""
+semantic_spec_version: ""
+parser_version: ""
+parser_commit: ""
+text_parser_version: ""
+text_generator_version: ""
+phonological_parser_version: ""
+phonological_generator_version: ""
+modality_interoperability_spec_version: ""
+canonicalizer_ast_version: ""
+canonicalizer_semantic_version: ""
+verifier_version: ""
+benchmark_versions: []
+profile: ""
+evaluation_date: ""
+----
+
+'''''

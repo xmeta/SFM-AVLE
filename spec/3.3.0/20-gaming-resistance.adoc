@@ -1,0 +1,55 @@
+[[19-benchmark-gaming-resistance]]
+== 19. Benchmark Gaming Resistance
+
+[[191-procedural-hidden-generation]]
+=== 19.1 Procedural hidden generation
+
+OPEN benchmarkは評価時にhidden seedから意味構造を生成することを推奨する。*INTERACT/BOUNDARY/CROSSMODAL benchmark（§6.10, §6.11, §6.13）についても同様にhidden generationを推奨する。*
+
+これにより、既成の模範造語や辞書暗記による高得点化を防ぐ。
+
+[[192-author-independent-data]]
+=== 19.2 Author-independent data
+
+benchmark itemは最低限、
+
+* language-author contributed
+* independent evaluator
+* procedural/adversarial generator
+
+の複数sourceを含むことが望ましい。*BOUNDARY benchmarkでは特にadversarial generatorによる項目を含むことをSHOULDとする。CROSSMODAL benchmarkでも、language-authorが想定しにくい表記差・音韻衝突・semantic-critical distinctionを含むadversarial pairを第三者generatorから供給することをSHOULDとする。*
+
+[[193-result-dependent-rule-changesは禁止]]
+=== 19.3 Result-dependent rule changesは禁止
+
+次を結果確認後に変更してはならない。
+
+* semantic equivalence
+* cost axis
+* fidelity threshold
+* group definition
+* weight
+* profile
+* exclusion criteria
+* *集約関数の選択（調和平均/幾何平均、§16.4）*
+* *matched known-world setの定義（§6.3）*
+* *Required speech channelsおよびspeech population cellの選定*
+* *Required cross-modal directions / empirical cellsの選定（3.3.0追加）*
+
+変更した場合は新しいevaluationとして扱う。
+
+[[194-compression-trick対策]]
+=== 19.4 Compression trick対策
+
+巨大辞書や事前共有された一意codeを用いて短く表現する言語は、closed-world C3では高効率になり得る。
+
+しかし、
+
+* H1 acquisition cost
+* C2 open-world generalization
+* C3a new-concept amortized cost
+* *C5 interactive repair efficiency（対話が許されない前提での圧縮辞書は、明確化要求への応答コストで相殺されうる）*
+
+を同時に測ることで、単なるlookup-table最適化を分離する。
+
+'''''

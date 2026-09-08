@@ -1,0 +1,47 @@
+[[27b-sfm-avle-300から310への変更再掲]]
+== 27B. SFM-AVLE 3.0.0から3.1.0への変更（再掲）
+
+[[27b1-未定義ケースの明文化]]
+=== 27B.1 未定義ケースの明文化
+
+§4.4 Graded Semantic Fidelityにおける (\hat A=\emptyset) 等のゼロ除算ケース、および§8.3.3 (C_\{\tau,c}) の空集合（到達不能threshold）ケースに、明示的な規約（`F_s:=0`、`C:=UNDEFINED → q_cost:=0`）を導入した。3.0.0ではこれらが未規定だった。
+
+[[27b2-集約関数選択の理論的根拠を明文化]]
+=== 27B.2 集約関数選択の理論的根拠を明文化
+
+§1.6を新設し、調和平均（F型）と幾何平均のどちらを使うかの選択基準を明記した。既存の全metric定義に選択根拠の一文を追記した（§4.4、§7 F1、§8 C2/C4）。この選択は§19.3のresult-dependent rule change禁止の対象に追加された。
+
+[[27b3-ngrのmatched-known-world-performanceを定義]]
+=== 27B.3 NGRの"matched known-world performance"を定義
+
+§6.3・§8 C2に、matched setの選定基準（同一complexity stratum・同一channel・同一CMR primitive構成、事前登録・凍結）を明記した。3.0.0では未定義だった。
+
+[[27b4-interactive-repair-efficiencyc5をcore-measureへ追加]]
+=== 27B.4 Interactive Repair Efficiency（C5）をCore Measureへ追加
+
+標準名の "Co-reasoning" が実際に対話的修復を反映するよう、one-shotとinteractive条件のコスト比較によるC5を新設した（§6.10, §8.5）。明確化要求も通信コストへ算入し、「聞き返しはタダ」にしない設計とした。
+
+[[27b5-instructiondata-boundary-integrityv3をverification-moduleへ追加]]
+=== 27B.5 Instruction–Data Boundary Integrity（V3）をVerification Moduleへ追加
+
+AI-first用途における安全性主張が論理的無矛盾性（V1/V2）に限定されていた欠落を埋め、データ位置に埋め込まれた疑似命令文字列の誤認識率を測定するV3を新設した（§6.11, §9.3）。G4 Safety Claim Integrityの一部として位置づけた。
+
+[[27b6-診断値の追加集約スコアには非算入]]
+=== 27B.6 診断値の追加（集約スコアには非算入）
+
+* Semantic Coverage Matrix（§4.5）: CMR primitive type × novelty classのクロス集計。
+* Post-detection Repair Cost（§9 V1脚注）: 検出後の実際の修復コスト。
+* Temporal / Version Drift（§21）: AIモデルバージョン間の性能分散。
+* E1のAtkinson指数（§14）: 群間分布形状の追加診断。
+
+[[27b7-discourse-moduled1をoptional-conditional-moduleへ格上げ]]
+=== 27B.7 Discourse Module（D1）をOptional Conditional Moduleへ格上げ
+
+3.0.0 Appendix Cの将来課題#15にあった談話一貫性を、正式なOptional Moduleとして§13に格上げした。
+
+[[27b8-表示制限の拡張]]
+=== 27B.8 表示制限の拡張
+
+C5をN/Aとしたprofileについて、§8.5.4・§15.5に、"interactive co-reasoning language" という一般的表示を無条件に用いてはならない旨を追加した（closed-world profileの表示制限と同様の扱い）。
+
+'''''

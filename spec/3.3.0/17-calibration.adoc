@@ -1,0 +1,87 @@
+[[16-calibration-layer]]
+== 16. Calibration Layer
+
+[[161-raw-metricを最優先する]]
+=== 16.1 Raw metricを最優先する
+
+測定値を無理に0–1にすることを禁止する。
+
+以下はそのまま0–1品質値として使用できる。
+
+* exact fidelity
+* macro-F1
+* round-trip rate
+* implementation agreement
+
+一方、
+
+* milliseconds
+* bytes
+* seconds
+* memory
+
+は、profile calibrationが必要である。
+
+[[162-calibration-manifest]]
+=== 16.2 Calibration manifest
+
+各profileは、score算出前に以下をversion固定する。
+
+X1–X3のdirection/cell/coverage指定はcost calibrationではなくinteroperability design manifestであり、X4をscore化する場合のみcost axisを追加する。
+
+[source,yaml]
+----
+calibration:
+  profile_version: ""
+  required_speech_channels: []
+  modality_interoperability:
+    required_formal_directions: ["T->PHI", "PHI->T"]
+    required_empirical_speech_channels: []
+    semantic_coverage_subspace: "ALL-PROFILE-SUPPORTED"
+    x4_scored: false
+    x4_overlap_exclusion_policy: null
+  cost_axes:
+    C3:
+      primary_transmission_cost: ""
+      secondary_diagnostics: []
+      fidelity_thresholds: [0.90, 0.95, 0.99]
+      one_shot_budgets: {}
+      reuse_budgets: {}
+      gamma: 1.0
+    C5:
+      fidelity_thresholds: [0.90, 0.95, 0.99]
+      interactive_budgets: {}
+      max_turns: null
+      gamma: 1.0
+    X4:
+      primary_overhead_axis: null
+      budgets: {}
+      gamma: 1.0
+    M1:
+      time_budget: null
+      memory_budget: null
+  floors: {}
+  hard_gates: []
+----
+
+[[163-等重みは価値中立ではない]]
+=== 16.3 等重みは価値中立ではない
+
+実証的・政策的根拠がない場合はequal weightingをdefaultにしてよい。
+
+ただし、これは
+
+____
+「すべてが科学的に同じ重要度である」
+____
+
+ことを意味しない。
+
+単に、根拠のない差別化を避ける基準選択である。
+
+[[164-集約関数選択の記録義務310新規]]
+=== 16.4 集約関数選択の記録義務（3.1.0新規）
+
+§1.6の基準に従い採用した集約関数（調和平均か幾何平均か）と、その一文根拠を、calibration manifestに付随するmethods documentへ必須記載する。事後的な集約関数の変更は§19.3のresult-dependent rule change禁止の対象に含まれる。
+
+'''''

@@ -1,0 +1,110 @@
+[[28-解釈例]]
+== 28. 解釈例
+
+仮に言語AとBがopen-world conceptをともに95% fidelityで伝達できるとする。
+
+しかし、
+
+* A: 平均12音節
+* B: 平均7音節
+
+なら、spoken cost axisではBがC3で優位になる。
+
+一方、
+
+* Bが7音節で85% fidelity
+* Aが12音節で95% fidelity
+
+なら、(\tau=0.95) のC3ではBはそのencoding policyで資格を持たない。
+
+さらに新概念を10回使うepisodeで、
+
+* A: 毎回12音節
+* B: 初回14音節で定義し、以後3音節の規則的造語
+
+なら、
+
+{empty}[ AC_\{0.95,10}(A)=12 ]
+
+{empty}[ AC_\{0.95,10}(B)=\frac\{14+9\times3}\{10}=4.1 ]
+
+となり、Bのproductive lexicalizationの利点が大きく評価される。
+
+この評価では「造語規則があるからBに加点」したのではない。
+
+*意味が維持され、実際に通信コストが下がったためBが高評価になった。*
+
+[[281-interactive-repair-efficiencyの解釈例310新規]]
+=== 28.1 Interactive Repair Efficiencyの解釈例（3.1.0新規）
+
+同じ言語Cについて、one-shot条件で(\tau=0.95)に到達するコストが平均18 grapheme clustersだったとする。interactive条件（(T_\{max}=2)）を許すと、decoderが1回の明確化要求（平均4 grapheme clusters）を発し、encoderが平均6 grapheme clustersで応答することで同じ(\tau=0.95)に到達できたとする。
+
+{empty}[ C_\{0.95}^\{interactive}=18\times p_\{noclar}+(18+4+6)\times(1-p_\{noclar}) ]
+
+（(p_\{noclar})は明確化なしで一発到達できた割合）と累積される。もし(p_\{noclar}=0.4)なら、
+
+{empty}[ C_\{0.95}^\{interactive}=18\times0.4+28\times0.6=7.2+16.8=24.0 ]
+
+この場合、one-shotコスト18よりinteractiveコスト24.0の方が高くなり、
+
+{empty}[ IRG_\{0.95}=1-\frac\{24.0}\{18}=-0.33 ]
+
+と負の値になる。これは「対話を許しても得をしなかった」ことを意味し、対話プロトコルのオーバーヘッドが明確化による正確性向上を上回ったケースである。逆に、one-shotでの到達率が低くやり直しコストが高い言語では、interactive条件がIRGを大きく押し上げる。*IRGは常に正になるとは限らず、負の値も正当な観測結果として報告する。*
+
+'''''
+
+[[282-p-moduleのchannelpopulation分離が結果を変える例]]
+=== 28.2 P moduleのchannel/population分離が結果を変える例
+
+言語Xについて、S-TT上で (q_\{P1,formal}=0.99) だったとする。
+
+S-HHで実測したところ、
+
+* Japanese-L1 speaker → Japanese-L1 listener: semantic fidelity 0.90
+* Japanese-L1 speaker → English-L1 listener: 0.78
+* English-L1 speaker → Japanese-L1 listener: 0.82
+* English-L1 speaker → English-L1 listener: 0.91
+
+だった場合、単一の「L1群平均」に潰すと方向性を失う。3.2.1ではspeaker L1とlistener L1を別軸として保持するため、「どのspeaker populationが難しいのか」「どのlistener populationが難しいのか」「特定の組合せだけが難しいのか」を区別できる。
+
+また、同じS-HH発話についてP1-empiricalが (BRF=0.88)、(LRA=0.84) なら、
+
+{empty}[ q_\{P1,empirical,S-HH}=\sqrt\{0.88\times0.84}\approx0.86 ]
+
+となる。P3ではこのword recoveryを再度scoreへ入れず、CMR semantic fidelityのみをscore化する。これによりlexical recognitionの二重計上を防ぐ。
+
+[[283-textspeech-round-tripで文字列が変わっても成功する例330新規]]
+=== 28.3 Text↔Speech round-tripで文字列が変わっても成功する例（3.3.0新規）
+
+ある言語のcanonical textが、
+
+[source,text]
+----
+not (give agent:alice theme:key recipient:bob)
+----
+
+であり、spoken canonical formではscope markerやrole markerを音韻的に明示するとする。Text→Phonology→Textの後、canonical unparserが、
+
+[source,text]
+----
+not(give agent=alice theme=key recipient=bob)
+----
+
+を返したとする。
+
+二つの文字列は一致しない。しかし両者が同じneutral structureへparseされ、
+
+{empty}[ \mu_T(t_\{before})\equiv\mu_T(t_\{after}) ]
+
+であり、negation scope・agent/theme/recipientが保存されているならX2では成功である。
+
+逆に、戻り値が、
+
+[source,text]
+----
+give agent=alice theme=key recipient=bob
+----
+
+となってnegationを失った場合、文字列編集距離が小さくてもsemantic round-trip failureである。
+
+この例が3.3.0の中心原則を示す。*cross-modal fidelityは「同じ文字が戻ったか」ではなく「同じ意味が戻ったか」で測る。*

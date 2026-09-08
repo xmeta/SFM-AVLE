@@ -1,0 +1,372 @@
+[[8-c領域--semantic-communication--generativity]]
+== 8. C領域 — Semantic Communication & Generativity
+
+[[c1-known-world-semantic-fidelity--ksf]]
+=== C1. Known-world Semantic Fidelity — KSF
+
+意味 (M) をencoderが言語表現 (E) にし、decoderが (\hat M) を復元する。
+
+各required channelについて、
+
+{empty}[ F_\{known}=\mathbb E[F_s(M,\hat M)] ]
+
+を主要値とする（(F_s)は§4.4の規約に従う）。
+
+exact-equivalence benchmarkでは、
+
+{empty}[ F_\{known}=P(\hat M\equiv M) ]
+
+とする。
+
+Required channel集合を (\mathcal C) とし、各channelを同等に満たすことを要求するdefaultでは、
+
+{empty}[ q_\{C1}= \left( \prod_\{c\in\mathcal C}F_\{known,c} \right)^\{1/|\mathcal C|} ]
+
+とする。特定channelを優先するprofileは、評価前にchannel weightを宣言してよい。
+
+AI channelを含む場合、単一modelだけの値をprofile全体のAI性能としてはならない。§21のmodel-family要件に従う。
+
+[[c2-open-world-compositional-generalization--ocg]]
+=== C2. Open-world Compositional Generalization — OCG
+
+OPEN benchmark上で、
+
+==== Expressibility
+
+{empty}[ E_\{open}= \frac\{\text\{valid expressions produced}} \{\text\{open-world concepts presented}} ]
+
+==== Zero-shot Recoverability
+
+{empty}[ R_\{open}=\mathbb E[F_s(M,\hat M)] ]
+
+==== Core score
+
+channel (c) ごとに、
+
+{empty}[ q_\{C2,c}=\sqrt\{E_\{open,c}R_\{open,c}} ]
+
+expressibility（生成できたか）とrecoverability（伝わったか）は異なる性質の必要条件であり、片方の一時的低下でもう片方の高さを完全に無効化すべきではないため、幾何平均を用いる（§1.6）。
+
+とし、Required channel集合 (\mathcal C) に対して、
+
+{empty}[ q_\{C2}= \left( \prod_\{c\in\mathcal C}q_\{C2,c} \right)^\{1/|\mathcal C|} ]
+
+とする。
+
+==== Novelty Generalization Ratio
+
+matched known-world performanceを (F_\{known}^\{match}) とする。matched known-world performanceは§6.3で事前登録されたmatched set（同一complexity stratum・同一channel・同一CMR primitive構成のKNOWN item部分集合）上のfidelityとして定義する。
+
+novelty class/stratumごとに次を適用する。
+
+* matched setが定義できない → `NGR-UNDEFINED`
+* 対応するKNOWN itemが5件未満 → `NGR-UNDEFINED`
+* (F_\{known}^\{match}=0) → `NGR-UNDEFINED-ZERO-BASELINE`
+* それ以外では、
+
+{empty}[ NGR= \min\left(1, \frac\{R_\{open}}\{F_\{known}^\{match}} \right) ]
+
+を診断値として報告する。
+
+NGRは「未知構成に移ったときの性能低下」を示す。`NGR-UNDEFINED`を0または1へ補完してはならない。
+
+==== 重要
+
+同じ概念に対して複数の正しい表現が存在しても減点しない。
+
+異なるencoderが同じ文字列を作ることは要求しない。
+
+要求するのは、**独立decoderが意味を復元できること**である。
+
+[[c3-constrained-semantic-efficiency-frontier--csef]]
+=== C3. Constrained Semantic Efficiency Frontier — CSEF
+
+[[831-目的]]
+==== 8.3.1 目的
+
+同じ意味忠実度なら、より短く・速く・低資源で表現できる言語を高評価する。
+
+ただし、短さによる誤解を許容しない。
+
+[[832-transmission-cost-vector]]
+==== 8.3.2 Transmission Cost Vector
+
+C3は**表現そのものの通信・記号コスト**を測る。人間の理解時間はH2、計算資源はM1で別に測定し、二重計上しない。
+
+表現 (e) のtransmission costを、適用可能な成分のvectorとして保存する。
+
+{empty}[ \mathbf c_\{tx}(e)= (L_g,L_b,L_p,T_s) ]
+
+* (L_g): Unicode grapheme clusters
+* (L_b): transport bytes（digital profile）
+* (L_p): phonological segments / morae / syllables等の診断長
+* (T_s): 実発話時間seconds（spoken profile）
+
+「word count」は言語ごとのword定義差が大きいため、標準primary axisにはしない。
+
+profileは評価前にprimary transmission cost axisを固定する。
+
+標準default:
+
+[cols=",,",options="header",]
+|===
+|Profile |Primary C3 cost |Secondary diagnostics
+|CR-T |grapheme clusters (L_g) |bytes (L_b)
+|CR-S |speech duration (T_s) |phonological length (L_p)
+|AV-M open-world |bytes (L_b) |grapheme count
+|IL-A |speech duration (T_s) |syllable/mora/segment count
+|===
+
+*既知の限界（3.1.0追記）:* grapheme cluster数を主軸に採用しても、文字体系間の情報密度差（表語文字と音素文字など）は完全には解消されない（Coupé et al. 2019参照）。cross-script比較を含むprofileは、この限界を報告書に明記しなければならない。
+
+この分離により、「同じ意味忠実度なら短い表現を高評価する」という目的を直接実現しつつ、学習容易性・認知時間・CPU性能とのdouble countingを避ける。
+
+[[833-cost-at-fidelity]]
+==== 8.3.3 Cost at Fidelity
+
+各Required channel (c) とfidelity threshold (\tau) に対して、
+
+{empty}[ C_\{\tau,c}= \inf_\{\pi:,F_c(\pi)\ge\tau} \mathbb E[c_\{tx}(E)] ]
+
+を定義する。
+
+ここで (\pi) は標準化されたencoding policyである。
+
+*空集合規約（3.1.0追加）:* 観測されたどのencoding policyも (F_c(\pi)\ge\tau) を満たさない場合、(\{\pi:F_c(\pi)\ge\tau}) は観測範囲内で空となり、(C_\{\tau,c}) は数学的に未定義（(\inf\emptyset=+\infty)）である。この場合、(C_\{\tau,c}) の値は `UNDEFINED` として報告し、下流のcost score (q_\{cost})（§8.3.4）はこれを検知して自動的に0とする。`UNDEFINED` を0と別に記録するのは、「非常に高コストだが到達可能」な場合と「到達不能」な場合を報告上区別するためである。
+
+実験では有限回の候補生成しかできないため、実際には**観測されたPareto frontier**上の最小コストを使用する。
+
+標準threshold:
+
+{empty}[ \tau\in\{0.90,0.95,0.99} ]
+
+profileはより厳しいthresholdを指定してよい。
+
+[[834-profile-calibrated-cost-score]]
+==== 8.3.4 Profile-calibrated cost score
+
+各profile/benchmarkはRequired channelごとのcost budget (B_\{\tau,c}) とshape (\gamma) を評価前に固定する。
+
+{empty}[ q_\{cost}(C;B,\gamma)= \begin\{cases} 0 & C = \texttt\{UNDEFINED}\[4pt] \exp\left[ -\ln 2 \left(\dfrac\{C}\{B}\right)^\{\gamma} \right] & \text\{otherwise} \end\{cases} ]
+
+標準感度分析では、
+
+{empty}[ \gamma\in\{0.5,1,2} ]
+
+を確認する。
+
+この変換では、コストが小さいほど連続的に高得点となる。
+
+ただしbudget自体は自然定数ではなく、profile上の工学的・規範的選択である。
+
+[[835-semantic-efficiency-curve]]
+==== 8.3.5 Semantic Efficiency Curve
+
+一次成果物はscalarではなく、
+
+{empty}[ F(c) ]
+
+または
+
+{empty}[ C(\tau) ]
+
+のcurveである。
+
+言語Aが全域で言語Bより低コスト・高忠実度なら、AはBをsemantic-efficiency上Pareto dominateする。
+
+[[836-一語優遇を禁止する]]
+==== 8.3.6 一語優遇を禁止する
+
+「1 word < 3 wordsだから高得点」のような採点は禁止する。
+
+実際のcost axisで測定する。
+
+一語でも長ければ高コストであり、複数語でも短ければ低コストである。
+
+[[837-one-shot-efficiency-score]]
+==== 8.3.7 One-shot efficiency score
+
+Required fidelity threshold集合を (\mathcal T) とする。各Required channel (c) について、
+
+{empty}[ q_\{one,c}= \left( \prod_\{\tau\in\mathcal T} q_\{cost}(C_\{\tau,c};B_\{\tau,c},\gamma) \right)^\{1/|\mathcal T|} ]
+
+とする。
+
+[[c3a-amortized-novel-concept-cost--anc]]
+=== C3a. Amortized Novel-Concept Cost — ANC
+
+C3の重要な下位試験として、新概念の**繰り返し利用**を評価する。
+
+==== Episode
+
+新概念 (x) を初回で導入し、その後 (h-1) 回再利用する。
+
+encoderは、言語が許すなら、
+
+* 規則的造語
+* 定義語
+* abbreviation
+* compound
+* predicate abstraction
+* alias
+
+を導入してよい。
+
+==== Amortized cost
+
+fidelity (\tau) を満たすepisodeについて、
+
+各Required channel (c) について、
+
+{empty}[ AC_\{\tau,h,c}= \frac1h \mathbb E \left[ \sum_\{t=1}^\{h}c_\{tx}(e_t) \right] ]
+
+を測る。
+
+標準horizon:
+
+{empty}[ h\in\{1,3,10,30} ]
+
+==== Reuse gain
+
+{empty}[ RG_\{\tau,h,c}= 1-\frac\{AC_\{\tau,h,c}}\{AC_\{\tau,1,c}} ]
+
+を診断値として報告する。
+
+これにより、規則的で短い新語形成体系は、意味が正しく共有された場合に自然に高いreuse gainを得る。
+
+一方、理解不能な造語はfidelity制約を満たさないため加点されない。
+
+==== Reuse efficiency score
+
+profileはRequired channelごとの反復利用用budget (B_\{\tau,h,c}) を事前固定する。
+
+{empty}[ q_\{reuse,h,c}=q_\{cost}(AC_\{\tau,h,c};B_\{\tau,h,c},\gamma) ]
+
+Required horizon集合を通常、
+
+{empty}[ \mathcal H=\{3,10,30} ]
+
+とし、
+
+{empty}[ q_\{reuse,c}= \left( \prod_\{h\in\mathcal H}q_\{reuse,h,c} \right)^\{1/|\mathcal H|} ]
+
+とする。
+
+各Required channel (c) について、one-shotとrepeated-useを等重みdefaultで、
+
+{empty}[ q_\{C3,c}=\sqrt\{q_\{one,c}q_\{reuse,c}} ]
+
+とする。Required channel集合に対する最終値は、
+
+{empty}[ q_\{C3}= \left( \prod_\{c\in\mathcal C}q_\{C3,c} \right)^\{1/|\mathcal C|} ]
+
+とする。
+
+closed-world profileや反復概念導入を対象外とするprofileでは、事前宣言により (q_\{reuse,c}) をN/Aとし、channelごとに (q_\{C3,c}=q_\{one,c}) としてよい。
+
+[[c4-perturbation-robustness--pr]]
+=== C4. Perturbation Robustness — PR
+
+各Required channel (c) について、clean condition performanceを (F_\{0,c})、perturbation condition (j) を (F_\{j,c}) とする。
+
+(F_\{0,c}=0) の場合、当該channelのrobustness scoreを0とし、relative retention比は定義しない。
+
+(F_\{0,c}>0) の場合、relative retentionを、
+
+{empty}[ R_\{rel,c}= \frac1J\sum_\{j=1}^J \min\left(1,\frac\{F_\{j,c}}\{F_\{0,c}}\right) ]
+
+absolute perturbed fidelityを、
+
+{empty}[ F_\{pert,c}=\frac1J\sum_\{j=1}^JF_\{j,c} ]
+
+とする。
+
+最終品質値は、
+
+{empty}[ q_\{C4,c}=\sqrt\{R_\{rel,c}F_\{pert,c}} ]
+
+relative retention（劣化耐性）とabsolute performance（絶対性能）は異なる性質の必要条件であり、片方だけで高得点になることを防ぎつつ過度な相殺punishmentも避けるため幾何平均を用いる（§1.6）。
+
+とし、Required channel集合について、
+
+{empty}[ q_\{C4}= \left( \prod_\{c\in\mathcal C}q_\{C4,c} \right)^\{1/|\mathcal C|} ]
+
+とする。
+
+これにより、元々低性能な言語が「劣化しなかった」という比率だけで高得点になることを防ぐ。
+
+[[c5-interactive-repair-efficiency--ire]]
+=== C5. Interactive Repair Efficiency — IRE
+
+[[851-目的]]
+==== 8.5.1 目的
+
+標準名にある "Co-reasoning" は、単発の一方向伝達ではなく、聞き返し・訂正を伴う反復的なやり取りを前提とする。C5はone-shotとinteractive条件のfidelity-constrained costを比較する。
+
+[[852-測定手続き]]
+==== 8.5.2 測定手続き
+
+INTERACT benchmark（§6.10）のone-shot条件とinteractive条件について、同一の意味課題集合・同一fidelity threshold (\tau) に対する到達コストを求める。 one-shot cost (C_\{\tau,c}^\{one\text\{-}shot}) は、このINTERACT one-shot条件上でC3と同じcost-at-fidelity手続きにより算出する。別のitem setで得たC3値を流用してはならない。
+
+interactive条件では、encoder発話・decoder明確化要求・encoder応答をすべて累積transmission costへ含める。
+
+{empty}[ C_\{\tau,c}^\{interactive}= \inf_\{\pi:,F_c(\pi)\ge\tau,\ \mathrm\{turns}\le T_\{max}} \mathbb E\left[\sum_t c_\{tx}(e_t)\right] ]
+
+turn数上限 (T_\{max}) は評価前に固定する。到達不能な場合はC3と同じ`UNDEFINED`規約（§8.3.3）に従う。
+
+[[853-interactive-repair-gain]]
+==== 8.5.3 Interactive Repair Gain
+
+one-shotとinteractiveの双方がdefinedかつ (C_\{\tau,c}^\{one\text\{-}shot}>0) の場合、
+
+{empty}[ IRG_\{\tau,c}= 1-\frac\{C_\{\tau,c}^\{interactive}}\{C_\{\tau,c}^\{one\text\{-}shot}} ]
+
+とする。
+
+未定義ケースは数値へ補完せず、次の診断状態を報告する。
+
+[cols=",,",options="header",]
+|===
+|One-shot |Interactive |IRG status
+|defined, cost > 0 |defined |numeric IRG
+|`UNDEFINED` |defined |`ONE-SHOT-UNREACHABLE`
+|defined |`UNDEFINED` |`INTERACTIVE-UNREACHABLE`
+|`UNDEFINED` |`UNDEFINED` |`UNREACHABLE-BOTH`
+|defined, cost = 0 |any |`IRG-UNDEFINED-ZERO-BASELINE`
+|===
+
+正の数値IRGは対話が通信コストを下げたことを、負の値は対話オーバーヘッドが利益を上回ったことを示す。`ONE-SHOT-UNREACHABLE`は、one-shotでは到達不能だったfidelityへinteractive条件で到達できた重要な成功状態であり、恣意的に+1等へ写像してはならない。
+
+[[854-repair-efficiency-score]]
+==== 8.5.4 Repair efficiency score
+
+profileはRequired fidelity threshold集合 (\mathcal T_I) を事前固定する。defaultはC3と同じ、
+
+{empty}[ \mathcal T_I=\{0.90,0.95,0.99} ]
+
+とする。
+
+各Required channel (c) について、
+
+{empty}[ q_\{C5,c}= \left[ \prod_\{\tau\in\mathcal T_I} q_\{cost}\left( C_\{\tau,c}^\{interactive}; B_\{\tau,c}^\{interactive}, \gamma \right) \right]^\{1/|\mathcal T_I|} ]
+
+とする。`UNDEFINED`なthresholdは§8.3.4により当該(q_\{cost}=0)となる。
+
+Required channel集合について、
+
+{empty}[ q_\{C5}= \left( \prod_\{c\in\mathcal C}q_\{C5,c} \right)^\{1/|\mathcal C|} ]
+
+とする。
+
+interactive条件を仕様上サポートしない言語では、profileの事前宣言によりC5全体をN/Aとしてよい。ただし当該認証結果を無条件に "interactive co-reasoning language" と表示してはならない。
+
+[[855-turn数と診断値]]
+==== 8.5.5 turn数と診断値
+
+fidelity thresholdごとに、少なくとも以下を必須報告する。
+
+* fidelity到達までの平均turn数
+* clarification request 1回あたりの平均cost
+* (T_\{max}) 到達でもthreshold未達だった割合
+* §8.5.3のIRG status分布
+* 音声の場合はturnごとのspeech channel/population構成
