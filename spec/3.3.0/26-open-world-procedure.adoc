@@ -1,13 +1,17 @@
+[#sec-25]
 == 25. Open-world Benchmarkの推奨実験手順
 
+[#sec-25-1]
 === 25.1 Phase A — Shared primitives
 
 被験者・AIに、意味原子・基本関係・必要な文法規則を学習させる。
 
+[#sec-25-2]
 === 25.2 Phase B — Matched known test
 
 学習済み構造に近いknown-world setを測定する。
 
+[#sec-25-3]
 === 25.3 Phase C — Hidden novel composition
 
 未知の組合せを生成する。
@@ -18,12 +22,14 @@ encoderは意味刺激だけを見る。
 
 decoderは生成された言語表現だけを見る。
 
+[#sec-25-4]
 === 25.4 Phase D — Defined novel primitive
 
 新しい原子概念を言語外groundingで一度導入する。
 
 その後、未知の組合せに使用させる。
 
+[#sec-25-5]
 === 25.5 Phase E — Reuse episode
 
 同一新概念を複数回参照する。
@@ -32,6 +38,7 @@ encoderは必要なら短い名称を導入できる。
 
 初回定義コストも必ず総コストに含める。
 
+[#sec-25-6]
 === 25.6 Phase F — Cost constraint
 
 同じconcept setについて複数のcommunication budgetを設定し、fidelity–cost frontierを推定する。
@@ -50,20 +57,24 @@ ____
 
 を区別できる。
 
+[#sec-25-7]
 === 25.7 Phase G — Interactive repair episode（3.1.0新規）
 
 同じconcept setをone-shot条件とinteractive条件の両方で実施する。interactive条件ではdecoderにturn数上限内での明確化要求を許可し、encoderは応答する。全turnのtransmission costを累積し、§8.5のIRGを算出する。
 
+[#sec-25-8]
 === 25.8 Phase H — Boundary probing
 
 V3測定のため、データ位置に埋め込まれた疑似命令文字列と、同一文字列が正規の命令位置に置かれた対照条件を、language-author非依存の生成者によって作成し、parser/verifierへ提示する。
 
+[#sec-25-9]
 === 25.9 Phase I — Speech channel matrix probing
 
 音声モダリティを評価するprofileでは、音声で実施する課題を§5.1のRequired speech channelごとに独立して実施する。S-HHではspeaker population × listener populationを交差させ、S-HA/S-AH/S-AAでは人間populationとAI model familyを対応するroleへ割り当てる。同一意味課題でもchannel/population cellを混合しない。S-TTはP1-formal検証専用の規範パイプラインとして扱う。
 
 '''''
 
+[#sec-25-10]
 === 25.10 Phase J — Cross-modal interoperability probing（3.3.0新規）
 
 Text Surfaceとspoken/phonological surfaceの双方を持つprofileでは、CROSSMODAL benchmarkを用いて次を順に実施する。

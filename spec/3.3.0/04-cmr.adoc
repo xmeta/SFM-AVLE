@@ -1,5 +1,7 @@
+[#sec-4]
 == 4. Canonical Meaning Representation — CMR
 
+[#sec-4-1]
 === 4.1 目的
 
 異なる言語を「同じ意味課題」で比較するには、言語外部の意味基準が必要である。
@@ -8,6 +10,7 @@ SFM-AVLEでは、benchmarkごとに *Canonical Meaning Representation (CMR)* を
 
 CMRは特定人工言語の文法構造を模倣してはならない。
 
+[#sec-4-2]
 === 4.2 最低表現要素
 
 適用可能なbenchmarkでは、CMRは少なくとも以下を区別できることが望ましい。
@@ -26,6 +29,7 @@ CMRは特定人工言語の文法構造を模倣してはならない。
 * uncertainty
 * logical connection
 
+[#sec-4-3]
 === 4.3 CMR同値
 
 意味表現 latexmath:[m_1,m_2] の同値は、version固定されたcanonicalizer latexmath:[C^S] により、
@@ -49,6 +53,7 @@ C^S(m_1)=C^S(m_2)
 
 `UNDECIDED` を成功として数えてはならない。
 
+[#sec-4-4]
 === 4.4 Graded Semantic Fidelity（3.1.0: 未定義ケースを明記）
 
 完全一致だけでは部分的誤解の大きさを扱えない場合、CMRを事前規定されたsemantic propositionsに分解する。
@@ -92,6 +97,7 @@ F_s = \frac{2P_sR_s}{P_s+R_s}
 
 critical featureを誤ったitemは、benchmark仕様により最大fidelityを制限してよい。
 
+[#sec-4-5]
 === 4.5 Semantic Coverage Matrix（3.1.0新規・診断値）
 
 C1/C2の集約fidelityは、§4.2に列挙されたCMR primitive typeごとの性能差を平均の中に隠してしまう。3.1.0では、次を**診断値**として必須報告する（集約スコアには算入しない）。

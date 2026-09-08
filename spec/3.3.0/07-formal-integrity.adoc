@@ -1,5 +1,7 @@
+[#sec-7]
 == 7. F領域 — Formal Integrity
 
+[#metric-f1]
 === F1. Structural Determinacy — SD
 
 正例集合 latexmath:[B^+]、負例集合 latexmath:[B^-] に対し、
@@ -35,6 +37,7 @@ UとRは「異なる方向の誤りに対する頑健性」という異なる性
 
 probabilistic parse entropyは公式確率モデルがある場合のみ診断値として使用する。
 
+[#metric-f2]
 === F2. Canonical Round-trip Integrity — CRI
 
 parser latexmath:[P]、unparser latexmath:[U]、AST canonicalizer latexmath:[C^A] に対し、
@@ -55,6 +58,7 @@ source formattingの完全一致は要求しない。
 
 F2は原則として同一modality内のcanonical round-tripを扱う。Text↔Phonological Surfaceを跨ぐround-tripは§11A X2で評価し、F2だけを根拠にcross-modal interoperabilityを主張してはならない。
 
+[#metric-f3]
 === F3. Semantic Canonical Fidelity — SCF
 
 言語表現 latexmath:[s] の標準意味解析を latexmath:[S(s)]、gold CMRを latexmath:[G(s)] とする。
@@ -68,6 +72,7 @@ q_{F3}=
 
 partial semantic scoreが必要な場合は§4.4を併記する。
 
+[#metric-f4]
 === F4. Independent Implementation Agreement — IIA
 
 独立実装 latexmath:[P_1,\dots,P_J] に対し、
