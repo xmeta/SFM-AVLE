@@ -38,7 +38,7 @@ jobs:
 
       - name: Commit generated AsciiDoc when changed
         run: |
-          if git diff --quiet -- SFM-AVLE_3.3.0.adoc spec/3.3.0; then
+          if [ -z "$(git status --porcelain -- SFM-AVLE_3.3.0.adoc spec/3.3.0)" ]; then
             echo "No generated changes."
             exit 0
           fi
