@@ -101,6 +101,15 @@ For the Modality Interoperability Module:
 - When adding a new section, validate that every section has exactly one primary custom ID and that no duplicate IDs exist after all includes are resolved.
 - Use the primary custom ID as the target for new `xref:` references. Auxiliary inline anchors SHOULD be avoided unless an alternate URL fragment is specifically required.
 
+## AsciiDoc typography and separators
+
+- Do not use TeX/LaTeX-style paired quotation remnants such as two backticks followed by two apostrophes around prose.
+- When typographic double quotation marks are intended in AsciiDoc prose, use Asciidoctor's curved-double-quote form: a straight double quote plus backtick before the text, and backtick plus straight double quote after the text.
+- A thematic break MUST be written as exactly three apostrophes on its own line: `'''`.
+- Do not use four or more apostrophes as a thematic break.
+- Ordinary linguistic apostrophes inside words and faithfully reproduced punctuation in bibliographic titles are not conversion errors and MUST NOT be normalized blindly.
+- When migrating markup formats, search the assembled source for leftover delimiter patterns and render with Asciidoctor before merging.
+
 ## Specification completeness
 
 Every released AsciiDoc specification entry and its included files SHOULD be usable without requiring a reader to reconstruct normative requirements from superseded versions.

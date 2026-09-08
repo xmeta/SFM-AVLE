@@ -72,7 +72,7 @@ V3測定のため、データ位置に埋め込まれた疑似命令文字列と
 
 音声モダリティを評価するprofileでは、音声で実施する課題を§5.1のRequired speech channelごとに独立して実施する。S-HHではspeaker population × listener populationを交差させ、S-HA/S-AH/S-AAでは人間populationとAI model familyを対応するroleへ割り当てる。同一意味課題でもchannel/population cellを混合しない。S-TTはP1-formal検証専用の規範パイプラインとして扱う。
 
-'''''
+'''
 
 [#sec-25-10]
 === 25.10 Phase J — Cross-modal interoperability probing（3.3.0新規）

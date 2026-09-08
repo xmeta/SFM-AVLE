@@ -65,4 +65,4 @@ floorはprofile calibration manifestに、用途上の理由とともに事前�
 
 Required metricが未測定なら原則 `NOT CERTIFIED`。
 
-'''''
+'''

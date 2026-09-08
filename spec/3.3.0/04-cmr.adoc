@@ -106,4 +106,4 @@ CMR primitive type（entity, predicate, quantification, negation, scope, time, m
 
 目的は、失敗が全体に薄く分散しているのか、特定の意味範疇（例: scopeとmodalityの相互作用）に集中しているのかを区別することである。このMatrixはCLQI-3や domain scoreへは反映されず、§22 Sensitivity Analysisと並置される診断情報として扱う。
 
-'''''
+'''

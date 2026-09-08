@@ -90,4 +90,4 @@ C^A(P_1(s))=\cdots=C^A(P_J(s))
 
 同一libraryのwrapperを独立実装として数えてはならない。
 
-'''''
+'''

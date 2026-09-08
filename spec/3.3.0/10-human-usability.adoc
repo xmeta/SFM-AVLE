@@ -93,4 +93,4 @@ q_{H3}=\operatorname{clip}_{[0,1]}(2AUC-1)
 
 検出時間とfalse alarm rateも必須報告とする。
 
-'''''
+'''

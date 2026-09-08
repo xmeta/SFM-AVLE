@@ -28,4 +28,4 @@ q_{D1}=\mathbb E_{d,t}[F_s(M_t,\hat M_t)]
 
 CR-T/CR-SではOptionalとして推奨する。単発文のみを対象とするprofileではN/Aとしてよい。
 
-'''''
+'''

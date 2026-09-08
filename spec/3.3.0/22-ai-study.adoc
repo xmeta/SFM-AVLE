@@ -26,4 +26,4 @@ OPEN/INTERACT/BOUNDARY benchmarkはhidden procedural generationを推奨する�
 
 *Temporal / Version Drift（3.1.0新規）:* AI channelを含むCore Measure（特にC1、C2、C5、V3）および音声P1-empirical/P3/X3は、可能な範囲で同一benchmarkを異なるモデルバージョン間で再実行し、性能のvarianceを`Temporal Stability`診断値として報告することをSHOULDとする。この値は認証判定には算入しないが、CLQI-3を引用する際は評価日とモデルversionを常に併記しなければならない（§17.3の値がモデル更新後も同一である保証はないことの明示）。
 
-'''''
+'''

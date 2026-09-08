@@ -151,4 +151,4 @@ Aを含むempirical試験では、§5.1のspeech channelとspeaker/listener popu
 
 formalなT↔Φの結果と、Aを経由するempirical結果を暗黙に平均してはならない。
 
-'''''
+'''

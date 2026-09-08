@@ -246,4 +246,4 @@ Q_X=
 
 X4はdefaultでは含めない。X4を含めるprofileでは§11A.4.3の条件を満たし、weightsとoverlap exclusion policyを事前登録する。
 
-'''''
+'''

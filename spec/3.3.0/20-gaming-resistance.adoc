@@ -52,4 +52,4 @@ benchmark itemは最低限、
 
 を同時に測ることで、単なるlookup-table最適化を分離する。
 
-'''''
+'''

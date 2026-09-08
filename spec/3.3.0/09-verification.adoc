@@ -119,4 +119,4 @@ q_{V3}=1-\max_kBFA_k
 
 「データと命令を構文的に分離できる」ことを仕様上主張するprofileでは、G4（Safety Claim Integrity, §18.1）の一部として、BOUNDARY core setで所定の latexmath:[BFA_k] 上限を満たすことを要求する。この主張をしないprofileではV3はOptionalとするが、AV-MおよびAI channelを含むCR-T/CR-Sでは強くSHOULDとする。
 
-'''''
+'''

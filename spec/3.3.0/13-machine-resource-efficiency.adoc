@@ -35,4 +35,4 @@ q_{M1}=\sqrt{q_tq_m}
 
 計算量classは別Gate/diagnosticとし、`O(n)` を自動的に満点にすることはしない。
 
-'''''
+'''

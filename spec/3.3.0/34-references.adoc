@@ -12,9 +12,9 @@
 . Green, D. M., & Swets, J. A. (1966). _Signal Detection Theory and Psychophysics_. Wiley.
 . OECD / European Commission, Joint Research Centre. (2008). _Handbook on Constructing Composite Indicators: Methodology and User Guide_. OECD Publishing.
 . Lake, B. M., & Baroni, M. (2018). _Generalization without Systematicity: On the Compositional Skills of Sequence-to-Sequence Recurrent Networks_. Proceedings of ICML 2018, PMLR 80.
-. Recent work on semantic communication and semantic rate–distortion theory may inform future SFM-AVLE versions, but SFM-AVLE 3.3 does not treat any currently proposed semantic-information formalism as an established universal standard. The framework therefore operationalizes semantic fidelity through preregistered task meaning and CMR rather than assuming a single universal definition of ``semantic bit''.
+. Recent work on semantic communication and semantic rate–distortion theory may inform future SFM-AVLE versions, but SFM-AVLE 3.3 does not treat any currently proposed semantic-information formalism as an established universal standard. The framework therefore operationalizes semantic fidelity through preregistered task meaning and CMR rather than assuming a single universal definition of "`semantic bit`".
 . Clark, H. H., & Wilkes-Gibbs, D. (1986). _Referring as a collaborative process_. Cognition, 22(1), 1–39. — C5 Interactive Repair Efficiencyの概念的基盤として、対話における参照の協調的確立過程を扱う古典的研究。
 . Atkinson, A. B. (1970). _On the measurement of inequality_. Journal of Economic Theory, 2(3), 244–263. — E1の代替診断指標として導入したAtkinson不平等指数の出典。
 . Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023). _Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection_. Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security. — V3 Instruction–Data Boundary Integrityが対処しようとする脆弱性クラスの記述として参照。
 
-'''''
+'''

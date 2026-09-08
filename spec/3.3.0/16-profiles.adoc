@@ -117,10 +117,10 @@ Optional:
 
 ただし、その評価結果を「一般的な共推論言語」「open-world language」として表示してはならない。
 
-*対話的修復を評価しないprofile:* C5をN/Aとした場合、その評価結果を無条件に ``interactive co-reasoning language'' として表示してはならない。
+*対話的修復を評価しないprofile:* C5をN/Aとした場合、その評価結果を無条件に "`interactive co-reasoning language`" として表示してはならない。
 
 *音声チャネルを限定評価したprofile:* Required speech channelに含めなかったchannelについて、「AI音声対応」「ASR互換」「人間音声で検証済み」等の表示を行ってはならない。
 
 *cross-modal変換を限定評価したprofile:* X1/X2をN/Aとした場合、「音声とテキストが相互変換可能」「multimodal interoperable」等の一般的表示を行ってはならない。X3未測定の場合は、formal interoperabilityを実音声環境のinteropとして表示してはならない。
 
-'''''
+'''
