@@ -1,0 +1,16 @@
+== 23. Reproducibility Levels
+
+[cols=",",options="header",]
+|===
+|Level |要件
+|R0 |reportのみ
+|R1 |raw data公開
+|R2 |data + analysis code
+|R3 |locked environment / container
+|R4 |independent replication
+|R5 |independent preregistered replication + hidden benchmark
+|===
+
+正式なVerified claimには少なくともR2を推奨する。
+
+'''''

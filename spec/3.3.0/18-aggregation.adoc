@@ -1,0 +1,77 @@
+== 17. Aggregation Layer
+
+=== 17.1 Domain scores
+
+profileのRequired metrics latexmath:[q_j] を加重幾何平均する。
+
+[latexmath]
+++++
+Q_d=\prod_{j\in d}q_j^{w_j}
+++++
+
+[latexmath]
+++++
+\sum_jw_j=1
+++++
+
+一つのmetricが0なら、domain scoreは0となる。
+
+*この乗法的集約は、単一の壊滅的欠陥を平均の中に隠さないという利点を持つ一方、測定ノイズによる一時的な0近傍の値にも同じ強さで反応するという脆弱性を持つ。§17.4のConservative CLQIおよび§22の不確実性区間は、この脆弱性を緩和するための必須の対の手続きであり、省略してはならない。*
+
+=== 17.2 Primary comparison: Pareto dominance
+
+言語Aが、Required domainすべてでB以上、少なくとも一つでBより良いなら、
+
+[latexmath]
+++++
+A\succ_P B
+++++
+
+とする。
+
+可能な限り、単一scoreより先にPareto relationを報告する。
+
+=== 17.3 CLQI-3
+
+profile-required domain集合を latexmath:[D] とし、
+
+[latexmath]
+++++
+CLQI3=
+100\prod_{d\in D}Q_d^{W_d}
+++++
+
+[latexmath]
+++++
+\sum_dW_d=1
+++++
+
+とする。
+
+profileが別weightを規定しない場合、
+
+[latexmath]
+++++
+W_d=\frac1{|D|}
+++++
+
+をdefaultとする。
+
+Speech Accessibility domainを含むCLQI-3を引用する場合、Required speech channelsおよび主要population coverageを併記しなければならない。
+
+Modality Interoperability domainを含むCLQI-3を引用する場合、Required formal direction、Required empirical speech channel/population coverage、X4のscored/diagnostic状態を併記しなければならない。
+
+=== 17.4 Conservative CLQI
+
+bootstrap / posterior replicateごとにCLQI-3を再計算し、5th percentileを
+
+[latexmath]
+++++
+CLQI3_{LCB}
+++++
+
+として併記することを推奨する。
+
+小標本で点推定だけ高い評価を抑制するためである。
+
+'''''

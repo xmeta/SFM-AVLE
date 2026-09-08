@@ -1,0 +1,28 @@
+== 21. AI-study Requirements
+
+必須記録:
+
+* exact model identifier
+* provider
+* evaluation date
+* system prompt
+* user prompt template
+* few-shot examples
+* temperature
+* seed where available
+* context length
+* retry policy
+
+AI評価はモデル更新により変化するため、I/O性能を言語の永続的本質と同一視しない。
+
+公開benchmark contaminationの可能性を報告する。
+
+AI channelをprofile scoreへ含める場合、可能な限り**少なくとも3つの独立model family**を使用し、family macro-averageを用いる。同一系列のminor variantだけでAI robustnessを代表してはならない。利用可能性・費用・安全上の理由で満たせない場合は、その制約を明示し `LIMITED-MODEL-COVERAGE` と表示する。
+
+OPEN/INTERACT/BOUNDARY benchmarkはhidden procedural generationを推奨する。
+
+*音声AIチャネルへの明示適用:* 本節の要件はS-HA/S-AA（AI listener）およびS-AH/S-AA（AI speaker）にも同一の強さで適用する。ASR一種類のみ、またはTTS一種類のみの結果をAI音声性能一般として提示してはならない。model-family要件を満たせない場合は`LIMITED-MODEL-COVERAGE`と表示する。TTSのvoice variationはfamily内設定として記録し、事前登録した集約規則に従う。
+
+*Temporal / Version Drift（3.1.0新規）:* AI channelを含むCore Measure（特にC1、C2、C5、V3）および音声P1-empirical/P3/X3は、可能な範囲で同一benchmarkを異なるモデルバージョン間で再実行し、性能のvarianceを`Temporal Stability`診断値として報告することをSHOULDとする。この値は認証判定には算入しないが、CLQI-3を引用する際は評価日とモデルversionを常に併記しなければならない（§17.3の値がモデル更新後も同一である保証はないことの明示）。
+
+'''''

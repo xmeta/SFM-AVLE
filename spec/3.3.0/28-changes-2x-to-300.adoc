@@ -1,0 +1,39 @@
+== 27. SFM-AVLE 2.xからの主要変更（3.0.0時点、再掲）
+
+=== 27.1 固定16指標設計を廃止
+
+Core + Conditional Modulesへ変更した。
+
+=== 27.2 Open-world評価を中核化
+
+未知構成概念のzero-shot encode/decodeをCore Measureに昇格した。
+
+=== 27.3 Semantic Efficiency Frontierを導入
+
+単なるbits/sや表現長ではなく、意味忠実度制約下のcost frontierを評価する。
+
+=== 27.4 Amortized Novel-Concept Costを導入
+
+規則的造語や短い概念名の真の運用上の利点を、初回定義を含む反復通信コストとして評価する。
+
+=== 27.5 語形成様式を直接採点しない
+
+造語・複合語・句・略号を同じ機能的基準で比較する。
+
+=== 27.6 Universal domain floorを廃止
+
+人間性能に恣意的な普遍floorを設定せず、profile calibrationへ移した。
+
+=== 27.7 Pareto comparisonを標準出力化
+
+CLQIだけでなく、どの言語がどの領域で支配的かを表示する。
+
+=== 27.8 Conservative CLQIを追加
+
+不確実性を反映したlower-bound scoreを併記できるようにした。
+
+=== 27.9 Costをvectorとして保持
+
+文字数・発話時間・認知時間・bytes・CPUを最初から一つの疑似量へ潰さない。
+
+'''''

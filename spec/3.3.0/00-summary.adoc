@@ -1,0 +1,37 @@
+== 0. 要旨
+
+SFM-AVLE 3.3.0 は、人工言語、論理言語、制御自然言語、形式化対話言語、および人間–AI共推論言語を、再現可能な形式試験・人間実験・AI実験・統計的手続きによって評価するための標準である。
+
+評価は次の4層に分離される。
+
+[arabic]
+. *Measurement Layer* — 実際に観測・証明する量
+. *Calibration Layer* — 生測定量を用途別の0–1品質値へ写像する手続き
+. *Aggregation Layer* — 領域スコア・Pareto比較・CLQI-3
+. *Certification Layer* — Hard Gate、Profile Floor、再現可能性要件
+
+3.1.0までに、未知構成概念のゼロショット表現（C2/C3/C3a）、対話的修復コスト（C5）、データ/命令境界（V3）が中核測定へ導入された。
+
+3.2.0では、Speech Module（P1–P3）がevaluation channelでparameterizeされていなかった欠落を修正し、`S-HH`, `S-HA`, `S-AH`, `S-AA`, `S-TT` を導入した。
+
+3.2.1は、その音声channel設計を維持したうえで、標準全体をtotal specificationとして閉じた。
+
+*3.3.0はさらに、テキストと音声を「同じ言語の異なるsurface」として相互運用できることを正式な評価対象へ昇格する。*
+
+特に次を保証する。
+
+____
+*(1) 音声評価では「誰が発し、誰が受け取るか」に加え、人間のL1群・AI model family等のspeaker/listener populationを区別する。*
+
+*(2) P1は形式的一意分節性と経験的boundary/lexical recoveryを分離し、P3のscoreはsemantic intelligibilityを主対象としてword recoveryの二重計上を避ける。*
+
+*(3) C5、NGR、V1その他のratio/F-scoreについて、空集合・分母0・到達不能を明示的状態として処理する。*
+
+*(4) Text SurfaceとPhonological/Spoken Surfaceの相互変換は、literal string equalityではなくmodality-neutral structureとCMRの同値によって判定する。*
+
+*(5) formal conversion（X1/X2）と、人間・TTS・ASRを介するempirical conversion（X3）を混同しない。*
+
+*(6) 変換overhead（X4）は原則diagnosticとして保持し、C3/H2/M1とのdouble countingを禁止する。*
+
+*(7) 3.3.0は旧版を別途参照しなくても実装できる完全仕様書である。*
+____

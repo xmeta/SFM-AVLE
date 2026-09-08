@@ -1,0 +1,15 @@
+== 20. Human-study Requirements
+
+* 主要仮説に対するpower analysis
+* preregistration
+* inclusion/exclusion事前規定
+* L1記録
+* formal logic経験記録
+* prior language exposure記録
+* curriculum時間統制
+* 教材品質独立査定
+* participant-level bootstrap / mixed model
+
+作者本人だけを講師にした条件を一般化してはならない。
+
+'''''

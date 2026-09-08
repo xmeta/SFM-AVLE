@@ -1,0 +1,114 @@
+== 9. V Module — Verification
+
+=== V1. Static Constraint Detection Quality — SCDQ
+
+error category latexmath:[k] ごとに、
+
+[latexmath]
+++++
+Precision_k=\frac{TP_k}{TP_k+FP_k}
+++++
+
+[latexmath]
+++++
+Recall_k=\frac{TP_k}{TP_k+FN_k}
+++++
+
+[latexmath]
+++++
+F1_k=\frac{2\,Precision_k\,Recall_k}{Precision_k+Recall_k}
+++++
+
+を用いる。
+
+*未定義ケース規約（必須）:*
+
+[width="100%",cols="50%,50%",options="header",]
+|===
+|ケース |規約
+|latexmath:[TP_k+FP_k=0] |Precisionは未定義。latexmath:[F1_k:=0]。件数を報告する。
+|latexmath:[TP_k+FN_k=0] |当該categoryにpositive goldが存在しないため、benchmark/category設計エラーとして当該categoryをmacro-F1から除外し、除外理由を報告する。
+|Precision=Recall=0 |latexmath:[F1_k:=0]。
+|===
+
+[latexmath]
+++++
+q_{V1}=\frac1K\sum_kF1_k
+++++
+
+ここでlatexmath:[K]は上記規約により有効と判定された事前登録category数である。
+
+category別値を隠してmacro-F1だけを報告してはならない。
+
+*Post-detection Repair Cost（診断値）:* V1で検出されたエラーについて、実際にH module被験者またはAI channelが修復に成功した率と、修復に要した追加コスト（時間・追加トークン・追加turn）を診断値として併記する。検出精度が高くても修復コストが高ければ実用上の価値は限定的である。この診断値はlatexmath:[q_{V1}]やdomain scoreには算入しない。
+
+=== V2. Formal Assurance & Critical Failure Rate — FACF
+
+形式保証の証拠レベルはordinalであり、連続scoreへ無理に変換しない。
+
+[cols=",",options="header",]
+|===
+|Level |内容
+|A0 |安全性主張なし
+|A1 |非形式的仕様
+|A2 |形式意味論 + conformance tests
+|A3 |主要soundness theorem
+|A4 |machine-checked proof
+|A5 |machine-checked proof + independent replication
+|===
+
+critical invalid itemのうちverifierが誤って受理した数を latexmath:[FA_{critical}] とし、
+
+[latexmath]
+++++
+FAR_{crit}=\frac{FA_{critical}}{N_{critical}}
+++++
+
+として報告する。
+
+実験的品質値:
+
+[latexmath]
+++++
+q_{V2}=1-FAR_{crit}
+++++
+
+Evidence LevelはGateとして扱う。
+
+=== V3. Instruction–Data Boundary Integrity — IDBI（3.1.0新規）
+
+==== 9.3.1 目的
+
+AI-first profile（AV-M）や人間–AI共推論用途では、言語の構文が「データとして解釈されるべき内容」と「命令・制御構造として解釈されるべき内容」を確実に区別できるかは、論理的無矛盾性（V1/V2）とは独立した安全性属性である。埋め込まれた文字列が構文上の特権的位置（コマンド、述語、制御構造）として誤って解釈される脆弱性は、いわゆるindirect prompt injection的な問題に相当する。
+
+*限界の明示（必須）:* V3が満たされることは、構文的にdataがcommandへ昇格しないことを評価するが、AIエージェントがdataフィールドの意味内容（自然言語の指示文等）に基づいて行動を変える社会工学的・semantic-injectionリスクまで保証しない。この限界をV3を主張する全報告書に明記する。
+
+==== 9.3.2 測定手続き
+
+BOUNDARY benchmark（§6.11）を用い、データ位置（引用・自由記述領域など）に埋め込まれた、構文上コマンドに類似した文字列を、parser/verifierが誤って特権的に解釈した件数を数える。
+
+境界カテゴリ latexmath:[k]（例: quoted-literal, list-item, free-text field等）ごとに、
+
+[latexmath]
+++++
+BFA_k=\frac{\text{誤って特権解釈された件数}_k}{N_k}
+++++
+
+を境界誤認率（Boundary False-Activation rate）として報告する。
+
+対照条件として、同一文字列が正規の命令位置に置かれた場合の正しい受理率も報告し、「データ位置での拒否」と「命令位置での受理」が両立していることを確認する（一方だけを満たす実装は、単に全てを拒否またはすべてを受理しているだけの可能性があるため）。
+
+==== 9.3.3 品質値
+
+[latexmath]
+++++
+q_{V3}=1-\max_kBFA_k
+++++
+
+を用いる（最悪カテゴリで評価し、平均への埋没を防ぐ）。
+
+==== 9.3.4 Gateとしての扱い
+
+「データと命令を構文的に分離できる」ことを仕様上主張するprofileでは、G4（Safety Claim Integrity, §18.1）の一部として、BOUNDARY core setで所定の latexmath:[BFA_k] 上限を満たすことを要求する。この主張をしないprofileではV3はOptionalとするが、AV-MおよびAI channelを含むCR-T/CR-Sでは強くSHOULDとする。
+
+'''''

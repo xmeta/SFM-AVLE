@@ -1,0 +1,92 @@
+== 10. H Module — Human Usability
+
+=== H1. Acquisition Efficiency — AE
+
+訓練時間 latexmath:[t\in[0,T\]]、能力score latexmath:[A(t)] に対し、
+
+[latexmath]
+++++
+q_{H1}=\frac1T\int_0^TA(t)dt
+++++
+
+を用いる。
+
+補助値:
+
+* latexmath:[T_{80}]
+* latexmath:[T_{90}]
+* delayed retention
+* comprehension/generation split
+
+規則数を学習容易性の直接代理としない。
+
+=== H2. Online Processing Efficiency — OPE
+
+matched semantic taskで、
+
+* comprehension fidelity
+* response time
+* repair count
+
+を測る。
+
+主要raw outputは**fidelity–time frontier**とする。
+
+Dependency distance、open dependency count等は説明変数・診断値であり、working-memory容量そのものではない。
+
+特定統語理論に依存するprojectionは事前登録する。
+
+主要profileは理解fidelity threshold集合 latexmath:[\mathcal T_H] とresponse-time budget latexmath:[B^H_\tau] を事前規定する。
+
+各thresholdでの最小観測response timeを latexmath:[T_\tau] とし、
+
+[latexmath]
+++++
+q^H_\tau=
+\exp\left[-\ln2\frac{T_\tau}{B^H_\tau}\right]
+++++
+
+到達不能thresholdは0とする。
+
+[latexmath]
+++++
+q_{H2}=
+\left(
+\prod_{\tau\in\mathcal T_H}q^H_\tau
+\right)^{1/|\mathcal T_H|}
+++++
+
+を標準品質値とする。raw fidelity–time frontierは必ず併記する。
+
+=== H3. Human Auditability — HA
+
+valid/invalid inferenceのsignal-detection taskを用いる。
+
+[latexmath]
+++++
+d'=z(H)-z(F)
+++++
+
+を主要感度指標とする。
+
+極端率は事前規定した補正を行う。
+
+AUC変換:
+
+[latexmath]
+++++
+AUC=\Phi\left(\frac{d'}{\sqrt2}\right)
+++++
+
+を用い、chance levelを0、perfect sensitivityを1へ写像して、
+
+[latexmath]
+++++
+q_{H3}=\operatorname{clip}_{[0,1]}(2AUC-1)
+++++
+
+とする。
+
+検出時間とfalse alarm rateも必須報告とする。
+
+'''''

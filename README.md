@@ -6,7 +6,9 @@ Scientific Framework for Measuring Artificial, Verification, and Co-reasoning La
 
 ## Current specification
 
-- [SFM-AVLE 3.3.0](./SFM-AVLE_3.3.0.md) — Research Candidate Standard
+AsciiDoc is the normative source format. `SFM-AVLE_3.3.0.adoc` is the entry point and includes the chapter files under `spec/3.3.0/`.
+
+- [SFM-AVLE 3.3.0](./SFM-AVLE_3.3.0.adoc) — Research Candidate Standard
 
 ## Development workflow
 
