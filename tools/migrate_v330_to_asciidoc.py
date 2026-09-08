@@ -64,7 +64,7 @@ def run_pandoc(markdown: str) -> str:
     return restore_math(proc.stdout, math_items)
 
 def extract_code_blocks_markdown(text: str):
-    return [m.group(2).rstrip("\n") for m in re.finditer(r"^\x60\x60\x60[^\n]*\n(.*?)^\x60\x60\x60\s*$", text, re.M|re.S)]
+    return [m.group(1).rstrip("\n") for m in re.finditer(r"^\x60\x60\x60[^\n]*\n(.*?)^\x60\x60\x60\s*$", text, re.M|re.S)]
 
 def extract_code_blocks_adoc(text: str):
     return [m.group(1) for m in re.finditer(r"^\[source(?:,[^\]]+)?\]\n----\n(.*?)\n----$", text, re.M|re.S)]
