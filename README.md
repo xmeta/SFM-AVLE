@@ -6,14 +6,14 @@ Scientific Framework for Measuring Artificial, Verification, and Co-reasoning La
 
 ## Current specification
 
-The current specification is maintained in this private repository.
+- [SFM-AVLE 3.3.0](./SFM-AVLE_3.3.0.md) — Research Candidate Standard
 
 ## Development workflow
 
 This repository uses **GitHub Flow**.
 
 - `main` is the stable branch.
-- Changes are made on short-lived `feature/*`, `fix/*`, or `docs/*` branches.
+- Changes are made on short-lived `feature/*`, `fix/*`, `docs/*`, or `research/*` branches.
 - Every substantive revision is proposed through a Pull Request.
 - The specification version, normative changes, rationale, and validation impact must be described in the Pull Request.
 - Direct changes to `main` are avoided after repository bootstrap.
