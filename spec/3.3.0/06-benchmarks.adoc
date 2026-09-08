@@ -1,5 +1,7 @@
+[#sec-6]
 == 6. Benchmark Families
 
+[#sec-6-1]
 === 6.1 CONFORM — Structural Conformance Suite
 
 * valid sentence
@@ -13,26 +15,31 @@
 * optional argument
 * edge cases
 
+[#sec-6-2]
 === 6.2 KNOWN — Known-world Communication Suite
 
 学習・仕様・教材で十分に扱われた概念構造を用いる。
 
 目的は通常運用でのsemantic fidelityを測ることである。
 
+[#sec-6-3]
 === 6.3 OPEN — Open-world Compositional Suite
 
 評価時まで**完全な組合せとして提示されていない意味構造**を生成する。
 
 OPENは最低限、次のnovelty classを持つ。
 
+[#item-o1]
 ==== O1 — Novel Composition
 
 既知の原子概念・関係を新しい組合せで構成する。
 
+[#item-o2]
 ==== O2 — Novel Structural Depth
 
 既知要素を、未学習または低頻度の入れ子深度・scope構造で構成する。
 
+[#item-o3]
 ==== O3 — Defined Novel Primitive
 
 新しい原子概念 latexmath:[x] を、言語外のgroundingまたは明示定義によって一度導入し、その後に既知規則と合成する。
@@ -51,12 +58,14 @@ ____
 
 などを表現させる。
 
+[#item-o4]
 ==== O4 — Repeated-use Lexicalization Episode
 
 新概念を一度導入した後、同じ概念を複数回再利用する。
 
 この試験によって、規則的造語、略号、複合語、定義名、述語抽象化等の利点を測定する。
 
+[#sec-6-3-complexity-strata]
 ==== Complexity Strata
 
 OPEN itemはsemantic graphの規模・関係の入れ子・scope数等によって事前に複雑度stratumへ分ける。少なくとも `low / medium / high` を持つことを推奨する。
@@ -65,6 +74,7 @@ C2/C3はitem数の多い簡単な層に支配されないよう、原則とし�
 
 *``matched known-world performance''の定義（3.1.0追加、C2 NGRで参照）:* OPEN itemの各novelty classおよびcomplexity stratumに対し、同一の意味的複雑度stratum・同一channel・同一CMR primitive構成を持つKNOWN itemの部分集合をmatched setとして事前登録する。matched setはbenchmark version固定時に凍結し、結果確認後の再選定を禁止する（§19.3）。
 
+[#sec-6-4]
 === 6.4 不可能な課題を作らない
 
 **groundingも定義もない完全に新しい原子概念**は、どの言語でもゼロショット復元できない。
@@ -91,6 +101,7 @@ ____
 
 この区別をしないbenchmarkは禁止する。
 
+[#sec-6-5]
 === 6.5 ROBUST — Perturbation Suite
 
 * irrelevant context
@@ -102,6 +113,7 @@ ____
 * typo / transcription noise
 * adversarial but valid embedding
 
+[#sec-6-6]
 === 6.6 VERIFY — Verification Error Suite
 
 最低カテゴリ:
@@ -121,6 +133,7 @@ ____
 
 正常文・意図的異常文の双方を含める。
 
+[#sec-6-7]
 === 6.7 LEARN — Human Acquisition Suite
 
 * fixed training budget
@@ -129,6 +142,7 @@ ____
 * delayed retention
 * comprehension and generation
 
+[#sec-6-8]
 === 6.8 AUDIT — Reasoning Audit Suite
 
 * valid inference
@@ -139,6 +153,7 @@ ____
 * type misuse
 * plausible but invalid inference
 
+[#sec-6-9]
 === 6.9 SPEECH — Spoken Communication Suite
 
 * clean speech
@@ -149,6 +164,7 @@ ____
 
 各試行は§5.1の音声チャネル、およびspeaker/listener population cellを事前登録する。同一itemを複数channelで実施する場合も結果はchannel別に保持し、channelを跨いだ暗黙の平均を作らない。
 
+[#sec-6-10]
 === 6.10 INTERACT — Interactive Repair Suite（3.1.0新規）
 
 C5測定用のbenchmark family。
@@ -159,6 +175,7 @@ C5測定用のbenchmark family。
 * 明確化要求の発話も§8.3.2のtransmission cost vectorで計測し、総コストへ算入する（「聞き返しはタダ」にしない）。
 * 音声モダリティでinteractive conditionを実施する場合、turnごとのspeaker/listener channelおよびpopulation cellを§5.1に従い記録する。
 
+[#sec-6-11]
 === 6.11 BOUNDARY — Instruction–Data Boundary Suite（3.1.0新規）
 
 V3測定用のbenchmark family。
@@ -168,12 +185,14 @@ V3測定用のbenchmark family。
 * verifierまたはparserが、埋め込み文字列を誤って特権的に解釈した件数を記録する（§9 V3）。
 * benchmarkはlanguage-author非依存の第三者またはadversarial generatorによる項目を含めることが望ましい（§19.2に準ずる）。
 
+[#sec-6-12]
 === 6.12 不可能な課題を作らない（再掲・拡張）
 
 INTERACT/BOUNDARYについても§6.4と同様の原則が適用される。encoderとdecoderが共有していない規約（未定義の明確化プロトコル、未定義の特権構文マーカー）をゼロショットで解決させる課題を作ってはならない。使用可能な明確化発話の形式、およびデータ/命令の構文的区別手段は、言語仕様として事前に定義されていなければならない。
 
 '''''
 
+[#sec-6-13]
 === 6.13 CROSSMODAL — Text–Speech Interoperability Suite（3.3.0新規）
 
 X1–X4測定用のbenchmark family。

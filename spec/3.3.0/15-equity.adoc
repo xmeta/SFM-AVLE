@@ -1,5 +1,7 @@
+[#sec-14]
 == 14. E Overlay — Cross-population Equity
 
+[#metric-e1]
 === E1. Cross-population Equity — CPE
 
 人間性能metric latexmath:[x] について各population群の平均を latexmath:[\mu_g] とする。
@@ -50,6 +52,7 @@ A_\epsilon = 1-\frac{1}{\bar\mu}\left(\frac1G\sum_g\mu_g^{1-\epsilon}\right)^{1/
 
 （latexmath:[\epsilon>0]、latexmath:[\epsilon=1]では幾何平均を用いる）を診断値として併記することをSHOULDとする。
 
+[#sec-14-1]
 ==== 14.1 音声population equityのrole分離
 
 音声由来のE1は、**どのhuman roleの公平性を測るか**を明記する。

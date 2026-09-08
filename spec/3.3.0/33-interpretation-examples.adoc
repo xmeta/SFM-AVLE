@@ -1,3 +1,4 @@
+[#sec-28]
 == 28. 解釈例
 
 仮に言語AとBがopen-world conceptをともに95% fidelityで伝達できるとする。
@@ -39,6 +40,7 @@ AC_{0.95,10}(B)=\frac{14+9\times3}{10}=4.1
 
 *意味が維持され、実際に通信コストが下がったためBが高評価になった。*
 
+[#sec-28-1]
 === 28.1 Interactive Repair Efficiencyの解釈例（3.1.0新規）
 
 同じ言語Cについて、one-shot条件でlatexmath:[\tau=0.95]に到達するコストが平均18 grapheme clustersだったとする。interactive条件（latexmath:[T_{max}=2]）を許すと、decoderが1回の明確化要求（平均4 grapheme clusters）を発し、encoderが平均6 grapheme clustersで応答することで同じlatexmath:[\tau=0.95]に到達できたとする。
@@ -66,6 +68,7 @@ IRG_{0.95}=1-\frac{24.0}{18}=-0.33
 
 '''''
 
+[#sec-28-2]
 === 28.2 P moduleのchannel/population分離が結果を変える例
 
 言語Xについて、S-TT上で latexmath:[q_{P1,formal}=0.99] だったとする。
@@ -88,6 +91,7 @@ q_{P1,empirical,S-HH}=\sqrt{0.88\times0.84}\approx0.86
 
 となる。P3ではこのword recoveryを再度scoreへ入れず、CMR semantic fidelityのみをscore化する。これによりlexical recognitionの二重計上を防ぐ。
 
+[#sec-28-3]
 === 28.3 Text↔Speech round-tripで文字列が変わっても成功する例（3.3.0新規）
 
 ある言語のcanonical textが、

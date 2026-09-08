@@ -1,5 +1,7 @@
+[#sec-8]
 == 8. C領域 — Semantic Communication & Generativity
 
+[#metric-c1]
 === C1. Known-world Semantic Fidelity — KSF
 
 意味 latexmath:[M] をencoderが言語表現 latexmath:[E] にし、decoderが latexmath:[\hat M] を復元する。
@@ -36,10 +38,12 @@ q_{C1}=
 
 AI channelを含む場合、単一modelだけの値をprofile全体のAI性能としてはならない。§21のmodel-family要件に従う。
 
+[#metric-c2]
 === C2. Open-world Compositional Generalization — OCG
 
 OPEN benchmark上で、
 
+[#metric-c2-expressibility]
 ==== Expressibility
 
 [latexmath]
@@ -49,6 +53,7 @@ E_{open}=
 {\text{open-world concepts presented}}
 ++++
 
+[#metric-c2-zero-shot-recoverability]
 ==== Zero-shot Recoverability
 
 [latexmath]
@@ -56,6 +61,7 @@ E_{open}=
 R_{open}=\mathbb E[F_s(M,\hat M)]
 ++++
 
+[#metric-c2-core-score]
 ==== Core score
 
 channel latexmath:[c] ごとに、
@@ -79,6 +85,7 @@ q_{C2}=
 
 とする。
 
+[#metric-c2-novelty-generalization-ratio]
 ==== Novelty Generalization Ratio
 
 matched known-world performanceを latexmath:[F_{known}^{match}] とする。matched known-world performanceは§6.3で事前登録されたmatched set（同一complexity stratum・同一channel・同一CMR primitive構成のKNOWN item部分集合）上のfidelityとして定義する。
@@ -102,6 +109,7 @@ NGR=
 
 NGRは「未知構成に移ったときの性能低下」を示す。`NGR-UNDEFINED`を0または1へ補完してはならない。
 
+[#metric-c2-sub-5]
 ==== 重要
 
 同じ概念に対して複数の正しい表現が存在しても減点しない。
@@ -110,14 +118,17 @@ NGRは「未知構成に移ったときの性能低下」を示す。`NGR-UNDEFI
 
 要求するのは、**独立decoderが意味を復元できること**である。
 
+[#metric-c3]
 === C3. Constrained Semantic Efficiency Frontier — CSEF
 
+[#sec-8-3-1]
 ==== 8.3.1 目的
 
 同じ意味忠実度なら、より短く・速く・低資源で表現できる言語を高評価する。
 
 ただし、短さによる誤解を許容しない。
 
+[#sec-8-3-2]
 ==== 8.3.2 Transmission Cost Vector
 
 C3は**表現そのものの通信・記号コスト**を測る。人間の理解時間はH2、計算資源はM1で別に測定し、二重計上しない。
@@ -154,6 +165,7 @@ profileは評価前にprimary transmission cost axisを固定する。
 
 この分離により、「同じ意味忠実度なら短い表現を高評価する」という目的を直接実現しつつ、学習容易性・認知時間・CPU性能とのdouble countingを避ける。
 
+[#sec-8-3-3]
 ==== 8.3.3 Cost at Fidelity
 
 各Required channel latexmath:[c] とfidelity threshold latexmath:[\tau] に対して、
@@ -182,6 +194,7 @@ C_{\tau,c}=
 
 profileはより厳しいthresholdを指定してよい。
 
+[#sec-8-3-4]
 ==== 8.3.4 Profile-calibrated cost score
 
 各profile/benchmarkはRequired channelごとのcost budget latexmath:[B_{\tau,c}] とshape latexmath:[\gamma] を評価前に固定する。
@@ -211,6 +224,7 @@ q_{cost}(C;B,\gamma)=
 
 ただしbudget自体は自然定数ではなく、profile上の工学的・規範的選択である。
 
+[#sec-8-3-5]
 ==== 8.3.5 Semantic Efficiency Curve
 
 一次成果物はscalarではなく、
@@ -231,6 +245,7 @@ C(\tau)
 
 言語Aが全域で言語Bより低コスト・高忠実度なら、AはBをsemantic-efficiency上Pareto dominateする。
 
+[#sec-8-3-6]
 ==== 8.3.6 一語優遇を禁止する
 
 「1 word < 3 wordsだから高得点」のような採点は禁止する。
@@ -239,6 +254,7 @@ C(\tau)
 
 一語でも長ければ高コストであり、複数語でも短ければ低コストである。
 
+[#sec-8-3-7]
 ==== 8.3.7 One-shot efficiency score
 
 Required fidelity threshold集合を latexmath:[\mathcal T] とする。各Required channel latexmath:[c] について、
@@ -254,10 +270,12 @@ q_{cost}(C_{\tau,c};B_{\tau,c},\gamma)
 
 とする。
 
+[#metric-c3a]
 === C3a. Amortized Novel-Concept Cost — ANC
 
 C3の重要な下位試験として、新概念の**繰り返し利用**を評価する。
 
+[#metric-c3a-episode]
 ==== Episode
 
 新概念 latexmath:[x] を初回で導入し、その後 latexmath:[h-1] 回再利用する。
@@ -273,6 +291,7 @@ encoderは、言語が許すなら、
 
 を導入してよい。
 
+[#metric-c3a-amortized-cost]
 ==== Amortized cost
 
 fidelity latexmath:[\tau] を満たすepisodeについて、
@@ -298,6 +317,7 @@ AC_{\tau,h,c}=
 h\in\{1,3,10,30\}
 ++++
 
+[#metric-c3a-reuse-gain]
 ==== Reuse gain
 
 [latexmath]
@@ -312,6 +332,7 @@ RG_{\tau,h,c}=
 
 一方、理解不能な造語はfidelity制約を満たさないため加点されない。
 
+[#metric-c3a-reuse-efficiency-score]
 ==== Reuse efficiency score
 
 profileはRequired channelごとの反復利用用budget latexmath:[B_{\tau,h,c}] を事前固定する。
@@ -361,6 +382,7 @@ q_{C3}=
 
 closed-world profileや反復概念導入を対象外とするprofileでは、事前宣言により latexmath:[q_{reuse,c}] をN/Aとし、channelごとに latexmath:[q_{C3,c}=q_{one,c}] としてよい。
 
+[#metric-c4]
 === C4. Perturbation Robustness — PR
 
 各Required channel latexmath:[c] について、clean condition performanceを latexmath:[F_{0,c}]、perturbation condition latexmath:[j] を latexmath:[F_{j,c}] とする。
@@ -408,12 +430,15 @@ q_{C4}=
 
 これにより、元々低性能な言語が「劣化しなかった」という比率だけで高得点になることを防ぐ。
 
+[#metric-c5]
 === C5. Interactive Repair Efficiency — IRE
 
+[#sec-8-5-1]
 ==== 8.5.1 目的
 
 標準名にある ``Co-reasoning'' は、単発の一方向伝達ではなく、聞き返し・訂正を伴う反復的なやり取りを前提とする。C5はone-shotとinteractive条件のfidelity-constrained costを比較する。
 
+[#sec-8-5-2]
 ==== 8.5.2 測定手続き
 
 INTERACT benchmark（§6.10）のone-shot条件とinteractive条件について、同一の意味課題集合・同一fidelity threshold latexmath:[\tau] に対する到達コストを求める。 one-shot cost latexmath:[C_{\tau,c}^{one\text{-}shot}] は、このINTERACT one-shot条件上でC3と同じcost-at-fidelity手続きにより算出する。別のitem setで得たC3値を流用してはならない。
@@ -429,6 +454,7 @@ C_{\tau,c}^{interactive}=
 
 turn数上限 latexmath:[T_{max}] は評価前に固定する。到達不能な場合はC3と同じ`UNDEFINED`規約（§8.3.3）に従う。
 
+[#sec-8-5-3]
 ==== 8.5.3 Interactive Repair Gain
 
 one-shotとinteractiveの双方がdefinedかつ latexmath:[C_{\tau,c}^{one\text{-}shot}>0] の場合、
@@ -455,6 +481,7 @@ IRG_{\tau,c}=
 
 正の数値IRGは対話が通信コストを下げたことを、負の値は対話オーバーヘッドが利益を上回ったことを示す。`ONE-SHOT-UNREACHABLE`は、one-shotでは到達不能だったfidelityへinteractive条件で到達できた重要な成功状態であり、恣意的に+1等へ写像してはならない。
 
+[#sec-8-5-4]
 ==== 8.5.4 Repair efficiency score
 
 profileはRequired fidelity threshold集合 latexmath:[\mathcal T_I] を事前固定する。defaultはC3と同じ、
@@ -497,6 +524,7 @@ q_{C5}=
 
 interactive条件を仕様上サポートしない言語では、profileの事前宣言によりC5全体をN/Aとしてよい。ただし当該認証結果を無条件に ``interactive co-reasoning language'' と表示してはならない。
 
+[#sec-8-5-5]
 ==== 8.5.5 turn数と診断値
 
 fidelity thresholdごとに、少なくとも以下を必須報告する。

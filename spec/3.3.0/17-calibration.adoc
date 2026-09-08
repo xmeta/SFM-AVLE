@@ -1,5 +1,7 @@
+[#sec-16]
 == 16. Calibration Layer
 
+[#sec-16-1]
 === 16.1 Raw metricを最優先する
 
 測定値を無理に0–1にすることを禁止する。
@@ -20,6 +22,7 @@
 
 は、profile calibrationが必要である。
 
+[#sec-16-2]
 === 16.2 Calibration manifest
 
 各profileは、score算出前に以下をversion固定する。
@@ -61,6 +64,7 @@ calibration:
   hard_gates: []
 ----
 
+[#sec-16-3]
 === 16.3 等重みは価値中立ではない
 
 実証的・政策的根拠がない場合はequal weightingをdefaultにしてよい。
@@ -75,6 +79,7 @@ ____
 
 単に、根拠のない差別化を避ける基準選択である。
 
+[#sec-16-4]
 === 16.4 集約関数選択の記録義務（3.1.0新規）
 
 §1.6の基準に従い採用した集約関数（調和平均か幾何平均か）と、その一文根拠を、calibration manifestに付随するmethods documentへ必須記載する。事後的な集約関数の変更は§19.3のresult-dependent rule change禁止の対象に含まれる。

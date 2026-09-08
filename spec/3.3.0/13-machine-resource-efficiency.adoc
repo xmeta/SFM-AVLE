@@ -1,5 +1,7 @@
+[#sec-12]
 == 12. M Module — Machine Resource Efficiency
 
+[#metric-m1]
 === M1. Computational Resource Efficiency — CRE
 
 以下を必須報告する。

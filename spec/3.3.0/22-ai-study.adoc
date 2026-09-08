@@ -1,3 +1,4 @@
+[#sec-21]
 == 21. AI-study Requirements
 
 必須記録:

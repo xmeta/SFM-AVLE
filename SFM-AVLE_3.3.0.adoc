@@ -1,7 +1,9 @@
 = SFM-AVLE 3.3.0
 
+[#scientific-framework-for-measuring-artificial-verification-and-co]
 == Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages
 
+[#scientific-framework-for-measuring-artificial-verification-and-co-sub-1]
 === 科学的人工・検証・共推論言語評価標準 — 完全仕様書（改訂版）
 
 **Status:** Research Candidate Standard +

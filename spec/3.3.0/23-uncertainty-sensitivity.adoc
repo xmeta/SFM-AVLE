@@ -1,5 +1,7 @@
+[#sec-22]
 == 22. Uncertainty & Sensitivity
 
+[#sec-22-1]
 === 22.1 Confidence / uncertainty interval
 
 以下に95% intervalを付ける。
@@ -15,6 +17,7 @@
 * X3 channel/population別cross-modal fidelity
 * CLQI-3
 
+[#sec-22-2]
 === 22.2 Sensitivity analysis
 
 最低限、
@@ -40,6 +43,7 @@ ____
 
 と表示する。
 
+[#sec-22-3]
 === 22.3 Estimator sensitivity
 
 MI・entropy等の推定法で結論が変わる場合、
@@ -50,6 +54,7 @@ ____
 
 と表示する。
 
+[#sec-22-4]
 === 22.4 診断値の必須併記（3.1.0新規）
 
 次はCLQI-3や domain scoreへは算入しないが、報告書には必須で併記する。
