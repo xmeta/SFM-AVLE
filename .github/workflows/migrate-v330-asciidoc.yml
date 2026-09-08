@@ -32,7 +32,7 @@ jobs:
 
       - name: Validate AsciiDoc include graph and render
         run: |
-          asciidoctor -W -o /tmp/SFM-AVLE_3.3.0.html SFM-AVLE_3.3.0.adoc
+          asciidoctor --failure-level WARN -o /tmp/SFM-AVLE_3.3.0.html SFM-AVLE_3.3.0.adoc
           test -s /tmp/SFM-AVLE_3.3.0.html
           ! grep -R --line-number '^include::' /tmp/SFM-AVLE_3.3.0.html
 
