@@ -1,0 +1,49 @@
+name: Migrate SFM-AVLE 3.3.0 to AsciiDoc
+
+on:
+  push:
+    branches:
+      - docs/migrate-3.3.0-asciidoc
+    paths:
+      - SFM-AVLE_3.3.0.md
+      - tools/migrate_v330_to_asciidoc.py
+      - .github/workflows/migrate-v330-asciidoc.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: docs/migrate-3.3.0-asciidoc
+
+      - name: Install conversion and validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc ruby-dev
+          sudo gem install asciidoctor --no-document
+
+      - name: Generate split AsciiDoc from immutable Markdown source
+        run: python3 tools/migrate_v330_to_asciidoc.py
+
+      - name: Validate AsciiDoc include graph and render
+        run: |
+          asciidoctor -W -o /tmp/SFM-AVLE_3.3.0.html SFM-AVLE_3.3.0.adoc
+          test -s /tmp/SFM-AVLE_3.3.0.html
+          ! grep -R --line-number '^include::' /tmp/SFM-AVLE_3.3.0.html
+
+      - name: Commit generated AsciiDoc when changed
+        run: |
+          if git diff --quiet -- SFM-AVLE_3.3.0.adoc spec/3.3.0; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SFM-AVLE_3.3.0.adoc spec/3.3.0
+          git commit -m "docs: generate split AsciiDoc for SFM-AVLE 3.3.0"
+          git push
