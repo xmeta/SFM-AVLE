@@ -47,3 +47,5 @@ jobs:
           git add SFM-AVLE_3.3.0.adoc spec/3.3.0
           git commit -m "docs: regenerate lossless split AsciiDoc for SFM-AVLE 3.3.0"
           git push
+
+# migration-validation-trigger
