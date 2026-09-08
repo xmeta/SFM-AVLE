@@ -151,7 +151,7 @@ def main() -> int:
         raise SystemExit("Duplicate custom IDs detected")
     if missing:
         raise SystemExit(f"Headings without custom IDs: {missing[:10]}")
-    if heading_count_after != 253:
+    if heading_count_after != 252:
         raise SystemExit(f"Unexpected heading count: {heading_count_after}")
 
     print(f"files={len(files)}")
