@@ -1,0 +1,101 @@
+= SFM-AVLE 3.4.0
+
+[#scientific-framework-for-measuring-artificial-verification-and-co]
+== Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages
+
+[#scientific-framework-for-measuring-artificial-verification-and-co-sub-1]
+=== 科学的人工・検証・共推論言語評価標準 — 完全仕様書（改訂版）
+
+**Status:** Research Candidate Standard +
+**Version:** 3.4.0 +
+**Supersedes:** 3.3.0 +
+**Date:** 2026-09-12 +
+**Primary language:** Japanese +
+**Primary outputs:** 多次元品質プロファイル、Pareto比較、条件付きCLQI-3、認証状態 +
+**Normative keywords:** MUST / SHALL = 必須、SHOULD = 推奨、MAY = 任意
+
+____
+**3.4.0の位置づけ:** 本版は3.3.0を基底とし、CLQI-3等のscalar scoreを独立評価間で解釈可能にするため、**immutable・versioned canonical calibration profile**とscore comparability ruleを導入する機能改訂である。canonical calibrationはrequired metrics/channels、cost axes、fidelity thresholds、budgets、weights、floors、N/A policy、X4 scoring stateを固定する。custom calibrationは引き続き許可するが、非同値calibration ID間のscalar rankingをvalidated crosswalkなしに行うことを禁止する。raw metrics、uncertainty、Pareto比較が一次成果物である原則は維持する。変更点の全体像は §27F に一覧する。
+____
+
+'''
+
+include::spec/3.4.0/00-summary.adoc[]
+
+include::spec/3.4.0/01-evaluation-philosophy.adoc[]
+
+include::spec/3.4.0/02-architecture.adoc[]
+
+include::spec/3.4.0/03-leu.adoc[]
+
+include::spec/3.4.0/04-cmr.adoc[]
+
+include::spec/3.4.0/05-channels.adoc[]
+
+include::spec/3.4.0/06-benchmarks.adoc[]
+
+include::spec/3.4.0/07-formal-integrity.adoc[]
+
+include::spec/3.4.0/08-semantic-communication.adoc[]
+
+include::spec/3.4.0/09-verification.adoc[]
+
+include::spec/3.4.0/10-human-usability.adoc[]
+
+include::spec/3.4.0/11-speech-accessibility.adoc[]
+
+include::spec/3.4.0/12-modality-interoperability.adoc[]
+
+include::spec/3.4.0/13-machine-resource-efficiency.adoc[]
+
+include::spec/3.4.0/14-discourse-coherence.adoc[]
+
+include::spec/3.4.0/15-equity.adoc[]
+
+include::spec/3.4.0/16-profiles.adoc[]
+
+include::spec/3.4.0/17-calibration.adoc[]
+
+include::spec/3.4.0/18-aggregation.adoc[]
+
+include::spec/3.4.0/19-certification.adoc[]
+
+include::spec/3.4.0/20-gaming-resistance.adoc[]
+
+include::spec/3.4.0/21-human-study.adoc[]
+
+include::spec/3.4.0/22-ai-study.adoc[]
+
+include::spec/3.4.0/23-uncertainty-sensitivity.adoc[]
+
+include::spec/3.4.0/24-reproducibility.adoc[]
+
+include::spec/3.4.0/25-minimum-report.adoc[]
+
+include::spec/3.4.0/26-open-world-procedure.adoc[]
+
+include::spec/3.4.0/27-lexicalization-interpretation.adoc[]
+
+include::spec/3.4.0/28-changes-2x-to-300.adoc[]
+
+include::spec/3.4.0/29-changes-300-to-310.adoc[]
+
+include::spec/3.4.0/30-changes-310-to-320.adoc[]
+
+include::spec/3.4.0/31-changes-320-to-321.adoc[]
+
+include::spec/3.4.0/32-changes-321-to-330.adoc[]
+
+include::spec/3.4.0/39-changes-330-to-340.adoc[]
+
+include::spec/3.4.0/33-interpretation-examples.adoc[]
+
+include::spec/3.4.0/34-references.adoc[]
+
+include::spec/3.4.0/35-appendix-a-checklist.adoc[]
+
+include::spec/3.4.0/36-appendix-b-display-format.adoc[]
+
+include::spec/3.4.0/37-appendix-c-research.adoc[]
+
+include::spec/3.4.0/38-appendix-d-central-thesis.adoc[]
