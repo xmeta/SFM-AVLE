@@ -1,0 +1,5 @@
+{
+  "case": "C3/C5 fidelity threshold unreachable",
+  "input": {"cost": "UNDEFINED", "budget": 100, "gamma": 1.0},
+  "expected": {"q_cost": 0.0}
+}

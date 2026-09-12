@@ -1,0 +1,77 @@
+# SFM-AVLE executable reference harness
+
+`reference/` is the **non-normative executable reference implementation** for SFM-AVLE 3.6.0. The normative source remains `SFM-AVLE_3.6.0.adoc` and `spec/3.6.0/`. If code and specification disagree, the specification wins and the harness must be corrected/versioned.
+
+## Scope
+
+The harness fixes implementation choices that can otherwise vary across evaluators:
+
+- deterministic reference generators for `CONFORM`, `KNOWN`, `OPEN`, `ROBUST`, `VERIFY`, `INTERACT`, `BOUNDARY`, and `CROSSMODAL`;
+- JSON Schema contracts for benchmark documents, profiles, CMR, and evaluation input;
+- a reference JSON CMR plus deterministic canonicalization/equivalence interface;
+- executable aggregation for all F/C/V/H/P/X/M/D/E formulas that are mechanically computable once their observations exist;
+- domain aggregation, Pareto comparison, CLQI-3, and calibration sensitivity helpers;
+- canonical-profile projections pinned to the normative YAML by exact SHA-256;
+- §24-compatible minimum-report generation with reference implementation version and Git commit;
+- golden edge-case fixtures and deterministic tests;
+- an adapter for the existing `validation/` CVL-1 synthetic construct-validation suite.
+
+The generated benchmark items are deterministic **reference/conformance fixtures**, not a claim that a small synthetic item set is a scientifically validated certification benchmark. Certification datasets still need the benchmark construction, hidden-set, contamination, population, and CMR-gold requirements of the normative specification.
+
+Known normative blockers are documented in `LIMITATIONS.md`. In particular, raw C3a reuse aggregation is intentionally rejected until Issue #20 binds the currently free fidelity-threshold index.
+
+## Quick start
+
+No runtime third-party Python package is required.
+
+```bash
+PYTHONPATH=reference python3 -m sfm_avle_ref.cli generate --family OPEN --seed 7 --count 4
+PYTHONPATH=reference python3 -m sfm_avle_ref.cli score reference/examples/evaluation-input.json
+PYTHONPATH=reference python3 -m sfm_avle_ref.cli report reference/examples/evaluation-input.json --output /tmp/sfm-report.json
+PYTHONPATH=reference python3 -m unittest discover -s reference/tests -v
+```
+
+## Layout
+
+- `sfm_avle_ref/benchmarks.py` — deterministic family generators.
+- `sfm_avle_ref/cmr.py` — CMR canonicalization and `EQUIVALENT / NOT_EQUIVALENT / UNDECIDED` contract.
+- `sfm_avle_ref/scoring.py` — metric-level formulas and edge-case rules.
+- `sfm_avle_ref/engine.py` — metric → domain → CLQI execution.
+- `sfm_avle_ref/report.py` — §24 report skeleton/population and implementation pinning.
+- `sfm_avle_ref/profiles.py` — canonical manifest projection and SHA-256 pinning.
+- `sfm_avle_ref/validation_adapter.py` — import of framework construct-validation summary evidence.
+- `schemas/` — machine-readable contracts.
+- `profiles/` — cached executable projections of canonical `*/2.0.0` manifests; tests detect drift from normative YAML.
+- `fixtures/` — golden denominator-zero, unreachable, N/A, UNDECIDED, and cross-modal cases.
+- `tests/` — conformance and determinism tests.
+- `examples/` — complete 25-metric machine-readable example.
+
+## Automation boundary
+
+The harness computes formulas; it does **not fabricate observations**. The following still require empirical collection, an external system, or human adjudication when applicable:
+
+- H1–H3 human acquisition/processing/audit experiments;
+- P1 empirical, P2, and P3 speech/population experiments;
+- X3 empirical acoustic/human/TTS/ASR conversion trials;
+- E1 population-stratified performance measurements;
+- F4 genuinely independent implementations;
+- formal-assurance evidence level for V2;
+- CMR gold construction, independent annotation, reliability analysis input, and adjudication;
+- AI model-family executions and exact model/configuration capture;
+- certification decisions that depend on hidden benchmark governance, G1–G9, CVL, or profile-specific claim scope.
+
+For these constructs, the reference implementation accepts measured observations and performs the normative arithmetic/aggregation. It must not substitute synthetic values for missing empirical evidence.
+
+## Versioning and reproducibility
+
+The package version is `0.1.0`. Every generated minimum report contains:
+
+```json
+"reference_implementation": {
+  "name": "sfm-avle-reference",
+  "version": "0.1.0",
+  "commit": "<40-hex Git commit>"
+}
+```
+
+Use a clean committed checkout for certification-oriented runs. `SFM_AVLE_REFERENCE_COMMIT` may be set only when execution occurs from a source bundle without `.git`; the caller is responsible for ensuring that value identifies the exact source used.

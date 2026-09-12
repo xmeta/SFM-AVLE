@@ -11,6 +11,7 @@ AsciiDoc is the normative source format. `SFM-AVLE_3.6.0.adoc` is the entry poin
 - [SFM-AVLE 3.6.0](./SFM-AVLE_3.6.0.adoc) — Research Candidate Standard
 - Canonical calibration manifests: `spec/3.6.0/calibration/` (`CR-T/2.0.0`, `CR-S/2.0.0`, `AV-M/2.0.0`, `IL-A/2.0.0`; score mapping unchanged from 3.5.0 `*/1.0.1`, but certification semantics are not scalar-equivalent)
 - Framework construct-validation reference suite: `validation/` (synthetic `CVL-1` evidence only)
+- Executable reference benchmark/scoring harness: `reference/` (non-normative; SFM-AVLE 3.6.0)
 
 ## Development workflow
 

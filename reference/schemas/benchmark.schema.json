@@ -1,0 +1,74 @@
+{
+  "$id": "https://sfm-avle.example/schema/benchmark-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "content_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "CONFORM",
+        "KNOWN",
+        "OPEN",
+        "ROBUST",
+        "VERIFY",
+        "INTERACT",
+        "BOUNDARY",
+        "CROSSMODAL"
+      ]
+    },
+    "generator": {
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "cmr": {
+            "$ref": "cmr.schema.json"
+          },
+          "family": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "text_surface": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "cmr",
+          "text_surface"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "sfm-avle-benchmark/v1"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "spec_version": {
+      "const": "3.6.0"
+    }
+  },
+  "required": [
+    "schema",
+    "spec_version",
+    "family",
+    "seed",
+    "generator",
+    "items",
+    "content_sha256"
+  ],
+  "title": "SFM-AVLE benchmark v1",
+  "type": "object"
+}

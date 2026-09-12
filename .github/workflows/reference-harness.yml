@@ -1,0 +1,43 @@
+name: Reference harness
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-harness:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile reference implementation
+        run: python -m compileall -q reference/sfm_avle_ref
+      - name: Run reference harness tests
+        env:
+          PYTHONPATH: reference
+        run: python -m unittest discover -s reference/tests -v
+      - name: Deterministic generator smoke test
+        env:
+          PYTHONPATH: reference
+        run: |
+          python -m sfm_avle_ref.cli generate --family CROSSMODAL --seed 20260912 --count 4 --output /tmp/a.json
+          python -m sfm_avle_ref.cli generate --family CROSSMODAL --seed 20260912 --count 4 --output /tmp/b.json
+          cmp /tmp/a.json /tmp/b.json
+      - name: Full 25-metric score/report smoke test
+        env:
+          PYTHONPATH: reference
+        run: |
+          python -m sfm_avle_ref.cli score reference/examples/evaluation-input.json --output /tmp/score.json
+          python -m sfm_avle_ref.cli report reference/examples/evaluation-input.json --output /tmp/report.json
+          python -c 'import json; r=json.load(open("/tmp/report.json")); assert r["sfm_avle"]["version"] == "3.6.0"; assert r["reference_implementation"]["commit"]'
+      - name: Run construct-validation reference suite
+        run: python validation/run_validation.py

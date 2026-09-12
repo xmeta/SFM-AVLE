@@ -1,0 +1,73 @@
+{
+  "$id": "https://sfm-avle.example/schema/cmr-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "critical_features": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "entities": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "propositions": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "arguments": {
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "negated": {
+            "type": "boolean"
+          },
+          "predicate": {
+            "type": "string"
+          },
+          "scope": {}
+        },
+        "required": [
+          "predicate",
+          "arguments"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "sfm-avle-cmr/v1"
+    }
+  },
+  "required": [
+    "schema",
+    "propositions"
+  ],
+  "title": "SFM-AVLE CMR v1",
+  "type": "object"
+}
