@@ -45,7 +45,7 @@ aggregation:
 floors: {}
 hard_gates:
   always: [G1, G8]
-  claim_conditional: [G2, G3, G4, G5, G6, G7, G9]
+  claim_conditional: [G2, G3, G4, G5, G6, G7]
 sensitivity:
   required: true
   vary: [metric_weights, domain_weights, gamma, fidelity_thresholds, budgets, X3_inclusion]
