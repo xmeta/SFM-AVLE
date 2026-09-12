@@ -2,7 +2,7 @@
 
 These are explicit evidence and automation boundaries, not silently imputed defaults.
 
-## No known normative arithmetic blocker for the implemented 3.6.1 metric formulas
+## No known normative arithmetic blocker for the implemented 3.7.0 metric formulas
 
 Issue #20 was resolved in SFM-AVLE 3.6.1. The harness now implements C3a over every Required `(fidelity threshold, reuse horizon, channel)` cell, including custom strictly-positive cell weights and `UNDEFINED -> q_cost=0` propagation.
 

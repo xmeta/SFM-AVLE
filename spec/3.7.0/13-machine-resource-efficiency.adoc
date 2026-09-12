@@ -1,0 +1,38 @@
+[#sec-12]
+== 12. M Module — Machine Resource Efficiency
+
+[#metric-m1]
+=== M1. Computational Resource Efficiency — CRE
+
+以下を必須報告する。
+
+* grammar class where meaningful
+* worst-case complexity where established
+* median time/token
+* p95 time/token
+* p99 time/token
+* peak memory/token
+* scaling curve
+
+profile budget latexmath:[B_t,B_m] を用いる場合、
+
+[latexmath]
+++++
+q_t=\exp\left[-\ln2\frac{T_{p95}}{B_t}\right]
+++++
+
+[latexmath]
+++++
+q_m=\exp\left[-\ln2\frac{M_{p95}}{B_m}\right]
+++++
+
+[latexmath]
+++++
+q_{M1}=\sqrt{q_tq_m}
+++++
+
+とする。
+
+計算量classは別Gate/diagnosticとし、`O(n)` を自動的に満点にすることはしない。
+
+'''

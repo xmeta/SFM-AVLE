@@ -1,0 +1,41 @@
+schema: "sfm-avle-budget-sets/v1"
+spec_version: "3.6.1"
+registry_id: "SFM-AVLE-BUDGETS/1.0.2"
+status: "CANONICAL"
+origin: "NORMATIVE-CONVENTION-NOT-NATURAL-CONSTANT"
+immutable: true
+sets:
+  C3-TEXT-GRAPHEME/1:
+    metric: "C3"
+    unit: "unicode_grapheme_clusters"
+    fidelity:
+      "0.90": {one_shot: 128, reuse_h3: 96, reuse_h10: 64, reuse_h30: 48}
+      "0.95": {one_shot: 192, reuse_h3: 144, reuse_h10: 96, reuse_h30: 72}
+      "0.99": {one_shot: 256, reuse_h3: 192, reuse_h10: 128, reuse_h30: 96}
+  C3-SPEECH-SECONDS/1:
+    metric: "C3"
+    unit: "seconds"
+    fidelity:
+      "0.90": {one_shot: 8, reuse_h3: 6, reuse_h10: 4, reuse_h30: 3}
+      "0.95": {one_shot: 12, reuse_h3: 9, reuse_h10: 6, reuse_h30: 4.5}
+      "0.99": {one_shot: 18, reuse_h3: 14, reuse_h10: 9, reuse_h30: 7}
+  C5-TEXT-GRAPHEME/1:
+    metric: "C5"
+    unit: "unicode_grapheme_clusters"
+    max_turns: 4
+    fidelity: {"0.90": 256, "0.95": 384, "0.99": 512}
+  C5-SPEECH-SECONDS/1:
+    metric: "C5"
+    unit: "seconds"
+    max_turns: 4
+    fidelity: {"0.90": 16, "0.95": 24, "0.99": 36}
+  H2-SECONDS/1:
+    metric: "H2"
+    unit: "seconds"
+    comprehension_fidelity: {"0.90": 4, "0.95": 6, "0.99": 10}
+  M1-RUNTIME/1:
+    metric: "M1"
+    time_axis: "p95_milliseconds_per_token"
+    time_budget: 10
+    memory_axis: "peak_kibibytes_per_token"
+    memory_budget: 256

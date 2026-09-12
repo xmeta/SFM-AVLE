@@ -1,0 +1,67 @@
+= SFM-AVLE 3.7.0
+
+[#scientific-framework-for-measuring-artificial-verification-and-co]
+== Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages
+
+[#scientific-framework-for-measuring-artificial-verification-and-co-sub-1]
+=== 科学的人工・検証・共推論言語評価標準 — 完全仕様書（改訂版）
+
+**Status:** Research Candidate Standard +
+**Version:** 3.7.0 +
+**Supersedes:** 3.6.1 +
+**Date:** 2026-09-12 +
+**Primary language:** Japanese +
+**Primary outputs:** 多次元品質プロファイル、Pareto比較、条件付きCLQI-3、認証状態、Construct Validation Evidence Level +
+**Normative keywords:** MUST / SHALL = 必須、SHOULD = 推奨、MAY = 任意
+
+____
+**3.7.0の位置づけ:** 本版は3.6.1を基底とし、certificationを裸の`PASS/FAIL`ではなく、specification・profile/calibration・benchmark・implementation・gate policy・coverage・reproducibilityを固定した**Portable Certification Identity**として発行する機能改訂である。canonical certificateはmachine-readable schemaへ適合し、identity tupleのcanonical JSON SHA-256からcontent-addressed `certification_id`を導出する。Hard Gateは数値floorを恣意的に追加せず、既存のexact/categorical/reference-based criterionをmachine-readable policyとして公開する。benchmark/calibration/gate-policyのscore/certification-affecting更新は旧certificateを上書きせずsupersedeする。変更点は §27J に一覧する。
+____
+
+'''
+
+include::spec/3.7.0/00-summary.adoc[]
+include::spec/3.7.0/01-evaluation-philosophy.adoc[]
+include::spec/3.7.0/02-architecture.adoc[]
+include::spec/3.7.0/03-leu.adoc[]
+include::spec/3.7.0/04-cmr.adoc[]
+include::spec/3.7.0/05-channels.adoc[]
+include::spec/3.7.0/06-benchmarks.adoc[]
+include::spec/3.7.0/07-formal-integrity.adoc[]
+include::spec/3.7.0/08-semantic-communication.adoc[]
+include::spec/3.7.0/09-verification.adoc[]
+include::spec/3.7.0/10-human-usability.adoc[]
+include::spec/3.7.0/11-speech-accessibility.adoc[]
+include::spec/3.7.0/12-modality-interoperability.adoc[]
+include::spec/3.7.0/13-machine-resource-efficiency.adoc[]
+include::spec/3.7.0/14-discourse-coherence.adoc[]
+include::spec/3.7.0/15-equity.adoc[]
+include::spec/3.7.0/16-profiles.adoc[]
+include::spec/3.7.0/17-calibration.adoc[]
+include::spec/3.7.0/18-aggregation.adoc[]
+include::spec/3.7.0/19-certification.adoc[]
+include::spec/3.7.0/20-gaming-resistance.adoc[]
+include::spec/3.7.0/21-human-study.adoc[]
+include::spec/3.7.0/22-ai-study.adoc[]
+include::spec/3.7.0/23-uncertainty-sensitivity.adoc[]
+include::spec/3.7.0/23a-construct-validation.adoc[]
+include::spec/3.7.0/24-reproducibility.adoc[]
+include::spec/3.7.0/25-minimum-report.adoc[]
+include::spec/3.7.0/26-open-world-procedure.adoc[]
+include::spec/3.7.0/27-lexicalization-interpretation.adoc[]
+include::spec/3.7.0/28-changes-2x-to-300.adoc[]
+include::spec/3.7.0/29-changes-300-to-310.adoc[]
+include::spec/3.7.0/30-changes-310-to-320.adoc[]
+include::spec/3.7.0/31-changes-320-to-321.adoc[]
+include::spec/3.7.0/32-changes-321-to-330.adoc[]
+include::spec/3.7.0/39-changes-330-to-340.adoc[]
+include::spec/3.7.0/40-changes-340-to-350.adoc[]
+include::spec/3.7.0/41-changes-350-to-360.adoc[]
+include::spec/3.7.0/42-changes-360-to-361.adoc[]
+include::spec/3.7.0/43-changes-361-to-370.adoc[]
+include::spec/3.7.0/33-interpretation-examples.adoc[]
+include::spec/3.7.0/34-references.adoc[]
+include::spec/3.7.0/35-appendix-a-checklist.adoc[]
+include::spec/3.7.0/36-appendix-b-display-format.adoc[]
+include::spec/3.7.0/37-appendix-c-research.adoc[]
+include::spec/3.7.0/38-appendix-d-central-thesis.adoc[]

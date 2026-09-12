@@ -1,0 +1,98 @@
+schema: sfm-avle-calibration/v1
+spec_version: 3.6.0
+profile_id: CR-T
+calibration_id: CR-T/2.0.0
+calibration_equivalence_id: CR-T/2
+mode: CANONICAL
+base_canonical_calibration_id: null
+deviations: []
+budget_origin: NORMATIVE-CONVENTION-NOT-NATURAL-CONSTANT
+budget_registry_id: SFM-AVLE-BUDGETS/1.0.1
+budget_registry_path: spec/3.6.0/calibration/budget-sets-1.0.1.yaml
+required_metrics:
+- F1
+- F2
+- F3
+- F4
+- C1
+- C2
+- C3
+- C4
+- C5
+- V1
+- V2
+- V3
+- H1
+- H2
+- H3
+- M1
+- E1
+required_text_channels:
+- HH
+- HA
+- AH
+- AA
+required_speech_channels: []
+required_cross_modal_directions: []
+required_empirical_cross_modal_channels: []
+na_policy:
+  required_metric: FORBIDDEN
+  optional_metric: EXCLUDED
+  speech_module: N/A
+  modality_interoperability_module: N/A
+  discourse_D1: N/A
+cost_axes:
+  C3:
+    budget_set_id: C3-TEXT-GRAPHEME/1
+    primary_axis: Unicode grapheme clusters
+    fidelity_thresholds:
+    - 0.9
+    - 0.95
+    - 0.99
+    reuse_horizons:
+    - 3
+    - 10
+    - 30
+    gamma: 1.0
+  C5:
+    budget_set_id: C5-TEXT-GRAPHEME/1
+    fidelity_thresholds:
+    - 0.9
+    - 0.95
+    - 0.99
+    max_turns: 4
+    gamma: 1.0
+  H2:
+    budget_set_id: H2-SECONDS/1
+    fidelity_thresholds:
+    - 0.9
+    - 0.95
+    - 0.99
+  X4:
+    status: N/A
+  M1:
+    budget_set_id: M1-RUNTIME/1
+aggregation:
+  metric_aggregation: WEIGHTED-GEOMETRIC-MEAN
+  domain_aggregation: WEIGHTED-GEOMETRIC-MEAN
+  metric_weight_rule: EQUAL-WITHIN-REQUIRED-DOMAIN
+  domain_weight_rule: EQUAL-ACROSS-REQUIRED-DOMAINS
+floors: {}
+hard_gates:
+  always:
+  - G1
+  - G8
+  claim_conditional:
+  - G2
+  - G3
+  - G4
+  - G5
+sensitivity:
+  required: true
+  vary:
+  - metric_weights
+  - domain_weights
+  - gamma
+  - fidelity_thresholds
+  - budgets
+cmr_gold_reliability_policy_id: CMR-GOLD-RELIABILITY/1

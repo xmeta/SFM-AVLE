@@ -21,6 +21,18 @@
         "null"
       ]
     },
+    "certification_gate_policy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "certification_gate_policy_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "domain_weights": {
       "type": "object"
     },

@@ -1,0 +1,15 @@
+[#sec-27h]
+== 27H. 3.5.0 → 3.6.0 変更要約
+
+3.6.0はCMR gold construction reliabilityを追加するMINOR revisionである。3.5.0のFramework Construct Validation（CVL/G9）を維持する。
+
+[arabic]
+. `CMR-GOLD-RELIABILITY/1`を導入し、独立multi-annotationとpreregistered validation sampleを要求した。
+. proposition decomposition、semantic role/reference、scope/negation/modality、critical-feature、proposition weightをlayer別にreliability評価する。
+. preregistered reliability floorと95% intervalにより`PASS / CONDITIONAL / FAIL / UNASSESSABLE`を判定し、worst-caseでG1へ接続する。
+. pre-adjudication disagreement、adjudication change log、gold dataset version/digestを保存する。
+. canonicalizer false-merge/false-split auditを追加した。
+. minimum report、R2 reproducibility、checklist、displayへgold-quality provenanceを追加した。
+. certification semantics変更のためcanonical calibrationを`*/2.0.0`へ更新した。language score mappingと`SFM-AVLE-BUDGETS/1.0.1`のbudget valuesは変更しない。
+
+`*/1.x`と`*/2.x`は異なるcalibration equivalence classであり、validated crosswalkなしにscalar rankingを直接比較してはならない。3.5.0のreleased filesは変更しない。

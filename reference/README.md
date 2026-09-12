@@ -1,6 +1,6 @@
 # SFM-AVLE executable reference harness
 
-`reference/` is the **non-normative executable reference implementation** for SFM-AVLE 3.6.1. The normative source remains `SFM-AVLE_3.6.1.adoc` and `spec/3.6.1/`. If code and specification disagree, the specification wins and the harness must be corrected/versioned.
+`reference/` is the **non-normative executable reference implementation** for SFM-AVLE 3.7.0. The normative source remains `SFM-AVLE_3.7.0.adoc` and `spec/3.7.0/`. If code and specification disagree, the specification wins and the harness must be corrected/versioned.
 
 ## Scope
 
@@ -19,7 +19,7 @@ The harness fixes implementation choices that can otherwise vary across evaluato
 
 The generated benchmark items are deterministic **reference/conformance fixtures**, not a claim that a small synthetic item set is a scientifically validated certification benchmark. Certification datasets still need the benchmark construction, hidden-set, contamination, population, and CMR-gold requirements of the normative specification.
 
-Known automation and evidence boundaries are documented in `LIMITATIONS.md`. C3a `(fidelity threshold, reuse horizon)` aggregation is fully executable under the 3.6.1 rule.
+Known automation and evidence boundaries are documented in `LIMITATIONS.md`. C3a `(fidelity threshold, reuse horizon)` aggregation remains fully executable, and 3.7.0 portable certificate identity is executable through `certify` / `validate-certificate`.
 
 ## Quick start
 
@@ -29,6 +29,8 @@ No runtime third-party Python package is required.
 PYTHONPATH=reference python3 -m sfm_avle_ref.cli generate --family OPEN --seed 7 --count 4
 PYTHONPATH=reference python3 -m sfm_avle_ref.cli score reference/examples/evaluation-input.json
 PYTHONPATH=reference python3 -m sfm_avle_ref.cli report reference/examples/evaluation-input.json --output /tmp/sfm-report.json
+PYTHONPATH=reference python3 -m sfm_avle_ref.cli certify reference/fixtures/certification-draft.json --output /tmp/sfm-certificate.json
+PYTHONPATH=reference python3 -m sfm_avle_ref.cli validate-certificate /tmp/sfm-certificate.json
 PYTHONPATH=reference python3 -m unittest discover -s reference/tests -v
 ```
 
@@ -39,11 +41,12 @@ PYTHONPATH=reference python3 -m unittest discover -s reference/tests -v
 - `sfm_avle_ref/scoring.py` — metric-level formulas and edge-case rules.
 - `sfm_avle_ref/engine.py` — metric → domain → CLQI execution.
 - `sfm_avle_ref/report.py` — §24 report skeleton/population and implementation pinning.
+- `sfm_avle_ref/certification.py` — portable certificate canonicalization, content-addressed ID generation, artifact binding, and final validation.
 - `sfm_avle_ref/profiles.py` — canonical manifest projection and SHA-256 pinning.
 - `sfm_avle_ref/validation_adapter.py` — import of framework construct-validation summary evidence.
-- `schemas/` — machine-readable contracts.
-- `profiles/` — cached executable projections of the current 3.6.1 canonical manifests (`CR-T/3.0.0`, `CR-S/3.0.0`, `AV-M/2.0.1`, `IL-A/3.0.0`); tests detect drift from normative YAML.
-- `fixtures/` — golden denominator-zero, unreachable, N/A, UNDECIDED, and cross-modal cases.
+- `schemas/` — machine-readable contracts, including the byte-identical copy of the normative portable-certification schema.
+- `profiles/` — cached executable projections of the current 3.7.0 canonical manifests (`CR-T/4.0.0`, `CR-S/4.0.0`, `AV-M/3.0.0`, `IL-A/4.0.0`); tests detect drift from normative YAML.
+- `fixtures/` — golden denominator-zero, unreachable, N/A, UNDECIDED, cross-modal, and reference-only certification conformance cases.
 - `tests/` — conformance and determinism tests.
 - `examples/` — complete 25-metric machine-readable example.
 
@@ -65,12 +68,12 @@ For these constructs, the reference implementation accepts measured observations
 
 ## Versioning and reproducibility
 
-The package version is `0.2.0`. Every generated minimum report contains:
+The package version is `0.3.0`. Every generated minimum report contains:
 
 ```json
 "reference_implementation": {
   "name": "sfm-avle-reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "commit": "<40-hex Git commit>"
 }
 ```

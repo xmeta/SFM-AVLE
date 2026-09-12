@@ -1,0 +1,78 @@
+schema: sfm-avle-gate-policy/v1
+spec_version: 3.7.0
+policy_id: SFM-AVLE-GATES/1.0.0
+status: CANONICAL
+immutable: true
+principle: EXACT-CATEGORICAL-OR-VERSIONED-REFERENCE; NO-UNJUSTIFIED-UNIVERSAL-CONTINUOUS-FLOORS
+gates:
+  G1:
+    activation: ALWAYS
+    criteria:
+      benchmark_identity_complete: true
+      test_split_fixed: true
+      evaluation_code_identity_fixed: true
+      random_seed_policy_fixed: true
+      cmr_gold_policy_if_applicable: CMR-GOLD-RELIABILITY/1
+      required_gold_layer_failures_max: 0
+      required_gold_unassessable_without_alternative_max: 0
+  G2:
+    activation: CLAIM-CONDITIONAL
+    criteria:
+      deterministic_grammar_claim:
+        F1_unique_valid_rate_core_min: 1.0
+        F1_invalid_rejection_rate_core_min: 1.0
+      other_structural_claim: EXPLICIT-VERSIONED-CLAIM-CRITERION-REQUIRED
+  G3:
+    activation: CLAIM-CONDITIONAL
+    criteria:
+      lossless_roundtrip_claim:
+        F2_core_min: 1.0
+  G4:
+    activation: CLAIM-CONDITIONAL
+    criteria:
+      formal_safety_claim: ASSURANCE-LEVEL-MUST-BE-EXPLICIT-IN-CLAIM-BINDING
+      instruction_data_boundary_claim: MAX-BFA-K-MUST-BE-EXPLICIT-IN-CLAIM-BINDING
+  G5:
+    activation: CLAIM-CONDITIONAL
+    criteria:
+      independent_implementation_claim:
+        agreement_criterion: EXPLICIT-VERSIONED-CLAIM-CRITERION-REQUIRED
+        independence_evidence_required: true
+  G6:
+    activation: CLAIM-CONDITIONAL
+    criteria:
+      speech_claim:
+        required_channel_coverage_complete: true
+        required_P_metrics_complete: true
+        continuous_floors_source: CALIBRATION-MANIFEST
+  G7:
+    activation: CLAIM-CONDITIONAL
+    criteria:
+      general_interoperability_claim:
+        X1_X2_required: true
+        continuous_floors_source: CALIBRATION-MANIFEST
+      lossless_formal_conversion_claim:
+        X1_core_min: 1.0
+        X2_core_min: 1.0
+      empirical_interoperability_claim:
+        X3_required_empirical_coverage_complete: true
+  G8:
+    activation: ALWAYS
+    criteria:
+      portable_certification_identity_complete: true
+      manifest_registry_digest_match: true
+      custom_deviations_complete: true
+      scalar_ranking_requires_comparability: true
+  G9:
+    activation: FRAMEWORK-VALIDATION-CLAIM-CONDITIONAL
+    criteria:
+      scientifically_construct_validated_claim_min_CVL: CVL-3
+      independently_construct_validated_claim_min_CVL: CVL-4
+claim_binding_rule: Any criterion marked EXPLICIT... or MUST-BE-EXPLICIT must be bound
+  by a versioned claim-policy artifact listed in certificate identity.claim_policies
+  with its content digest; absence makes that claim NOT CERTIFIED.
+status_precedence:
+- FAIL
+- NOT CERTIFIED
+- CONDITIONAL PASS
+- PASS

@@ -1,0 +1,103 @@
+[#appendix-b]
+== Appendix B. 推奨表示形式（3.7.0改訂）
+
+[source,text]
+----
+SFM-AVLE 3.7.0 / CR-S
+
+Language: ExampleLang 4.3
+Evaluation: 2026-09-12
+Reproducibility: R3
+Calibration: CR-S/4.0.0
+Calibration equivalence: CR-S/4
+Calibration manifest: spec/3.7.0/calibration/CR-S-4.0.0.yaml (sha256: ...)
+Budget registry: SFM-AVLE-BUDGETS/1.0.3 (sha256: ...)
+Gate policy: SFM-AVLE-GATES/1.0.0 (sha256: ...)
+Certification ID: SFM-AVLE-CERT/<sha256>
+Certification class: CANONICAL
+Certification status: PASS
+Benchmark set: CORE-CERT/1.0.0
+Implementation: sfm-avle-reference/0.3.0 (source sha256: ..., commit: ...)
+CMR gold: example-cmr/2.1.0 (sha256: ...)
+CMR gold reliability: PASS (CMR-GOLD-RELIABILITY/1; layer details in appendix)
+Gold annotation guideline: example-guideline/3.0
+Adjudication log: sha256: ...
+Scalar comparability: NOT-ASSESSED (determine pairwise before scalar ranking)
+Required speech channels: S-HH, S-HA, S-AH, S-TT
+Required cross-modal directions: T->Phi, Phi->T
+
+Framework construct validation:
+  Overall CVL: CVL-1
+  F: CVL-1  C: CVL-1  V: CVL-1  H: CVL-1  P: CVL-1
+  X: CVL-1  M: CVL-1  D: N/A  E: CVL-1
+  Suite: SFM-AVLE-CONSTRUCT-ABLATION/1.0.0
+  Scope: synthetic controlled ablation only; not empirical validation
+
+Formal Integrity              96.1
+Semantic Communication        90.9
+  C3 reuse aggregation          GEOMEAN over required (tau,h) cells
+  C3 reuse cell status          see appendix; UNDEFINED retained per cell
+Verification                  92.4
+Human Usability               84.8
+Machine Efficiency            90.2
+Speech Accessibility          82.0
+Modality Interoperability     94.1
+Equity                        88.5
+
+Speech Accessibility detail:
+  P1 formal (S-TT)             0.99
+  P1 empirical (S-HH)
+    boundary F1                0.88
+    lexical accuracy           0.84
+    q                          0.86
+  P1 empirical (S-HA)          0.89
+  P1 empirical (S-AH)          0.91
+  P1 combined                  0.92
+  P2 human-speaker macro       0.88
+  P3 semantic (S-HH)           0.81
+    speaker×listener cells     see appendix
+    word recovery diagnostic   0.85 (not scored in P3)
+  P3 semantic (S-HA)           0.84
+  P3 semantic (S-AH)           0.87
+  AI model-family coverage     3 independent families
+
+Modality Interoperability detail:
+  X1 neutral structure         0.99
+  X1 semantic correctness      1.00
+  X1 combined                  0.995
+  X2 T->Phi->T semantic RT     0.98
+  X2 Phi->T->Phi semantic RT   0.97
+  X2 literal identity          0.74 (diagnostic only)
+  X3 empirical S-HH            0.91
+  X3 empirical S-HA            0.90
+  X3 empirical S-AH            0.94
+  X4 overhead                  diagnostic; see appendix
+
+C5 @ fidelity thresholds:
+  0.90 IRG                     +0.18
+  0.95 IRG                     ONE-SHOT-UNREACHABLE
+  0.99 IRG                     UNREACHABLE-BOTH
+
+CLQI-3                         88.4
+95% UI                         [85.8, 90.8]
+Conservative CLQI-3            85.8
+
+Diagnostics (not scored):
+  Semantic coverage matrix     see appendix
+  AI synthesis conformance     0.97 (Required S-AH)
+  Temporal stability           low variance
+
+Pareto status: non-dominated in current comparison set
+Certification: PASS
+Framework-validation claim gate: G9 NOT APPLICABLE (no unqualified scientific-validation claim)
+
+Do not quote CLQI-3, Speech Accessibility, or Modality Interoperability
+without profile/calibration IDs, required speech channels, required cross-modal directions,
+population coverage, uncertainty, CMR-gold identity/reliability, scalar-comparability status, and certification state.
+Literal surface identity is not the standard success criterion. Do not claim compatibility
+beyond channels/populations/modalities actually evaluated. Do not rank scalar values
+from different calibration equivalence IDs without a validated crosswalk. Do not describe
+CVL-1 synthetic evidence as empirical human/AI construct validation.
+----
+
+`PASS`/`FAIL`だけを切り出した表示は正式certificate表示ではない。少なくとも`certification_id`、spec/profile/calibration、benchmark set、implementation、gate policy、reproducibility levelを同一表示または直接参照可能なcertificate artifactで提示する。CUSTOM certificateは`CUSTOM`を省略してcanonical certificationのように表示してはならない。

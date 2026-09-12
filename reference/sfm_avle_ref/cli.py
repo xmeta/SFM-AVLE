@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 from .benchmarks import FAMILIES, generate
+from .certification import finalize_certificate, validate_final_certificate
 from .contracts import validate_benchmark
 from .engine import score_evaluation
 from .report import generate_minimum_report, scored_to_report_input
@@ -39,6 +41,12 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("report")
     r.add_argument("path")
     r.add_argument("--output")
+    c = sub.add_parser("certify")
+    c.add_argument("path", help="draft certificate or report containing a certification block")
+    c.add_argument("--evaluation-report", help="exact report artifact whose SHA-256 is bound into the certificate")
+    c.add_argument("--output")
+    vc = sub.add_parser("validate-certificate")
+    vc.add_argument("path")
     args = parser.parse_args(argv)
     if args.cmd == "generate":
         _dump(generate(args.family, seed=args.seed, count=args.count), args.output); return 0
@@ -52,6 +60,18 @@ def main(argv: list[str] | None = None) -> int:
         scored = source.get("scored") or score_evaluation(source)
         report_input = scored_to_report_input(source, scored)
         _dump(generate_minimum_report(report_input, repo=Path.cwd()), args.output); return 0
+    if args.cmd == "certify":
+        source = _load(args.path)
+        draft = source.get("certification") if isinstance(source.get("certification"), dict) else source
+        if args.evaluation_report:
+            report_path = Path(args.evaluation_report)
+            draft["identity"]["evaluation_report_sha256"] = hashlib.sha256(report_path.read_bytes()).hexdigest()
+        elif isinstance(source.get("certification"), dict):
+            draft["identity"]["evaluation_report_sha256"] = hashlib.sha256(Path(args.path).read_bytes()).hexdigest()
+        _dump(finalize_certificate(draft, repo=Path.cwd()), args.output); return 0
+    if args.cmd == "validate-certificate":
+        errors = validate_final_certificate(_load(args.path), repo=Path.cwd())
+        _dump({"valid": not errors, "errors": errors}, None); return 0 if not errors else 2
     return 2
 
 
