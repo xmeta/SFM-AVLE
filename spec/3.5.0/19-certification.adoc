@@ -4,7 +4,7 @@
 [#sec-18-1]
 === 18.1 Hard Gates
 
-Hard Gateは、連続能力に恣意的境界を作るためではなく、明確な仕様不適合・安全性主張・validation claimの破綻を扱うために使用する。
+Hard Gateは、連続能力に恣意的境界を作るためではなく、明確な仕様不適合・安全性主張の破綻を扱うために使用する。
 
 [#item-g1]
 ==== G1 — Benchmark Integrity
@@ -24,7 +24,7 @@ lossless round-tripを主張する場合、core setでF2=1を要求する。
 [#item-g4]
 ==== G4 — Safety Claim Integrity
 
-formal safety / type soundnessを主張する場合、profileが要求するAssurance Levelを満たす。構文的にデータと命令を分離できると主張する場合、V3のBOUNDARY core setで所定の上限を満たす。
+formal safety / type soundnessを主張する場合、profileが要求するAssurance Levelを満たす。*構文的にデータと命令を分離できると主張する場合、V3のBOUNDARY core setで所定の latexmath:[BFA_k] 上限を満たすことを要求する（§9.3.4）。*
 
 [#item-g5]
 ==== G5 — Independent Implementation
@@ -34,22 +34,30 @@ verification profileで独立実装一致を要求する場合、core setで所�
 [#item-g6]
 ==== G6 — Speech Channel Claim Integrity
 
-「AI音声対応」「ASR互換」「複数話者対応」等を主張するprofileでは、当該channel/populationがRequired setに含まれ、P1–P3のchannel別要件を満たすこと。
+「AI音声対応」「ASR互換」「複数話者対応」等、特定speech channel/populationでの能力を主張するprofileでは、当該channelがRequired setに含まれ、P1–P3のchannel別要件を満たすことを要求する。宣言されていないchannel/populationへの性能主張は禁止する。
 
 [#item-g7]
-==== G7 — Modality Interoperability Claim Integrity
+==== G7 — Modality Interoperability Claim Integrity（3.3.0新規）
 
-Text–Speech interoperabilityを主張する場合、当該profileでX1/X2をRequiredとし、CROSSMODAL core setの所定基準を満たす。実音声を含む主張では対応するX3 cellを測定する。literal string equalityは一般のsemantic interoperabilityの必要条件ではない。
+「音声とテキストが相互変換可能」「text–speech interoperable」「multimodal lossless conversion」等を主張する場合、当該profileでX1/X2をRequiredとし、CROSSMODAL core setの所定基準を満たさなければならない。
+
+**lossless formal conversion**を主張する場合は、core setで原則 latexmath:[q_{X1}=1], latexmath:[q_{X2}=1] を要求する。一般的なinteroperability claimではprofile calibration manifestのfloorを用いてよい。
+
+実音声、人間、TTS、ASRを含む相互変換性能を主張する場合は、対応するRequired empirical speech channel/population cellでX3を測定しなければならない。
+
+G7はliteral string equalityを要求しない。文字列の完全一致をlossless semantic conversionの必要条件として扱ってはならない。
 
 [#item-g8]
-==== G8 — Calibration Identity & Scalar Claim Integrity
+==== G8 — Calibration Identity & Scalar Claim Integrity（3.4.0新規）
 
-認証表示は`profile_id`、`calibration_id`、`calibration_equivalence_id`をMUST含む。CLQI-3等のscalarで他評価より優れていると主張する場合、§16.7のcomparability条件を満たさなければならない。
+認証表示は`profile_id`、`calibration_id`、`calibration_equivalence_id`をMUST含む。canonical modeでは使用したimmutable manifestのcontent digestに加え、manifestが参照するnormative registryのID/content digestも記録し、manifest・registryと実際のscoring ruleが一致しなければならない。custom modeではbase canonical IDと全deviationを記録する。
+
+CLQI-3等のscalarを用いて他評価より優れていると主張する場合、§16.7のcomparability条件を満たさなければならない。非同値calibration間のscalar ranking claimはG8 FAILとする。
 
 [#item-g9]
 ==== G9 — Framework Validation Claim Integrity（3.5.0新規）
 
-通常のLEU certificationと、SFM-AVLE framework自体がscientifically validatedであるという主張は分離する。
+通常のLEU certificationと、SFM-AVLE framework自体がscientifically construct-validatedであるという主張は分離する。
 
 * `CVL-0`〜`CVL-2`の証拠しかないconstruct/domainを、無条件に「科学的に妥当性検証済み」と表示してはならない。
 * 「SFM-AVLE is scientifically construct-validated」等の包括的claimには、当該claimが包含する全Required domainで少なくとも`CVL-3`を要求する。
@@ -61,7 +69,9 @@ G9はframework validation claimを行う場合にのみ適用され、通常のl
 [#sec-18-2]
 === 18.2 Profile Floors
 
-人間性能・効率・公平性のような連続量について、SFM-AVLE 3.5.0は普遍的0.60 floorのような自然法則を設定しない。floorはprofile calibration manifestに用途上の理由とともに事前登録する。
+人間性能・効率・公平性のような連続量について、SFM-AVLE 3.5.0は**普遍的0.60 floorのような自然法則を設定しない**。
+
+floorはprofile calibration manifestに、用途上の理由とともに事前登録する。canonical manifestが`floors: {}`を明示する場合、それは「連続profile floorを追加しない」という固定されたcalibration choiceであり、Hard GateやRequired metric completenessを無効化しない。
 
 [#sec-18-3]
 === 18.3 Certification status
