@@ -5,7 +5,7 @@ from pathlib import Path
 
 from sfm_avle_ref.engine import score_evaluation
 from sfm_avle_ref.scoring import (
-    UNDEFINED, c4_channel, f1_counts, interactive_repair_gain, p1_cell, q_cost, semantic_fidelity,
+    UNDEFINED, c3_reuse, c4_channel, f1_counts, interactive_repair_gain, p1_cell, q_cost, semantic_fidelity,
     v1, x1, x2, x3,
 )
 
@@ -50,16 +50,38 @@ class EdgeCaseTests(unittest.TestCase):
             p1_cell(0, 1, 0, 0.8)
 
 
-    def test_c3a_raw_reuse_fails_explicitly_until_normative_issue_20_is_resolved(self):
-        doc = {
-            "profile": {"profile_id": "T", "calibration_id": "T/1.0.0", "calibration_equivalence_id": "T/1", "required_metrics": ["C3"]},
-            "observations": {"C3": {"channels": {"HH": {
-                "one_shot": {"costs": {"0.90": 10}, "budgets": {"0.90": 20}},
-                "reuse": {"costs": {"0.90": 5}, "budgets": {"0.90": 10}}
-            }}}}
-        }
-        with self.assertRaisesRegex(ValueError, "SPEC-AMBIGUITY-C3A-TAU-AGGREGATION"):
-            score_evaluation(doc)
+    def test_c3a_equal_weight_tau_x_h_golden_fixture(self):
+        fx = json.loads((FIX / "c3a-reuse.json").read_text())["equal_weight"]
+        out = c3_reuse(fx["costs"], fx["budgets"])
+        self.assertAlmostEqual(fx["expected_q"], out["q"])
+        self.assertAlmostEqual(fx["expected_h3"], out["q_by_horizon"]["h3"])
+        self.assertAlmostEqual(fx["expected_h10"], out["q_by_horizon"]["h10"])
+        self.assertAlmostEqual(fx["expected_h30"], out["q_by_horizon"]["h30"])
+        self.assertEqual("EQUAL-OVER-REQUIRED-TAU-X-H", out["weight_rule"])
+
+    def test_c3a_positive_custom_cell_weights(self):
+        fx = json.loads((FIX / "c3a-reuse.json").read_text())
+        base, weighted = fx["equal_weight"], fx["weighted"]
+        out = c3_reuse(base["costs"], base["budgets"], weights=weighted["weights"])
+        self.assertAlmostEqual(weighted["expected_q"], out["q"])
+        self.assertEqual("PREREGISTERED-POSITIVE-CELL-WEIGHTS", out["weight_rule"])
+
+    def test_c3a_undefined_required_cell_propagates_zero_and_state(self):
+        fx = json.loads((FIX / "c3a-reuse.json").read_text())["equal_weight"]
+        costs = json.loads(json.dumps(fx["costs"]))
+        costs["0.99"]["h30"] = UNDEFINED
+        out = c3_reuse(costs, fx["budgets"])
+        self.assertEqual(0.0, out["q"])
+        self.assertEqual("UNDEFINED", out["cells"]["0.99"]["h30"]["status"])
+        self.assertEqual(0.0, out["cells"]["0.99"]["h30"]["q"])
+
+    def test_c3a_zero_weight_is_rejected(self):
+        fx = json.loads((FIX / "c3a-reuse.json").read_text())
+        weights = json.loads(json.dumps(fx["weighted"]["weights"]))
+        weights["0.90"]["h3"] = 0.0
+        weights["0.90"]["h10"] = 0.3
+        with self.assertRaisesRegex(ValueError, "strictly positive"):
+            c3_reuse(fx["equal_weight"]["costs"], fx["equal_weight"]["budgets"], weights=weights)
 
     def test_crossmodal_golden_fixture(self):
         fx = json.loads((FIX / "crossmodal.json").read_text())

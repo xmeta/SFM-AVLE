@@ -1,6 +1,6 @@
 # SFM-AVLE executable reference harness
 
-`reference/` is the **non-normative executable reference implementation** for SFM-AVLE 3.6.0. The normative source remains `SFM-AVLE_3.6.0.adoc` and `spec/3.6.0/`. If code and specification disagree, the specification wins and the harness must be corrected/versioned.
+`reference/` is the **non-normative executable reference implementation** for SFM-AVLE 3.6.1. The normative source remains `SFM-AVLE_3.6.1.adoc` and `spec/3.6.1/`. If code and specification disagree, the specification wins and the harness must be corrected/versioned.
 
 ## Scope
 
@@ -10,6 +10,7 @@ The harness fixes implementation choices that can otherwise vary across evaluato
 - JSON Schema contracts for benchmark documents, profiles, CMR, and evaluation input;
 - a reference JSON CMR plus deterministic canonicalization/equivalence interface;
 - executable aggregation for all F/C/V/H/P/X/M/D/E formulas that are mechanically computable once their observations exist;
+- exact C3a fidelity-threshold × reuse-horizon aggregation, including positive custom cell weights and `UNDEFINED` propagation;
 - domain aggregation, Pareto comparison, CLQI-3, and calibration sensitivity helpers;
 - canonical-profile projections pinned to the normative YAML by exact SHA-256;
 - §24-compatible minimum-report generation with reference implementation version and Git commit;
@@ -18,7 +19,7 @@ The harness fixes implementation choices that can otherwise vary across evaluato
 
 The generated benchmark items are deterministic **reference/conformance fixtures**, not a claim that a small synthetic item set is a scientifically validated certification benchmark. Certification datasets still need the benchmark construction, hidden-set, contamination, population, and CMR-gold requirements of the normative specification.
 
-Known normative blockers are documented in `LIMITATIONS.md`. In particular, raw C3a reuse aggregation is intentionally rejected until Issue #20 binds the currently free fidelity-threshold index.
+Known automation and evidence boundaries are documented in `LIMITATIONS.md`. C3a `(fidelity threshold, reuse horizon)` aggregation is fully executable under the 3.6.1 rule.
 
 ## Quick start
 
@@ -41,7 +42,7 @@ PYTHONPATH=reference python3 -m unittest discover -s reference/tests -v
 - `sfm_avle_ref/profiles.py` — canonical manifest projection and SHA-256 pinning.
 - `sfm_avle_ref/validation_adapter.py` — import of framework construct-validation summary evidence.
 - `schemas/` — machine-readable contracts.
-- `profiles/` — cached executable projections of canonical `*/2.0.0` manifests; tests detect drift from normative YAML.
+- `profiles/` — cached executable projections of the current 3.6.1 canonical manifests (`CR-T/3.0.0`, `CR-S/3.0.0`, `AV-M/2.0.1`, `IL-A/3.0.0`); tests detect drift from normative YAML.
 - `fixtures/` — golden denominator-zero, unreachable, N/A, UNDECIDED, and cross-modal cases.
 - `tests/` — conformance and determinism tests.
 - `examples/` — complete 25-metric machine-readable example.
@@ -64,12 +65,12 @@ For these constructs, the reference implementation accepts measured observations
 
 ## Versioning and reproducibility
 
-The package version is `0.1.0`. Every generated minimum report contains:
+The package version is `0.2.0`. Every generated minimum report contains:
 
 ```json
 "reference_implementation": {
   "name": "sfm-avle-reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "commit": "<40-hex Git commit>"
 }
 ```

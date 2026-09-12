@@ -41,14 +41,26 @@ def manifest_projection(path: str | Path) -> dict:
     return out
 
 
+CURRENT_CANONICAL_MANIFESTS = {
+    "CR-T": "CR-T-3.0.0.yaml",
+    "CR-S": "CR-S-3.0.0.yaml",
+    "AV-M": "AV-M-2.0.1.yaml",
+    "IL-A": "IL-A-3.0.0.yaml",
+}
+
+
 def load_canonical_profiles(repo: str | Path = ".") -> dict[str, dict]:
     root = Path(repo)
     found = {}
-    for p in sorted((root / "spec/3.6.0/calibration").glob("*-2.0.0.yaml")):
+    cal_dir = root / "spec/3.6.1/calibration"
+    for profile_id, filename in CURRENT_CANONICAL_MANIFESTS.items():
+        p = cal_dir / filename
         proj = manifest_projection(p)
         try:
             proj["canonical_manifest"] = p.relative_to(root).as_posix()
         except ValueError:
             proj["canonical_manifest"] = p.as_posix()
-        found[str(proj["profile_id"])] = proj
+        if proj.get("profile_id") != profile_id:
+            raise ValueError(f"canonical profile mismatch: {filename}")
+        found[profile_id] = proj
     return found

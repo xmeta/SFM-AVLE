@@ -16,7 +16,7 @@ class BenchmarkTests(unittest.TestCase):
         a = generate("OPEN", seed=7, count=4)
         b = generate("OPEN", seed=7, count=4)
         self.assertEqual(a, b)
-        self.assertEqual("7efb35014579b042938df5bc3cd17abf67377dd36d8d90a1ab090a9be0d3edec", a["content_sha256"])
+        self.assertEqual("0cd3b5c470c835d2abbc11c528d893368b314df36923bca7f88837b67525cde6", a["content_sha256"])
 
     def test_seed_changes_content(self):
         self.assertNotEqual(generate("OPEN", seed=1, count=4)["content_sha256"], generate("OPEN", seed=2, count=4)["content_sha256"])

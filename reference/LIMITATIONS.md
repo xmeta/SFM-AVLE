@@ -1,16 +1,13 @@
 # Reference-harness limitations
 
-These are explicit boundaries, not silently imputed defaults.
+These are explicit evidence and automation boundaries, not silently imputed defaults.
 
-## C3a reuse aggregation — normative blocker
+## No known normative arithmetic blocker for the implemented 3.6.1 metric formulas
 
-SFM-AVLE 3.6.0 leaves the fidelity-threshold index `τ` free in the C3a reuse-score equation and then aggregates only over reuse horizon `h`, while canonical manifests/budgets define both threshold and horizon axes. GitHub Issue #20 tracks the normative fix.
+Issue #20 was resolved in SFM-AVLE 3.6.1. The harness now implements C3a over every Required `(fidelity threshold, reuse horizon, channel)` cell, including custom strictly-positive cell weights and `UNDEFINED -> q_cost=0` propagation.
 
-Until #20 is resolved, this harness:
+## Evidence collection remains external where the specification requires it
 
-- computes C3 one-shot scoring exactly;
-- computes C3 with `reuse: null` where a profile validly makes repeated-use N/A;
-- **rejects raw C3a reuse input** with `SPEC-AMBIGUITY-C3A-TAU-AGGREGATION`;
-- does not invent an aggregation over `(τ, h)` for certification.
+The harness does not fabricate human, acoustic, model-family, independent-implementation, formal-assurance, or adjudication evidence. In particular, H/P/E empirical observations, X3 acoustic trials, independent F4 implementations, V2 assurance evidence, CMR gold annotation/reliability/adjudication, hidden benchmark governance, and AI model executions must be supplied by the relevant protocol.
 
-This means the current harness is not yet an exact canonical C3 scorer for profiles that require repeated-use C3a. Issue #6 therefore must remain open until #20 is resolved and conformance fixtures are added.
+The deterministic benchmark generators are conformance/reference fixtures. They are not by themselves certification-valid hidden datasets or empirical construct-validation evidence.

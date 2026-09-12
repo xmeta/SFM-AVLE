@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from .aggregation import clqi3, domain_score
 from .scoring import (
-    SCORER_CAPABILITIES, c1, c2, c3, c3_channel, c4, c5, d1, e1, f1_structural,
+    SCORER_CAPABILITIES, c1, c2, c3, c3_channel, c3_reuse, c4, c5, d1, e1, f1_structural,
     f2_roundtrip, f3_semantic, f4_implementation_agreement, h1, h2, h3, m1, p1,
     p1_cell, p1_empirical, p1_formal, p2, p3, threshold_cost_score, v1, v2, v3,
     x1, x2, x3, x4,
@@ -39,11 +39,24 @@ def score_metric(metric: str, p: dict) -> tuple[float, dict]:
         for name, val in p["channels"].items():
             one = threshold_cost_score(val["one_shot"]["costs"], val["one_shot"]["budgets"], val["one_shot"].get("gamma", 1.0))
             reuse_spec = val.get("reuse")
-            if reuse_spec is not None:
-                raise ValueError("SPEC-AMBIGUITY-C3A-TAU-AGGREGATION: raw C3a reuse scoring is blocked by Issue #20")
-            reuse = None
+            reuse_detail = None
+            if reuse_spec is None:
+                reuse = None
+            else:
+                reuse_detail = c3_reuse(
+                    reuse_spec["costs"], reuse_spec["budgets"],
+                    reuse_spec.get("gamma", val["one_shot"].get("gamma", 1.0)),
+                    reuse_spec.get("weights"),
+                )
+                reuse = float(reuse_detail["q"])
             channels[name] = (one, reuse)
-            detail[name] = {"q_one": one, "q_reuse": reuse, "q": c3_channel(one, reuse)}
+            detail[name] = {
+                "q_one": one, "q_reuse": reuse, "q": c3_channel(one, reuse),
+                "reuse_cell_aggregation": None if reuse_detail is None else reuse_detail["aggregation"],
+                "reuse_cell_weight_rule": None if reuse_detail is None else reuse_detail["weight_rule"],
+                "reuse_cells": {} if reuse_detail is None else reuse_detail["cells"],
+                "q_reuse_by_horizon": {} if reuse_detail is None else reuse_detail["q_by_horizon"],
+            }
         return c3(channels), {"by_channel": detail}
     if metric == "C4":
         channels = {k: (v["clean"], v["perturbed"]) for k, v in p["channels"].items()}
