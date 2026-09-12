@@ -8,10 +8,10 @@ SFM-AVLE 3.5.0 / CR-S
 Language: ExampleLang 4.3
 Evaluation: 2026-09-12
 Reproducibility: R3
-Calibration: CR-S/1.0.0
+Calibration: CR-S/1.0.1
 Calibration equivalence: CR-S/1
-Calibration manifest: spec/3.5.0/calibration/CR-S-1.0.0.yaml (sha256: ...)
-Budget registry: SFM-AVLE-BUDGETS/1.0.0 (sha256: ...)
+Calibration manifest: spec/3.5.0/calibration/CR-S-1.0.1.yaml (sha256: ...)
+Budget registry: SFM-AVLE-BUDGETS/1.0.1 (sha256: ...)
 Scalar comparability: NOT-ASSESSED (determine pairwise before scalar ranking)
 Required speech channels: S-HH, S-HA, S-AH, S-TT
 Required cross-modal directions: T->Phi, Phi->T

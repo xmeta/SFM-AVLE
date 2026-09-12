@@ -15,7 +15,8 @@
 . G9 Framework Validation Claim Integrityを追加し、unqualified scientific-validation claimをCVL-3以上、independent-validation claimをCVL-4へ結び付けた。
 . minimum report/checklist/display guidanceへCVL・suite identity・failure statusを追加した。
 . repositoryに`validation/` synthetic controlled-ablation reference suiteを追加した。これはCVL-1 evidenceのみを支持する。
+. 3.5.0 self-contained manifest/registry metadataのためcanonical calibrationを`1.0.1`、budget registryを`SFM-AVLE-BUDGETS/1.0.1`へPATCH更新した。score mappingは1.0.0と同一で`calibration_equivalence_id`は`*/1`を維持する。
 
-Score comparability impact: 3.4.0の既存language score formula・canonical calibrationは変更しないため、同一profile/calibrationでのnumeric scoreは原則再計算不要である。ただし3.5.0からframework-validation claimには追加のCVL reporting/G9条件が適用される。
+Score comparability impact: 3.4.0の既存language score formula・canonical budget values・weight ruleは変更しないため、`1.0.0`と`1.0.1`は同じcalibration equivalence classに属する。ただし3.5.0からframework-validation claimには追加のCVL reporting/G9条件が適用される。
 
 '''

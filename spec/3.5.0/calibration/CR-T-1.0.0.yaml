@@ -1,5 +1,5 @@
 schema: "sfm-avle-calibration/v1"
-spec_version: "3.5.0"
+spec_version: "3.4.0"
 profile_id: "CR-T"
 calibration_id: "CR-T/1.0.0"
 calibration_equivalence_id: "CR-T/1"
@@ -8,7 +8,7 @@ base_canonical_calibration_id: null
 deviations: []
 budget_origin: "NORMATIVE-CONVENTION-NOT-NATURAL-CONSTANT"
 budget_registry_id: "SFM-AVLE-BUDGETS/1.0.0"
-budget_registry_path: "spec/3.5.0/calibration/budget-sets-1.0.0.yaml"
+budget_registry_path: "spec/3.4.0/calibration/budget-sets-1.0.0.yaml"
 required_metrics: [F1, F2, F3, F4, C1, C2, C3, C4, C5, V1, V2, V3, H1, H2, H3, M1, E1]
 required_text_channels: [HH, HA, AH, AA]
 required_speech_channels: []

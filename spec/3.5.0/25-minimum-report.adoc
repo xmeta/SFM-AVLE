@@ -9,11 +9,11 @@ sfm_avle:
   evaluation_date: "YYYY-MM-DD"
   calibration:
     mode: "CANONICAL"
-    calibration_id: "CR-S/1.0.0"
+    calibration_id: "CR-S/1.0.1"
     calibration_equivalence_id: "CR-S/1"
-    canonical_manifest: "spec/3.5.0/calibration/CR-S-1.0.0.yaml"
+    canonical_manifest: "spec/3.5.0/calibration/CR-S-1.0.1.yaml"
     canonical_manifest_sha256: ""
-    budget_registry_id: "SFM-AVLE-BUDGETS/1.0.0"
+    budget_registry_id: "SFM-AVLE-BUDGETS/1.0.1"
     budget_registry_sha256: ""
     base_canonical_calibration_id: null
     deviations: []
@@ -308,7 +308,7 @@ gates:
 certification_display:
   status: "NOT CERTIFIED"
   profile_id: "CR-S"
-  calibration_id: "CR-S/1.0.0"
+  calibration_id: "CR-S/1.0.1"
   calibration_equivalence_id: "CR-S/1"
   scalar_comparability_status: "NOT-ASSESSED"
   framework_construct_validation_level: "CVL-0"

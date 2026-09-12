@@ -1,5 +1,5 @@
 schema: "sfm-avle-budget-sets/v1"
-spec_version: "3.5.0"
+spec_version: "3.4.0"
 registry_id: "SFM-AVLE-BUDGETS/1.0.0"
 status: "CANONICAL"
 origin: "NORMATIVE-CONVENTION-NOT-NATURAL-CONSTANT"
