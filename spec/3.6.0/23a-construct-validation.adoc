@@ -1,0 +1,145 @@
+[#sec-22a]
+== 22A. Framework Construct Validation（3.5.0新規）
+
+[#sec-22a-1]
+=== 22A.1 目的
+
+SFM-AVLEのscoreが高いことは、metricが意図したconstructを正しく測っていることの証明ではない。framework自体について、controlled interventionに対する反応を検証しなければならない。
+
+construct validationの一次目的は次の3点である。
+
+[arabic]
+. *Convergent sensitivity* — 対象constructを意図的に悪化/改善したとき、preregisterされたtarget metricが期待方向へ動くこと。
+. *Discriminant invariance* — unrelated constructだけを操作したとき、negative-control metricが実質的に不変であること。
+. *Cross-metric leakage* — 一つの介入が意図しないmetric群へどの程度波及するかを定量化すること。
+
+[#sec-22a-2]
+=== 22A.2 Validation Unit と preregistration
+
+各validation unitは少なくとも `(baseline LEU, controlled variant, intervention, target metrics, negative-control metrics)` を持つ。
+
+結果を見る前に次を固定しなければならない。
+
+* baseline/variant IDとversion/digest
+* 操作するconstructと具体的なintervention
+* nuisance差分と、可能な限りそれを一定に保つ方法
+* target metricと期待方向（`up` / `down`）
+* negative-control metric
+* primary effect size
+* uncertainty procedure
+* minimum target effect `delta_target`
+* practical-equivalence margin `delta_eq`
+* cross-metric leakage上限 `lambda_leak`
+* exclusion rule、missing/UNDEFINED rule、multiple-testing policy（適用時）
+
+`delta_target`、`delta_eq`、`lambda_leak`は自然定数ではない。study protocolで事前登録し、事後的にpassする値へ変更してはならない。
+
+[#sec-22a-3]
+=== 22A.3 Effect size と uncertainty
+
+0–1 quality value `q_j`を直接比較できるmatched interventionでは、primary effect sizeを
+
+[stem]
+++++
+Delta_j = E[q_j^{(I)}] - E[q_j^{(C)}]
+++++
+
+とする。raw unitが異なるmetricでは、単位を保持した差または事前指定したstandardized effectを用いる。
+
+matched designではpaired bootstrap、clustered designではcluster-aware interval、人間/AI populationを跨ぐ場合は事前規定したhierarchicalまたはstratified procedureを用いる。point estimateだけでvalidation pass/failを決めてはならない。
+
+[#sec-22a-4]
+=== 22A.4 Convergent validity criterion
+
+`down`を期待するtarget metricは、intervalが0より下側にあり、かつeffect magnitudeが`delta_target`以上であることを標準pass条件とする。`up`は符号を逆にする。
+
+期待方向を外す、intervalが0を跨ぐ、またはeffect magnitudeが事前登録最小値へ達しない場合、そのinterventionについて `CONVERGENT-VALIDITY-FAIL` とする。
+
+複数metricが同一constructの別側面を測るとpreregisterした場合、それらが整合方向へ動くことをconvergent evidenceとして報告する。ただし同じraw observationを共有するmetric間の相関を独立証拠として数え増してはならない。
+
+[#sec-22a-5]
+=== 22A.5 Discriminant validity criterion
+
+negative-control metricについて「統計的有意差がない」ことだけを不変性の証拠としてはならない。
+
+標準pass条件は、effect intervalが事前登録したequivalence band
+
+[stem]
+++++
+[-delta_{eq}, +delta_{eq}]
+++++
+
+の内部へ収まることである。収まらない場合は `DISCRIMINANT-VALIDITY-FAIL` とする。
+
+[#sec-22a-6]
+=== 22A.6 Cross-metric leakage
+
+interventionのtarget metric集合を`T`、negative-control集合を`U`とし、同一方向へ正規化可能なeffect scaleでは、診断値として
+
+[stem]
+++++
+L = frac(max_{u in U} |Delta_u|)(max_{t in T} |Delta_t|)
+++++
+
+を報告する。分母が0なら `UNDEFINED-NO-TARGET-EFFECT` とし、成功値へ補完してはならない。
+
+`L > lambda_leak`なら `CROSS-METRIC-LEAKAGE-FAIL` とする。effect scaleがmetric間で直接比較不能な場合、事前指定standardizationを用いるか、leakageをvectorとして報告しscalar `L`をN/Aとする。
+
+[#sec-22a-7]
+=== 22A.7 Major-domain intervention coverage
+
+framework-level validation suiteは、claim対象となる各major domainについて少なくとも1つのcontrolled interventionを含まなければならない。標準domainは `F/C/V/H/P/X/M/D/E` とする。profileでD等がN/Aならoverall CVL集約から除外してよいが、除外理由を報告する。
+
+最低例:
+
+* F: syntactic ambiguity導入 → F1低下
+* C: meaning不変のrepresentation length inflation → C3低下、C1 equivalence
+* C: clarification protocol改善 → C5上昇
+* V: data/command boundary弱化 → V3低下
+* H: 学習規則の不規則化 → H1低下
+* P: homophonic collision導入 → P1低下
+* X: Text↔Phonology mappingをnon-injective化 → X1/X2低下
+* M: semantic outputを変えずparser resource costを増加 → M1低下
+* D: discourse state retentionを弱化 → D1低下
+* E: overall meanを可能な限り維持しpopulation gapを拡大 → E1低下
+
+[#sec-22a-8]
+=== 22A.8 Construct Validation Evidence Level — CVL
+
+CVLはordinal evidenceであり、continuous scoreへ変換したりCLQI-3へ算入したりしてはならない。
+
+[cols="15%,85%",options="header"]
+|===
+|Level |最低要件
+|CVL-0 |framework-level construct validationなし、または報告不能
+|CVL-1 |preregistered synthetic/controlled ablation suite。期待方向、negative controls、effect size、uncertainty、equivalence、leakageを機械的に検証
+|CVL-2 |実行可能なlanguage/benchmark implementationへcontrolled perturbationを施し、実 evaluator outputで検証。synthetic score oracleだけに依存しない
+|CVL-3 |claim対象のhuman/AI/speechを含むempirical construct validation。Required population/channelを代表し、複数intervention familyまたはheld-out interventionsで再検証
+|CVL-4 |独立teamまたは独立implementationによるpreregistered replication。developmentに使われていないholdout/hidden interventionを含む
+|===
+
+overall CVLはclaim対象Required domainの最小levelとする。平均して高いlevelへ引き上げてはならない。`cvl_by_domain`を必ず併記する。
+
+[#sec-22a-9]
+=== 22A.9 Metric revision と post-hoc score gaming防止
+
+validation failureはmetric改訂の根拠になり得るが、結果を見てmetric、weight、threshold、equivalence margin、intervention setを変更し、その同じdataで「validation済み」と主張してはならない。
+
+改訂時は次をMUSTとする。
+
+[arabic]
+. failure artifactと旧metric結果を保持する。
+. metric変更を新しいstandard/metric versionとして記録する。
+. 変更理由と、どのfailureを修復しようとしたかを明示する。
+. 開発に使用したinterventionを`development evidence`へ降格する。
+. 改訂後のvalidationはuntouched holdout intervention、hidden variant、または独立replicationで行う。
+. 旧scoreとのcomparability impactを報告する。
+
+[#sec-22a-10]
+=== 22A.10 Reference suite の位置づけ
+
+repositoryの`validation/` reference suiteは3.5.0時点でCVL-1 synthetic evidenceを提供する。これはprotocol、directionality、equivalence判定、uncertainty、leakage reportingの再現可能性を検証するための最小suiteであり、H/P/E等のempirical人間性能やAI model-family validityを証明しない。
+
+したがってreference suiteがPASSしても、SFM-AVLE全体を無条件に「scientifically validated」と表示してはならない。§18 G9に従う。
+
+'''

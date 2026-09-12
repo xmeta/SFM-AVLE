@@ -6,10 +6,10 @@ Scientific Framework for Measuring Artificial, Verification, and Co-reasoning La
 
 ## Current specification
 
-AsciiDoc is the normative source format. `SFM-AVLE_3.5.0.adoc` is the entry point and includes the chapter files under `spec/3.5.0/`.
+AsciiDoc is the normative source format. `SFM-AVLE_3.6.0.adoc` is the entry point and includes the chapter files under `spec/3.6.0/`.
 
-- [SFM-AVLE 3.5.0](./SFM-AVLE_3.5.0.adoc) — Research Candidate Standard
-- Canonical calibration manifests: `spec/3.5.0/calibration/` (`CR-T/1.0.1`, `CR-S/1.0.1`, `AV-M/1.0.1`, `IL-A/1.0.1`; scalar-equivalent to the 3.4.0 `*/1.0.0` calibrations)
+- [SFM-AVLE 3.6.0](./SFM-AVLE_3.6.0.adoc) — Research Candidate Standard
+- Canonical calibration manifests: `spec/3.6.0/calibration/` (`CR-T/2.0.0`, `CR-S/2.0.0`, `AV-M/2.0.0`, `IL-A/2.0.0`; score mapping unchanged from 3.5.0 `*/1.0.1`, but certification semantics are not scalar-equivalent)
 - Framework construct-validation reference suite: `validation/` (synthetic `CVL-1` evidence only)
 
 ## Development workflow
