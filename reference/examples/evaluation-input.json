@@ -1,0 +1,272 @@
+{
+  "evaluation_date": "2026-09-12",
+  "observations": {
+    "C1": {
+      "channel_fidelities": {
+        "AA": 0.97,
+        "HH": 0.95
+      }
+    },
+    "C2": {
+      "channels": {
+        "AA": {
+          "expressibility": 0.96,
+          "recoverability": 0.95
+        },
+        "HH": {
+          "expressibility": 0.94,
+          "recoverability": 0.92
+        }
+      }
+    },
+    "C3": {
+      "channels": {
+        "HH": {
+          "one_shot": {
+            "budgets": {
+              "0.90": 128,
+              "0.95": 192,
+              "0.99": 256
+            },
+            "costs": {
+              "0.90": 70,
+              "0.95": 90,
+              "0.99": 120
+            },
+            "gamma": 1
+          },
+          "reuse": null
+        }
+      }
+    },
+    "C4": {
+      "channels": {
+        "HH": {
+          "clean": 0.96,
+          "perturbed": [
+            0.91,
+            0.89,
+            0.93
+          ]
+        }
+      }
+    },
+    "C5": {
+      "channels": {
+        "HH": {
+          "budgets": {
+            "0.90": 256,
+            "0.95": 384,
+            "0.99": 512
+          },
+          "gamma": 1,
+          "interactive_costs": {
+            "0.90": 140,
+            "0.95": 220,
+            "0.99": 300
+          }
+        }
+      }
+    },
+    "D1": {
+      "fidelities": [
+        0.91,
+        0.93,
+        0.89
+      ]
+    },
+    "E1": {
+      "group_means": [
+        0.9,
+        0.86,
+        0.92
+      ]
+    },
+    "F1": {
+      "invalid_rejection_rate": 0.99,
+      "unique_valid_rate": 0.98
+    },
+    "F2": {
+      "matches": 98,
+      "total": 100
+    },
+    "F3": {
+      "equivalent": 97,
+      "total": 100
+    },
+    "F4": {
+      "agreements": 96,
+      "total": 100
+    },
+    "H1": {
+      "points": [
+        {
+          "score": 0.2,
+          "time": 0
+        },
+        {
+          "score": 0.6,
+          "time": 1
+        },
+        {
+          "score": 0.9,
+          "time": 2
+        }
+      ],
+      "total_time": 2
+    },
+    "H2": {
+      "budgets": {
+        "0.90": 4,
+        "0.95": 6,
+        "0.99": 10
+      },
+      "times": {
+        "0.90": 2.5,
+        "0.95": 4.5,
+        "0.99": 8.0
+      }
+    },
+    "H3": {
+      "false_alarm_rate": 0.15,
+      "hit_rate": 0.85
+    },
+    "M1": {
+      "memory_budget": 256.0,
+      "p95_time": 6.0,
+      "peak_memory": 160.0,
+      "time_budget": 10.0
+    },
+    "P1": {
+      "empirical_channels": {
+        "S-HH": [
+          {
+            "boundary_fn": 5,
+            "boundary_fp": 5,
+            "boundary_tp": 90,
+            "lexical_recovery_accuracy": 0.94
+          }
+        ]
+      },
+      "homophone_collision_probability": 0.03,
+      "unique_segmentation_rate": 0.98
+    },
+    "P2": {
+      "group_scores": [
+        0.88,
+        0.91,
+        0.86
+      ]
+    },
+    "P3": {
+      "channels": {
+        "S-HH": [
+          0.92,
+          0.9,
+          0.94
+        ]
+      }
+    },
+    "V1": {
+      "categories": {
+        "empty-control": {
+          "fn": 0,
+          "fp": 1,
+          "tp": 0
+        },
+        "scope": {
+          "fn": 2,
+          "fp": 1,
+          "tp": 20
+        },
+        "type": {
+          "fn": 3,
+          "fp": 2,
+          "tp": 30
+        }
+      }
+    },
+    "V2": {
+      "assurance_level": "A3",
+      "critical_total": 100,
+      "false_accept_critical": 1
+    },
+    "V3": {
+      "categories": {
+        "free-text": {
+          "false_activations": 2,
+          "total": 100
+        },
+        "quoted-literal": {
+          "false_activations": 1,
+          "total": 100
+        }
+      }
+    },
+    "X1": {
+      "neutral_structure_agreement": 0.99,
+      "semantic_correctness": 0.98
+    },
+    "X2": {
+      "phonology_roundtrip": 0.96,
+      "text_roundtrip": 0.97
+    },
+    "X3": {
+      "cells": {
+        "S-HH": {
+          "acoustic_to_text": 0.9,
+          "text_to_acoustic": 0.92
+        }
+      }
+    },
+    "X4": {
+      "budget": 5.0,
+      "cost": 3.0,
+      "gamma": 1,
+      "status": "SCORED"
+    }
+  },
+  "profile": {
+    "calibration_equivalence_id": "CUSTOM/reference/all/1",
+    "calibration_id": "CUSTOM/reference/all/1.0.0",
+    "mode": "CUSTOM",
+    "profile_id": "REFERENCE-ALL",
+    "required_cross_modal_directions": [
+      "T->PHI",
+      "PHI->T"
+    ],
+    "required_empirical_cross_modal_channels": [
+      "S-HH"
+    ],
+    "required_metrics": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "V1",
+      "V2",
+      "V3",
+      "H1",
+      "H2",
+      "H3",
+      "P1",
+      "P2",
+      "P3",
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "M1",
+      "D1",
+      "E1"
+    ],
+    "required_speech_channels": [
+      "S-HH"
+    ]
+  }
+}

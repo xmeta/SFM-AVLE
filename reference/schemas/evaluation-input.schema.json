@@ -1,0 +1,25 @@
+{
+  "$id": "https://sfm-avle.example/schema/evaluation-input-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "evaluation_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observations": {
+      "type": "object"
+    },
+    "profile": {
+      "$ref": "profile.schema.json"
+    }
+  },
+  "required": [
+    "profile",
+    "observations"
+  ],
+  "title": "SFM-AVLE reference evaluation input v1",
+  "type": "object"
+}

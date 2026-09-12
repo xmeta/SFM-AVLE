@@ -1,0 +1,6 @@
+{
+  "case": "cross-modal semantic scoring ignores literal surface identity",
+  "X1": {"neutral_structure_agreement": 1.0, "semantic_correctness": 1.0, "expected": 1.0},
+  "X2": {"text_roundtrip": 1.0, "phonology_roundtrip": 0.81, "expected": 0.9},
+  "X3": {"cells": {"S-HH": [0.81, 1.0]}, "expected": 0.9}
+}

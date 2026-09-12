@@ -1,0 +1,6 @@
+{
+  "case": "required metric cannot be N/A",
+  "profile": {"profile_id": "TEST", "calibration_id": "TEST/1.0.0", "calibration_equivalence_id": "TEST/1", "required_metrics": ["D1"]},
+  "observations": {"D1": {"status": "N/A"}},
+  "expected_error": "required metric cannot be N/A: D1"
+}

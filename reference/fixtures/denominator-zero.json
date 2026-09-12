@@ -1,0 +1,5 @@
+{
+  "case": "V1 category has no positive gold",
+  "input": {"tp": 0, "fp": 3, "fn": 0},
+  "expected": {"f1": null, "excluded": true}
+}

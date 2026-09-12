@@ -1,0 +1,28 @@
+{
+  "budget_registry_id": "SFM-AVLE-BUDGETS/1.0.1",
+  "budget_registry_path": "spec/3.6.0/calibration/budget-sets-1.0.1.yaml",
+  "calibration_equivalence_id": "AV-M/2",
+  "calibration_id": "AV-M/2.0.0",
+  "canonical_manifest": "spec/3.6.0/calibration/AV-M-2.0.0.yaml",
+  "canonical_manifest_sha256": "1fa25dd6bd9de5ed5d6e4f7b9de9ab5866e1981e80d97ef4264460f008d62d39",
+  "mode": "CANONICAL",
+  "profile_id": "AV-M",
+  "required_cross_modal_directions": [],
+  "required_empirical_cross_modal_channels": [],
+  "required_metrics": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "C1",
+    "C4",
+    "V1",
+    "V2",
+    "V3",
+    "M1"
+  ],
+  "required_speech_channels": [],
+  "required_text_channels": [
+    "AA"
+  ]
+}
