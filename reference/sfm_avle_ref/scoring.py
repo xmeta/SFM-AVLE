@@ -110,7 +110,7 @@ def c3_reuse(
     gamma: float = 1.0,
     weights: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, object]:
-    """SFM-AVLE 3.6.1 C3a aggregation over all required (tau,h) cells."""
+    """C3a aggregation introduced in SFM-AVLE 3.6.1 and retained in 3.7.0."""
     if set(costs) != set(budgets) or not budgets:
         raise ValueError("C3a cost/budget threshold grid mismatch")
     thresholds = sorted(budgets, key=float)

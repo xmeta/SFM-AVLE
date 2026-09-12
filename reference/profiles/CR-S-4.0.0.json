@@ -1,10 +1,12 @@
 {
-  "budget_registry_id": "SFM-AVLE-BUDGETS/1.0.2",
-  "budget_registry_path": "spec/3.6.1/calibration/budget-sets-1.0.2.yaml",
-  "calibration_equivalence_id": "CR-S/3",
-  "calibration_id": "CR-S/3.0.0",
-  "canonical_manifest": "spec/3.6.1/calibration/CR-S-3.0.0.yaml",
-  "canonical_manifest_sha256": "9e092498dd025403210508b92891b382f801ad4658eb05fef282155363ff3bca",
+  "budget_registry_id": "SFM-AVLE-BUDGETS/1.0.3",
+  "budget_registry_path": "spec/3.7.0/calibration/budget-sets-1.0.3.yaml",
+  "calibration_equivalence_id": "CR-S/4",
+  "calibration_id": "CR-S/4.0.0",
+  "canonical_manifest": "spec/3.7.0/calibration/CR-S-4.0.0.yaml",
+  "canonical_manifest_sha256": "344550251bb2e645d09b4d3fc90359abf45262fc04e081bcf0c3e781468ed558",
+  "certification_gate_policy_id": "SFM-AVLE-GATES/1.0.0",
+  "certification_gate_policy_path": "spec/3.7.0/certification/gate-policy-1.0.0.yaml",
   "mode": "CANONICAL",
   "profile_id": "CR-S",
   "required_cross_modal_directions": [

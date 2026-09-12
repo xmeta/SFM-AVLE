@@ -1,6 +1,6 @@
 # Golden edge-case fixtures
 
-These fixtures lock SFM-AVLE 3.6.1 implementation conventions that are easy for independent evaluators to implement differently.
+These fixtures lock SFM-AVLE 3.7.0 implementation conventions that are easy for independent evaluators to implement differently.
 
 - `denominator-zero.json` — V1 category with no positive gold is excluded, not silently scored as a normal zero category.
 - `unreachable.json` — C3/C5 `UNDEFINED` fidelity threshold maps to `q_cost = 0` while remaining diagnostically distinguishable from a finite high cost.
@@ -9,3 +9,5 @@ These fixtures lock SFM-AVLE 3.6.1 implementation conventions that are easy for 
 - `crossmodal.json` — X1–X3 score semantic/structural success rather than literal string identity.
 
 - `c3a-reuse.json` — C3a equal/custom weighting and `(tau,h)` aggregation golden values.
+
+- `certification-draft.json` — portable certification identity/canonicalization conformance fixture; reference-only, not an empirical certification.

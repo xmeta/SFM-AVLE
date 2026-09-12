@@ -9,7 +9,7 @@ _LIST_KEYS = {
 }
 _SCALAR_KEYS = {
     "profile_id", "calibration_id", "calibration_equivalence_id", "mode",
-    "budget_registry_id", "budget_registry_path",
+    "budget_registry_id", "budget_registry_path", "certification_gate_policy_id", "certification_gate_policy_path",
 }
 
 
@@ -42,17 +42,17 @@ def manifest_projection(path: str | Path) -> dict:
 
 
 CURRENT_CANONICAL_MANIFESTS = {
-    "CR-T": "CR-T-3.0.0.yaml",
-    "CR-S": "CR-S-3.0.0.yaml",
-    "AV-M": "AV-M-2.0.1.yaml",
-    "IL-A": "IL-A-3.0.0.yaml",
+    "CR-T": "CR-T-4.0.0.yaml",
+    "CR-S": "CR-S-4.0.0.yaml",
+    "AV-M": "AV-M-3.0.0.yaml",
+    "IL-A": "IL-A-4.0.0.yaml",
 }
 
 
 def load_canonical_profiles(repo: str | Path = ".") -> dict[str, dict]:
     root = Path(repo)
     found = {}
-    cal_dir = root / "spec/3.6.1/calibration"
+    cal_dir = root / "spec/3.7.0/calibration"
     for profile_id, filename in CURRENT_CANONICAL_MANIFESTS.items():
         p = cal_dir / filename
         proj = manifest_projection(p)

@@ -1,0 +1,92 @@
+[#appendix-a]
+== Appendix A. Normative Checklist（3.5.0改訂）
+
+* ☐ LEU versionを固定した
+* ☐ CMR versionを固定した
+* ☐ `CMR-GOLD-RELIABILITY/1` gold-quality manifestを評価前に固定した
+* ☐ preregistered validation sampleを2名以上のqualified annotatorが独立annotationした
+* ☐ proposition decomposition / role-reference / scope-modality / critical-featureをlayer別にreliability評価した
+* ☐ percent agreementやcorrelationだけをreliability evidenceとして使用していない
+* ☐ reliability floorとagreement statistic/CI methodをvalidation結果確認前に固定した
+* ☐ pre-adjudication annotationとdisagreementを保存した
+* ☐ adjudication change logとgold content digestを保存した
+* ☐ proposition weightの根拠・生成法・必要なreliabilityを報告した
+* ☐ canonicalizer false-merge/false-split auditを実施した
+* ☐ gold-quality FAIL/CONDITIONALをG1/certificationへ非相殺で反映した
+* ☐ structural/semantic equivalenceを固定した
+* ☐ profileを評価前に宣言した
+* ☐ `profile_id`・`calibration_id`・`calibration_equivalence_id`をscore算出前に固定した
+* ☐ canonical modeではimmutable manifest pathとcontent digestを記録した
+* ☐ canonical manifestが参照するnormative registryのIDとcontent digestを記録した
+* ☐ custom modeではbase canonical IDと全deviationを記録した
+* ☐ 非同値calibration間のscalarをvalidated crosswalkなしに直接rankしていない
+* ☐ canonical budgetを自然定数・合格基準と誤解せずsensitivityを報告した
+* ☐ M1 scalar比較ではruntime reference environmentまたはvalidated normalizationが一致している
+* ☐ required text channelsを固定した
+* ☐ Speechを評価する場合、required speech channelsを固定した
+* ☐ Speech認証ではS-TTと少なくとも1 empirical speech channelを含めた
+* ☐ Text–Speech interoperabilityを主張する場合、T→ΦとΦ→Tの両方向をRequiredにした
+* ☐ cross-modal successをliteral string equalityではなくneutral structure/CMRで判定した
+* ☐ X1のformal paired surfacesが同一gold meaningから生成されている
+* ☐ X2でT→Φ→TとΦ→T→Φの両方向を測定した
+* ☐ X3を適用する場合、Text→AcousticとAcoustic→TextをRequired speech channel/population cell別に測定した
+* ☐ X3のliteral transcription accuracyをprimary semantic scoreへ代用していない
+* ☐ X4 overheadをraw vectorで報告した
+* ☐ X4をscore化した場合、C3/H2/M1とのoverlap exclusion policyを事前登録した
+* ☐ P3/X3でtrialを共有した場合、共有率・相関を報告しX3除外感度分析を行った
+* ☐ speaker/listener population cellを評価前に固定した
+* ☐ benchmark train/dev/test splitを固定した
+* ☐ OPEN benchmarkに真正のcompositional holdoutがある
+* ☐ ungrounded atomic noveltyを誤って試験していない
+* ☐ cost axisを結果確認前に固定した
+* ☐ fidelity thresholdを固定した
+* ☐ C3はfidelity制約下で測定した
+* ☐ C3aの初回定義コストを含めた
+* ☐ C3aで全Required `(fidelity threshold, reuse horizon, channel)` cellを保持し、結果確認後にcellを除外していない
+* ☐ C3aのnon-equal cell weightを用いる場合、全Required cellへstrictly positiveなweightを事前登録した
+* ☐ C3aの`UNDEFINED` cellを0 cost等へ置換せず、`q_cost=0`とdiagnostic stateを併記した
+* ☐ *C2/NGRのmatched known-world setを事前登録・凍結した*
+* ☐ NGRのzero baseline/insufficient matched set規約に従った
+* ☐ C5のthreshold集合・turn数上限・clarification cost方式を事前固定した
+* ☐ C5のIRG未定義状態を数値補完していない
+* ☐ V1の分母0規約に従った
+* ☐ V3のBOUNDARY benchmarkにdata位置とcommand位置の対照条件がある
+* ☐ V3の社会工学的/semantic-injection限界を報告した
+* ☐ F_s・C_τの未定義ケース規約に従った
+* ☐ 集約関数の選択根拠を記録した
+* ☐ P1をformal/empiricalに分離した
+* ☐ P1-empiricalをBRF/LRAで操作的に測定し、population cellを保持した
+* ☐ P2をhuman speaker constructとして報告し、human speaker不在profileではN/Aとした
+* ☐ P3をspeaker × listener population cellで報告した
+* ☐ P3 core scoreへword recoveryを二重計上していない
+* ☐ AI音声channelにもmodel-family要件を適用した
+* ☐ Required AI speaker channelではsynthesis conformance diagnosticを報告した
+* ☐ E1でspeaker-side/listener-side equity roleを区別した
+* ☐ human studyのtraining budgetを統制した
+* ☐ AI model/versionを固定した
+* ☐ verifierはcategory別precision/recall/F1を報告した
+* ☐ formal assurance levelをscoreへ擬似連続化していない
+* ☐ uncertainty intervalを報告した
+* ☐ sensitivity analysisを行った
+* ☐ Optional metricで事後的score optimizationをしていない
+* ☐ Pareto profileを報告した
+* ☐ CLQI-3単独で結果を報告していない
+* ☐ CLQI-3引用時にprofile/calibration identityとcomparability statusを併記した
+* ☐ certification displayにprofile/calibration identityを含めた
+* ☐ finalized certificateを`sfm-avle-certification/v1` schemaへ適合させた
+* ☐ certificateにspec/profile/calibration、benchmark set、implementation、gate policy、coverage、reproducibility identityを含めた
+* ☐ `certification_id`を§18.6のcanonical identity payloadから導出した
+* ☐ canonical gate policy ID/digestと、必要なclaim-specific criterion bindingを記録した
+* ☐ bare `PASS` / `FAIL`を正式SFM-AVLE certificationとして単独表示していない
+* ☐ CUSTOM certificateをcanonical certificateと誤認させる表示をしていない
+* ☐ supersession/revocationがある場合、original certificateを改変せずlifecycle referenceを記録した
+* ☐ reproducibility levelを宣言した
+* ☐ Semantic Coverage Matrix、Post-detection Repair Cost、Temporal Stabilityを診断値として併記した
+* ☐ framework construct-validationを主張する場合、CVLと`cvl_by_domain`を宣言した
+* ☐ construct-validation interventionごとにtarget metric/方向とnegative-control metricを結果確認前にpreregisterした
+* ☐ `delta_target`、`delta_eq`、`lambda_leak`、uncertainty procedureを結果確認前に固定した
+* ☐ discriminant validityを単なるnon-significanceで判定せずequivalence intervalを用いた
+* ☐ cross-metric leakageを報告した、またはmetric間scaleが比較不能な理由とvector diagnosticを報告した
+* ☐ validation failureからmetricを改訂した場合、開発に使った同じinterventionを独立validation evidenceとして再利用していない
+* ☐ synthetic suiteのPASSをCVL-2以上またはempirical human/AI validityとして表示していない
+* ☐ 「scientifically construct-validated」claimではG9のCVL要件を満たした

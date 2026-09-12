@@ -1,0 +1,66 @@
+[#sec-14]
+== 14. E Overlay — Cross-population Equity
+
+[#metric-e1]
+=== E1. Cross-population Equity — CPE
+
+人間性能metric latexmath:[x] について各population群の平均を latexmath:[\mu_g] とする。
+
+主要raw indicators:
+
+[latexmath]
+++++
+Worst=\min_g\mu_g
+++++
+
+[latexmath]
+++++
+Gap=\max_g\mu_g-\min_g\mu_g
+++++
+
+[latexmath]
+++++
+Ratio=\frac{\min_g\mu_g}{\bar\mu}
+++++
+
+を報告する。
+
+Equityはoverall usabilityと分離する。全群が同じように低性能でも「公平」になり得るため、E1だけで高品質とは判断しない。
+
+少数groupのsampling noiseによりworst-group scoreが不安定になるため、CIまたは階層モデルを併記する。
+
+標準品質値は、overall performanceとは分離した公平性比として、
+
+[latexmath]
+++++
+q_{E1}=\begin{cases}
+\operatorname{clip}_{[0,1]}(Ratio), & \bar\mu>0\\
+0, & \bar\mu=0
+\end{cases}
+++++
+
+を用いる。
+
+全群が低性能でも latexmath:[q_{E1}] が高くなり得る問題は、H/P/C領域のabsolute performanceと同時に報告・集約することで扱う。
+
+*代替診断指標:* Atkinson不平等指数
+
+[latexmath]
+++++
+A_\epsilon = 1-\frac{1}{\bar\mu}\left(\frac1G\sum_g\mu_g^{1-\epsilon}\right)^{1/(1-\epsilon)}
+++++
+
+（latexmath:[\epsilon>0]、latexmath:[\epsilon=1]では幾何平均を用いる）を診断値として併記することをSHOULDとする。
+
+[#sec-14-1]
+==== 14.1 音声population equityのrole分離
+
+音声由来のE1は、**どのhuman roleの公平性を測るか**を明記する。
+
+* *P2由来 speaker equity:* human speakerを含むS-HH / S-HAから得る。speaker L1/populationを群とする。listener roleはP2に含めない。
+* *P3 human-speaker equity:* S-HH / S-HAでspeaker populationを群とし、listener側条件を事前規定してmacro-averageする。
+* *P3 human-listener equity:* S-HH / S-AHでlistener populationを群とし、speaker側条件を事前規定してmacro-averageする。
+* *S-HH:* human speakerとhuman listenerの双方があるため、speaker-side E1とlistener-side E1を原則別々に報告する。
+* *AI listener / AI speakerのpopulation差:* 人間集団のEquityと混同せず、AI-system bias diagnosticとして別報告する。人間L1とのinteractionをE1へ入れる場合は、roleとconditioningを明示する。
+
+異なるroleのE1を単一値へ暗黙に平均してはならない。

@@ -1,0 +1,40 @@
+[#sec-0]
+== 0. 要旨
+
+SFM-AVLE 3.7.0 は、人工言語、論理言語、制御自然言語、形式化対話言語、および人間–AI共推論言語を、再現可能な形式試験・人間実験・AI実験・統計的手続きによって評価するための標準である。
+
+評価は次の4層に分離される。
+
+[arabic]
+. *Measurement Layer* — 実際に観測・証明する量
+. *Calibration Layer* — 生測定量を用途別の0–1品質値へ写像する手続き
+. *Aggregation Layer* — 領域スコア・Pareto比較・CLQI-3
+. *Certification Layer* — Hard Gate、Profile Floor、再現可能性要件
+
+3.1.0までに、未知構成概念のゼロショット表現（C2/C3/C3a）、対話的修復コスト（C5）、データ/命令境界（V3）が中核測定へ導入された。
+
+3.2系ではSpeech Moduleのchannel parameterization、3.3.0ではText–Speech Modality Interoperability、3.4.0ではimmutable canonical calibration profileとscalar comparability ruleを導入した。
+
+*3.5.0は、SFM-AVLEそのものをmeasurement instrumentとして検証する Framework Construct Validation protocol と Construct Validation Evidence Level（CVL）を導入した。*
+
+*3.6.0は、CMR gold自体のannotation reliability・adjudication provenance・versioningを規範化し、意味基準の不確実性をG1 certificationへ接続する。*
+
+特に次を保証する。
+
+____
+*(1) metric/domainが意図したconstructへ選択的に反応するかを、controlled interventionで直接検証する。*
+
+*(2) interventionごとに、影響を受けるmetric、影響を受けないnegative-control metric、期待方向、effect-size閾値、equivalence margin、cross-metric leakage上限を結果観察前にpreregisterする。*
+
+*(3) discriminant validityを「有意差が出なかった」だけで成功扱いせず、negative-control metricのintervalが事前登録equivalence margin内へ収まることを要求する。*
+
+*(4) construct-validation evidenceを`CVL-0`〜`CVL-4`のordinal evidence levelとして報告し、CLQI-3等へ加点しない。*
+
+*(5) validation failureからmetricを改訂した場合、その同じ介入データを改訂後metricの独立validation evidenceとして再利用しない。untouched holdoutまたは独立replicationを要求する。*
+
+*(6) synthetic controlled ablationはCVL-1までしか支持せず、人間・AI・音声に関するempirical construct validityを代替しない。*
+
+*(7) CMR goldの信頼性をindependent annotation、layer別agreement、adjudication provenance、versioningで監査可能にする。*
+
+*(8) 3.6.0は旧版を別途参照しなくても実装できる完全仕様書である。*
+____

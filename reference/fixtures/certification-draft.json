@@ -1,0 +1,108 @@
+{
+  "certification_class": "CUSTOM",
+  "certification_id": null,
+  "gate_results": {
+    "G1": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G1",
+      "status": "PASS"
+    },
+    "G2": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G2",
+      "status": "NOT APPLICABLE"
+    },
+    "G3": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G3",
+      "status": "PASS"
+    },
+    "G4": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G4",
+      "status": "NOT APPLICABLE"
+    },
+    "G5": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G5",
+      "status": "NOT APPLICABLE"
+    },
+    "G6": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G6",
+      "status": "PASS"
+    },
+    "G7": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G7",
+      "status": "PASS"
+    },
+    "G8": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G8",
+      "status": "PASS"
+    },
+    "G9": {
+      "criterion_binding": "REFERENCE-GATES/1.0.0#G9",
+      "status": "NOT APPLICABLE"
+    }
+  },
+  "identity": {
+    "base_canonical_calibration_id": "CR-S/4.0.0",
+    "benchmark_set_id": "REFERENCE-CONFORMANCE/1.0.0",
+    "benchmarks": [
+      {
+        "benchmark_id": "BETA",
+        "benchmark_version": "1.0.0",
+        "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "split_id": "test"
+      },
+      {
+        "benchmark_id": "ALPHA",
+        "benchmark_version": "1.0.0",
+        "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "split_id": "test"
+      }
+    ],
+    "budget_registry_id": "REFERENCE-BUDGETS/1.0.0",
+    "budget_registry_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calibration_equivalence_id": "CUSTOM/reference-cert/1",
+    "calibration_id": "CUSTOM/reference-cert/1.0.0",
+    "calibration_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "claim_policies": [],
+    "coverage": {
+      "cross_modal_directions": [
+        "T->PHI",
+        "PHI->T"
+      ],
+      "empirical_cross_modal_channels": [
+        "S-HH"
+      ],
+      "speech_channels": [
+        "S-TT",
+        "S-HH"
+      ],
+      "text_channels": [
+        "HH",
+        "AA",
+        "HA",
+        "AH"
+      ]
+    },
+    "deviations": [
+      "REFERENCE-CONFORMANCE-ONLY"
+    ],
+    "evaluation_report_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+    "gate_policy_id": "REFERENCE-GATES/1.0.0",
+    "gate_policy_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "gate_results_sha256": null,
+    "implementation": {
+      "environment_id": "reference-env/1",
+      "implementation_id": "sfm-avle-reference",
+      "implementation_version": "0.3.0",
+      "source_commit": "1111111111111111111111111111111111111111",
+      "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "profile_id": "REFERENCE-CERT",
+    "spec_version": "3.7.0"
+  },
+  "lifecycle": {
+    "revocation_reference": null,
+    "supersedes": []
+  },
+  "reproducibility_level": "R3",
+  "schema": "sfm-avle-certification/v1",
+  "status": "PASS"
+}

@@ -1,0 +1,170 @@
+[#sec-18]
+== 18. Certification Layer
+
+[#sec-18-1]
+=== 18.1 Hard Gates
+
+Hard Gateは、連続能力に恣意的境界を作るためではなく、明確な仕様不適合・安全性主張の破綻を扱うために使用する。
+
+[#item-g1]
+==== G1 — Benchmark Integrity
+
+benchmark version、test split、評価コード、random seed policyが固定されていること。CMR goldを利用するbenchmarkでは、さらに§4.6–§4.13の`CMR-GOLD-RELIABILITY/1`を満たさなければならない。
+
+Required annotation layerのgold-quality statusに`FAIL`が1つでもある場合はG1 FAILとする。`FAIL`がなく`CONDITIONAL`が1つ以上ある場合、当該goldに依存するcertificationは最大`CONDITIONAL PASS`とする。Required layerが`UNASSESSABLE`で事前登録済み代替evidenceがない場合、またはgold-quality manifest・independent validation・pre-adjudication annotation provenanceのいずれかが欠落する場合は正式certificationを`NOT CERTIFIED`とする。
+
+G1判定はadjudication後のgold一致率ではなく、adjudication前の独立annotation reliabilityとcanonicalizer auditに基づく。
+
+[#item-g2]
+==== G2 — Structural Claim Integrity
+
+「完全無曖昧」「deterministic grammar」等を主張するprofileでは、core conformance set上で要求条件を満たすこと。
+
+[#item-g3]
+==== G3 — Round-trip Claim Integrity
+
+lossless round-tripを主張する場合、core setでF2=1を要求する。
+
+[#item-g4]
+==== G4 — Safety Claim Integrity
+
+formal safety / type soundnessを主張する場合、profileが要求するAssurance Levelを満たす。*構文的にデータと命令を分離できると主張する場合、V3のBOUNDARY core setで所定の latexmath:[BFA_k] 上限を満たすことを要求する（§9.3.4）。*
+
+[#item-g5]
+==== G5 — Independent Implementation
+
+verification profileで独立実装一致を要求する場合、core setで所定の一致基準を満たす。
+
+[#item-g6]
+==== G6 — Speech Channel Claim Integrity
+
+「AI音声対応」「ASR互換」「複数話者対応」等、特定speech channel/populationでの能力を主張するprofileでは、当該channelがRequired setに含まれ、P1–P3のchannel別要件を満たすことを要求する。宣言されていないchannel/populationへの性能主張は禁止する。
+
+[#item-g7]
+==== G7 — Modality Interoperability Claim Integrity（3.3.0新規）
+
+「音声とテキストが相互変換可能」「text–speech interoperable」「multimodal lossless conversion」等を主張する場合、当該profileでX1/X2をRequiredとし、CROSSMODAL core setの所定基準を満たさなければならない。
+
+**lossless formal conversion**を主張する場合は、core setで原則 latexmath:[q_{X1}=1], latexmath:[q_{X2}=1] を要求する。一般的なinteroperability claimではprofile calibration manifestのfloorを用いてよい。
+
+実音声、人間、TTS、ASRを含む相互変換性能を主張する場合は、対応するRequired empirical speech channel/population cellでX3を測定しなければならない。
+
+G7はliteral string equalityを要求しない。文字列の完全一致をlossless semantic conversionの必要条件として扱ってはならない。
+
+[#item-g8]
+==== G8 — Calibration Identity & Scalar Claim Integrity（3.4.0新規）
+
+認証表示は`profile_id`、`calibration_id`、`calibration_equivalence_id`をMUST含む。canonical modeでは使用したimmutable manifestのcontent digestに加え、manifestが参照するnormative registryのID/content digestも記録し、manifest・registryと実際のscoring ruleが一致しなければならない。custom modeではbase canonical IDと全deviationを記録する。
+
+CLQI-3等のscalarを用いて他評価より優れていると主張する場合、§16.7のcomparability条件を満たさなければならない。非同値calibration間のscalar ranking claimはG8 FAILとする。
+
+[#item-g9]
+==== G9 — Framework Validation Claim Integrity（3.5.0新規）
+
+通常のLEU certificationと、SFM-AVLE framework自体がscientifically construct-validatedであるという主張は分離する。
+
+* `CVL-0`〜`CVL-2`の証拠しかないconstruct/domainを、無条件に「科学的に妥当性検証済み」と表示してはならない。
+* 「SFM-AVLE is scientifically construct-validated」等の包括的claimには、当該claimが包含する全Required domainで少なくとも`CVL-3`を要求する。
+* 「independently construct-validated」または独立再現を含意するclaimには、対象domainで`CVL-4`を要求する。
+* domain限定claimは、対象domainと`cvl_by_domain`を併記すればよい。未検証domainへ一般化してはならない。
+
+G9はframework validation claimを行う場合にのみ適用され、通常のlanguage/profile certificationをCVL不足だけでFAILにしてはならない。
+
+[#sec-18-2]
+=== 18.2 Profile Floors
+
+人間性能・効率・公平性のような連続量について、SFM-AVLE 3.7.0は**普遍的0.60 floorのような自然法則を設定しない**。
+
+floorはprofile calibration manifestに、用途上の理由とともに事前登録する。canonical manifestが`floors: {}`を明示する場合、それは「連続profile floorを追加しない」という固定されたcalibration choiceであり、Hard GateやRequired metric completenessを無効化しない。
+
+[#sec-18-3]
+=== 18.3 Certification status
+
+* PASS
+* CONDITIONAL PASS
+* FAIL
+* NOT CERTIFIED
+* NOT APPLICABLE
+
+Required metricが未測定なら原則 `NOT CERTIFIED`。G8に必要なcalibration identityが欠落している評価も、scalar scoreを伴う正式認証としては`NOT CERTIFIED`とする。framework validation claimを行う場合はG9のCVL要件を別途満たす。
+
+'''
+
+[#sec-18-4]
+=== 18.4 Portable Certification Identity（3.7.0新規）
+
+正式なcertificationは`PASS`等のstatus単独ではなく、versioned identity tupleとstatusを結合したcertificateとして発行する。machine-readable canonical schemaは `spec/3.7.0/certification/certificate.schema.json` とする。
+
+canonical certificateのidentityは少なくとも次をMUST含む。
+
+* `spec_version`
+* `profile_id`
+* `calibration_id` / `calibration_equivalence_id`
+* canonical/custom calibration manifest digest
+* budget registry ID/digest
+* gate policy ID/digest
+* claim-specific policy ID/digest集合（使用する場合）
+* benchmark set ID、および各benchmarkのID/version/content digest/split ID
+* evaluator/reference implementation ID/version/source digest、および利用可能ならsource commit
+* Required text/speech/cross-modal coverage
+* gate-results artifact digest
+* evaluation-report digest
+* reproducibility level
+
+CMR gold、runtime environment、AI model family等、該当評価の比較可能性・再現性に必要なidentityは§24のreportにも保持する。certificate identityの情報を省略した`PASS`/`FAIL`表示を正式SFM-AVLE certificationとして提示してはならない。
+
+[#sec-18-5]
+=== 18.5 Canonical gate policy と threshold binding
+
+3.7.0 canonical gate policyは `SFM-AVLE-GATES/1.0.0`、正本は `spec/3.7.0/certification/gate-policy-1.0.0.yaml` とする。certificateはpolicy IDとexact UTF-8 bytesのSHA-256を記録する。
+
+Hard Gateは、恣意的な普遍連続floorを追加するために使わない。criterionは次のいずれかとしてmachine-readableに固定する。
+
+* exact threshold（例: lossless claimのF2=1、X1/X2=1）
+* categorical requirement（例: coverage completeness、independence evidence）
+* versioned reference（例: calibration manifestのcontinuous floor、claim-specific assurance/BFA criterion）
+
+`EXPLICIT-VERSIONED-CLAIM-CRITERION-REQUIRED`または`...MUST-BE-EXPLICIT...`とされたclaimを行う場合、claim-specific policy artifactのID/digestをcertificate `identity.claim_policies`へ含め、該当Gateの`criterion_binding`からそのpolicy IDを参照しなければならない。bindingがないclaimは`NOT CERTIFIED`とする。結果確認後にthreshold bindingを変更して同じcertificate identityを再利用してはならない。
+
+[#sec-18-6]
+=== 18.6 Content-addressed certification ID
+
+certificateの`certification_id`は、schemaが定義するidentity fields、top-level certification class、certification status、reproducibility levelを含む**certification identity payload**から導出する。
+
+identity payloadはUTF-8 JSONとし、次のcanonicalizationをMUSTとする。
+
+* 全文字列とobject keyをUnicode NFCへ正規化する。
+* object keyはNFC後のUnicode code-point順で昇順とする。
+* insignificant whitespaceを出力しない。
+* printableな非ASCII文字は`\uXXXX`へ任意escapeせず、UTF-8として直接出力する。JSON syntax上必須のquotation mark、backslash、control characterのescapeのみ行う。
+* `identity.benchmarks`は`(benchmark_id, benchmark_version, split_id, content_sha256)`のNFC文字列tupleで辞書順sortする。
+* `identity.claim_policies`は`(policy_id, content_sha256)`のNFC文字列tupleで辞書順sortする。
+* `identity.coverage`内の各channel/direction arrayと`identity.deviations`はNFC文字列のUnicode code-point順でsortする。
+* 上記以外のarrayが将来schemaへ追加される場合、その順序意味をschema revisionで明示するまでportable certification identityへ含めてはならない。
+
+identity payloadには浮動小数のraw metric値を直接含めず、それらを含むevaluation-report / gate-results artifactのSHA-256を参照する。
+
+[source,text]
+----
+certification_id = "SFM-AVLE-CERT/" + sha256(canonical_identity_payload_utf8)
+----
+
+同一identity/status/reproducibilityから独立実装が異なるIDを生成した場合、そのcertificateはportable identity conformanceを満たさず`NOT CERTIFIED`とする。
+
+[#sec-18-7]
+=== 18.7 Custom certification compatibility
+
+custom calibration/profileを用いたcertificateは`certification_class: CUSTOM`をMUSTとし、base canonical calibration ID（存在する場合）と全deviationをidentityへ含める。custom certificateはcanonical namespaceやcanonical equivalence IDを偽装してはならない。
+
+CUSTOMの`PASS`をcanonical `SFM-AVLE Certified` とだけ表示してはならず、表示上も`CUSTOM`、profile/calibration ID、deviationの所在を明示する。validated crosswalkまたは同一equivalence条件がない限り、canonical certificateとのscalar rank equivalenceを主張してはならない。
+
+[#sec-18-8]
+=== 18.8 Supersession, retirement, revocation
+
+発行済みcertificateはimmutable evidence recordとして扱う。benchmark、calibration、gate policy、implementation、Required coverage等のidentity componentが変更された場合、既存certificateを上書きせず新しいcertificateを発行する。
+
+score/certification-affecting benchmarkまたはcalibration更新、gate-policy更新、評価挙動を変え得るimplementation更新では、新certificateの`lifecycle.supersedes`へ旧`certification_id`を記録することをSHOULDとする。旧certificateは当時のidentityに対するhistorical resultとして残るが、current standard/certificationを代表するとは表示しない。
+
+後日、データ破損、provenance偽装、秘密certification setの不正事前取得等によりcertificateのintegrityが失われた場合、original certificate bytesを改変せず、append-only revocation recordで対象ID・理由・evidence・時刻を公開する。`revocation_reference`が存在するcertificateをactive/current certificationとして表示してはならない。
+
+'''

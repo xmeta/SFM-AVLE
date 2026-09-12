@@ -1,0 +1,22 @@
+[#sec-27g]
+== 27G. 3.4.0 → 3.5.0 変更要約
+
+3.5.0はframework-level construct validationを追加するMINOR revisionである。既存metricのscore formulaやcanonical calibration値は変更しない。
+
+主変更:
+
+[arabic]
+. §22A Framework Construct Validationを新設した。
+. controlled interventionごとのtarget metric、negative control、expected direction、effect size、uncertainty、equivalence margin、cross-metric leakageをpreregisterする手続きを規定した。
+. discriminant validityをnon-significanceではなくequivalence criterionで評価することを要求した。
+. `CVL-0`〜`CVL-4`のConstruct Validation Evidence Levelを導入した。CVLはordinalでありCLQI-3へ算入しない。
+. overall CVLをclaim対象Required domainの最小levelとし、`cvl_by_domain`の併記を要求した。
+. validation failure後のmetric revisionで、同じdevelopment interventionを独立validation evidenceとして再利用することを禁止した。
+. G9 Framework Validation Claim Integrityを追加し、unqualified scientific-validation claimをCVL-3以上、independent-validation claimをCVL-4へ結び付けた。
+. minimum report/checklist/display guidanceへCVL・suite identity・failure statusを追加した。
+. repositoryに`validation/` synthetic controlled-ablation reference suiteを追加した。これはCVL-1 evidenceのみを支持する。
+. 3.5.0 self-contained manifest/registry metadataのためcanonical calibrationを`1.0.1`、budget registryを`SFM-AVLE-BUDGETS/1.0.1`へPATCH更新した。score mappingは1.0.0と同一で`calibration_equivalence_id`は`*/1`を維持する。
+
+Score comparability impact: 3.4.0の既存language score formula・canonical budget values・weight ruleは変更しないため、`1.0.0`と`1.0.1`は同じcalibration equivalence classに属する。ただし3.5.0からframework-validation claimには追加のCVL reporting/G9条件が適用される。
+
+'''
