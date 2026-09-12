@@ -1,0 +1,29 @@
+{
+  "suite_id": "SFM-AVLE-CONSTRUCT-ABLATION/1.0.0",
+  "standard_target": "SFM-AVLE 3.5.0",
+  "evidence_claim": "CVL-1",
+  "design": "matched synthetic controlled ablation; common-random-number paired trials",
+  "seed": 20260912,
+  "trials_per_metric": 1200,
+  "bootstrap_replicates": 600,
+  "confidence_level": 0.95,
+  "thresholds": {
+    "target_min_abs_delta": 0.08,
+    "stable_equivalence_margin": 0.03,
+    "max_leakage_ratio": 0.25
+  },
+  "baseline_fixture": "validation/variants/baseline.json",
+  "interventions": [
+    {"id":"F_syntax_ambiguity","domain":"F","fixture":"validation/variants/F_syntax_ambiguity.json","targets":{"F1":"down"},"stable":["C1","C3","V3","H1","P1","X1","M1","D1","E1"]},
+    {"id":"F_scope_marker_removal","domain":"F/C","fixture":"validation/variants/F_scope_marker_removal.json","targets":{"F3":"down","C1":"down","C2":"down"},"stable":["F1","V3","H1","P1","X1","M1","D1","E1"]},
+    {"id":"C_length_inflation","domain":"C","fixture":"validation/variants/C_length_inflation.json","targets":{"C3":"down"},"stable":["F1","F3","C1","C2","V3","H1","P1","X1","M1","D1","E1"]},
+    {"id":"C_clarification_protocol_improvement","domain":"C","fixture":"validation/variants/C_clarification_protocol_improvement.json","targets":{"C5":"up"},"stable":["F1","F3","C1","C2","C3","V3","H1","P1","X1","M1","D1","E1"]},
+    {"id":"V_boundary_weakening","domain":"V","fixture":"validation/variants/V_boundary_weakening.json","targets":{"V3":"down"},"stable":["F1","F3","C1","C2","C3","H1","P1","X1","M1","D1","E1"]},
+    {"id":"H_learning_irregularity","domain":"H","fixture":"validation/variants/H_learning_irregularity.json","targets":{"H1":"down"},"stable":["F1","F3","C1","C2","C3","V3","P1","X1","M1","D1","E1"]},
+    {"id":"P_homophonic_collisions","domain":"P","fixture":"validation/variants/P_homophonic_collisions.json","targets":{"P1":"down"},"stable":["F1","F3","C1","C2","C3","V3","H1","X1","M1","D1","E1"]},
+    {"id":"X_noninjective_mapping","domain":"X","fixture":"validation/variants/X_noninjective_mapping.json","targets":{"X1":"down","X2":"down"},"stable":["F1","F3","C1","C2","C3","V3","H1","P1","M1","D1","E1"]},
+    {"id":"M_parser_slowdown","domain":"M","fixture":"validation/variants/M_parser_slowdown.json","targets":{"M1":"down"},"stable":["F1","F3","C1","C2","C3","V3","H1","P1","X1","D1","E1"]},
+    {"id":"D_state_tracking_degradation","domain":"D","fixture":"validation/variants/D_state_tracking_degradation.json","targets":{"D1":"down"},"stable":["F1","F3","C1","C2","C3","C5","V3","H1","P1","X1","M1","E1"]},
+    {"id":"E_population_gap","domain":"E","fixture":"validation/variants/E_population_gap.json","targets":{"E1":"down"},"stable":["F1","F3","C1","C2","C3","V3","H1","P1","X1","M1","D1"]}
+  ]
+}

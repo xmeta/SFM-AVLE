@@ -1,0 +1,41 @@
+[#sec-27f]
+== 27F. SFM-AVLE 3.3.0から3.4.0への変更（新規）
+
+[#sec-27f-1]
+=== 27F.1 Canonical calibration profileを導入
+
+`CR-T/1.0.0`, `CR-S/1.0.0`, `AV-M/1.0.0`, `IL-A/1.0.0` のmachine-readable canonical manifestを追加し、required metrics/channels、N/A policy、budget set、weight rule、floors、Hard Gate適用規則を固定した。
+
+[#sec-27f-2]
+=== 27F.2 Stable calibration IDとcomparability class
+
+`<PROFILE>/<MAJOR>.<MINOR>.<PATCH>`形式の`calibration_id`と、`<PROFILE>/<MAJOR>`形式の`calibration_equivalence_id`を導入した。score-affecting changeは新しいcalibration majorを必要とする。
+
+[#sec-27f-3]
+=== 27F.3 Scalar score comparability rule
+
+異なる`calibration_equivalence_id`のCLQI-3等をvalidated crosswalkなしに直接rankすることを禁止した。同じ`calibration_equivalence_id`は比較可能性の必要条件であって十分条件ではなく、benchmark、population/model-family、runtime environment等の比較可能性も必要とした。
+
+[#sec-27f-4]
+=== 27F.4 Canonical budget setを固定
+
+C3 text/speech、C5 text/speech、H2、M1についてcanonical budget setを固定し、`SFM-AVLE-BUDGETS/1.0.0`としてmachine-readable registryを公開した。これらは自然定数や合格基準ではなく、独立評価で同じscore mappingを再現するための規範的anchorであり、sensitivity analysisの対象とする。
+[#sec-27f-5]
+=== 27F.5 Canonical calibration versioningを規定
+
+calibrationのPATCH/MINOR/MAJORを、同一raw inputから得られるscore・Gate・certification・N/A状態への影響で定義した。score-affectingまたは影響不明の変更はMAJORとし、既存canonical manifestの後付け書換えを禁止した。
+
+[#sec-27f-6]
+=== 27F.6 Custom calibration deviation ruleを追加
+
+custom calibrationは引き続き許可するが、base canonical IDと全deviationを記録し、可能な場合はbase canonicalで再scoreする。変更parameterごとの感度分析を要求し、主要結論が依存する場合は`RANKING-SENSITIVE`を表示する。
+
+[#sec-27f-7]
+=== 27F.7 Minimum report・display・certificationへcalibration identityを伝播
+
+minimum reportと推奨表示に`profile_id`、`calibration_id`、`calibration_equivalence_id`、manifest digest、comparability statusを追加した。G8 Calibration Identity & Scalar Claim Integrityを新設し、非同値calibration間の未検証scalar rankingを認証上のFAILとした。
+
+[#sec-27f-8]
+=== 27F.8 Raw metrics / Pareto precedenceを維持
+
+canonical calibrationはscalarの可搬性を改善するための規約であり、raw metrics、uncertainty、shared-domain Pareto comparisonを一次成果物とする原則は変更しない。同じ`calibration_equivalence_id`も比較可能性の十分条件とはせず、benchmark、population/model-family、runtime contextの整合を引き続き要求する。

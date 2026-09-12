@@ -1,0 +1,1 @@
+{"id":"D_state_tracking_degradation","manipulation":"degrade cross-utterance state retention while preserving single-utterance semantics","overrides":{"discourse_recovery":0.54}}

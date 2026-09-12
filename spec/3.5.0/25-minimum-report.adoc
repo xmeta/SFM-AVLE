@@ -1,0 +1,318 @@
+[#sec-24]
+== 24. 最小評価レポート
+
+[source,yaml]
+----
+sfm_avle:
+  version: "3.5.0"
+  profile_id: "CR-S"
+  evaluation_date: "YYYY-MM-DD"
+  calibration:
+    mode: "CANONICAL"
+    calibration_id: "CR-S/1.0.1"
+    calibration_equivalence_id: "CR-S/1"
+    canonical_manifest: "spec/3.5.0/calibration/CR-S-1.0.1.yaml"
+    canonical_manifest_sha256: ""
+    budget_registry_id: "SFM-AVLE-BUDGETS/1.0.1"
+    budget_registry_sha256: ""
+    base_canonical_calibration_id: null
+    deviations: []
+    crosswalk_id: null
+  required_speech_channels: ["S-HH", "S-HA", "S-AH", "S-TT"]
+  required_cross_modal_directions: ["T->PHI", "PHI->T"]
+  required_empirical_cross_modal_channels: ["S-HH", "S-HA", "S-AH"]
+
+comparison_context:
+  benchmark_versions: []
+  human_population_protocol_id: null
+  ai_model_family_set_id: null
+  runtime_reference_environment_id: null
+  scalar_comparability_status: "NOT-ASSESSED"
+
+framework_construct_validation:
+  overall_level: "CVL-0"
+  status: "NOT-ASSESSED"
+  suite_id: null
+  suite_version: null
+  suite_digest: null
+  preregistration_id: null
+  cvl_by_domain:
+    F: "CVL-0"
+    C: "CVL-0"
+    V: "CVL-0"
+    H: "CVL-0"
+    P: "CVL-0"
+    X: "CVL-0"
+    M: "CVL-0"
+    D: "N/A"
+    E: "CVL-0"
+  intervention_count: 0
+  target_effect_failures: []
+  discriminant_validity_failures: []
+  cross_metric_leakage_failures: []
+  development_interventions_reused_as_validation: false
+  empirical_scope_note: ""
+
+leu:
+  language_name: ""
+  language_version: ""
+  grammar_version: ""
+  lexicon_version: ""
+  semantic_spec_version: ""
+  parser_version: ""
+  text_parser_version: ""
+  text_generator_version: ""
+  phonological_parser_version: ""
+  phonological_generator_version: ""
+  modality_interoperability_spec_version: ""
+  verifier_version: ""
+  ast_canonicalizer_version: ""
+  semantic_canonicalizer_version: ""
+
+channels:
+  HH: "REQUIRED"
+  HA: "REQUIRED"
+  AH: "REQUIRED"
+  AA: "REQUIRED"
+
+speech_channels:
+  S-HH: "REQUIRED"
+  S-HA: "REQUIRED"
+  S-AH: "REQUIRED"
+  S-AA: "N/A"
+  S-TT: "REQUIRED"
+
+core_metrics:
+  F1:
+    unique_valid_rate: null
+    invalid_rejection_rate: null
+    q: null
+  F2:
+    roundtrip_rate: null
+    q: null
+  F3:
+    exact_semantic_fidelity: null
+    q: null
+  F4:
+    implementation_agreement: null
+    semantic_implementation_agreement: null
+    q: null
+  C1:
+    known_world_fidelity: null
+    q: null
+  C2:
+    expressibility: null
+    open_world_recoverability: null
+    novelty_generalization_ratio: null
+    ngr_status: null
+    q: null
+  C3:
+    primary_transmission_cost_axis: ""
+    cost_at_fidelity:
+      "0.90": null
+      "0.95": null
+      "0.99": null
+    amortized_cost:
+      h1: null
+      h3: null
+      h10: null
+      h30: null
+    q: null
+  C4:
+    robustness_ratio: null
+    absolute_perturbed_fidelity: null
+    q: null
+  C5:
+    thresholds: [0.90, 0.95, 0.99]
+    cost_one_shot: {}
+    cost_interactive: {}
+    interactive_repair_gain: {}
+    irg_status: {}
+    mean_turns_to_fidelity: {}
+    q: null
+
+verification:
+  V1:
+    macro_f1: null
+    undefined_case_counts: {}
+    q: null
+    post_detection_repair_cost_diagnostic: null
+  V2:
+    assurance_level: "A0"
+    critical_false_acceptance_rate: null
+    q: null
+  V3:
+    boundary_false_activation_rate:
+      quoted_literal: null
+      list_item: null
+      free_text_field: null
+    legitimate_command_acceptance_rate: null
+    q: null
+    social_engineering_caveat_stated: null
+
+H:
+  H1:
+    acquisition_auc: null
+    q: null
+  H2:
+    fidelity_time_frontier: null
+    q: null
+  H3:
+    d_prime: null
+    q: null
+
+speech:
+  population_manifest:
+    speaker_populations: {}
+    listener_populations: {}
+    acoustic_conditions: []
+  P1:
+    formal:
+      channel: "S-TT"
+      usr: null
+      hcp: null
+      q_formal: null
+    empirical:
+      S-HH:
+        by_speaker_listener_population: {}
+        boundary_recovery_f1: null
+        lexical_recovery_accuracy: null
+        confusion_matrix_diagnostic: null
+        q: null
+      S-HA:
+        by_speaker_listener_population: {}
+        boundary_recovery_f1: null
+        lexical_recovery_accuracy: null
+        confusion_matrix_diagnostic: null
+        q: null
+      S-AH:
+        by_speaker_listener_population: {}
+        boundary_recovery_f1: null
+        lexical_recovery_accuracy: null
+        confusion_matrix_diagnostic: null
+        q: null
+    q_empirical: null
+    q_p1: null
+  P2:
+    scope_note: "human speaker only (S-HH/S-HA)"
+    by_speaker_population: {}
+    q: null
+    ai_synthesis_conformance_diagnostic: null
+  P3:
+    by_channel:
+      S-HH:
+        by_speaker_listener_population: {}
+        semantic_recovery: null
+        word_recovery_diagnostic: null
+        q: null
+      S-HA:
+        by_speaker_listener_population: {}
+        semantic_recovery: null
+        word_recovery_diagnostic: null
+        q: null
+      S-AH:
+        by_speaker_listener_population: {}
+        semantic_recovery: null
+        word_recovery_diagnostic: null
+        q: null
+    q_p3: null
+    ai_model_family_coverage: null
+
+modality_interoperability:
+  X1:
+    neutral_structure_agreement: null
+    semantic_correctness: null
+    q: null
+  X2:
+    text_to_phonology_to_text_semantic_roundtrip: null
+    phonology_to_text_to_phonology_semantic_roundtrip: null
+    literal_surface_identity_diagnostic: null
+    structural_roundtrip_diagnostic: null
+    q: null
+  X3:
+    by_speech_channel_population_cell: {}
+    text_to_acoustic_fidelity: null
+    acoustic_to_text_fidelity: null
+    literal_transcription_diagnostics: {}
+    q: null
+  X4:
+    status: "DIAGNOSTIC"
+    conversion_overhead_vector: null
+    q: null
+    overlap_exclusion_policy: null
+
+machine:
+  M1:
+    p95_time_per_token: null
+    peak_memory_per_token: null
+    q: null
+
+discourse:
+  D1:
+    status: "N/A"
+    cross_utterance_fidelity: null
+    q: null
+
+equity:
+  E1:
+    role: null
+    source_channel: null
+    worst_group: null
+    gap: null
+    ratio: null
+    atkinson_index: null
+    q: null
+
+diagnostics:
+  semantic_coverage_matrix: null
+  temporal_stability: null
+  cross_modal_conversion_overhead: null
+  literal_transcription_diagnostics: null
+  p3_x3_trial_share_and_correlation: null
+
+domains:
+  formal_integrity: null
+  semantic_communication: null
+  verification: null
+  human_usability: null
+  speech_accessibility: null
+  modality_interoperability: null
+  machine_efficiency: null
+  discourse_coherence: null
+  equity: null
+
+pareto:
+  dominated_by: []
+  dominates: []
+
+clqi3:
+  point: null
+  ci95: [null, null]
+  lower_confidence_bound: null
+  ranking_sensitive: null
+  estimator_sensitive: null
+  incomplete_diagnostics: null
+  calibration_equivalence_id: "CR-S/1"
+
+gates:
+  G1_benchmark_integrity: "NOT TESTED"
+  G2_structural_claim: "NOT APPLICABLE"
+  G3_roundtrip_claim: "NOT APPLICABLE"
+  G4_safety_claim: "NOT APPLICABLE"
+  G5_independent_implementation: "NOT APPLICABLE"
+  G6_speech_channel_claim: "NOT APPLICABLE"
+  G7_modality_interoperability_claim: "NOT APPLICABLE"
+  G8_calibration_identity_scalar_claim: "NOT TESTED"
+  G9_framework_validation_claim: "NOT APPLICABLE"
+
+certification_display:
+  status: "NOT CERTIFIED"
+  profile_id: "CR-S"
+  calibration_id: "CR-S/1.0.1"
+  calibration_equivalence_id: "CR-S/1"
+  scalar_comparability_status: "NOT-ASSESSED"
+  framework_construct_validation_level: "CVL-0"
+reproducibility: "R0"
+----
+
+`framework_construct_validation`はlanguage scoreの一部ではない。CVLをCLQI-3へ算入してはならず、framework validation claimを行わない通常評価でも`overall_level`と`status`は明示する。synthetic reference suiteのみを根拠とする場合、`empirical_scope_note`にhuman/AI empirical validityを含まないことを明記する。

@@ -1,0 +1,86 @@
+[#sec-2]
+== 2. SFM-AVLE 3.5.0のアーキテクチャ
+
+3.5.0も固定個数の指標を作ること自体を目的にしない。
+
+評価項目は、*Core Measures* と *Conditional Modules* に分かれる。
+
+[#sec-2-1]
+=== 2.1 Core Measures
+
+[width="100%",cols="34%,33%,33%",options="header",]
+|===
+|ID |名称 |主対象
+|F1 |Structural Determinacy |構文決定性
+|F2 |Canonical Round-trip Integrity |AST往復忠実度
+|F3 |Semantic Canonical Fidelity |意味表現忠実度
+|F4 |Independent Implementation Agreement |独立実装一致
+|C1 |Known-world Semantic Fidelity |既知概念通信
+|C2 |Open-world Compositional Generalization |未知構成概念通信
+|C3 |Constrained Semantic Efficiency Frontier |忠実度制約下の通信効率
+|C4 |Perturbation Robustness |ノイズ・変形頑健性
+|*C5* |*Interactive Repair Efficiency* |*対話的修復による効率向上（3.1.0新規）*
+|===
+
+[#sec-2-2]
+=== 2.2 Conditional Modules
+
+[#sec-2-2-verification-module]
+==== Verification Module
+
+* V1 Static Constraint Detection Quality
+* V2 Formal Assurance & Critical Failure Rate
+* *V3 Instruction–Data Boundary Integrity（3.1.0新規）*
+
+[#sec-2-2-human-module]
+==== Human Module
+
+* H1 Acquisition Efficiency
+* H2 Online Processing Efficiency
+* H3 Human Auditability
+
+[#sec-2-2-speech-module-3-2-channel-parameterization]
+==== Speech Module（3.2系でchannel parameterization）
+
+* P1 Lexical/Boundary Recoverability — *formal component と empirical component（channel別）に分離*
+* P2 Articulatory Accessibility — *human speaker側の調音容易性に限定*
+* P3 Spoken Intelligibility — *speaker population × listener population × acoustic conditionで測定*
+
+[#sec-2-2-modality-interoperability-module-3-3-0]
+==== Modality Interoperability Module（3.3.0新規）
+
+* X1 Formal Cross-Modal Equivalence — *canonical Text / Phonological Surfaceが共通のmodality-neutral structureとCMRへ収束するか*
+* X2 Cross-Modal Semantic Round-trip Integrity — *Text→Phonology→Text / Phonology→Text→Phonologyで意味が保持されるか*
+* X3 Empirical Cross-Modal Transfer Fidelity — *実音声・人間・TTS・ASRを含む相互変換で意味が保持されるか*
+* X4 Cross-Modal Conversion Overhead — *変換固有の追加cost。原則diagnostic、条件付きでscored*
+
+[#sec-2-2-machine-module]
+==== Machine Module
+
+* M1 Computational Resource Efficiency
+
+[#sec-2-2-discourse-module-3-1-0-optional]
+==== Discourse Module（3.1.0新規・Optional）
+
+* D1 Cross-utterance Reference & State Tracking
+
+[#sec-2-2-equity-overlay]
+==== Equity Overlay
+
+* E1 Cross-population Equity
+
+[#sec-2-3]
+=== 2.3 Canonical Calibration Profiles（3.4.0新規）
+
+Measurement/Calibration/Aggregation/Certificationの4層構造は維持するが、3.4.0ではCalibration Layerにversioned canonical profileを追加した。canonical manifestはrequired metrics/channels、budget set、weights、floors、N/A rule等を固定し、`calibration_equivalence_id`が異なるscalarの直接rankingを禁止する。
+
+この追加はraw metricやPareto比較を置き換えず、CLQI-3等の二次scalarを独立評価間で解釈可能にするためのidentity/comparability layerである。
+
+[#sec-2-4]
+=== 2.4 Framework Construct Validation（3.5.0新規）
+
+SFM-AVLEのmetric/domain自体もmeasurement instrumentとして検証対象である。§22Aのcontrolled-ablation protocolは、各constructに対するconvergent sensitivity、unrelated constructに対するdiscriminant invariance、cross-metric leakageを測定する。
+
+Construct Validation Evidence Level（CVL）はCLQI-3・domain scoreとは独立したordinal evidenceであり、language scoreへ加点してはならない。評価対象言語の高得点と、framework metric自体の妥当性証拠を混同してはならない。
+
+'''
