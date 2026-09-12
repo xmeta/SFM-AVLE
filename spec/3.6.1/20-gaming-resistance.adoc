@@ -1,0 +1,73 @@
+[#sec-19]
+== 19. Benchmark Gaming Resistance
+
+[#sec-19-1]
+=== 19.1 Procedural hidden generation
+
+OPEN benchmarkは評価時にhidden seedから意味構造を生成することを推奨する。*INTERACT/BOUNDARY/CROSSMODAL benchmark（§6.10, §6.11, §6.13）についても同様にhidden generationを推奨する。*
+
+これにより、既成の模範造語や辞書暗記による高得点化を防ぐ。
+
+[#sec-19-2]
+=== 19.2 Author-independent data
+
+benchmark itemは最低限、
+
+* language-author contributed
+* independent evaluator
+* procedural/adversarial generator
+
+の複数sourceを含むことが望ましい。*BOUNDARY benchmarkでは特にadversarial generatorによる項目を含むことをSHOULDとする。CROSSMODAL benchmarkでも、language-authorが想定しにくい表記差・音韻衝突・semantic-critical distinctionを含むadversarial pairを第三者generatorから供給することをSHOULDとする。*
+
+[#sec-19-3]
+=== 19.3 Result-dependent rule changesは禁止
+
+次を結果確認後に変更してはならない。
+
+* semantic equivalence
+* cost axis
+* fidelity threshold
+* group definition
+* weight
+* profile / calibration ID
+* budget set / floor / N/A policy / X4 scoring state
+* exclusion criteria
+* *集約関数の選択（調和平均/幾何平均、§16.4）*
+* *matched known-world setの定義（§6.3）*
+* *Required speech channelsおよびspeech population cellの選定*
+* *Required cross-modal directions / empirical cellsの選定（3.3.0追加）*
+* *CMR gold validation sample・annotation guideline・agreement statistic・reliability floor*
+* *proposition decomposition/critical-feature/weight rule・adjudication rule・canonicalizer audit tolerance*
+* *C3a Required `(τ,h,c)` cell集合およびcell weight（non-equal weighting使用時）*
+
+変更した場合は新しいevaluationとして扱う。
+
+[#sec-19-4]
+=== 19.4 Compression trick対策
+
+巨大辞書や事前共有された一意codeを用いて短く表現する言語は、closed-world C3では高効率になり得る。
+
+しかし、
+
+* H1 acquisition cost
+* C2 open-world generalization
+* C3a new-concept amortized cost
+* *C5 interactive repair efficiency（対話が許されない前提での圧縮辞書は、明確化要求への応答コストで相殺されうる）*
+
+を同時に測ることで、単なるlookup-table最適化を分離する。
+
+[#sec-19-5]
+=== 19.5 Calibration shoppingは禁止（3.4.0新規）
+
+複数のcanonical/custom calibrationを結果確認後に試し、最も高いCLQI-3または最も有利なrankをprimary resultとして選ぶことを禁止する。primary calibrationは評価前に固定する。
+
+§22のsensitivity analysisとして複数calibrationを再計算することは許されるが、全候補・選定規則・base canonicalとのdeviationを開示しなければならない。sensitivity resultをprimary preregistered calibrationと取り違えて表示してはならない。
+
+[#sec-19-6]
+=== 19.6 Gold-reference shoppingは禁止（3.5.0新規）
+
+評価対象言語のscoreを見た後でgold CMR、proposition decomposition、critical-feature marking、proposition weight、reliability floor、adjudication ruleを有利な方向へ変更してはならない。score-affecting gold変更は§4.12に従う新しいgold/benchmark versionとして扱い、比較対象を同じgoldで再scoreする。
+
+複数の合理的adjudicationをsensitivityとして比較することは許されるが、primary goldは事前に固定し、全alternativeと選定規則を開示する。
+
+'''
