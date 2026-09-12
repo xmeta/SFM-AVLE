@@ -1,0 +1,26 @@
+{
+  "id": "baseline",
+  "description": "Synthetic reference LEU with high but non-perfect construct scores.",
+  "features": {
+    "formal_unique_valid_rate": 0.98,
+    "formal_invalid_rejection_rate": 0.99,
+    "semantic_exact_fidelity": 0.97,
+    "known_world_fidelity": 0.96,
+    "open_expressibility": 0.97,
+    "open_recoverability": 0.93,
+    "transmission_cost_ratio": 0.12,
+    "interactive_cost_ratio": 0.30,
+    "boundary_false_activation": 0.03,
+    "acquisition_auc": 0.86,
+    "phonological_usr": 0.98,
+    "homophone_collision_probability": 0.02,
+    "crossmodal_neutral_agreement": 0.98,
+    "crossmodal_semantic_correctness": 0.99,
+    "crossmodal_rt_tpt": 0.96,
+    "crossmodal_rt_ptp": 0.95,
+    "machine_time_ratio": 0.15,
+    "machine_memory_ratio": 0.15,
+    "discourse_recovery": 0.88,
+    "equity_ratio": 0.92
+  }
+}

@@ -1,0 +1,1 @@
+{"id":"C_clarification_protocol_improvement","manipulation":"reduce interactive clarification cost while preserving one-shot semantics","overrides":{"interactive_cost_ratio":0.07}}

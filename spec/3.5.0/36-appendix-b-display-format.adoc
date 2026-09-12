@@ -1,0 +1,44 @@
+[#appendix-b]
+== Appendix B. 推奨表示形式（3.5.0改訂）
+
+[source,text]
+----
+SFM-AVLE 3.5.0 / CR-S
+
+Language: ExampleLang 4.3
+Evaluation: 2026-09-12
+Reproducibility: R3
+Calibration: CR-S/1.0.0
+Calibration equivalence: CR-S/1
+Scalar comparability: NOT-ASSESSED
+Required speech channels: S-HH, S-HA, S-AH, S-TT
+Required cross-modal directions: T->Phi, Phi->T
+
+Framework construct validation:
+  Overall CVL: CVL-1
+  F: CVL-1  C: CVL-1  V: CVL-1  H: CVL-1  P: CVL-1
+  X: CVL-1  M: CVL-1  D: N/A  E: CVL-1
+  Suite: SFM-AVLE-CONSTRUCT-ABLATION/1.0.0
+  Scope: synthetic controlled ablation only; not empirical validation
+
+Formal Integrity              96.1
+Semantic Communication        90.9
+Verification                  92.4
+Human Usability               84.8
+Machine Efficiency            90.2
+Speech Accessibility          82.0
+Modality Interoperability     94.1
+Equity                        88.5
+
+CLQI-3                         88.4
+95% UI                         [85.8, 90.8]
+Conservative CLQI-3            85.8
+
+Pareto status: non-dominated in current comparison set
+Certification: PASS
+Framework-validation claim gate: G9 NOT APPLICABLE (no scientific-validation claim)
+
+Do not quote CLQI-3 without profile/calibration identity, uncertainty, comparability status,
+and certification state. Do not describe CVL-1 synthetic evidence as empirical human/AI
+construct validation. Do not claim framework validation beyond domains and CVL levels reported.
+----

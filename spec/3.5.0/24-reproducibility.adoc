@@ -1,0 +1,19 @@
+[#sec-23]
+== 23. Reproducibility Levels
+
+[cols=",",options="header",]
+|===
+|Level |要件
+|R0 |reportのみ
+|R1 |raw data公開
+|R2 |data + analysis code
+|R3 |locked environment / container
+|R4 |independent replication
+|R5 |independent preregistered replication + hidden benchmark
+|===
+
+正式なVerified claimには少なくともR2を推奨する。R2以上では使用した`profile_id`・`calibration_id`・`calibration_equivalence_id`とcanonical manifest digestと参照registryのID/digest（またはcustom manifest本体とその依存registry）を再現資料に含める。M1をscalarへ含めるR3ではruntime reference environmentもlockする。
+
+Reproducibility Level（R0–R5）とConstruct Validation Evidence Level（CVL-0–CVL-4）は直交する。高いR-levelはconstruct validityを意味せず、高いCVLも個別LEU評価の再現性を意味しない。framework validation claimを行うreportは両方を併記する。
+
+'''

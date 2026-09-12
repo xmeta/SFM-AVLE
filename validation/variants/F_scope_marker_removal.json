@@ -1,0 +1,1 @@
+{"id":"F_scope_marker_removal","manipulation":"remove semantic-critical scope marking","overrides":{"semantic_exact_fidelity":0.62,"known_world_fidelity":0.66,"open_recoverability":0.60,"open_expressibility":0.78}}

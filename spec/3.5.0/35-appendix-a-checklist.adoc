@@ -1,0 +1,30 @@
+[#appendix-a]
+== Appendix A. Normative Checklist（3.5.0改訂）
+
+* ☐ LEU/CMR/profile versionを固定した
+* ☐ `profile_id`・`calibration_id`・`calibration_equivalence_id`をscore算出前に固定した
+* ☐ 非同値calibration間のscalarをvalidated crosswalkなしに直接rankしていない
+* ☐ required text/speech/cross-modal channelとpopulationを評価前に固定した
+* ☐ benchmark train/dev/test splitを固定した
+* ☐ OPEN benchmarkに真正のcompositional holdoutがある
+* ☐ cost axis・fidelity threshold・aggregation ruleを結果確認前に固定した
+* ☐ C3/C3a/C5の到達不能・未定義規約に従った
+* ☐ NGRのzero baseline/insufficient matched set規約に従った
+* ☐ V1の分母0規約に従った
+* ☐ V3のBOUNDARY対照条件とsemantic-injection限界を報告した
+* ☐ P1をformal/empiricalに分離し、P3へword recoveryを二重計上していない
+* ☐ X1/X2 formal mappingとX3 empirical mappingを混同していない
+* ☐ X4をscore化する場合C3/H2/M1とのoverlap exclusion policyを事前登録した
+* ☐ E1のpopulation role/source channelを明記した
+* ☐ uncertainty intervalとsensitivity analysisを報告した
+* ☐ Pareto profileをCLQI-3より先に解釈した
+* ☐ CLQI-3引用時にprofile/calibration identityとcomparability statusを併記した
+* ☐ reproducibility levelを宣言した
+* ☐ framework construct-validationを主張する場合、CVLと`cvl_by_domain`を宣言した
+* ☐ construct-validation interventionごとにtarget metric/方向とnegative-control metricをpreregisterした
+* ☐ `delta_target`、`delta_eq`、`lambda_leak`、uncertainty procedureを結果確認前に固定した
+* ☐ discriminant validityを単なるnon-significanceで判定せずequivalence intervalを用いた
+* ☐ cross-metric leakageを報告した、またはmetric間scaleが比較不能な理由とvector diagnosticを報告した
+* ☐ validation failureからmetricを改訂した場合、開発に使った同じinterventionを独立validation evidenceとして再利用していない
+* ☐ synthetic suiteのPASSをCVL-2以上またはempirical human/AI validityとして表示していない
+* ☐ 「scientifically construct-validated」claimではG9のCVL要件を満たした

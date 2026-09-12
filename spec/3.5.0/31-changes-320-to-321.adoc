@@ -1,0 +1,52 @@
+[#sec-27d]
+== 27D. SFM-AVLE 3.2.0から3.2.1への変更（再掲）
+
+[#sec-27d-1]
+=== 27D.1 Complete Specificationの復元
+
+3.2.0の短縮編集で意図せず脱落した3.1.0の非変更規定を復元した。3.2.1は旧版を併読せず単独実装できる完全仕様書とする。
+
+[#sec-27d-2]
+=== 27D.2 P1-empiricalの操作的再定義
+
+formal USRと経験的recoverabilityが同名概念へ混在していた問題を解消し、P1-empiricalをBoundary Recovery F1（BRF）とLexical Recovery Accuracy（LRA）で定義した。実測confusion matrixは診断値へ分離した。
+
+[#sec-27d-3]
+=== 27D.3 P1/P3の二重計上防止
+
+P1がboundary/lexical recoveryをscore化し、P3はsemantic intelligibilityをscore化するようconstructを分離した。P3のword recoveryは診断値のみとした。
+
+[#sec-27d-4]
+=== 27D.4 P3のspeaker × listener population化
+
+S-HHのspeaker L1とlistener L1を単一群へ潰せない問題を修正し、speaker population × listener population × acoustic conditionのcell matrixとして定義した。AI側はmodel familyをpopulation単位として扱う。
+
+[#sec-27d-5]
+=== 27D.5 P2/E1 channel-role矛盾とAI–AI profileの修正
+
+P2由来speaker equityはS-HH/S-HA、P3 human-listener equityはS-HH/S-AH等、role別にE1を定義した。またhuman speaker channelを含まないAI–AI音声profileではP2をN/Aとし、P1/P3のみでSpeech Accessibility domainを構成する規約を追加した。
+
+[#sec-27d-6]
+=== 27D.6 C5 threshold aggregationとIRG未定義規約
+
+C5を複数fidelity thresholdで集約する式を明記し、one-shot/interactive到達不能・zero baselineをstatusとして規定した。
+
+[#sec-27d-7]
+=== 27D.7 NGR/V1等の未定義ケース
+
+NGRのzero baseline、V1 precision/recall/F1の分母0を明文化した。
+
+[#sec-27d-8]
+=== 27D.8 Speech profileの空集合禁止
+
+Speech Accessibilityを認証するprofileはS-TTと少なくとも1 empirical speech channelをRequiredに含めるとし、P1-empiricalの空積/0除算を防いだ。
+
+[#sec-27d-9]
+=== 27D.9 AI synthesis diagnosticのnormative strength整合
+
+AI speaker channelがRequiredならsynthesis conformance diagnosticもMUST、そうでなければMAYとした。
+
+[#sec-27d-10]
+=== 27D.10 Normative Checklist・change log修正
+
+「C5のmatched known-world set」という誤記を「C2/NGR」へ修正し、V3の3.2.0変更も履歴へ正式記載した。

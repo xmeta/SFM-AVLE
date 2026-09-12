@@ -1,0 +1,109 @@
+[#sec-4]
+== 4. Canonical Meaning Representation — CMR
+
+[#sec-4-1]
+=== 4.1 目的
+
+異なる言語を「同じ意味課題」で比較するには、言語外部の意味基準が必要である。
+
+SFM-AVLEでは、benchmarkごとに *Canonical Meaning Representation (CMR)* を定義する。
+
+CMRは特定人工言語の文法構造を模倣してはならない。
+
+[#sec-4-2]
+=== 4.2 最低表現要素
+
+適用可能なbenchmarkでは、CMRは少なくとも以下を区別できることが望ましい。
+
+* entity / variable
+* predicate / relation
+* semantic role
+* quantification
+* negation
+* scope
+* time
+* modality
+* reference binding
+* comparison
+* number / unit
+* uncertainty
+* logical connection
+
+[#sec-4-3]
+=== 4.3 CMR同値
+
+意味表現 latexmath:[m_1,m_2] の同値は、version固定されたcanonicalizer latexmath:[C^S] により、
+
+[latexmath]
+++++
+m_1 \equiv m_2
+\iff
+C^S(m_1)=C^S(m_2)
+++++
+
+とする。
+
+完全normal formが決定不能・非実用的な場合は、proof checkerを用い、
+
+* `EQUIVALENT`
+* `NOT_EQUIVALENT`
+* `UNDECIDED`
+
+を区別する。
+
+`UNDECIDED` を成功として数えてはならない。
+
+[#sec-4-4]
+=== 4.4 Graded Semantic Fidelity（3.1.0: 未定義ケースを明記）
+
+完全一致だけでは部分的誤解の大きさを扱えない場合、CMRを事前規定されたsemantic propositionsに分解する。
+
+gold proposition集合を latexmath:[A]、復元集合を latexmath:[\hat A] とし、重み latexmath:[w(a)] を用いて、
+
+[latexmath]
+++++
+P_s =
+\frac{\sum_{a\in A\cap \hat A}w(a)}
+{\sum_{a\in \hat A}w(a)}
+++++
+
+[latexmath]
+++++
+R_s =
+\frac{\sum_{a\in A\cap \hat A}w(a)}
+{\sum_{a\in A}w(a)}
+++++
+
+[latexmath]
+++++
+F_s = \frac{2P_sR_s}{P_s+R_s}
+++++
+
+とする。ここでP/Rは「同じ復元結果の二側面」であり、片方の高さでもう片方の低さを相殺すべきでないため、§1.6の基準により**調和平均**を採用する。
+
+*未定義ケースの規約（3.1.0追加、必須）:*
+
+[width="100%",cols="50%,50%",options="header",]
+|===
+|ケース |規約
+|latexmath:[\hat A=\emptyset]（何も復元されなかった） |latexmath:[P_s] は未定義。この場合 latexmath:[F_s := 0] とする。
+|latexmath:[A\cap\hat A=\emptyset] かつ latexmath:[\hat A\neq\emptyset]（復元されたが全て誤り） |latexmath:[P_s=R_s=0] となり latexmath:[F_s] は0/0で未定義。この場合も latexmath:[F_s := 0] とする。
+|latexmath:[\sum_{a\in A}w(a)=0]（gold命題集合が空、通常は仕様エラー） |当該itemをbenchmarkから除外し、除外率を報告する。
+|===
+
+この規約はbenchmark実装が独自に補完してはならず、report時に上記の場合分けが発生した件数を必須報告する。
+
+否定反転、量化スコープ反転、参照対象の取り違え等を *critical feature* として指定できる。
+
+critical featureを誤ったitemは、benchmark仕様により最大fidelityを制限してよい。
+
+[#sec-4-5]
+=== 4.5 Semantic Coverage Matrix（3.1.0新規・診断値）
+
+C1/C2の集約fidelityは、§4.2に列挙されたCMR primitive typeごとの性能差を平均の中に隠してしまう。3.1.0では、次を**診断値**として必須報告する（集約スコアには算入しない）。
+
+CMR primitive type（entity, predicate, quantification, negation, scope, time, modality, reference binding, comparison, number/unit, uncertainty, logical connection）× novelty class（O1–O4, §6.3）のクロス集計として、各セルのgraded fidelity（§4.4）をヒートマップまたは表で報告する。
+
+目的は、失敗が全体に薄く分散しているのか、特定の意味範疇（例: scopeとmodalityの相互作用）に集中しているのかを区別することである。このMatrixはCLQI-3や domain scoreへは反映されず、§22 Sensitivity Analysisと並置される診断情報として扱う。
+
+'''

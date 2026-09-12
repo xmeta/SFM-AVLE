@@ -1,0 +1,82 @@
+[#sec-22]
+== 22. Uncertainty & Sensitivity
+
+[#sec-22-1]
+=== 22.1 Confidence / uncertainty interval
+
+以下に95% intervalを付ける。
+
+* proportions
+* learning AUC
+* auditability
+* group differences
+* C3 cost estimates
+* *C5 interactive repair gain estimates*
+* *P1/P3のchannel・population別推定値*
+* X1/X2 component proportions
+* X3 channel/population別cross-modal fidelity
+* CLQI-3
+
+[#sec-22-2]
+=== 22.2 Sensitivity analysis
+
+最低限、
+
+[arabic]
+. metric weights
+. domain weights
+. cost calibration latexmath:[\gamma]
+. fidelity thresholds
+. canonical budget setに対するcost budgetの上下変動
+. profile floor（存在する場合）
+. exclusion of one metric
+. semantic partial-credit rule
+. *集約関数選択（調和平均↔幾何平均の代替、§1.6・§16.4）*
+. X3をModality Interoperability domainから除外した場合（P3とのshared-trial / correlation感度）
+. X4をscore化するprofileではoverlap exclusion policyの代替
+
+を変化させる。
+
+順位が大きく変化する場合、
+
+____
+`RANKING-SENSITIVE`
+____
+
+と表示する。
+
+[#sec-22-3]
+=== 22.3 Estimator sensitivity
+
+MI・entropy等の推定法で結論が変わる場合、
+
+____
+`ESTIMATOR-SENSITIVE`
+____
+
+と表示する。
+
+[#sec-22-4]
+=== 22.4 診断値の必須併記（3.1.0新規）
+
+次はCLQI-3や domain scoreへは算入しないが、報告書には必須で併記する。
+
+* §4.5 Semantic Coverage Matrix
+* §9 V1 Post-detection Repair Cost
+* §21 Temporal Stability
+* §11A X4 Cross-Modal Conversion Overhead（X Module適用時）
+* §11A.3.3 Literal transcription diagnostics（X3適用時）
+* §11.2.3 AI音声合成診断値（AI speaker channelがRequiredの場合）
+
+これらを省略した報告は `INCOMPLETE-DIAGNOSTICS` と表示する。
+
+[#sec-22-5]
+=== 22.5 Calibration deviation sensitivity（3.4.0新規）
+
+`mode: CUSTOM`の評価は、base canonical calibrationから変更したweights、thresholds、budgets、floors、Required channels、Optional inclusion、X4 scoring、N/A ruleを一覧化し、それぞれについてcanonical設定へ戻した場合のscore/domain/rank変化を評価する。
+
+raw dataが十分であればbase canonical calibrationでの再scoreをSHOULD行う。再score不能なdeviationは、その理由と不足raw dataを報告する。custom scoreとcanonical scoreの差が主要結論を左右する場合、`RANKING-SENSITIVE`を表示する。
+
+異なる`calibration_equivalence_id`間の値をsensitivity curve上に並べること自体は診断として許されるが、それをvalidated crosswalkなしに直接rank-comparableな観測値として扱ってはならない。
+
+'''
