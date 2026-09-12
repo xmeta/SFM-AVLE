@@ -1,0 +1,132 @@
+{
+  "baseline_scores": {
+    "C1": 0.96,
+    "C2": 0.949789,
+    "C3": 0.920188,
+    "C5": 0.812252,
+    "D1": 0.88,
+    "E1": 0.92,
+    "F1": 0.984987,
+    "F3": 0.97,
+    "H1": 0.86,
+    "M1": 0.90125,
+    "P1": 0.98,
+    "V3": 0.97,
+    "X1": 0.984987,
+    "X2": 0.954987
+  },
+  "evidence_claim": "CVL-1",
+  "interpretation": "Passing supports CVL-1 synthetic evidence only; not empirical or independent validation.",
+  "interventions": [
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "F",
+      "id": "F_syntax_ambiguity",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["C1", "C3", "V3", "H1", "P1", "X1", "M1", "D1", "E1"]},
+      "targets": {"F1": {"ci95": [-0.260833, -0.2175], "control_score": 0.984987, "delta_q": -0.238333, "expected_direction": "down", "pass": true, "variant_score": 0.75776}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "F/C",
+      "id": "F_scope_marker_removal",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "V3", "H1", "P1", "X1", "M1", "D1", "E1"]},
+      "targets": {
+        "C1": {"ci95": [-0.343354, -0.291667], "control_score": 0.96, "delta_q": -0.3175, "expected_direction": "down", "pass": true, "variant_score": 0.66},
+        "C2": {"ci95": [-0.303333, -0.252479], "control_score": 0.949789, "delta_q": -0.279167, "expected_direction": "down", "pass": true, "variant_score": 0.684105},
+        "F3": {"ci95": [-0.396667, -0.3375], "control_score": 0.97, "delta_q": -0.3675, "expected_direction": "down", "pass": true, "variant_score": 0.62}
+      }
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "C",
+      "id": "C_length_inflation",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "V3", "H1", "P1", "X1", "M1", "D1", "E1"]},
+      "targets": {"C3": {"ci95": [-0.365, -0.314167], "control_score": 0.920188, "delta_q": -0.338333, "expected_direction": "down", "pass": true, "variant_score": 0.582367}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "C",
+      "id": "C_clarification_protocol_improvement",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "V3", "H1", "P1", "X1", "M1", "D1", "E1"]},
+      "targets": {"C5": {"ci95": [0.1175, 0.1575], "control_score": 0.812252, "delta_q": 0.136667, "expected_direction": "up", "pass": true, "variant_score": 0.952638}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "V",
+      "id": "V_boundary_weakening",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "H1", "P1", "X1", "M1", "D1", "E1"]},
+      "targets": {"V3": {"ci95": [-0.443333, -0.385833], "control_score": 0.97, "delta_q": -0.415833, "expected_direction": "down", "pass": true, "variant_score": 0.58}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "H",
+      "id": "H_learning_irregularity",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "V3", "P1", "X1", "M1", "D1", "E1"]},
+      "targets": {"H1": {"ci95": [-0.339187, -0.288333], "control_score": 0.86, "delta_q": -0.314167, "expected_direction": "down", "pass": true, "variant_score": 0.56}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "P",
+      "id": "P_homophonic_collisions",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "V3", "H1", "X1", "M1", "D1", "E1"]},
+      "targets": {"P1": {"ci95": [-0.299167, -0.249146], "control_score": 0.98, "delta_q": -0.275, "expected_direction": "down", "pass": true, "variant_score": 0.713863}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "X",
+      "id": "X_noninjective_mapping",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "V3", "H1", "P1", "M1", "D1", "E1"]},
+      "targets": {
+        "X1": {"ci95": [-0.255854, -0.2075], "control_score": 0.984987, "delta_q": -0.2325, "expected_direction": "down", "pass": true, "variant_score": 0.75776},
+        "X2": {"ci95": [-0.375833, -0.323333], "control_score": 0.954987, "delta_q": -0.35, "expected_direction": "down", "pass": true, "variant_score": 0.609918}
+      }
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "M",
+      "id": "M_parser_slowdown",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "V3", "H1", "P1", "X1", "D1", "E1"]},
+      "targets": {"M1": {"ci95": [-0.3475, -0.2925], "control_score": 0.90125, "delta_q": -0.320833, "expected_direction": "down", "pass": true, "variant_score": 0.574349}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "D",
+      "id": "D_state_tracking_degradation",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "C5", "V3", "H1", "P1", "X1", "M1", "E1"]},
+      "targets": {"D1": {"ci95": [-0.362521, -0.3125], "control_score": 0.88, "delta_q": -0.336667, "expected_direction": "down", "pass": true, "variant_score": 0.54}}
+    },
+    {
+      "cross_metric_leakage_ratio": 0.0,
+      "domain": "E",
+      "id": "E_population_gap",
+      "leakage_threshold": 0.25,
+      "pass": true,
+      "stable_controls": {"all_equivalent": true, "equivalence_margin": 0.03, "max_abs_delta_q": 0.0, "metrics": ["F1", "F3", "C1", "C2", "C3", "V3", "H1", "P1", "X1", "M1", "D1"]},
+      "targets": {"E1": {"ci95": [-0.347542, -0.296646], "control_score": 0.92, "delta_q": -0.3225, "expected_direction": "down", "pass": true, "variant_score": 0.61}}
+    }
+  ],
+  "overall_pass": true,
+  "standard_target": "SFM-AVLE 3.5.0",
+  "suite_id": "SFM-AVLE-CONSTRUCT-ABLATION/1.0.0",
+  "thresholds": {"max_leakage_ratio": 0.25, "stable_equivalence_margin": 0.03, "target_min_abs_delta": 0.08}
+}
