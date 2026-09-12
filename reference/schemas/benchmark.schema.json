@@ -57,7 +57,7 @@
       "type": "integer"
     },
     "spec_version": {
-      "const": "3.6.0"
+      "const": "3.6.1"
     }
   },
   "required": [

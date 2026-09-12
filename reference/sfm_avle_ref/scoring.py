@@ -96,6 +96,87 @@ def threshold_cost_score(costs: dict[str, float | str | None], budgets: dict[str
     return geometric_mean([q_cost(costs[k], budgets[k], gamma) for k in keys])
 
 
+def _horizon_sort_key(value: str) -> tuple[int, str]:
+    text = str(value)
+    try:
+        return (int(text[1:] if text.startswith("h") else text), text)
+    except ValueError:
+        return (10**9, text)
+
+
+def c3_reuse(
+    costs: dict[str, dict[str, float | str | None]],
+    budgets: dict[str, dict[str, float]],
+    gamma: float = 1.0,
+    weights: dict[str, dict[str, float]] | None = None,
+) -> dict[str, object]:
+    """SFM-AVLE 3.6.1 C3a aggregation over all required (tau,h) cells."""
+    if set(costs) != set(budgets) or not budgets:
+        raise ValueError("C3a cost/budget threshold grid mismatch")
+    thresholds = sorted(budgets, key=float)
+    first_horizons = set(budgets[thresholds[0]])
+    if not first_horizons:
+        raise ValueError("C3a requires at least one reuse horizon")
+    for tau in thresholds:
+        if set(budgets[tau]) != first_horizons or set(costs[tau]) != first_horizons:
+            raise ValueError("C3a cost/budget horizon grid mismatch")
+    horizons = sorted(first_horizons, key=_horizon_sort_key)
+
+    if weights is None:
+        per_cell = 1.0 / (len(thresholds) * len(horizons))
+        cell_weights = {tau: {h: per_cell for h in horizons} for tau in thresholds}
+        weight_rule = "EQUAL-OVER-REQUIRED-TAU-X-H"
+    else:
+        if set(weights) != set(thresholds):
+            raise ValueError("C3a weight threshold grid mismatch")
+        cell_weights = {}
+        total = 0.0
+        for tau in thresholds:
+            if set(weights[tau]) != set(horizons):
+                raise ValueError("C3a weight horizon grid mismatch")
+            cell_weights[tau] = {}
+            for h in horizons:
+                w = float(weights[tau][h])
+                if w <= 0:
+                    raise ValueError("C3a required cell weights must be strictly positive")
+                cell_weights[tau][h] = w
+                total += w
+        if not math.isclose(total, 1.0, rel_tol=0.0, abs_tol=1e-9):
+            raise ValueError("C3a cell weights must sum to 1")
+        weight_rule = "PREREGISTERED-POSITIVE-CELL-WEIGHTS"
+
+    flat_q: list[float] = []
+    flat_w: list[float] = []
+    cells: dict[str, dict[str, dict[str, object]]] = {}
+    for tau in thresholds:
+        cells[tau] = {}
+        for h in horizons:
+            cost = costs[tau][h]
+            budget = float(budgets[tau][h])
+            q = q_cost(cost, budget, gamma)
+            status = "UNDEFINED" if cost in (None, UNDEFINED) else "DEFINED"
+            cells[tau][h] = {
+                "cost": cost, "budget": budget, "q": q, "status": status,
+                "weight": cell_weights[tau][h],
+            }
+            flat_q.append(q)
+            flat_w.append(cell_weights[tau][h])
+
+    q_reuse = geometric_mean(flat_q, flat_w)
+    q_by_horizon: dict[str, float] = {}
+    for h in horizons:
+        vals = [float(cells[tau][h]["q"]) for tau in thresholds]
+        ws = [cell_weights[tau][h] for tau in thresholds]
+        q_by_horizon[h] = geometric_mean(vals, ws)
+    return {
+        "q": q_reuse,
+        "cells": cells,
+        "q_by_horizon": q_by_horizon,
+        "aggregation": "WEIGHTED-GEOMETRIC-MEAN-OVER-TAU-X-H",
+        "weight_rule": weight_rule,
+    }
+
+
 def c3_channel(one_shot: float, reuse: float | None) -> float:
     return clip01(one_shot) if reuse is None else math.sqrt(clip01(one_shot) * clip01(reuse))
 
@@ -271,7 +352,7 @@ SCORER_CAPABILITIES = {
     "F4": "automatic from independent implementation outcomes",
     "C1": "automatic from channel semantic fidelities",
     "C2": "automatic from expressibility/recoverability observations",
-    "C3": "one-shot automatic; raw C3a multi-threshold/multi-horizon reuse aggregation blocked by normative Issue #20",
+    "C3": "automatic once one-shot and C3a (fidelity-threshold x reuse-horizon) cost observations are supplied",
     "C4": "automatic from clean/perturbation fidelities",
     "C5": "automatic from interactive fidelity-constrained cost observations",
     "V1": "automatic from TP/FP/FN counts",

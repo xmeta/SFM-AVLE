@@ -38,6 +38,6 @@ jobs:
         run: |
           python -m sfm_avle_ref.cli score reference/examples/evaluation-input.json --output /tmp/score.json
           python -m sfm_avle_ref.cli report reference/examples/evaluation-input.json --output /tmp/report.json
-          python -c 'import json; r=json.load(open("/tmp/report.json")); assert r["sfm_avle"]["version"] == "3.6.0"; assert r["reference_implementation"]["commit"]'
+          python -c 'import json; r=json.load(open("/tmp/report.json")); assert r["sfm_avle"]["version"] == "3.6.1"; assert r["reference_implementation"]["commit"]'
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py

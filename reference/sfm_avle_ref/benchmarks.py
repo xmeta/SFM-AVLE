@@ -75,10 +75,10 @@ def generate(family: str, *, seed: int = 0, count: int = 8) -> dict:
     rng = random.Random(seed)
     data = {
         "schema": "sfm-avle-benchmark/v1",
-        "spec_version": "3.6.0",
+        "spec_version": "3.6.1",
         "family": family,
         "seed": seed,
-        "generator": "sfm-avle-reference/0.1.0",
+        "generator": "sfm-avle-reference/0.2.0",
         "items": [_item(family, i, rng) for i in range(count)],
     }
     data["content_sha256"] = sha256_json({k: v for k, v in data.items() if k != "content_sha256"})
