@@ -1,0 +1,35 @@
+[#appendix-c]
+== Appendix C. 今後の研究課題（3.5.0改訂）
+
+[arabic]
+. CMR ontologyの言語類型中立性検証
+. semantic proposition weightの妥当性研究
+. fidelity threshold latexmath:[\tau] の用途別較正
+. C3/C5 cost budgetの国際的benchmark calibration
+. multimodal concept grounding
+. sign-language modality
+. disability accessibility module
+. long-term community lexical conventionalization
+. multi-agent negotiationによる新概念命名
+. open-world benchmark contamination detection
+. semantic efficiency frontierのBayesian推定
+. human–AI共同造語の評価
+. error-correcting morphology / redundancyの最適性
+. culturally asymmetric concept inventoryへの補正
+. multi-party interactive repair
+. BOUNDARY benchmarkの対抗的生成手法の標準化
+. C5とC3aの相互作用の理論的整理
+. S-HAとS-AHの非対称性の理論的整理
+. TTS canonical realizationのphonological codebook逸脱許容範囲
+. 手話モダリティにおけるproducer/perceiver channel拡張
+. P1 boundary F1のboundaryless item規約のbenchmark間標準化
+. speaker × listener population matrixの効率的なfractional factorial設計
+. AI model familyとhuman L1 populationを同時に扱うhierarchical equity model
+. cross-modal neutral structure projectionの言語類型中立性
+. prosodyがsemanticである言語におけるΦ representationの標準化
+. X3とP3のshared-trial correlationを補正するhierarchical aggregation
+. sign/gesture/text間のgeneralized modality interoperability
+. canonical budget anchorの外部benchmarkによる経験的妥当性検証
+. calibration version間crosswalkの推定・外部validation手法
+. annotation layer別reliability floorの用途別・外部benchmark較正
+. gold disagreementをmetric uncertaintyへ伝播するhierarchical model

@@ -1,0 +1,212 @@
+[#sec-4]
+== 4. Canonical Meaning Representation — CMR
+
+[#sec-4-1]
+=== 4.1 目的
+
+異なる言語を「同じ意味課題」で比較するには、言語外部の意味基準が必要である。
+
+SFM-AVLEでは、benchmarkごとに *Canonical Meaning Representation (CMR)* を定義する。
+
+CMRは特定人工言語の文法構造を模倣してはならない。
+
+[#sec-4-2]
+=== 4.2 最低表現要素
+
+適用可能なbenchmarkでは、CMRは少なくとも以下を区別できることが望ましい。
+
+* entity / variable
+* predicate / relation
+* semantic role
+* quantification
+* negation
+* scope
+* time
+* modality
+* reference binding
+* comparison
+* number / unit
+* uncertainty
+* logical connection
+
+[#sec-4-3]
+=== 4.3 CMR同値
+
+意味表現 latexmath:[m_1,m_2] の同値は、version固定されたcanonicalizer latexmath:[C^S] により、
+
+[latexmath]
+++++
+m_1 \equiv m_2
+\iff
+C^S(m_1)=C^S(m_2)
+++++
+
+とする。
+
+完全normal formが決定不能・非実用的な場合は、proof checkerを用い、
+
+* `EQUIVALENT`
+* `NOT_EQUIVALENT`
+* `UNDECIDED`
+
+を区別する。
+
+`UNDECIDED` を成功として数えてはならない。
+
+[#sec-4-4]
+=== 4.4 Graded Semantic Fidelity（3.1.0: 未定義ケースを明記）
+
+完全一致だけでは部分的誤解の大きさを扱えない場合、CMRを事前規定されたsemantic propositionsに分解する。
+
+gold proposition集合を latexmath:[A]、復元集合を latexmath:[\hat A] とし、重み latexmath:[w(a)] を用いて、
+
+[latexmath]
+++++
+P_s =
+\frac{\sum_{a\in A\cap \hat A}w(a)}
+{\sum_{a\in \hat A}w(a)}
+++++
+
+[latexmath]
+++++
+R_s =
+\frac{\sum_{a\in A\cap \hat A}w(a)}
+{\sum_{a\in A}w(a)}
+++++
+
+[latexmath]
+++++
+F_s = \frac{2P_sR_s}{P_s+R_s}
+++++
+
+とする。ここでP/Rは「同じ復元結果の二側面」であり、片方の高さでもう片方の低さを相殺すべきでないため、§1.6の基準により**調和平均**を採用する。
+
+*未定義ケースの規約（3.1.0追加、必須）:*
+
+[width="100%",cols="50%,50%",options="header",]
+|===
+|ケース |規約
+|latexmath:[\hat A=\emptyset]（何も復元されなかった） |latexmath:[P_s] は未定義。この場合 latexmath:[F_s := 0] とする。
+|latexmath:[A\cap\hat A=\emptyset] かつ latexmath:[\hat A\neq\emptyset]（復元されたが全て誤り） |latexmath:[P_s=R_s=0] となり latexmath:[F_s] は0/0で未定義。この場合も latexmath:[F_s := 0] とする。
+|latexmath:[\sum_{a\in A}w(a)=0]（gold命題集合が空、通常は仕様エラー） |当該itemをbenchmarkから除外し、除外率を報告する。
+|===
+
+この規約はbenchmark実装が独自に補完してはならず、report時に上記の場合分けが発生した件数を必須報告する。
+
+否定反転、量化スコープ反転、参照対象の取り違え等を *critical feature* として指定できる。
+
+critical featureを誤ったitemは、benchmark仕様により最大fidelityを制限してよい。
+
+[#sec-4-5]
+=== 4.5 Semantic Coverage Matrix（3.1.0新規・診断値）
+
+C1/C2の集約fidelityは、§4.2に列挙されたCMR primitive typeごとの性能差を平均の中に隠してしまう。3.1.0では、次を**診断値**として必須報告する（集約スコアには算入しない）。
+
+CMR primitive type（entity, predicate, quantification, negation, scope, time, modality, reference binding, comparison, number/unit, uncertainty, logical connection）× novelty class（O1–O4, §6.3）のクロス集計として、各セルのgraded fidelity（§4.4）をヒートマップまたは表で報告する。
+
+目的は、失敗が全体に薄く分散しているのか、特定の意味範疇（例: scopeとmodalityの相互作用）に集中しているのかを区別することである。このMatrixはCLQI-3や domain scoreへは反映されず、§22 Sensitivity Analysisと並置される診断情報として扱う。
+
+
+[#sec-4-6]
+=== 4.6 CMR Gold Annotation Protocol（3.5.0新規）
+
+CMR goldは評価対象言語の出力より先に構築・固定しなければならない。CMRを利用するbenchmarkは `CMR-GOLD-RELIABILITY/1` に従うgold-quality manifestを持ち、少なくとも次をscore算出前に固定する。
+
+* `cmr_gold_dataset_id`, `cmr_gold_version`, content SHA-256
+* annotation guideline versionとannotator qualification rule
+* independent-validation sampleの抽出法・sample size・strata
+* annotation layerごとのagreement statistic、距離尺度、matching rule、95% interval手法
+* annotation layerごとのpreregistered reliability floorと根拠
+* adjudication rule、adjudicator qualification、change-log形式
+* proposition weightの生成規則
+* canonicalizer versionとerror-audit protocol
+
+pilot annotationはguideline改善に使用してよいが、final reliabilityを算出するvalidation sampleと混同してはならない。pilotを見て変更したguidelineは新versionとしてlockした後、final validation sampleへ適用する。
+
+[#sec-4-7]
+=== 4.7 Independent validation sample
+
+final gold-quality validation sampleは、gold確定前に抽出法をpreregisterし、**少なくとも2名のqualified annotatorが互いのannotationを見ずに独立annotation**しなければならない。sample sizeに普遍的固定値は置かないが、採用するreliability statisticの不確実性を評価できる大きさとし、そのprecision/power上の根拠を記録する。
+
+samplingはbenchmarkの主要stratumを代表し、少なくとも該当する negation, quantification/scope, reference binding, modality, uncertainty, critical-feature item を意図的にcoverageする。容易な多数itemだけでagreementを高く見せるsample設計は禁止する。
+
+annotatorはindependent annotationのlock前にitem別相談・多数決・adjudicationを行ってはならない。annotator population、専門性、training material、qualification testはreportへ記録する。
+
+[#sec-4-8]
+=== 4.8 Annotation layer別agreement output
+
+agreementは単一のoverall値へ潰さず、少なくとも次のlayerを別々に報告する。
+
+[cols="28%,35%,37%",options="header"]
+|===
+|layer |primary reliability output |必須diagnostic
+|proposition decomposition / unitization |可変span/unitならunitized Krippendorff's alpha等、固定unitなら事前規定matching ruleに基づくchance-corrected agreement |boundary/span overlap、unmatched proposition count
+|semantic role / predicate relation |nominalまたはordinal Krippendorff's alpha等 |raw agreement、confusion matrix
+|reference binding |nominal chance-corrected agreement |raw agreement、unresolved/ambiguous count
+|scope / negation / modality |annotation scaleに適合するKrippendorff's alpha等 |category別agreement、confusion matrix
+|critical-feature marking |nominal chance-corrected agreement |raw agreement、false-positive/false-negative disagreement
+|human-assigned proposition weight |absolute-agreement ICCまたはinterval/ordinal alpha |annotator別分布、差分分布
+|===
+
+Krippendorff's alpha以外の係数を用いてよいが、annotator数、missing judgment、measurement scaleに適合する理由を事前に記録する。percent agreementだけを唯一のreliability evidenceとして使用してはならない。Pearson/Spearman/Kendall等のcorrelationをagreementの代用として単独使用してはならない。
+
+各primary reliability statisticにはitem単位resampling等による95% uncertainty intervalを原則併記する。同一itemの複数annotator judgmentを分解して独立sampleのようにbootstrapしてはならない。
+
+[#sec-4-9]
+=== 4.9 Reliability floor と certification decision
+
+SFM-AVLEはannotation reliabilityに普遍的なalpha cutoffを置かない。各annotation layerの最低基準 latexmath:[r_{min,l}] は、用途、pilot、先行研究、誤annotationがscoreへ与える影響を根拠として**validation結果を見る前に**preregisterする。
+
+layer latexmath:[l] のpoint estimateを latexmath:[\hat r_l]、preregistered 95% uncertainty intervalのlower endpointを latexmath:[LCB_l] とすると、gold-quality statusは次とする。
+
+* `PASS`: latexmath:[LCB_l \ge r_{min,l}]
+* `CONDITIONAL`: latexmath:[\hat r_l \ge r_{min,l}] だが latexmath:[LCB_l < r_{min,l}]
+* `FAIL`: latexmath:[\hat r_l < r_{min,l}]
+* `UNASSESSABLE`: category variation不足等でpreregistered statisticを解釈可能に計算できない
+
+Required annotation layerの総合statusはworst-caseで決め、layer間平均でFAILを相殺してはならない。Required layerが`FAIL`なら、当該goldに依存するbenchmarkについてG1 Benchmark IntegrityをFAILとする。`FAIL`がなく1層以上`CONDITIONAL`なら、当該goldに依存するcertificationは最大`CONDITIONAL PASS`とする。
+
+Required layerが`UNASSESSABLE`の場合、同じconstructを対象とする事前登録済みの代替reliability evidenceを提示できなければ正式certificationは`NOT CERTIFIED`とする。reliability floor自体が未登録、独立validation dataが欠落、またはpre-adjudication annotationが保存されていない場合もG1を満たさない。
+
+[#sec-4-10]
+=== 4.10 Adjudication と disagreement preservation
+
+independent annotationをlockしreliabilityを算出した後にのみadjudicationを行う。adjudicated goldだけを保存してpre-adjudication disagreementを消してはならない。
+
+各adjudication eventはitem ID、annotation layer、各original judgment、adjudicated value、reason code、adjudicator ID/role、timestamp、guideline versionをchange logへ記録する。adjudicated annotation同士の一致率をinter-annotator reliabilityとして報告してはならない。
+
+disagreementを見てannotation guidelineまたはontologyを変更した場合、その変更をversion化し、必要なitemを新しいindependent annotation roundで再評価する。旧roundのraw annotationとreliability resultはprovenanceとして保持する。
+
+[#sec-4-11]
+=== 4.11 Proposition weight evidence
+
+§4.4の latexmath:[w(a)] を使用する場合、weight生成法をgold-quality manifestで固定する。許される代表的方法は、(a) 全proposition equal weight、(b) preregistered semantic/criticality classからのdeterministic mapping、(c) qualified annotatorによるindependent judgmentである。
+
+人間が連続・ordinal weightを直接割り当てる場合は§4.8のweight reliabilityを報告し、aggregation/adjudication ruleを事前登録する。deterministic mappingの場合は、mapping自体と、その入力となるcriticality/category annotationのreliabilityを報告する。
+
+評価対象言語のscoreやrankを見てweightを調整してはならない。non-equal weightを使う場合は少なくとも equal-weight代替を含むsensitivity analysisを報告する。
+
+[#sec-4-12]
+=== 4.12 Gold dataset versioning と change log
+
+CMR gold datasetはimmutable releaseとしてversion化する。releaseごとにdataset ID/version、exact content digest、annotation guideline version、canonicalizer version、adjudication-log digestを記録する。
+
+* **PATCH**: scoreへ影響しないmetadata/format correctionのみ。
+* **MINOR**: 既存itemのgold semanticsを変えないadditive item追加。旧版との直接比較は共通frozen subsetを明示する。
+* **MAJOR**: 既存itemのCMR、proposition decomposition、critical feature、weight、またはequivalence判定を変え得る変更。
+
+score-affecting gold変更を行った場合、関連benchmark versionも更新し、比較対象を同じgold versionで再scoreしなければ、scalar rankを直接比較してはならない。
+
+[#sec-4-13]
+=== 4.13 Canonicalizer disagreement/error audit
+
+version固定したcanonicalizerはgold品質の外部にある完全なoracleとして扱わない。independent-validation sample上で、少なくとも次を監査する。
+
+* 人手でsemanticに異なるannotationを誤って同一canonical formへcollapseするfalse merge
+* 人手でsemanticに同値なannotationを別canonical formへ残すfalse split
+* parse/canonicalization failureおよび`UNDECIDED`の件数
+* disagreement itemにおけるcanonicalizer出力とadjudicated meaningの一致
+
+false-merge/false-split等の許容基準はvalidation前にpreregisterする。Required CMR equivalenceに影響するcanonicalizer auditが基準未達なら、依存するF3/C1/C2/C3/C5/X等のclaimに対してG1をFAILとする。
+
+'''
