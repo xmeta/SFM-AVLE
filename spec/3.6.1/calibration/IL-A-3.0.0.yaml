@@ -1,0 +1,95 @@
+schema: sfm-avle-calibration/v1
+spec_version: 3.6.1
+profile_id: IL-A
+calibration_id: IL-A/3.0.0
+calibration_equivalence_id: IL-A/3
+mode: CANONICAL
+base_canonical_calibration_id: null
+deviations: []
+canonical_use_case: international-auxiliary-written-spoken-human
+budget_origin: NORMATIVE-CONVENTION-NOT-NATURAL-CONSTANT
+budget_registry_id: SFM-AVLE-BUDGETS/1.0.2
+budget_registry_path: spec/3.6.1/calibration/budget-sets-1.0.2.yaml
+required_metrics:
+- F1
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- P1
+- P2
+- P3
+- X1
+- X2
+- X3
+- E1
+required_text_channels:
+- HH
+required_speech_channels:
+- S-HH
+- S-TT
+required_cross_modal_directions:
+- T->PHI
+- PHI->T
+required_empirical_cross_modal_channels:
+- S-HH
+na_policy:
+  required_metric: FORBIDDEN
+  optional_metric: EXCLUDED
+  F2_F4_V_H3_M1_C5_D1: N/A-IN-CANONICAL-1.0.0
+  X4: DIAGNOSTIC-NOT-SCORED
+cost_axes:
+  C3:
+    budget_set_id: C3-SPEECH-SECONDS/1
+    primary_axis: seconds
+    fidelity_thresholds:
+    - 0.9
+    - 0.95
+    - 0.99
+    reuse_horizons:
+    - 3
+    - 10
+    - 30
+    gamma: 1.0
+    reuse_cell_aggregation: WEIGHTED-GEOMETRIC-MEAN-OVER-TAU-X-H
+    reuse_cell_weight_rule: EQUAL-OVER-REQUIRED-TAU-X-H
+    required_reuse_cell_weights_strictly_positive: true
+  C5:
+    status: N/A
+  H2:
+    budget_set_id: H2-SECONDS/1
+    fidelity_thresholds:
+    - 0.9
+    - 0.95
+    - 0.99
+  X4:
+    status: DIAGNOSTIC-NOT-SCORED
+  M1:
+    status: N/A
+aggregation:
+  metric_aggregation: WEIGHTED-GEOMETRIC-MEAN
+  domain_aggregation: WEIGHTED-GEOMETRIC-MEAN
+  metric_weight_rule: EQUAL-WITHIN-REQUIRED-DOMAIN
+  domain_weight_rule: EQUAL-ACROSS-REQUIRED-DOMAINS
+floors: {}
+hard_gates:
+  always:
+  - G1
+  - G8
+  claim_conditional:
+  - G2
+  - G3
+  - G6
+  - G7
+sensitivity:
+  required: true
+  vary:
+  - metric_weights
+  - domain_weights
+  - gamma
+  - fidelity_thresholds
+  - budgets
+  - X3_inclusion
+cmr_gold_reliability_policy_id: CMR-GOLD-RELIABILITY/1

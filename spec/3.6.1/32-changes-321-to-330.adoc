@@ -1,0 +1,42 @@
+[#sec-27e]
+== 27E. SFM-AVLE 3.2.1から3.3.0への変更（新規）
+
+[#sec-27e-1]
+=== 27E.1 Modality Interoperability Module（X1–X4）を新設
+
+テキストと音声を個別に評価するだけでなく、同一意味を保ったsurface間相互変換を独立domainとして評価するX Moduleを導入した。
+
+[#sec-27e-2]
+=== 27E.2 Literal string equalityを標準成功条件から明示的に除外
+
+Text→Speech→Textで元の文字列へ完全一致して戻ることを要求せず、modality-neutral structureおよびCMR同値をprimary criterionとした。空白、句読点、Unicode normalization、canonical spelling等の非意味的変化を許容する。
+
+[#sec-27e-3]
+=== 27E.3 X1 Formal Cross-Modal Equivalence
+
+canonical Text / Phonological Surfaceが共通neutral structureとgold CMRへ収束するかをformalに測定する。TTS/ASRや人間性能を混入しない。
+
+[#sec-27e-4]
+=== 27E.4 X2 Cross-Modal Semantic Round-trip Integrity
+
+T→Φ→TおよびΦ→T→Φの双方向round-tripを、surface identityではなくsemantic equivalenceで評価する。
+
+[#sec-27e-5]
+=== 27E.5 X3 Empirical Cross-Modal Transfer Fidelity
+
+実音声、人間、TTS、ASRを含むText→Acoustic Speech / Acoustic Speech→Textの双方向transferをspeech channel/population cell別に測定する。
+
+[#sec-27e-6]
+=== 27E.6 X4 Cross-Modal Conversion Overhead
+
+変換固有のlatency、repair、auxiliary verbalization、manual correction、computeをvectorで保持するdiagnosticを導入した。C3/H2/M1とのdouble countingを避けるためdefaultではCLQI-3へ算入しない。
+
+[#sec-27e-7]
+=== 27E.7 CROSSMODAL benchmark familyとPhase Jを追加
+
+semantic-critical distinction、surface-only variation、adversarial cross-modal pairを含むbenchmark familyと推奨実験手順を追加した。
+
+[#sec-27e-8]
+=== 27E.8 Profile・Calibration・Certificationを拡張
+
+CR-SではX1–X3をRequiredとし、IL-Aの標準written+spoken profileでもRequiredとした。AV-Mはcross-modal claimに応じ条件付きRequiredとした。G7 Modality Interoperability Claim Integrityを新設し、未評価のmodalityについてのclaim inflationを禁止した。

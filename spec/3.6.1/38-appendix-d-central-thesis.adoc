@@ -1,0 +1,30 @@
+[#appendix-d]
+== Appendix D. SFM-AVLE 3.6.1の中心命題
+
+SFM-AVLE 3.6.1が高く評価する言語は、単に「論理的」「規則的」「短い」言語ではない。
+
+高く評価されるのは、
+
+____
+*既知・未知の意味を正しく表現し、第三者が復元でき、必要な安全性を検証でき、対話による修復が実際にコストを下げ、データと命令を確実に区別でき、人間と機械が現実に扱え、同じ忠実度ならより少ない通信・認知・計算コストで運用でき、その性能が未知の組合せや異なる利用者にも一般化する言語*
+____
+
+である。
+
+この定義において、規則的な造語体系は非常に価値があり得る。
+
+しかし価値があるのは「造語規則が美しいから」ではない。
+
+*新しい意味を正確に、短く、再利用可能な形で、そして必要なら対話を通じて確実に共有できるからである。*
+
+そして音声評価では、理想化された音韻符号の性質、実際のboundary/lexical recovery、最終的なsemantic intelligibility、human speaker/listener population、AI model familyを明示的に分離する。*誰が発し、誰が受け取り、どのpopulation cellで成功したかを隠さないこと自体が、再現可能な評価の一部である。*
+
+さらに3.3.0では、textとspeechを単なる別々のsurfaceとしてではなく、**同じ意味を相互に運べるsurface pair**として評価する。表記が変わること自体は欠陥ではない。欠陥なのは、変換によって意味・scope・reference・quotationその他のsemantic distinctionが失われることである。*同じ文字列へ戻ることではなく、同じ意味へ戻ることを要求する。*
+
+さらに3.4.0では、CLQI-3等のscalarはcalibration identityから切り離して解釈しない。*同じraw performanceであっても異なるcalibration ruleから得たscalarを、同じ尺度上の順位として扱わないこと*を再現可能性の一部とする。raw metricsとPareto relationを一次成果物とする原則を維持しつつ、scalarを用いる場合はcanonical calibrationまたはvalidated crosswalkによって比較可能性を明示する。
+
+さらに3.5.0では、評価対象言語だけでなく**評価の正解基準であるCMR gold自身も測定対象**とする。annotatorが意味基準に再現可能に合意できない状態を、精密なlanguage scoreで覆い隠してはならない。
+
+'''
+
+*End of SFM-AVLE 3.6.1 Complete Specification*
