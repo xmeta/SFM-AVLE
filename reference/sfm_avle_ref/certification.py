@@ -79,14 +79,21 @@ def _validate_current_artifact_binding(certificate: dict, repo: str | Path) -> l
     # Any certificate that names current SFM-AVLE normative artifacts must bind their exact bytes.
     current_policy_id = "SFM-AVLE-GATES/1.0.0"
     if identity.get("gate_policy_id") == current_policy_id:
-        policy_path = root / "spec/3.7.0/certification/gate-policy-1.0.0.yaml"
+        policy_path = root / "spec/3.8.0/certification/gate-policy-1.0.0.yaml"
         if not policy_path.exists() or identity.get("gate_policy_sha256") != hashlib.sha256(policy_path.read_bytes()).hexdigest():
             errors.append("current artifact mismatch: gate_policy_sha256")
-    current_budget_id = "SFM-AVLE-BUDGETS/1.0.3"
+    current_budget_id = "SFM-AVLE-BUDGETS/1.0.4"
     if identity.get("budget_registry_id") == current_budget_id:
-        budget_path = root / "spec/3.7.0/calibration/budget-sets-1.0.3.yaml"
+        budget_path = root / "spec/3.8.0/calibration/budget-sets-1.0.4.yaml"
         if not budget_path.exists() or identity.get("budget_registry_sha256") != hashlib.sha256(budget_path.read_bytes()).hexdigest():
             errors.append("current artifact mismatch: budget_registry_sha256")
+
+    ai_policy_path = root / "spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml"
+    expected_ai_policy_sha = hashlib.sha256(ai_policy_path.read_bytes()).hexdigest() if ai_policy_path.exists() else None
+    for binding in identity.get("claim_policies", []):
+        if isinstance(binding, dict) and binding.get("policy_id") == "AI-CERT-BENCH/1.0.0":
+            if binding.get("content_sha256") != expected_ai_policy_sha:
+                errors.append("current artifact mismatch: AI certification benchmark policy digest")
 
     if certificate.get("certification_class") != "CANONICAL":
         return errors
@@ -118,6 +125,18 @@ def _validate_current_artifact_binding(certificate: dict, repo: str | Path) -> l
         actual = coverage.get(key, []) if isinstance(coverage, dict) else []
         if sorted(actual) != sorted(expected):
             errors.append(f"canonical identity mismatch: coverage.{key}")
+
+    ai_policy_id = profile.get("ai_certification_benchmark_policy_id")
+    if ai_policy_id and ai_policy_id != "NOT-APPLICABLE":
+        ai_policy_path = root / str(profile.get("ai_certification_benchmark_policy_path"))
+        expected_ai_sha = hashlib.sha256(ai_policy_path.read_bytes()).hexdigest() if ai_policy_path.exists() else None
+        bindings = {
+            p.get("policy_id"): p.get("content_sha256")
+            for p in identity.get("claim_policies", [])
+            if isinstance(p, dict)
+        }
+        if bindings.get(ai_policy_id) != expected_ai_sha:
+            errors.append("canonical identity mismatch: AI certification benchmark policy binding")
     return errors
 
 def validate_final_certificate(certificate: object, repo: str | Path | None = None) -> list[str]:
@@ -255,6 +274,77 @@ def validate_final_certificate(certificate: object, repo: str | Path | None = No
             errors.append("gate_results_sha256 does not match gate_results")
     if repo is not None:
         errors.extend(_validate_current_artifact_binding(certificate, repo))
+    return errors
+
+
+def validate_ai_governance_report(certificate: dict, report: dict, repo: str | Path | None = None) -> list[str]:
+    from . import SPEC_VERSION
+
+    identity = certificate.get("identity", {}) if isinstance(certificate, dict) else {}
+    if identity.get("spec_version") != SPEC_VERSION:
+        return []
+    coverage = identity.get("coverage", {}) if isinstance(identity, dict) else {}
+    ai_text = {"HA", "AH", "AA"}
+    ai_speech = {"S-HA", "S-AH", "S-AA"}
+    has_ai = bool(ai_text.intersection(coverage.get("text_channels", [])) or ai_speech.intersection(coverage.get("speech_channels", [])))
+    if not has_ai:
+        return []
+    errors: list[str] = []
+    gov = report.get("ai_benchmark_governance") if isinstance(report, dict) else None
+    if not isinstance(gov, dict):
+        return ["AI-containing certificate missing ai_benchmark_governance report block"]
+    if gov.get("applicability") != "REQUIRED":
+        errors.append("AI benchmark governance applicability must be REQUIRED")
+    policy_id = gov.get("policy_id")
+    policy_sha = gov.get("policy_sha256")
+    bindings = {
+        x.get("policy_id"): x.get("content_sha256")
+        for x in identity.get("claim_policies", []) if isinstance(x, dict)
+    }
+    if not policy_id or bindings.get(policy_id) != policy_sha:
+        errors.append("AI benchmark governance policy is not bound into certificate claim_policies")
+    if repo is not None and policy_id == "AI-CERT-BENCH/1.0.0":
+        path = Path(repo) / "spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml"
+        expected = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+        if policy_sha != expected:
+            errors.append("AI benchmark governance policy digest does not match normative artifact")
+
+    status = gov.get("status")
+    cert_status = certificate.get("status")
+    if status == "PASS":
+        hidden = gov.get("hidden_certification", {})
+        required = ("generator_id", "generator_version", "generator_source_sha256", "seed_commitment_sha256", "split_id", "item_content_sha256", "custodian_id", "access_log_sha256")
+        for key in required:
+            if hidden.get(key) in (None, ""):
+                errors.append(f"AI governance PASS missing hidden_certification.{key}")
+        for key in ("generator_source_sha256", "seed_commitment_sha256", "item_content_sha256", "access_log_sha256"):
+            if hidden.get(key) is not None and not _is_sha256(hidden.get(key)):
+                errors.append(f"AI governance invalid SHA-256: hidden_certification.{key}")
+        if hidden.get("public_exact_overlap_count") != 0 or hidden.get("public_exact_overlap_status") != "PASS":
+            errors.append("AI governance PASS requires zero public exact overlap")
+        if hidden.get("generator_collapse_audit_status") != "PASS":
+            errors.append("AI governance PASS requires generator collapse audit PASS")
+        release = gov.get("release_and_retirement", {})
+        if release.get("release_mode") not in {"EMBARGOED-ACTIVE", "RELEASE-ON-RETIREMENT", "NEVER-PUBLIC-SEED-ESCROWED"}:
+            errors.append("AI governance PASS requires a valid release_mode")
+        commitment = hidden.get("seed_commitment_sha256")
+        benches = identity.get("benchmarks", [])
+        if commitment and not any(isinstance(b, dict) and b.get("seed_commitment_sha256") == commitment for b in benches):
+            errors.append("AI governance seed commitment is not present in certificate benchmark identity")
+    elif status == "CONTAMINATION-CONTROL-LIMITED":
+        if cert_status == "PASS":
+            errors.append("CONTAMINATION-CONTROL-LIMITED cannot issue PASS certificate")
+        exc = gov.get("exception", {})
+        if not exc.get("used") or not exc.get("reason"):
+            errors.append("CONTAMINATION-CONTROL-LIMITED requires documented exception")
+    elif status == "FAIL":
+        if cert_status != "NOT CERTIFIED":
+            errors.append("AI benchmark governance FAIL requires NOT CERTIFIED")
+    elif status in {"NOT-ASSESSED", None}:
+        if cert_status in {"PASS", "CONDITIONAL PASS"}:
+            errors.append("AI benchmark governance must be assessed before certification")
+    elif status != "NOT-APPLICABLE":
+        errors.append("invalid AI benchmark governance status")
     return errors
 
 

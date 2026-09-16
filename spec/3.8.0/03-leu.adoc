@@ -1,0 +1,52 @@
+[#sec-3]
+== 3. Language Evaluation Unit — LEU
+
+評価対象は単なる言語名ではない。
+
+[latexmath]
+++++
+LEU = (L,G,\Lambda,\Sigma,P,U,C^A,C^S,V,X,B)
+++++
+
+ここで、
+
+* latexmath:[L]: 言語仕様version
+* latexmath:[G]: grammar
+* latexmath:[\Lambda]: lexicon / morphology
+* latexmath:[\Sigma]: semantic specification
+* latexmath:[P=\{P_m\}]: modality-indexed parser family（例: text, canonical phonological surface）
+* latexmath:[U=\{U_m\}]: modality-indexed canonical generator / unparser family
+* latexmath:[C^A]: AST canonicalizer
+* latexmath:[C^S]: semantic canonicalizer
+* latexmath:[V]: verifier / constraint checker
+* latexmath:[X]: modality interoperability specification（supported modality set、modality-neutral projection、cross-modal conversion rules）
+* latexmath:[B]: benchmark configuration
+
+である。
+
+評価報告は少なくとも以下を固定する。
+
+[source,yaml]
+----
+language_version: ""
+grammar_version: ""
+lexicon_version: ""
+semantic_spec_version: ""
+parser_version: ""
+parser_commit: ""
+text_parser_version: ""
+text_generator_version: ""
+phonological_parser_version: ""
+phonological_generator_version: ""
+modality_interoperability_spec_version: ""
+canonicalizer_ast_version: ""
+canonicalizer_semantic_version: ""
+verifier_version: ""
+benchmark_versions: []
+profile_id: ""
+calibration_id: ""
+calibration_equivalence_id: ""
+evaluation_date: ""
+----
+
+'''

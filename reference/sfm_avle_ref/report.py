@@ -49,6 +49,8 @@ def minimum_report_template() -> dict:
                 "budget_registry_id": None, "budget_registry_path": None, "budget_registry_sha256": None,
                 "certification_gate_policy_id": policy_id, "certification_gate_policy_path": None,
                 "certification_gate_policy_sha256": None,
+                "ai_certification_benchmark_policy_id": None, "ai_certification_benchmark_policy_path": None,
+                "ai_certification_benchmark_policy_sha256": None,
                 "base_canonical_calibration_id": None, "deviations": [], "crosswalk_id": None,
             },
             "required_text_channels": [], "required_speech_channels": [],
@@ -58,6 +60,31 @@ def minimum_report_template() -> dict:
             "name": "sfm-avle-reference", "version": __version__, "commit": None, "source_sha256": None,
         },
         "comparison_context": {"benchmark_versions": [], "scalar_comparability_status": "NOT-ASSESSED"},
+        "ai_benchmark_governance": {
+            "policy_id": None, "policy_sha256": None, "applicability": "NOT-APPLICABLE",
+            "status": "NOT-APPLICABLE",
+            "benchmark_roles": {
+                "public_development_ids": [], "public_validation_ids": [],
+                "hidden_certification_ids": [], "public_fixed_conformance_ids": [],
+            },
+            "hidden_certification": {
+                "generator_id": None, "generator_version": None, "generator_source_sha256": None,
+                "seed_commitment_sha256": None, "split_id": None, "item_content_sha256": None,
+                "custodian_id": None, "access_log_sha256": None, "generated_at": None, "evaluated_at": None,
+                "public_exact_overlap_count": None, "public_exact_overlap_status": "NOT-ASSESSED",
+                "diversity_audit_id": None, "generator_collapse_audit_status": "NOT-ASSESSED",
+            },
+            "contamination_risk": {
+                "training_contamination_observability": "UNKNOWN", "public_precursor_release_date": None,
+                "model_training_cutoff_or_provider_disclosure": None, "public_sets_used": [],
+                "pre_run_hidden_access_principals": [], "benchmark_derived_prompt_tuning": "UNKNOWN",
+                "benchmark_derived_few_shot_selection": "UNKNOWN", "benchmark_derived_retrieval": "UNKNOWN",
+                "known_or_suspected_leak": "UNKNOWN", "provider_side_benchmark_optimization": "UNKNOWN",
+                "mitigations": [], "residual_risk": "UNKNOWN",
+            },
+            "release_and_retirement": {"release_mode": None, "lifecycle_status": "NOT-ASSESSED", "retirement_reason": None},
+            "exception": {"used": False, "reason": None, "alternative_mitigations": []},
+        },
         "certification": {
             "schema": "sfm-avle-certification/v1", "certification_id": None,
             "certification_class": "CANONICAL",
@@ -105,7 +132,9 @@ def minimum_report_template() -> dict:
             "spec_version": SPEC_VERSION, "profile_id": None, "calibration_id": None,
             "calibration_equivalence_id": None, "benchmark_set_id": None,
             "implementation_id": "sfm-avle-reference", "implementation_version": __version__,
-            "gate_policy_id": policy_id, "reproducibility_level": "R0",
+            "gate_policy_id": policy_id, "ai_benchmark_policy_id": None,
+            "ai_benchmark_governance_status": "NOT-APPLICABLE", "contamination_risk": "UNKNOWN",
+            "reproducibility_level": "R0",
             "scalar_comparability_status": "NOT-ASSESSED", "cmr_gold_quality_status": "NOT-ASSESSED",
             "framework_construct_validation_level": "CVL-0",
         },
@@ -135,6 +164,7 @@ def generate_minimum_report(results: dict, *, repo: str | Path | None = None) ->
     cal["canonical_manifest_sha256"] = cal.get("canonical_manifest_sha256") or _file_sha256(root, cal.get("canonical_manifest"))
     cal["budget_registry_sha256"] = cal.get("budget_registry_sha256") or _file_sha256(root, cal.get("budget_registry_path"))
     cal["certification_gate_policy_sha256"] = cal.get("certification_gate_policy_sha256") or _file_sha256(root, cal.get("certification_gate_policy_path"))
+    cal["ai_certification_benchmark_policy_sha256"] = cal.get("ai_certification_benchmark_policy_sha256") or _file_sha256(root, cal.get("ai_certification_benchmark_policy_path"))
 
     cert = report["certification"]
     cert["certification_class"] = "CUSTOM" if cal.get("mode") == "CUSTOM" else "CANONICAL"
@@ -150,6 +180,19 @@ def generate_minimum_report(results: dict, *, repo: str | Path | None = None) ->
         "base_canonical_calibration_id": cal.get("base_canonical_calibration_id"),
         "deviations": cal.get("deviations", []),
     })
+    ai_policy_id = cal.get("ai_certification_benchmark_policy_id")
+    ai_policy_sha = cal.get("ai_certification_benchmark_policy_sha256")
+    if ai_policy_id and ai_policy_id != "NOT-APPLICABLE":
+        identity["claim_policies"] = [
+            p for p in identity.get("claim_policies", [])
+            if isinstance(p, dict) and p.get("policy_id") != ai_policy_id
+        ]
+        identity["claim_policies"].append({"policy_id": ai_policy_id, "content_sha256": ai_policy_sha})
+        gov = report["ai_benchmark_governance"]
+        gov.update({"policy_id": ai_policy_id, "policy_sha256": ai_policy_sha, "applicability": "REQUIRED"})
+        if gov.get("status") == "NOT-APPLICABLE":
+            gov["status"] = "NOT-ASSESSED"
+
     identity["implementation"].update({
         "implementation_id": "sfm-avle-reference", "implementation_version": __version__,
         "source_sha256": source_digest, "source_commit": commit,
@@ -171,7 +214,11 @@ def generate_minimum_report(results: dict, *, repo: str | Path | None = None) ->
         "calibration_id": cal.get("calibration_id"), "calibration_equivalence_id": cal.get("calibration_equivalence_id"),
         "benchmark_set_id": identity.get("benchmark_set_id"), "implementation_id": identity["implementation"].get("implementation_id"),
         "implementation_version": identity["implementation"].get("implementation_version"),
-        "gate_policy_id": identity.get("gate_policy_id"), "reproducibility_level": cert.get("reproducibility_level"),
+        "gate_policy_id": identity.get("gate_policy_id"),
+        "ai_benchmark_policy_id": report["ai_benchmark_governance"].get("policy_id"),
+        "ai_benchmark_governance_status": report["ai_benchmark_governance"].get("status"),
+        "contamination_risk": report["ai_benchmark_governance"].get("contamination_risk", {}).get("residual_risk", "UNKNOWN"),
+        "reproducibility_level": cert.get("reproducibility_level"),
     })
     report["clqi3"]["calibration_equivalence_id"] = cal.get("calibration_equivalence_id")
     return report
@@ -190,6 +237,8 @@ def scored_to_report_input(source: dict, scored: dict) -> dict:
                 "budget_registry_id": profile.get("budget_registry_id"), "budget_registry_path": profile.get("budget_registry_path"),
                 "certification_gate_policy_id": profile.get("certification_gate_policy_id"),
                 "certification_gate_policy_path": profile.get("certification_gate_policy_path"),
+                "ai_certification_benchmark_policy_id": profile.get("ai_certification_benchmark_policy_id"),
+                "ai_certification_benchmark_policy_path": profile.get("ai_certification_benchmark_policy_path"),
                 "base_canonical_calibration_id": profile.get("base_canonical_calibration_id"),
                 "deviations": profile.get("deviations", []),
             },

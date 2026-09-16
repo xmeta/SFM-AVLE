@@ -13,7 +13,7 @@ class ProfileValidationTests(unittest.TestCase):
     def test_runtime_profile_projections_match_normative_manifests(self):
         profiles = load_canonical_profiles(ROOT)
         self.assertEqual({"CR-T", "CR-S", "AV-M", "IL-A"}, set(profiles))
-        expected = {"CR-T": "CR-T/4.0.0", "CR-S": "CR-S/4.0.0", "AV-M": "AV-M/3.0.0", "IL-A": "IL-A/4.0.0"}
+        expected = {"CR-T": "CR-T/5.0.0", "CR-S": "CR-S/5.0.0", "AV-M": "AV-M/4.0.0", "IL-A": "IL-A/4.0.1"}
         for pid, runtime in profiles.items():
             self.assertEqual(expected[pid], runtime["calibration_id"])
             cache_name = Path(runtime["canonical_manifest"]).name.replace(".yaml", ".json")

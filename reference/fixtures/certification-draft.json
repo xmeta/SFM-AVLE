@@ -40,20 +40,26 @@
     }
   },
   "identity": {
-    "base_canonical_calibration_id": "CR-S/4.0.0",
+    "base_canonical_calibration_id": "CR-S/5.0.0",
     "benchmark_set_id": "REFERENCE-CONFORMANCE/1.0.0",
     "benchmarks": [
       {
         "benchmark_id": "BETA",
         "benchmark_version": "1.0.0",
         "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "split_id": "test"
+        "generator_id": "sfm-avle-reference",
+        "generator_version": "0.4.0",
+        "seed_commitment_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "split_id": "hidden-certification"
       },
       {
         "benchmark_id": "ALPHA",
         "benchmark_version": "1.0.0",
         "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-        "split_id": "test"
+        "generator_id": "sfm-avle-reference",
+        "generator_version": "0.4.0",
+        "seed_commitment_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "split_id": "hidden-certification"
       }
     ],
     "budget_registry_id": "REFERENCE-BUDGETS/1.0.0",
@@ -61,7 +67,12 @@
     "calibration_equivalence_id": "CUSTOM/reference-cert/1",
     "calibration_id": "CUSTOM/reference-cert/1.0.0",
     "calibration_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "claim_policies": [],
+    "claim_policies": [
+      {
+        "content_sha256": "b28eff82e84b22f2a0426308bc28af6b99f6345b3631dc00edcac5806b1969e0",
+        "policy_id": "AI-CERT-BENCH/1.0.0"
+      }
+    ],
     "coverage": {
       "cross_modal_directions": [
         "T->PHI",
@@ -91,12 +102,12 @@
     "implementation": {
       "environment_id": "reference-env/1",
       "implementation_id": "sfm-avle-reference",
-      "implementation_version": "0.3.0",
+      "implementation_version": "0.4.0",
       "source_commit": "1111111111111111111111111111111111111111",
       "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     },
     "profile_id": "REFERENCE-CERT",
-    "spec_version": "3.7.0"
+    "spec_version": "3.8.0"
   },
   "lifecycle": {
     "revocation_reference": null,

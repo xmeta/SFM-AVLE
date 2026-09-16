@@ -1,0 +1,85 @@
+schema: sfm-avle-ai-certification-benchmark-policy/v1
+spec_version: 3.8.0
+policy_id: AI-CERT-BENCH/1.0.0
+status: CANONICAL
+immutable: true
+scope:
+  applies_when_required_channel_contains_ai: true
+  ai_text_channels: [HA, AH, AA]
+  ai_speech_channels: [S-HA, S-AH, S-AA]
+roles:
+  public_development: PUBLIC-DEVELOPMENT
+  public_validation: PUBLIC-VALIDATION
+  hidden_certification: HIDDEN-CERTIFICATION
+  public_fixed_conformance: PUBLIC-FIXED-CONFORMANCE
+hidden_requirement:
+  canonical_ai_certification: MUST
+  when_procedural_or_holdout_generation_feasible: MUST
+  named_families_must_when_ai_scored: [OPEN, INTERACT, BOUNDARY]
+  other_generatable_ai_scored_families: MUST-WHEN-FEASIBLE
+seed_governance:
+  secret_seed_required: true
+  nonce_required: true
+  pre_run_commitment_required: true
+  commitment_algorithm: SHA-256
+  commitment_scope: CANONICAL-SEED-PACKAGE-BYTES
+  independent_custodian_or_timestamped_log_required: true
+  pre_run_access_by_evaluated_system_prohibited: true
+  pre_run_access_by_prompt_or_tuning_author_prohibited: true
+  seed_in_model_context_prohibited: true
+  generator_id_version_source_digest_required: true
+  generation_and_evaluation_times_required: true
+public_separation:
+  exact_item_overlap_max: 0
+  exact_overlap_audit_required: true
+  public_item_reuse_as_hidden_prohibited: true
+diversity_and_memorization:
+  single_template_slot_filling_only_prohibited: true
+  generator_component_distribution_required: true
+  semantic_or_complexity_strata_preregistered: true
+  public_instance_regeneration_audit_required: true
+  exact_duplicate_audit_required: true
+  generator_collapse_audit_required: true
+  universal_numeric_diversity_floor: null
+contamination_disclosure:
+  required: true
+  unknown_must_remain_unknown: true
+  no_contamination_claim_without_evidence_prohibited: true
+  fields:
+    - training_contamination_observability
+    - public_precursor_release_date
+    - model_training_cutoff_or_provider_disclosure
+    - public_sets_used
+    - pre_run_hidden_access_principals
+    - benchmark_derived_prompt_tuning
+    - benchmark_derived_few_shot_selection
+    - benchmark_derived_retrieval
+    - known_or_suspected_leak
+    - provider_side_benchmark_optimization
+    - mitigations
+    - residual_risk
+status_effects:
+  PASS:
+    certification_cap: PASS
+  CONTAMINATION-CONTROL-LIMITED:
+    certification_cap: CONDITIONAL-PASS
+    high_assurance_claim_prohibited: true
+  FAIL:
+    certification_cap: NOT-CERTIFIED
+  NOT-APPLICABLE:
+    certification_cap: UNCHANGED
+release_and_retirement:
+  modes: [EMBARGOED-ACTIVE, RELEASE-ON-RETIREMENT, NEVER-PUBLIC-SEED-ESCROWED]
+  disclosure_retires_hidden_set: true
+  disclosed_seed_or_item_reuse_for_future_hidden_certification_prohibited: true
+  rotation_after_disclosure_required: true
+reproducibility:
+  public_seed_disclosure_while_active_required: false
+  generator_source_digest_required: true
+  seed_commitment_required: true
+  item_content_digest_required: true
+  custodian_record_required: true
+  generation_protocol_required: true
+  evaluation_code_version_required: true
+  independent_controlled_access_permitted: true
+  independent_new_hidden_seed_replication_permitted: true

@@ -1,0 +1,19 @@
+[#sec-27i]
+== 27I. 3.6.0 → 3.6.1 変更要約
+
+3.6.1は、3.6.0 C3a reuse efficiency式で未束縛だったfidelity threshold latexmath:[\tau] を閉じるPATCH revisionである。新しいconstructやmetricは追加せず、3.6.0で既に要求されていたfidelity threshold × reuse horizonの全cellを一意に集約できるようにする。
+
+[arabic]
+. C3aの基本cellを latexmath:[q_{reuse,\tau,h,c}=q_{cost}(AC_{\tau,h,c};B_{\tau,h,c},\gamma)] と明示した。
+. canonical defaultを全Required latexmath:[(\tau,h)] cellのequal-weight geometric meanとした。
+. non-equal weightingでは、全Required cellへstrictly positiveな事前登録weightを要求し、weight 0による事後除外を禁止した。
+. horizon別diagnosticは当該horizon内のthreshold weightを再正規化して算出する規則を定義した。
+. Required cellが`UNDEFINED`なら§8.3.4によりcell scoreを0とし、positive weightにより`q_reuse,c=0`へ伝播させる一方、`UNDEFINED`状態自体はcell単位で保持する。
+. minimum reportへ`reuse_cells[τ][h]`、cell status/budget/q、horizon別diagnostic、`q_reuse`を追加した。
+. C3をRequiredとする`CR-T`、`CR-S`、`IL-A`はscore interpretationが初めて一意化されるためcanonical calibrationを`*/3.0.0`へ更新した。validated crosswalkなしに旧`*/2.x` scalarと直接rankしてはならない。
+. C3=N/Aの`AV-M`はscore semanticsが不変なので`AV-M/2.0.1`とし、`AV-M/2` equivalence classを維持した。
+. budget値は変更せず、3.6.1 self-contained metadata/path用にregistryを`SFM-AVLE-BUDGETS/1.0.2`へPATCH更新した。
+
+この変更はAGENTS.mdの「closure of undefined cases」に該当するためspec versionはPATCHとする。ただし3.6.0 C3a reuse scoreは同一raw observationsから一意に再現できなかったため、C3-required canonical scalarのcalibration equivalenceは保守的にmajor 3へ分離する。3.6.0 released filesは変更しない。
+
+'''

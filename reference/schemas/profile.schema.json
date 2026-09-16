@@ -3,6 +3,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
+    "ai_certification_benchmark_policy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ai_certification_benchmark_policy_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "budget_registry_id": {
       "type": [
         "string",

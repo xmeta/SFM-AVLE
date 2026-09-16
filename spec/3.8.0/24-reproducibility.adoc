@@ -1,0 +1,21 @@
+[#sec-23]
+== 23. Reproducibility Levels
+
+[cols=",",options="header",]
+|===
+|Level |要件
+|R0 |reportのみ
+|R1 |raw data公開
+|R2 |data + analysis code + CMR gold provenance（適用時）
+|R3 |locked environment / container
+|R4 |independent replication
+|R5 |independent preregistered replication + hidden benchmark
+|===
+
+正式なVerified claimには少なくともR2を推奨する。CMR-dependent claimのR2以上では、gold-quality manifest、validation sample ID list、pre-adjudication annotations、reliability calculation code/output、adjudication change log、gold content digestを再現資料へ含める。R2以上では使用した`profile_id`・`calibration_id`・`calibration_equivalence_id`とcanonical manifest digestと参照registryのID/digest（またはcustom manifest本体とその依存registry）を再現資料に含める。M1をscalarへ含めるR3ではruntime reference environmentもlockする。
+
+AI hidden certification benchmarkを使用する場合、active seedの一般公開はR-levelの必要条件ではない。R2以上の再現資料にはgenerator ID/version/source digest、seed commitment、generated item content digest、generation protocol、custodian/access provenanceを含める。R4/R5の独立replicationはcontrolled seed accessまたは事前登録済みの新しい独立hidden seedで実施してよい。active seed/itemを公開して再現する場合、そのbenchmark versionは§6A.6に従いretireする。
+
+Reproducibility Level（R0–R5）とConstruct Validation Evidence Level（CVL-0–CVL-4）は直交する。高いR-levelはconstruct validityを意味せず、高いCVLも個別LEU評価の再現性を意味しない。framework validation claimを行うreportは両方を併記する。
+
+'''

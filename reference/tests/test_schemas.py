@@ -15,7 +15,7 @@ class SchemaTests(unittest.TestCase):
     def test_certification_schema_matches_normative_source(self):
         repo = Path(__file__).resolve().parents[2]
         self.assertEqual(
-            (repo / "spec/3.7.0/certification/certificate.schema.json").read_bytes(),
+            (repo / "spec/3.8.0/certification/certificate.schema.json").read_bytes(),
             (repo / "reference/schemas/certification.schema.json").read_bytes(),
         )
 

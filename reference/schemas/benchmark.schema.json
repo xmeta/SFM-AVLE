@@ -3,6 +3,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
+    "benchmark_role": {
+      "enum": [
+        "PUBLIC-DEVELOPMENT",
+        "PUBLIC-VALIDATION",
+        "HIDDEN-CERTIFICATION",
+        "PUBLIC-FIXED-CONFORMANCE"
+      ]
+    },
     "content_sha256": {
       "pattern": "^[0-9a-f]{64}$",
       "type": "string"
@@ -20,6 +28,12 @@
       ]
     },
     "generator": {
+      "type": "string"
+    },
+    "generator_id": {
+      "type": "string"
+    },
+    "generator_version": {
       "type": "string"
     },
     "items": {
@@ -54,10 +68,23 @@
       "const": "sfm-avle-benchmark/v1"
     },
     "seed": {
-      "type": "integer"
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "seed_commitment_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "spec_version": {
-      "const": "3.7.0"
+      "const": "3.8.0"
+    },
+    "split_id": {
+      "type": "string"
     }
   },
   "required": [
@@ -67,7 +94,12 @@
     "seed",
     "generator",
     "items",
-    "content_sha256"
+    "content_sha256",
+    "generator_id",
+    "generator_version",
+    "benchmark_role",
+    "split_id",
+    "seed_commitment_sha256"
   ],
   "title": "SFM-AVLE benchmark v1",
   "type": "object"

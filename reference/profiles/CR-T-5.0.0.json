@@ -1,0 +1,42 @@
+{
+  "ai_certification_benchmark_policy_id": "AI-CERT-BENCH/1.0.0",
+  "ai_certification_benchmark_policy_path": "spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml",
+  "budget_registry_id": "SFM-AVLE-BUDGETS/1.0.4",
+  "budget_registry_path": "spec/3.8.0/calibration/budget-sets-1.0.4.yaml",
+  "calibration_equivalence_id": "CR-T/5",
+  "calibration_id": "CR-T/5.0.0",
+  "canonical_manifest": "spec/3.8.0/calibration/CR-T-5.0.0.yaml",
+  "canonical_manifest_sha256": "e48a1a2ce8370ff8f1d744cd8bb2697102e777ca8ae87f315ac37640d55a5247",
+  "certification_gate_policy_id": "SFM-AVLE-GATES/1.0.0",
+  "certification_gate_policy_path": "spec/3.8.0/certification/gate-policy-1.0.0.yaml",
+  "mode": "CANONICAL",
+  "profile_id": "CR-T",
+  "required_cross_modal_directions": [],
+  "required_empirical_cross_modal_channels": [],
+  "required_metrics": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "V1",
+    "V2",
+    "V3",
+    "H1",
+    "H2",
+    "H3",
+    "M1",
+    "E1"
+  ],
+  "required_speech_channels": [],
+  "required_text_channels": [
+    "HH",
+    "HA",
+    "AH",
+    "AA"
+  ]
+}

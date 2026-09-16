@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from sfm_avle_ref.certification import (
-    derive_certification_id, finalize_certificate, sha256_object, validate_final_certificate,
+    derive_certification_id, finalize_certificate, sha256_object, validate_ai_governance_report, validate_final_certificate,
 )
 from sfm_avle_ref.profiles import load_canonical_profiles
 
@@ -29,12 +29,12 @@ def draft_certificate():
         "certification_id": None,
         "certification_class": "CANONICAL",
         "identity": {
-            "spec_version": "3.7.0",
+            "spec_version": "3.8.0",
             "profile_id": "CR-S",
-            "calibration_id": "CR-S/4.0.0",
-            "calibration_equivalence_id": "CR-S/4",
+            "calibration_id": "CR-S/5.0.0",
+            "calibration_equivalence_id": "CR-S/5",
             "calibration_manifest_sha256": "a" * 64,
-            "budget_registry_id": "SFM-AVLE-BUDGETS/1.0.3",
+            "budget_registry_id": "SFM-AVLE-BUDGETS/1.0.4",
             "budget_registry_sha256": "b" * 64,
             "gate_policy_id": policy,
             "gate_policy_sha256": "c" * 64,
@@ -46,7 +46,7 @@ def draft_certificate():
             ],
             "implementation": {
                 "implementation_id": "sfm-avle-reference",
-                "implementation_version": "0.3.0",
+                "implementation_version": "0.4.0",
                 "source_sha256": "f" * 64,
                 "source_commit": "1" * 40,
                 "environment_id": "reference-env/1",
@@ -76,7 +76,7 @@ class CertificationTests(unittest.TestCase):
         self.assertEqual(cert["certification_id"], derive_certification_id(cert))
         self.assertEqual(cert["identity"]["gate_results_sha256"], sha256_object(cert["gate_results"]))
         self.assertEqual(
-            "SFM-AVLE-CERT/40e36e2419d4aa2addd542c5f1edb28656a73c318ef9be3535ea1b74c3730ba8",
+            "SFM-AVLE-CERT/f9708a3e00ef693c5feb51d1a4f93bbb9321c32506b86ec8c6949b9ba67f4e1d",
             cert["certification_id"],
         )
 
@@ -152,10 +152,108 @@ class CertificationTests(unittest.TestCase):
             "cross_modal_directions": profile["required_cross_modal_directions"],
             "empirical_cross_modal_channels": profile["required_empirical_cross_modal_channels"],
         }
+        ai_path = ROOT / profile["ai_certification_benchmark_policy_path"]
+        identity["claim_policies"] = [{
+            "policy_id": profile["ai_certification_benchmark_policy_id"],
+            "content_sha256": hashlib.sha256(ai_path.read_bytes()).hexdigest(),
+        }]
         cert = finalize_certificate(draft, repo=ROOT)
         self.assertEqual([], validate_final_certificate(cert, repo=ROOT))
         cert["identity"]["budget_registry_sha256"] = "0" * 64
         self.assertIn("canonical identity mismatch: budget_registry_sha256", validate_final_certificate(cert, repo=ROOT))
+
+    def test_current_canonical_ai_profile_requires_exact_ai_policy_binding(self):
+        draft = draft_certificate()
+        profile = load_canonical_profiles(ROOT)["CR-S"]
+        identity = draft["identity"]
+        identity.update({
+            "calibration_id": profile["calibration_id"],
+            "calibration_equivalence_id": profile["calibration_equivalence_id"],
+            "calibration_manifest_sha256": profile["canonical_manifest_sha256"],
+            "budget_registry_id": profile["budget_registry_id"],
+            "budget_registry_sha256": hashlib.sha256((ROOT / profile["budget_registry_path"]).read_bytes()).hexdigest(),
+            "gate_policy_id": profile["certification_gate_policy_id"],
+            "gate_policy_sha256": hashlib.sha256((ROOT / profile["certification_gate_policy_path"]).read_bytes()).hexdigest(),
+        })
+        identity["coverage"] = {
+            "text_channels": profile["required_text_channels"],
+            "speech_channels": profile["required_speech_channels"],
+            "cross_modal_directions": profile["required_cross_modal_directions"],
+            "empirical_cross_modal_channels": profile["required_empirical_cross_modal_channels"],
+        }
+        identity["claim_policies"] = []
+        with self.assertRaisesRegex(ValueError, "AI certification benchmark policy binding"):
+            finalize_certificate(draft, repo=ROOT)
+
+    def test_il_a_current_canonical_does_not_require_ai_benchmark_policy(self):
+        draft = draft_certificate()
+        profile = load_canonical_profiles(ROOT)["IL-A"]
+        identity = draft["identity"]
+        identity.update({
+            "profile_id": "IL-A",
+            "calibration_id": profile["calibration_id"],
+            "calibration_equivalence_id": profile["calibration_equivalence_id"],
+            "calibration_manifest_sha256": profile["canonical_manifest_sha256"],
+            "budget_registry_id": profile["budget_registry_id"],
+            "budget_registry_sha256": hashlib.sha256((ROOT / profile["budget_registry_path"]).read_bytes()).hexdigest(),
+            "gate_policy_id": profile["certification_gate_policy_id"],
+            "gate_policy_sha256": hashlib.sha256((ROOT / profile["certification_gate_policy_path"]).read_bytes()).hexdigest(),
+            "claim_policies": [],
+        })
+        identity["coverage"] = {
+            "text_channels": profile["required_text_channels"],
+            "speech_channels": profile["required_speech_channels"],
+            "cross_modal_directions": profile["required_cross_modal_directions"],
+            "empirical_cross_modal_channels": profile["required_empirical_cross_modal_channels"],
+        }
+        cert = finalize_certificate(draft, repo=ROOT)
+        self.assertEqual([], validate_final_certificate(cert, repo=ROOT))
+
+    def test_ai_governance_pass_binds_policy_and_hidden_commitment(self):
+        draft = draft_certificate()
+        policy_path = ROOT / "spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml"
+        policy_sha = hashlib.sha256(policy_path.read_bytes()).hexdigest()
+        draft["identity"]["claim_policies"] = [{"policy_id": "AI-CERT-BENCH/1.0.0", "content_sha256": policy_sha}]
+        draft["identity"]["benchmarks"][0]["seed_commitment_sha256"] = "7" * 64
+        report = {"ai_benchmark_governance": {
+            "policy_id": "AI-CERT-BENCH/1.0.0", "policy_sha256": policy_sha,
+            "applicability": "REQUIRED", "status": "PASS",
+            "hidden_certification": {
+                "generator_id": "sfm-avle-reference", "generator_version": "0.4.0",
+                "generator_source_sha256": "1" * 64, "seed_commitment_sha256": "7" * 64,
+                "split_id": "hidden-certification", "item_content_sha256": "2" * 64,
+                "custodian_id": "custodian", "access_log_sha256": "3" * 64,
+                "public_exact_overlap_count": 0, "public_exact_overlap_status": "PASS",
+                "generator_collapse_audit_status": "PASS",
+            },
+            "release_and_retirement": {"release_mode": "EMBARGOED-ACTIVE"},
+            "exception": {"used": False, "reason": None},
+        }}
+        self.assertEqual([], validate_ai_governance_report(draft, report, repo=ROOT))
+
+    def test_ai_governance_limited_caps_pass(self):
+        draft = draft_certificate()
+        policy_path = ROOT / "spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml"
+        policy_sha = hashlib.sha256(policy_path.read_bytes()).hexdigest()
+        draft["identity"]["claim_policies"] = [{"policy_id": "AI-CERT-BENCH/1.0.0", "content_sha256": policy_sha}]
+        report = {"ai_benchmark_governance": {
+            "policy_id": "AI-CERT-BENCH/1.0.0", "policy_sha256": policy_sha,
+            "applicability": "REQUIRED", "status": "CONTAMINATION-CONTROL-LIMITED",
+            "exception": {"used": True, "reason": "provider does not permit hidden item execution"},
+        }}
+        errors = validate_ai_governance_report(draft, report, repo=ROOT)
+        self.assertIn("CONTAMINATION-CONTROL-LIMITED cannot issue PASS certificate", errors)
+
+    def test_ai_governance_fail_requires_not_certified(self):
+        draft = draft_certificate()
+        policy_path = ROOT / "spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml"
+        policy_sha = hashlib.sha256(policy_path.read_bytes()).hexdigest()
+        draft["identity"]["claim_policies"] = [{"policy_id": "AI-CERT-BENCH/1.0.0", "content_sha256": policy_sha}]
+        report = {"ai_benchmark_governance": {
+            "policy_id": "AI-CERT-BENCH/1.0.0", "policy_sha256": policy_sha,
+            "applicability": "REQUIRED", "status": "FAIL",
+        }}
+        self.assertIn("AI benchmark governance FAIL requires NOT CERTIFIED", validate_ai_governance_report(draft, report, repo=ROOT))
 
 
 if __name__ == "__main__":

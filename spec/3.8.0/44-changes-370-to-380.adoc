@@ -1,0 +1,21 @@
+[#sec-27k]
+== 27K. 3.7.0 → 3.8.0 変更要約
+
+3.8.0はAI-channel certificationのbenchmark contamination resistanceを強化するMINOR revisionである。language score formulaは変更せず、AI-dependent certificationへhidden benchmark governanceを追加する。
+
+[arabic]
+. `AI-CERT-BENCH/1.0.0`を追加し、PUBLIC-DEVELOPMENT / PUBLIC-VALIDATION / HIDDEN-CERTIFICATION / PUBLIC-FIXED-CONFORMANCEのroleを分離した。
+. AI channelのscoreへ寄与し、procedural/holdout生成が可能なcertification itemではhidden certificationをMUSTとした。OPEN/INTERACT/BOUNDARYはAI-scored canonical certificationでMUSTである。
+. hidden seed packageのsecret seed+nonce、pre-run SHA-256 commitment、custodian/access separation、generator ID/version/source digest、item content digestを必須化した。
+. public development/validation setとのexact item overlap 0、duplicate/public reuse audit、generator collapse audit、semantic/complexity coverageを要求した。
+. contamination-risk disclosureを追加し、確認不能な状態を`NO CONTAMINATION`と表示することを禁止した。
+. governance status `PASS / CONTAMINATION-CONTROL-LIMITED / FAIL / NOT-APPLICABLE`を定義し、LIMITEDはoverall certificationを最大`CONDITIONAL PASS`、FAILは`NOT CERTIFIED`とした。
+. active hidden setのrelease/retirement/rotationと、active seedを一般公開せずcontrolled accessで再現する手順を定義した。
+. minimum report、display、checklist、AI-study、reproducibility、gaming-resistanceへgovernance metadataを追加した。
+. AI Required channelを持つ`CR-T`・`CR-S`・`AV-M`はcertification meaning変更のため`CR-T/5.0.0`、`CR-S/5.0.0`、`AV-M/4.0.0`へmajor更新した。
+. AI Required channelを持たない`IL-A`はscore/Gate/certification/N/A状態が不変なので`IL-A/4.0.1`へPATCH更新し、`IL-A/4` equivalenceを維持した。
+. budget registryは3.8.0 self-contained metadata/path用に`SFM-AVLE-BUDGETS/1.0.4`へPATCH更新した。全budget数値は1.0.3から不変である。
+
+3.7.0以前のAI certificateはhistorical evidenceとして保持できるが、3.8.0のhidden-control要件を満たしたcanonical AI certificationとして表示してはならない。
+
+'''
