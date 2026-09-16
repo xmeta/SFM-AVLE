@@ -38,12 +38,19 @@ jobs:
         run: |
           python -m sfm_avle_ref.cli score reference/examples/evaluation-input.json --output /tmp/score.json
           python -m sfm_avle_ref.cli report reference/examples/evaluation-input.json --output /tmp/report.json
-          python -c 'import json; r=json.load(open("/tmp/report.json")); assert r["sfm_avle"]["version"] == "3.7.0"; assert r["reference_implementation"]["commit"]'
+          python -c 'import json; r=json.load(open("/tmp/report.json")); assert r["sfm_avle"]["version"] == "3.8.0"; assert r["reference_implementation"]["commit"]'
+      - name: Hidden certification benchmark governance smoke test
+        env:
+          PYTHONPATH: reference
+        run: |
+          python -m sfm_avle_ref.cli generate --family OPEN --seed 7 --count 8 --output /tmp/public.json
+          python -m sfm_avle_ref.cli generate-hidden --family OPEN --seed-package reference/fixtures/hidden-seed-conformance.json --count 16 --output /tmp/hidden.json
+          python -m sfm_avle_ref.cli audit-hidden /tmp/hidden.json --public /tmp/public.json
       - name: Portable certification identity smoke test
         env:
           PYTHONPATH: reference
         run: |
-          python -m sfm_avle_ref.cli certify reference/fixtures/certification-draft.json --evaluation-report /tmp/report.json --output /tmp/certificate.json
-          python -m sfm_avle_ref.cli validate-certificate /tmp/certificate.json
+          python -m sfm_avle_ref.cli certify reference/fixtures/certification-draft.json --evaluation-report reference/fixtures/ai-governance-report.json --output /tmp/certificate.json
+          python -m sfm_avle_ref.cli validate-certificate /tmp/certificate.json --evaluation-report reference/fixtures/ai-governance-report.json
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py

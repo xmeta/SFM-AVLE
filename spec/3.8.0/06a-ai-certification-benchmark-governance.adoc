@@ -1,0 +1,101 @@
+[#sec-6a]
+== 6A. AI Certification Benchmark Governance（3.8.0新規）
+
+本節は、AIをencoder、decoder、speaker、listenerまたは評価対象modelとして含むchannelの**正式certification**に適用する。目的は、公開item・固定templateの学習混入やprompt tuningによって、generalizationを過大評価することを防ぐことである。canonical machine-readable policyは `AI-CERT-BENCH/1.0.0`、正本は `spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml` とする。
+
+[#sec-6a-1]
+=== 6A.1 Benchmark roleの分離
+
+AI-containing evaluationではbenchmark artifactを次のroleへ明示的に分類する。
+
+* `PUBLIC-DEVELOPMENT` — 実装、debug、教材、prompt設計に使用してよい公開set。
+* `PUBLIC-VALIDATION` — 公開比較・予備評価に使用してよいが、正式hidden certificationの代替にはしないset。
+* `HIDDEN-CERTIFICATION` — certification run開始前に評価対象systemへitem、seed、生成済み出力を開示してはならないset。
+* `PUBLIC-FIXED-CONFORMANCE` — grammar/parser等の公開固定conformance item。AI generalization evidenceの唯一の根拠としてはならない。
+
+AI channelのscoreへ寄与するitemで、procedural/holdout生成が技術的に可能なものは、canonical certificationでは`HIDDEN-CERTIFICATION` roleをMUST使用する。特にOPEN、INTERACT、BOUNDARY、およびgeneratorで新規itemを作れるCROSSMODAL/KNOWN等のAI-scored partitionではhidden certificationをMUSTとする。
+
+[#sec-6a-2]
+=== 6A.2 Hidden seed / item secrecy
+
+hidden certification runでは次をMUSTとする。
+
+. generator ID/version/source digestとgeneration protocolをrun前に固定する。
+. seed packageは十分なentropyを持つsecret seedとnonceを含み、評価対象system、prompt author、model-tuning担当者へrun完了前に開示しない。
+. seed packageのcanonical bytesに対するSHA-256 commitmentをrun前に独立custodianまたはtimestamped audit logへ固定する。
+. evaluated modelのprompt/context/tool inputへseed、future item、generator内部stateを渡さない。
+. generation後のitem content digestとsplit IDをcertificate/reportへ記録する。
+. seed access権限、custodian、生成時刻、評価時刻を監査可能に記録する。
+
+seed commitmentはseedそのものの公開を意味しない。active certification setのseedを低entropyの値としてhashするだけの運用は禁止する。
+
+[#sec-6a-3]
+=== 6A.3 Public setとの分離とtemplate memorization対策
+
+hidden certification setは同一benchmark versionのPUBLIC-DEVELOPMENT / PUBLIC-VALIDATION itemと**exact item overlap 0**をMUSTとする。content-addressed item comparisonまたは等価なdeterministic auditで確認する。
+
+単一templateのsurface slot置換だけでcertification setを構成してはならない。generatorを用いる場合、semantic structure、scope/reference pattern、critical feature、complexity stratum等、当該familyに意味のある複数の生成軸を持ち、少なくとも次をMUST実施する。
+
+* template/generator componentごとのitem分布を記録する。
+* development setで使用したsurface instanceの単純再生成だけになっていないことをauditする。
+* benchmark familyが定義するsemantic/complexity strataを事前登録し、hidden setが意図したcoverageを満たすことを検証する。
+* exact duplicate、公知itemの再利用、generator collapseを検出するauditを実行する。
+
+普遍的なtemplate数やdiversity scoreの数値floorは本版では設定しない。family固有のcriterionが必要ならversioned benchmark policyへ固定する。
+
+[#sec-6a-4]
+=== 6A.4 Contamination-risk disclosure
+
+AI-containing certification reportは少なくとも次を記録する。
+
+* training contaminationを直接確認できるか否か
+* benchmark/public precursorの公開時期
+* evaluated modelのtraining cutoffまたはprovider disclosure（利用可能な場合）
+* PUBLIC-DEVELOPMENT / PUBLIC-VALIDATIONの利用有無
+* hidden item/seedへの事前アクセス主体
+* prompt tuning、few-shot選定、retrieval corpusにbenchmark由来情報を使用したか
+* known leak、suspected leak、provider-side benchmark optimizationの有無
+* mitigationと残余risk
+
+contaminationを証明できないことを`NO CONTAMINATION`と表示してはならない。不明な場合は`UNKNOWN`として扱う。
+
+[#sec-6a-5]
+=== 6A.5 Governance status と certificationへの効果
+
+AI benchmark governance statusは次のいずれかとする。
+
+* `PASS` — Required hidden-control、seed governance、overlap/diversity audit、provenanceが満たされる。
+* `CONTAMINATION-CONTROL-LIMITED` — hidden generationが技術的・法的・provider制約等により実施不能で、事前登録した例外根拠と代替mitigationを開示した。
+* `FAIL` — hiddenと宣言したitem/seedの事前漏洩、public setとの禁止されたexact overlap、generator/version/commitmentの不整合等、certification integrityを破る違反がある。
+* `NOT-APPLICABLE` — certificationにAI channel/modelを含まない。
+
+AI-dependent canonical certificationで`CONTAMINATION-CONTROL-LIMITED`の場合、overall certification statusは最大`CONDITIONAL PASS`とし、displayへ同statusをMUST併記する。`FAIL`の場合、当該runは`NOT CERTIFIED`とする。例外を用いて`high-assurance hidden certification`等と表示してはならない。
+
+[#sec-6a-6]
+=== 6A.6 Release, retirement, rotation
+
+active hidden certification setのitem/seedを公開した場合、そのset/versionは将来のhidden certification用として**RETIRED**とする。同一公開済みseed/itemを次回certificationへ再利用してはならない。
+
+post-evaluation releaseは次のいずれかを事前登録する。
+
+* `EMBARGOED-ACTIVE` — item/seedを非公開のまま保持し、独立監査・再現はcontrolled accessで行う。
+* `RELEASE-ON-RETIREMENT` — benchmark version退役後にitem/seedを公開する。
+* `NEVER-PUBLIC-SEED-ESCROWED` — seedをcustodian/escrow下に保持し、必要な独立再現のみ許可する。
+
+公開済みitemを研究・debug用途へ移すことは許されるが、その時点からPUBLIC roleとして扱い、新しいhidden certification versionを発行する。
+
+[#sec-6a-7]
+=== 6A.7 Reproducibility without premature disclosure
+
+hidden benchmarkは再現性と秘密性を両立させる。active seedを一般公開することをR-levelの必要条件としてはならない。代わりに、generator/source digest、seed commitment、item content digest、custodian record、generation protocol、evaluation code/versionを保存する。
+
+独立replicationでは、第三者が同じcommitted seed packageへcontrolled accessするか、事前登録された独立seed policyに従う新しいhidden setで再実行する。active certification setを公開して再現性を得る方法は、以後そのsetをretireする場合にのみ許される。
+
+[#sec-6a-8]
+=== 6A.8 Canonical profile applicability
+
+3.8.0 canonical profileでは、AI channelをRequiredに含む`CR-T`、`CR-S`、`AV-M`が`AI-CERT-BENCH/1.0.0`をcertification policyとして固定する。`IL-A`はRequired channelにAI modelを含まないため本policyは`NOT-APPLICABLE`である。
+
+custom profileでは、Required text/speech channelにHA/AH/AA/S-HA/S-AH/S-AA等のAI componentを含む場合、本節または同等以上のversioned contamination-control policyをcertificate identityへMUST束縛する。
+
+'''
