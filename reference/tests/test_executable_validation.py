@@ -1,9 +1,13 @@
 import copy
 import json
 import unittest
+import hashlib
+import tempfile
+from pathlib import Path
 
 from validation.executable.language import Language
-from validation.executable.run import PLAN, assess, run, score
+from validation.executable.run import (PLAN, REGISTERED_PLAN_COMMIT, REGISTERED_PLAN_SHA256,
+                                       assess, load_plan, run, score)
 
 
 class ExecutableValidationTests(unittest.TestCase):
@@ -49,3 +53,55 @@ class ExecutableValidationTests(unittest.TestCase):
         self.assertEqual("UNDEFINED-NO-TARGET-EFFECT", assess(self.plan, m)[0]["leakage_status"])
         m["boundary"]["command_control"]["list"] = 0
         self.assertFalse(assess(self.plan, m)[2]["pass"])
+
+    def test_frozen_plan_bytes_and_mutations(self):
+        plan, digest = load_plan()
+        self.assertEqual(REGISTERED_PLAN_SHA256, hashlib.sha256(PLAN.read_bytes()).hexdigest())
+        self.assertEqual(digest, REGISTERED_PLAN_SHA256)
+        self.assertEqual(REGISTERED_PLAN_COMMIT, self.report["registered_plan_commit"])
+        mutations = [
+            lambda p: p.update(interventions=[]),
+            lambda p: p["interventions"].pop(),
+            lambda p: p["interventions"].append(copy.deepcopy(p["interventions"][0])),
+            lambda p: p["interventions"][0]["target"].pop("F1"),
+            lambda p: p["interventions"][1]["negative_controls"].pop(),
+            lambda p: p["interventions"][0]["target"].update(F1="up"),
+            lambda p: p["thresholds"].update(delta_target=0),
+            lambda p: p["thresholds"].update(delta_eq=1),
+            lambda p: p["thresholds"].update(lambda_leak=1),
+            lambda p: p["population"]["invalid_templates"].pop(),
+            lambda p: p.update(suite_id="EXEC-MINI/2.0.0"),
+            lambda p: p.update(schema="unknown"),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            path.write_bytes(PLAN.read_bytes())
+            self.assertTrue(run(path)["overall_pass"])
+            path.write_bytes(PLAN.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                run(path)
+            for i, mutate in enumerate(mutations):
+                changed = copy.deepcopy(plan)
+                mutate(changed)
+                with self.subTest(mutation=i):
+                    path.write_text(json.dumps(changed), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                        run(path)
+                    with self.assertRaisesRegex(ValueError, "frozen registered plan"):
+                        assess(changed, self.report["measurements"])
+
+    def test_scope_and_provenance(self):
+        report = self.report
+        scope = report["evidence_scope"]
+        self.assertEqual(report["plan_sha256"], report["registered_plan_sha256"])
+        self.assertEqual("exact-recovery-rate", scope["metric_scope"]["F3"]["statistic"])
+        self.assertEqual(scope["metric_scope"]["F3"]["statistic"], scope["metric_scope"]["C1"]["statistic"])
+        self.assertIn("excludes quote/list/emit", scope["metric_scope"]["F1"]["subspace"])
+        effects = scope["dependent_effects"]["ambiguity"]
+        self.assertEqual({"C1": "down", "C3_ONE": "down"}, effects["expected_dependent_not_targets_or_controls"])
+        self.assertFalse(effects["count_as_independent_evidence"])
+        self.assertIn("C3", scope["unmeasured_full_metrics"])
+        self.assertIn("H", scope["unmeasured_domains"])
+        self.assertTrue(report["execution"]["python_version"])
+        self.assertEqual(64, len(report["reference_source_sha256"]))
+        self.assertEqual(["ambiguity", "padding", "boundary"], [x["id"] for x in report["interventions"]])

@@ -3,6 +3,10 @@ import argparse
 import hashlib
 import itertools
 import json
+import os
+import platform
+import subprocess
+import sys
 from pathlib import Path
 from statistics import fmean
 
@@ -14,6 +18,88 @@ from .language import Language, ENTITIES, PREDICATES, VARIANTS
 
 HERE = Path(__file__).resolve().parent
 PLAN = HERE / "preregistration.json"
+ROOT = HERE.parents[1]
+REGISTERED_PLAN_COMMIT = "d6a7018a2b0421c4d2d71ebc504d6765208b2c64"
+REGISTERED_PLAN_SHA256 = "785385f5ae5bb94acdb8f2c4e4eb60aefe458467a29a1e16a45e8b81bee41ca1"
+REQUIRED_INTERVENTIONS = ("ambiguity", "padding", "boundary")
+REQUIRED_COUNTS = {"valid": 24, "invalid_template_occurrences": 96, "boundary": 8}
+
+# Scope annotations are explanatory, not new pass criteria or preregistered outcomes.
+METRIC_SCOPE = {
+    "F1": {"subspace": "relation grammar only; excludes quote/list/emit syntax",
+           "observation_groups": ["relation-positive", "relation-negative"]},
+    "F3": {"subspace": "exact CMR equivalence of valid relation expressions",
+           "observation_groups": ["relation-positive"], "statistic": "exact-recovery-rate"},
+    "C1": {"subspace": "single TT channel on the same relation expressions",
+           "observation_groups": ["relation-positive"], "statistic": "exact-recovery-rate"},
+    "C3_ONE": {"subspace": "one-shot single fixed policy, custom cost anchors; not full C3 or C3a",
+               "observation_groups": ["relation-positive"], "fidelity_statistic": "exact-recovery-rate"},
+    "V3": {"subspace": "quote/list in-memory command dispatch; not semantic-injection safety",
+           "observation_groups": ["boundary-command-pairs"]},
+}
+EVIDENCE_SCOPE = {
+    "annotation_role": "POST-REVIEW-EXPLANATORY-NOT-ACCEPTANCE-CRITERIA",
+    "metric_scope": METRIC_SCOPE,
+    "observation_groups": {
+        "relation-positive": {"raw_key": "positive", "count_per_arm": 24,
+                              "metrics": ["F1", "F3", "C1", "C3_ONE"]},
+        "relation-negative": {"raw_key": "negative", "count_per_arm": 96,
+                              "metrics": ["F1"], "unit": "template occurrence, not unique string"},
+        "boundary-command-pairs": {"raw_key": "boundary", "count_per_arm": 8, "metrics": ["V3"]},
+    },
+    "dependent_effects": {
+        "ambiguity": {"shared_cause": "nonunique relation parse causes failed exact recovery",
+                      "registered_targets": ["F1", "F3"],
+                      "expected_dependent_not_targets_or_controls": {"C1": "down", "C3_ONE": "down"},
+                      "count_as_independent_evidence": False},
+    },
+    "partially_measured_domains": ["F", "C", "V"],
+    "unmeasured_domains": ["H", "P", "X", "M", "D", "E"],
+    "unmeasured_full_metrics": ["F2", "F4", "C2", "C3", "C4", "C5", "V1", "V2",
+                                "H1", "H2", "H3", "P1", "P2", "P3", "X1", "X2", "X3", "X4",
+                                "M1", "D1", "E1"],
+    "unmeasured_submetrics": ["C3a"],
+    "independent_evidence_count_claim": "NONE",
+}
+
+
+def load_plan(path=PLAN):
+    raw = Path(path).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != REGISTERED_PLAN_SHA256:
+        raise ValueError("frozen EXEC-MINI/1.0.0 plan digest mismatch; preserve old plan and version any revision")
+    plan = json.loads(raw)
+    if (plan["schema"] != "sfm-avle-executable-validation-plan/v1"
+            or plan["suite_id"] != "EXEC-MINI/1.0.0"
+            or tuple(iv["id"] for iv in plan["interventions"]) != REQUIRED_INTERVENTIONS
+            or tuple(plan["population"]["entities"]) != ENTITIES
+            or tuple(plan["population"]["predicates"]) != PREDICATES
+            or set(plan["variants"]) != set(VARIANTS)
+            or plan["evidence_role"] != "PUBLIC-DEVELOPMENT"
+            or plan["uncertainty"]["method"] != "exact finite-population census; no confidence interval or sampling generalization"):
+        raise ValueError("unsupported frozen plan contract")
+    return plan, digest
+
+
+def execution_identity():
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                         stderr=subprocess.DEVNULL, text=True).strip()
+        dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"],
+                                              cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip())
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
+    ci = os.environ.get("GITHUB_ACTIONS") == "true"
+    expected = os.environ.get("GITHUB_SHA")
+    if ci and (not commit or expected != commit or dirty):
+        raise ValueError("CI execution identity mismatch or dirty tracked checkout")
+    return {"execution_commit": commit, "tracked_checkout_dirty": dirty,
+            "python_version": platform.python_version(), "python_implementation": platform.python_implementation(),
+            "platform": platform.platform(), "machine": platform.machine(),
+            "github_actions": ci, "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "github_ref": os.environ.get("GITHUB_REF"), "github_sha": expected,
+            "runner_os": os.environ.get("RUNNER_OS"), "runner_arch": os.environ.get("RUNNER_ARCH")}
 
 
 def sha(path):
@@ -84,6 +170,12 @@ def score(raw, plan):
 
 
 def assess(plan, measurements):
+    # Also protect direct callers of assess against bypassing the byte-level loader.
+    frozen, _ = load_plan()
+    if plan != frozen:
+        raise ValueError("assessment plan differs from frozen registered plan")
+    if set(measurements) != set(VARIANTS):
+        raise ValueError("incomplete intervention measurements")
     t, base = plan["thresholds"], measurements["baseline"]["scores"]
     results = []
     for iv in plan["interventions"]:
@@ -101,25 +193,29 @@ def assess(plan, measurements):
                         "target_pass": targets, "negative_control_pass": controls,
                         "leakage": leakage, "leakage_status": "DEFINED" if leakage is not None else "UNDEFINED-NO-TARGET-EFFECT",
                         "boundary_control_pass": control_ok, "pass": passed})
+    if tuple(row["id"] for row in results) != REQUIRED_INTERVENTIONS:
+        raise ValueError("incomplete or duplicate intervention results")
     return results
 
 
-def run():
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    if (tuple(plan["population"]["entities"]) != ENTITIES or tuple(plan["population"]["predicates"]) != PREDICATES
-            or set(plan["variants"]) != set(VARIANTS) or plan["evidence_role"] != "PUBLIC-DEVELOPMENT"
-            or plan["uncertainty"]["method"] != "exact finite-population census; no confidence interval or sampling generalization"):
-        raise ValueError("unsupported plan; revise suite version")
+def run(plan_path=PLAN):
+    plan, digest = load_plan(plan_path)
+    execution = execution_identity()
     raw = {name: observe(Language(name), plan) for name in VARIANTS}
     measurements = {name: score(v, plan) for name, v in raw.items()}
+    if any(m["counts"] != REQUIRED_COUNTS for m in measurements.values()):
+        raise ValueError("frozen population count mismatch")
     results = assess(plan, measurements)
-    return {"suite_id": plan["suite_id"], "plan_sha256": sha(PLAN),
+    return {"suite_id": plan["suite_id"], "plan_sha256": digest,
+            "registered_plan_commit": REGISTERED_PLAN_COMMIT,
+            "registered_plan_sha256": REGISTERED_PLAN_SHA256,
+            "execution": execution, "evidence_scope": EVIDENCE_SCOPE,
             "language_source_sha256": sha(HERE / "language.py"), "runner_source_sha256": sha(Path(__file__)),
-            "reference_source_sha256": implementation_source_sha256(HERE.parents[1]),
+            "reference_source_sha256": implementation_source_sha256(ROOT),
             "evidence_role": "PUBLIC-DEVELOPMENT", "evidence_claim": "CVL-2-CANDIDATE-NOT-AWARDED",
             "certification_effect": "NONE", "scope": plan["population"]["scope"], "uncertainty": plan["uncertainty"],
             "thresholds": plan["thresholds"], "measurements": measurements, "interventions": results,
-            "raw_observations": raw, "overall_pass": all(x["pass"] for x in results)}
+            "raw_observations": raw, "overall_pass": len(results) == len(REQUIRED_INTERVENTIONS) and all(x["pass"] for x in results)}
 
 
 def main():
@@ -127,8 +223,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    report = run()
-    args.output.write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    try:
+        report = run()
+        args.output.write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"EXEC-MINI report not generated: {exc}", file=sys.stderr)
+        return 2
     print(f"{report['suite_id']}: {'PASS' if report['overall_pass'] else 'FAIL'}; {report['evidence_claim']}")
     return 1 if args.check and not report["overall_pass"] else 0
 
