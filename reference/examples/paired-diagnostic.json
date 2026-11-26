@@ -1,0 +1,44 @@
+{
+  "protocol_id": "SFM-AVLE-COMPARE/1.0.0",
+  "kind": "paired",
+  "metadata": {
+    "leu_ids": [
+      "synthetic-A",
+      "synthetic-B"
+    ],
+    "benchmark_ids": [
+      "conformance-example/1"
+    ],
+    "profile_id": "AV-M",
+    "calibration_id": "AV-M/4.0.0",
+    "preregistration_id": "synthetic-example-only",
+    "evaluation_date": "2026-11-27",
+    "sampling_unit": "synthetic-cluster",
+    "estimand_scope": "conformance example only",
+    "missing_data_rule": "reject missing pairs",
+    "base_report_sha256": [
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "iid_clusters_attested": true
+  },
+  "alpha": 0.05,
+  "replicates": 1000,
+  "seed": 7,
+  "rows": [
+    {
+      "cluster_id": "a",
+      "a": 0.9,
+      "b": 0.7
+    },
+    {
+      "cluster_id": "b",
+      "a": 0.8,
+      "b": 0.6
+    },
+    {
+      "cluster_id": "c",
+      "a": 0.75,
+      "b": 0.55
+    }
+  ]
+}
