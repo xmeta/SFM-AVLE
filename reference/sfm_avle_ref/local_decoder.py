@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import http.client
 import json
+import re
+import socket
 import sys
 from pathlib import Path
 
@@ -11,7 +13,7 @@ from . import decoder_trial as trial
 from .util import canonical_json, sha256_json
 
 ADAPTER_ID = "sfm-avle-local-chat"
-ADAPTER_REVISION = "1.0.0"
+ADAPTER_REVISION = "1.1.0"
 MAX_HTTP_BYTES = 2_000_000
 SYSTEM = (
     "Decode the supplied language surface according to the supplied language specification. "
@@ -44,8 +46,76 @@ def config_from(raw):
     return cfg
 
 
-def decode(cfg, request):
-    # Enforce loopback policy even for library callers bypassing the CLI.
+FINISH_REASONS = {"stop", "length", "tool_calls", "function_call", "content_filter"}
+REASON_CODES = {
+    "HTTP-STATUS", "HTTP-FRAMING", "HTTP-LIMIT", "HTTP-TIMEOUT", "HTTP-TRANSPORT",
+    "API-JSON", "MODEL-ECHO", "API-CHOICES", "API-MESSAGE", "API-FINISH",
+    "API-CONTENT", "CONFIG-OR-REQUEST", "CONTENT", "REFUSAL",
+    "NO-OUTPUT", "UNREQUESTED-TOOL", "CONTENT-FILTER",
+}
+DIAGNOSTIC_PREFIX = b"SFM-LOCAL-DIAGNOSTIC/1 "
+
+
+class AdapterFailure(ValueError):
+    def __init__(self, code, message, finish=None, http_status=None):
+        super().__init__(message)
+        self.code = code
+        self.finish = finish
+        self.http_status = http_status
+
+
+def diagnostic(code, finish=None, http_status=None):
+    return {"reason": code, "finish_reason": finish, "http_status": http_status}
+
+
+def read_body(response):
+    """Strict bounded subset of HTTP framing; no chunk extensions/trailers."""
+    lengths = response.headers.get_all("Content-Length", [])
+    transfers = response.headers.get_all("Transfer-Encoding", [])
+    if lengths and transfers:
+        raise AdapterFailure("HTTP-FRAMING", "conflicting HTTP framing headers")
+    if transfers:
+        if len(transfers) != 1 or transfers[0].strip().lower() != "chunked" or not response.chunked:
+            raise AdapterFailure("HTTP-FRAMING", "unsupported transfer encoding")
+        # http.client's chunk parser accepts some incomplete terminators/trailers.
+        # Parse a deliberately narrow, strict framing subset directly.
+        parts = []
+        total = 0
+        while True:
+            line = response.fp.readline(128)
+            if not re.fullmatch(rb"[0-9A-Fa-f]{1,16}\r\n", line):
+                raise AdapterFailure("HTTP-FRAMING", "invalid or incomplete chunk size")
+            size = int(line[:-2], 16)
+            if size == 0:
+                if response.fp.read(2) != b"\r\n":
+                    raise AdapterFailure("HTTP-FRAMING", "missing final chunk terminator or unsupported trailers")
+                return b"".join(parts)
+            if total + size > MAX_HTTP_BYTES:
+                raise AdapterFailure("HTTP-LIMIT", "local completion exceeded HTTP response limit")
+            part = response.fp.read(size)
+            if len(part) != size or response.fp.read(2) != b"\r\n":
+                raise AdapterFailure("HTTP-FRAMING", "incomplete or invalid chunk")
+            parts.append(part)
+            total += size
+    if lengths:
+        if len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,20}", lengths[0].strip()):
+            raise AdapterFailure("HTTP-FRAMING", "invalid Content-Length")
+        size = int(lengths[0].strip())
+        if size > MAX_HTTP_BYTES:
+            raise AdapterFailure("HTTP-LIMIT", "local completion exceeded HTTP response limit")
+        raw = response.read(size)
+        if len(raw) != size or response.length != 0:
+            raise AdapterFailure("HTTP-FRAMING", "incomplete Content-Length response")
+        return raw
+    if not response.will_close:
+        raise AdapterFailure("HTTP-FRAMING", "response lacks supported body framing")
+    raw = response.read(MAX_HTTP_BYTES + 1)
+    if len(raw) > MAX_HTTP_BYTES:
+        raise AdapterFailure("HTTP-LIMIT", "local completion exceeded HTTP response limit")
+    return raw
+
+
+def decode_with_diagnostic(cfg, request):
     cfg = config_from(json_bytes(cfg))
     if (not isinstance(request, dict) or set(request) != {"schema", "task", "language_specification", "surface"}
             or request["schema"] != "sfm-avle-decoder-request/v1"
@@ -59,35 +129,81 @@ def decode(cfg, request):
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": canonical_json(request)}],
     }).encode("utf-8")
-    # Direct HTTPConnection: no proxy environment, DNS names or redirect following.
     conn = http.client.HTTPConnection(cfg["host"], cfg["port"], timeout=cfg["http_timeout_seconds"])
     try:
         conn.request("POST", "/v1/chat/completions", body=payload,
                      headers={"Content-Type": "application/json", "Accept": "application/json"})
         response = conn.getresponse()
         if response.status != 200:
-            raise ValueError(f"local completion HTTP status {response.status}")
-        raw = response.read(MAX_HTTP_BYTES + 1)
-        if len(raw) > MAX_HTTP_BYTES:
-            raise ValueError("local completion exceeded HTTP response limit")
+            raise AdapterFailure("HTTP-STATUS", f"local completion HTTP status {response.status}", http_status=response.status)
+        raw = read_body(response)
+    except (socket.timeout, TimeoutError) as exc:
+        raise AdapterFailure("HTTP-TIMEOUT", "local HTTP timeout") from exc
+    except http.client.IncompleteRead as exc:
+        raise AdapterFailure("HTTP-FRAMING", "incomplete HTTP response") from exc
+    except (OSError, http.client.HTTPException) as exc:
+        raise AdapterFailure("HTTP-TRANSPORT", "local HTTP transport failure") from exc
     finally:
         conn.close()
-    envelope = trial.parse_json(raw)
+    try:
+        envelope = trial.parse_json(raw)
+    except (ValueError, TypeError, RecursionError, OverflowError) as exc:
+        raise AdapterFailure("API-JSON", "invalid API envelope JSON") from exc
     if not isinstance(envelope, dict) or envelope.get("model") != cfg["model_id"]:
-        raise ValueError("local server model echo mismatch")
+        raise AdapterFailure("MODEL-ECHO", "local server model echo mismatch")
     choices = envelope.get("choices")
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
-        raise ValueError("expected exactly one completion choice")
-    message = choices[0].get("message")
+        raise AdapterFailure("API-CHOICES", "expected exactly one completion choice")
+    choice = choices[0]
+    finish = choice.get("finish_reason")
+    if finish is not None and (not isinstance(finish, str) or finish not in FINISH_REASONS):
+        raise AdapterFailure("API-FINISH", "unsupported finish reason", "UNSUPPORTED")
+    message = choice.get("message")
     if not isinstance(message, dict) or message.get("role") != "assistant":
-        raise ValueError("invalid completion message")
-    content = message.get("content")
-    # Do not repair, strip fences, or parse model-generated JSON. The runner judges it.
-    if isinstance(content, str):
-        return content.encode("utf-8")
+        raise AdapterFailure("API-MESSAGE", "invalid completion message", finish)
+    if "content" not in message:
+        raise AdapterFailure("API-CONTENT", "missing completion content field", finish)
+    content = message["content"]
+    if content is not None and not isinstance(content, str):
+        raise AdapterFailure("API-CONTENT", "unsupported completion content", finish)
+    # Explicit generation failures count zero, not as transport failures. Do not
+    # attempt to execute tools or salvage partial output. No server text in diagnostics.
+    if finish in ("tool_calls", "function_call") or message.get("tool_calls") or message.get("function_call"):
+        return b"", diagnostic("UNREQUESTED-TOOL", finish, 200)
+    if finish == "content_filter":
+        return b"", diagnostic("CONTENT-FILTER", finish, 200)
     if content is None and isinstance(message.get("refusal"), str) and message["refusal"]:
-        return b'{"status":"abstain"}'
-    raise ValueError("unsupported completion content")
+        return b'{"status":"abstain"}', diagnostic("REFUSAL", finish, 200)
+    if content is None and finish in ("stop", "length"):
+        return b"", diagnostic("NO-OUTPUT", finish, 200)
+    if isinstance(content, str):
+        return content.encode("utf-8"), diagnostic("CONTENT", finish, 200)
+    raise AdapterFailure("API-CONTENT", "unsupported completion content", finish)
+
+
+def decode(cfg, request):
+    return decode_with_diagnostic(cfg, request)[0]
+
+
+def parse_diagnostic(stderr, status):
+    """Only accept a single versioned, whitelisted, secret-free diagnostic."""
+    fallback = diagnostic("DIAGNOSTIC-UNAVAILABLE")
+    if status == "TIMEOUT":
+        return diagnostic("PARENT-TIMEOUT")
+    if stderr is None or len(stderr) > 1024 or not stderr.startswith(DIAGNOSTIC_PREFIX):
+        return fallback
+    try:
+        value = trial.parse_json(stderr[len(DIAGNOSTIC_PREFIX):])
+        if not isinstance(value, dict) or set(value) != {"reason", "finish_reason", "http_status"}:
+            return fallback
+        if value["reason"] not in REASON_CODES or value["finish_reason"] not in FINISH_REASONS | {None, "UNSUPPORTED"}:
+            return fallback
+        http_status = value["http_status"]
+        if http_status is not None and (type(http_status) is not int or not 100 <= http_status <= 599):
+            return fallback
+        return value
+    except (ValueError, TypeError, RecursionError, OverflowError):
+        return fallback
 
 
 def evidence_manifest(cfg, config_raw, evidence_raw):
@@ -100,6 +216,7 @@ def evidence_manifest(cfg, config_raw, evidence_raw):
             "adapter_id": ADAPTER_ID, "adapter_revision": ADAPTER_REVISION,
             **{key: cfg[key] for key in ("model_family", "model_id", "model_revision")},
             "model_config_sha256": sha256_json(cfg),
+            "prepared_reference_source_sha256": trial.execution_identity()["reference_source_sha256"],
             "artifacts": [{"artifact_id": key, "role": role, "sha256": digests[key]}
                           for key, role in ROLES.items()]}
 
@@ -110,7 +227,8 @@ def json_bytes(value):
 
 def make_plan(cfg, config_raw, evidence_raw, benchmark_raw, surfaces_raw, spec_raw,
               *, trial_id, preregistration_id, execution_kind, timeout_seconds):
-    manifest_raw = json_bytes(evidence_manifest(cfg, config_raw, evidence_raw))
+    manifest = evidence_manifest(cfg, config_raw, evidence_raw)
+    manifest_raw = json_bytes(manifest)
     surfaces = trial.parse_json(surfaces_raw)
     plan = {"protocol_id": trial.PROTOCOL, "trial_id": trial_id,
             "leu_id": surfaces["leu_id"], "preregistration_id": preregistration_id,
@@ -120,7 +238,8 @@ def make_plan(cfg, config_raw, evidence_raw, benchmark_raw, surfaces_raw, spec_r
             **{key: cfg[key] for key in ("model_family", "model_id", "model_revision")},
             "model_config": cfg, "benchmark_sha256": trial.digest(benchmark_raw),
             "surface_sha256": trial.digest(surfaces_raw), "specification_sha256": trial.digest(spec_raw),
-            "adapter_manifest_sha256": trial.digest(manifest_raw)}
+            "adapter_manifest_sha256": trial.digest(manifest_raw),
+            "prepared_reference_source_sha256": manifest["prepared_reference_source_sha256"]}
     plan_raw = json_bytes(plan)
     verify_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, config_raw, evidence_raw)
     return plan_raw, manifest_raw
@@ -137,6 +256,9 @@ def verify_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, 
         raise ValueError("trial timeout must exceed HTTP timeout")
     declared = trial.check_manifest(manifest_raw, plan)
     expected = evidence_manifest(cfg, config_raw, evidence_raw)
+    if (plan.get("prepared_reference_source_sha256") != expected["prepared_reference_source_sha256"]
+            or declared.get("prepared_reference_source_sha256") != expected["prepared_reference_source_sha256"]):
+        raise ValueError("prepared reference source digest mismatch; prepare a new bundle")
     # Exact manifest content comparison checks actual local files, not model identity.
     if canonical_json(declared) != canonical_json(expected):
         raise ValueError("local adapter evidence bytes do not match manifest")
@@ -148,7 +270,10 @@ def run_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, con
     verify_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, config_raw, evidence_raw)
     argv = [sys.executable, "-m", "sfm_avle_ref.local_decoder", "adapter",
             "--config", str(config_path.resolve()), "--config-sha256", trial.digest(config_raw)]
-    report = trial.run(plan_raw, benchmark_raw, surfaces_raw, spec_raw, argv, manifest_raw=manifest_raw)
+    report = trial.run(plan_raw, benchmark_raw, surfaces_raw, spec_raw, argv, manifest_raw=manifest_raw,
+                       diagnostics_parser=parse_diagnostic)
+    if report["reference_source_sha256"] != trial.parse_json(plan_raw)["prepared_reference_source_sha256"]:
+        raise ValueError("execution reference differs from prepared reference")
     if config_path.read_bytes() != config_raw or evidence_path.read_bytes() != evidence_raw:
         raise ValueError("local evidence changed during trial")
     report["local_adapter_evidence"] = {
@@ -158,6 +283,7 @@ def run_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, con
         "prompt_sha256": trial.digest(SYSTEM.encode("utf-8")),
         "endpoint_policy": "NUMERIC-LOOPBACK-ONLY-NO-REDIRECT",
         "server_model_echo_required": True,
+        "prepared_reference_source_sha256": report["reference_source_sha256"],
     }
     return report
 
@@ -188,7 +314,9 @@ def main(argv=None):
             if trial.digest(config_raw) != args.config_sha256:
                 raise ValueError("adapter config digest mismatch")
             request = trial.parse_json(sys.stdin.buffer.read())
-            sys.stdout.buffer.write(decode(cfg, request))
+            content, info = decode_with_diagnostic(cfg, request)
+            sys.stderr.buffer.write(DIAGNOSTIC_PREFIX + json_bytes(info))
+            sys.stdout.buffer.write(content)
             return 0
         b, s, spec = (p.read_bytes() for p in (args.benchmark, args.surfaces, args.specification))
         if args.command == "prepare":
@@ -212,7 +340,9 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, TypeError, RecursionError, OverflowError, http.client.HTTPException) as exc:
         # Do not echo server response content or request in diagnostics.
         if args.command == "adapter":
-            print(f"local decoder adapter failure: {type(exc).__name__}", file=sys.stderr)
+            info = (diagnostic(exc.code, exc.finish, exc.http_status) if isinstance(exc, AdapterFailure)
+                    else diagnostic("CONFIG-OR-REQUEST"))
+            sys.stderr.buffer.write(DIAGNOSTIC_PREFIX + json_bytes(info))
         else:
             print(f"local decoder failure: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2

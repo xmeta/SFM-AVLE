@@ -19,6 +19,7 @@ class LocalDecoderTests(unittest.TestCase):
         self.calls = []
         self.reply = {"model": "fixture", "choices": [{"message": {"role": "assistant", "content": "bad JSON"}}]}
         self.status = 200
+        self.framing = "close"
         case = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -26,8 +27,20 @@ class LocalDecoderTests(unittest.TestCase):
                 data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 case.calls.append((self.path, data))
                 self.send_response(case.status)
+                body = json.dumps(case.reply).encode()
+                if case.framing in ("length", "short"):
+                    self.send_header("Content-Length", str(len(body) + (20 if case.framing == "short" else 0)))
+                if case.framing in ("chunked", "bad-chunk", "missing-final", "missing-crlf"):
+                    self.send_header("Transfer-Encoding", "chunked")
                 self.end_headers()
-                self.wfile.write(json.dumps(case.reply).encode())
+                if case.framing in ("chunked", "bad-chunk", "missing-final", "missing-crlf"):
+                    data = f"{len(body):x}\r\n".encode() + body
+                    data += b"XX" if case.framing == "bad-chunk" else b"\r\n"
+                    if case.framing != "missing-final":
+                        data += b"0\r\n" if case.framing == "missing-crlf" else b"0\r\n\r\n"
+                    self.wfile.write(data)
+                else:
+                    self.wfile.write(body)
 
             def log_message(self, *args):
                 pass
@@ -99,6 +112,11 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual("SYNTHETIC-CONFORMANCE", report["plan"]["execution_kind"])
             self.assertEqual("LOCAL-FILE-DIGESTS-MATCHED", report["local_adapter_evidence"]["status"])
             self.assertEqual("NONE", report["certification_effect"])
+            self.assertEqual(1, len(self.calls))
+            self.assertEqual("CONTENT", report["rows"][0]["adapter_diagnostic"]["reason"])
+            with patch("sfm_avle_ref.decoder_trial.implementation_source_sha256", return_value="a"*64):
+                with self.assertRaisesRegex(ValueError, "prepared reference source digest mismatch"):
+                    local.run_local(p, b, s, spec, m, config_path, evidence_path)
             self.assertEqual(1, len(self.calls))
             evidence_path.write_bytes(evidence + b"!")
             with self.assertRaisesRegex(ValueError, "evidence bytes"):
@@ -173,3 +191,43 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual(2, result.returncode)
             self.assertEqual(1, len(self.calls))
             self.assertEqual(prior, out.read_bytes())
+            self.framing = "short"
+            incomplete = bundle / "incomplete.json"
+            result = subprocess.run(args + ["--output", str(incomplete)], env=env, capture_output=True)
+            self.assertEqual(2, result.returncode, result.stderr)
+            report = json.loads(incomplete.read_bytes())
+            self.assertEqual("NOT-ASSESSABLE", report["status"])
+            self.assertIsNone(report["exact_recovery_rate"])
+            self.assertEqual("HTTP-FRAMING", report["rows"][0]["adapter_diagnostic"]["reason"])
+
+
+    def test_http_framing(self):
+        for framing in ("length", "chunked", "close"):
+            self.framing = framing
+            self.assertEqual(b"bad JSON", local.decode(self.cfg, self.req))
+        for framing in ("short", "bad-chunk", "missing-final", "missing-crlf"):
+            self.framing = framing
+            with self.subTest(framing=framing), self.assertRaises(local.AdapterFailure) as caught:
+                local.decode(self.cfg, self.req)
+            self.assertEqual("HTTP-FRAMING", caught.exception.code)
+
+    def test_generation_failures_and_sanitized_diagnostics(self):
+        choice = self.reply["choices"][0]
+        message = choice["message"]
+        for finish, reason in (("length", "NO-OUTPUT"), ("stop", "NO-OUTPUT"),
+                               ("tool_calls", "UNREQUESTED-TOOL"), ("content_filter", "CONTENT-FILTER")):
+            choice["finish_reason"] = finish
+            message["content"] = None
+            content, info = local.decode_with_diagnostic(self.cfg, self.req)
+            self.assertEqual(b"", content)
+            self.assertEqual("INVALID-RESPONSE", trial.judge(content, {})[0])
+            self.assertEqual(reason, info["reason"])
+            self.assertEqual(finish, info["finish_reason"])
+            self.assertEqual(info, local.parse_diagnostic(local.DIAGNOSTIC_PREFIX + local.json_bytes(info), "INVALID-RESPONSE"))
+        choice["finish_reason"] = "private server text"
+        with self.assertRaises(local.AdapterFailure) as caught:
+            local.decode(self.cfg, self.req)
+        self.assertEqual("API-FINISH", caught.exception.code)
+        self.assertEqual("UNSUPPORTED", caught.exception.finish)
+        self.assertEqual("DIAGNOSTIC-UNAVAILABLE", local.parse_diagnostic(b"secret", "ADAPTER-ERROR")["reason"])
+        self.assertEqual("PARENT-TIMEOUT", local.parse_diagnostic(None, "TIMEOUT")["reason"])
