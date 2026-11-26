@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import http.client
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -46,6 +45,8 @@ def config_from(raw):
 
 
 def decode(cfg, request):
+    # Enforce loopback policy even for library callers bypassing the CLI.
+    cfg = config_from(json_bytes(cfg))
     if (not isinstance(request, dict) or set(request) != {"schema", "task", "language_specification", "surface"}
             or request["schema"] != "sfm-avle-decoder-request/v1"
             or request["task"] != "decode the surface into CMR"):
@@ -210,7 +211,10 @@ def main(argv=None):
         return 0 if report["status"] == "COMPUTED" else 2
     except (ValueError, OSError, KeyError, TypeError, RecursionError, OverflowError, http.client.HTTPException) as exc:
         # Do not echo server response content or request in diagnostics.
-        print(f"local decoder failure: {type(exc).__name__}: {exc}", file=sys.stderr)
+        if args.command == "adapter":
+            print(f"local decoder adapter failure: {type(exc).__name__}", file=sys.stderr)
+        else:
+            print(f"local decoder failure: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
 
 

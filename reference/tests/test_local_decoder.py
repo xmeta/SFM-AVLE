@@ -1,5 +1,7 @@
-import copy
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -59,6 +61,9 @@ class LocalDecoderTests(unittest.TestCase):
         for host in ("localhost", "127.0.0.1.example.org", "192.168.0.1", "8.8.8.8"):
             with self.assertRaisesRegex(ValueError, "loopback"):
                 local.config_from(local.json_bytes(dict(self.cfg, host=host)))
+        with self.assertRaisesRegex(ValueError, "loopback"):
+            local.decode(dict(self.cfg, host="192.168.0.1"), self.req)
+        self.assertEqual([], self.calls)
         self.status = 302
         with self.assertRaisesRegex(ValueError, "302"):
             local.decode(self.cfg, self.req)
@@ -117,3 +122,54 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual([], list(Path(d).iterdir()))
             with self.assertRaises(OSError):
                 trial.preflight_report(Path(d) / "missing" / "report.json")
+
+
+    def test_cli_prepare_run_and_preflight(self):
+        benchmark = generate("KNOWN", seed=7, count=1)
+        b = local.json_bytes(benchmark)
+        s = local.json_bytes({"schema": "sfm-avle-decoder-surfaces/v1", "leu_id": "toy/1",
+                              "benchmark_sha256": trial.digest(b),
+                              "items": [{"item_id": benchmark["items"][0]["id"], "surface": "fixture"}]})
+        self.reply["choices"][0]["message"]["content"] = json.dumps({"status": "ok", "cmr": benchmark["items"][0]["cmr"]})
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            inputs = {"benchmark": b, "surfaces": s, "specification": b"synthetic grammar",
+                      "config": local.json_bytes(self.cfg), "model-evidence": b"synthetic fixture"}
+            base = [sys.executable, "-m", "sfm_avle_ref.local_decoder"]
+            env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
+            args = base + ["prepare"]
+            for key, value in inputs.items():
+                path = root / key
+                path.write_bytes(value)
+                args.extend(["--" + key, str(path)])
+            bundle = root / "bundle"
+            args += ["--trial-id", "test/1", "--preregistration-id", "test/1",
+                     "--execution-kind", "SYNTHETIC-CONFORMANCE", "--timeout-seconds", "5",
+                     "--bundle-dir", str(bundle)]
+            result = subprocess.run(args, env=env, capture_output=True)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual([], self.calls)
+            paths = {"benchmark": "benchmark.json", "surfaces": "surfaces.json",
+                     "specification": "specification.txt", "config": "config.json",
+                     "model-evidence": "model-evidence", "plan": "plan.json",
+                     "adapter-manifest": "adapter-manifest.json"}
+            for key, value in inputs.items():
+                self.assertEqual(value, (bundle / paths[key]).read_bytes())
+            args = base + ["run"]
+            for key, name in paths.items():
+                args.extend(["--" + key, str(bundle / name)])
+            missing = bundle / "missing" / "report.json"
+            result = subprocess.run(args + ["--output", str(missing)], env=env, capture_output=True)
+            self.assertEqual(2, result.returncode, result.stderr)
+            self.assertEqual([], self.calls)
+            out = bundle / "report.json"
+            result = subprocess.run(args + ["--output", str(out)], env=env, capture_output=True)
+            self.assertEqual(0, result.returncode, result.stderr)
+            report = json.loads(out.read_bytes())
+            self.assertEqual(1, report["exact_recovery_rate"])
+            self.assertEqual(1, len(self.calls))
+            prior = out.read_bytes()
+            result = subprocess.run(args + ["--output", str(out)], env=env, capture_output=True)
+            self.assertEqual(2, result.returncode)
+            self.assertEqual(1, len(self.calls))
+            self.assertEqual(prior, out.read_bytes())
