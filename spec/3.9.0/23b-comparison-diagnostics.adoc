@@ -13,9 +13,9 @@
 
 最小reference estimatorは独立・同分布と仮定したclusterについて、事前定義されたcluster内要約値の等重み平均を対象とする。各cluster i に同一条件の A_i, B_i（有限実数）を対応させ、差 D_i=A_i-B_i を算出する。差の点推定はmean(D_i)。clusterを復元抽出したreplicateの差の平均からpercentile intervalを得る。これはcluster等重みのestimandであり、trial等重みとは一般に異なる。非線形CLQIの区間へcluster別CLQIの平均を代用してはならない。
 
-cluster IDは重複不可、完全なpaired observationを要求し、2未満は算出不可。小標本のbootstrapは被覆率を保証しない。反復数、seed、percentile規約、cluster数、差の向きを報告する。crossed participant/item、階層sampling、時系列等を単純な独立clusterへ還元できない場合、このestimatorを使用せず、事前登録された適切な推定法を用いる。
+cluster IDは重複不可、完全なpaired observationを要求し、2未満は算出不可。percentile bootstrapは有限標本で公称被覆率を保証しない。reference実装は全標本サイズで `direction_claim: NOT-ASSESSABLE` とし、区間の符号は `descriptive_direction` のみで表示する。退化区間を `DEGENERATE-INTERVAL` と警告する。一律のn閾値を推論保証にしない。反復数、seed、percentile規約、cluster数、差の向きを報告する。crossed participant/item、階層sampling、時系列等を単純な独立clusterへ還元できない場合、このestimatorを使用せず、事前登録された適切な推定法を用いる。
 
-比較intervalが0を跨ぐ場合は方向を断定しない。有意差なしを同等性と見なさない。複数比較の同時claimには別途multiplicity controlを要求する。Pareto superiorityは共有dimensionの同時区間に基づき評価し、pointwise intervalの集合を同時保証と称してはならない。
+探索的intervalが0を含まない場合も方向claimを確定しない。独立に妥当性を確認した別の推論法を事前登録して用いる場合に限り、その方法の適用範囲で推論claimを行ってよい。有意差なしを同等性と見なさない。複数比較の同時claimには別途multiplicity controlを要求する。Pareto superiorityは共有dimensionの同時区間に基づき評価し、pointwise intervalの集合を同時保証と称してはならない。
 
 [#sec-22b-3]
 === 22B.3 Conservative Fidelity Frontier（C3/C5の追加診断）
@@ -30,6 +30,8 @@ L_k=\max\left(0,\bar F_k-\sqrt{\frac{\ln(K/\alpha)}{2n_k}}\right)
 ++++
 
 L_k がtau以上の候補から、全観測episode上の平均costが最小のものを選択する（同値ならpolicy IDの辞書順）。適格候補がない場合は `NO-SUPPORTED-POLICY`、costはnullとする。これは不可能性の証明ではない。測定不足・依存条件違反は `NOT-ASSESSABLE` とする。複数thresholdは同じ同時下限を再利用できる。下限はfidelityだけを保証し、cost推定、未評価policy、分布外generalizationは保証しない。costの信頼区間が必要なら別途推定する。
+
+完全な観測平均1を仮定した最低cluster数を ceil(ln(K/alpha)/(2(1-tau)^2)) として診断的に報告する。tau=1では有限の必要数が存在しないためnullとする。これは検出力や実際の必要標本数の保証ではない。
 
 本診断は既存C3/C5 scoreを置換しない。holdoutを見て候補を追加した場合は新しい独立holdoutを用いる。hidden setを評価・調整に再利用してはならない。
 
@@ -51,5 +53,7 @@ raw outputはtask成功率、証明/制約の妥当性、critical failure、失�
 
 [#sec-22b-6]
 === 22B.6 診断artifactと実装境界
+
+入力にはA/Bまたはfrontier targetのLEU・条件・基底report digestの明示的対応、metric/scale/unit/orientation、channel/population、cluster summary/weight、comparison context、dependence manifestとpreregistration digestをMUSTとする。pairedのmeasurement定義は一致し、同一LEUでも異なる条件の比較を許す。frontierにはfidelity定義、対象分布、cost単位/集計・失敗処理、固定候補manifest digestと候補ID集合をMUSTとする。宣言と観測候補の不一致、重複JSON key、欠落・型不整合はmalformed inputとして拒否する。構造が妥当で証拠が不足する場合のみ `NOT-ASSESSABLE` とする。
 
 reference estimatorの入力・出力形式は `reference/DIAGNOSTICS.md` に記載する。計算器はsampling independence、事前登録の真正性、custody、外的妥当性を検証できない。これらは外部evidenceとして監査し、未確認の結果を認証に使ってはならない。CVL-2以上の証拠は本診断のunit testから得られない。
