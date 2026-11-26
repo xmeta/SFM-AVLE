@@ -89,3 +89,7 @@ Use a clean committed checkout for certification-oriented runs. `SFM_AVLE_REFERE
 ## 3.9.0 draft research diagnostics
 
 See [DIAGNOSTICS.md](DIAGNOSTICS.md) for the separately versioned comparison calculator. The 3.8.0 scoring and certificate CLI remain unchanged; this extension does not issue 3.9.0 certificates.
+
+## Public decoder development trials
+
+See [DECODER-TRIAL.md](DECODER-TRIAL.md) for an optional external decoder adapter runner. It collects public-development exact-recovery observations, not canonical scores or certification evidence.
