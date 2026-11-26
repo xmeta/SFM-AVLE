@@ -1,0 +1,142 @@
+[#sec-15]
+== 15. Profile System
+
+[#sec-15-1]
+=== 15.1 CR-T — Human–AI Text Co-reasoning
+
+C3 primary transmission cost: *Unicode grapheme clusters*。UTF-8 bytesをsecondaryとして必須報告する。
+
+Required:
+
+* F1–F4
+* C1–C5
+* V1–V3
+* H1–H3
+* M1
+* E1
+
+Optional:
+
+* D1
+
+Speech moduleおよびX Modality Interoperability ModuleはN/A。
+
+Required channels:
+
+* HH
+* HA
+* AH
+* AA
+
+[#sec-15-2]
+=== 15.2 CR-S — Human–AI Spoken/Multimodal Co-reasoning
+
+C3 spoken primary transmission cost: *実発話時間seconds*。
+
+CR-Tに加えて、**P1とP3をRequired**とする。P2はRequired speech channelsにhuman speaker channel（S-HHまたはS-HA）が1つ以上含まれる場合にRequiredとする。human speaker channelを含まないAI–AI音声profileではP2をN/Aとし、Speech Accessibility domainは事前登録weightをP1/P3へ再正規化する。この場合「human articulatory accessibilityを評価済み」と表示してはならない。
+
+**X1–X3（Modality Interoperability）もRequired**とする。X4はdiagnostic defaultとする。したがってCR-Sは、音声とテキストを個別に扱えるだけでなく、§11Aに従って両者を意味保持的に相互変換できることを評価する。Text Surfaceを仕様上持たないpurely oral派生profileはXをN/Aとできるが、その場合`multimodal`、`text–speech interoperable`等の表示をしてはならない。
+
+CR-Sは評価前にRequired speech channel集合 latexmath:[\mathcal C_S] を宣言しなければならない。
+
+標準default:
+
+[cols=",",options="header",]
+|===
+|主張する用途 |Required latexmath:[\mathcal C_S]
+|人間同士の音声対話 |S-HH, S-TT
+|人間–AI音声インターフェース |S-HH, S-HA, S-AH, S-TT
+|AI–AI音声パイプライン |S-AA, S-TT
+|===
+
+profileは用途上の根拠を事前登録して上書きしてよいが、§5.1.5によりS-TTと少なくとも1 empirical channelを含める。
+
+X3の標準Required empirical cell集合は latexmath:[\mathcal C_X^{emp}=\mathcal C_S\setminus\{\mathrm{S\!\!\!-TT}\}] とする。用途上の理由でsubsetへ限定する場合は評価前にmanifestへ宣言し、除外channelについてcross-modal empirical compatibilityを主張してはならない。
+
+宣言されていないchannelについて「検証済み」と表示してはならない。
+
+[#sec-15-3]
+=== 15.3 AV-M — Machine-first Verification
+
+Open-world C3を使用する場合のprimary transmission cost: *transport bytes*。
+
+Required:
+
+* F1–F4
+* C1
+* C4
+* V1–V3
+* M1
+
+Required channel:
+
+* AAまたはTT
+
+Open-worldを仕様上サポートすると主張する場合、C2–C3もRequired。対話プロトコルを仕様上サポートすると主張する場合、C5もRequired。
+
+Human/Speech/Equity/Discourseは標準ではN/A。AI音声インターフェースを併用する場合は§5.1・§11・§15.2のspeech channel規定を準用する。*textとspeech/phonological surfaceの双方を外部interfaceとして主張する場合、X1–X2をRequiredとする。実音声/TTS/ASRを介した相互変換まで主張する場合はX3もRequiredとする。*
+
+[#sec-15-4]
+=== 15.4 IL-A — International Auxiliary / Human Language
+
+C3 primary transmission cost: *実発話時間seconds*。文字利用を主要用途とする派生profileはgrapheme axisを追加できる。
+
+Required:
+
+* F1
+* C1–C4
+* H1–H2
+* P1–P3
+* X1–X3（標準written surfaceとspoken surfaceの相互運用）
+* E1
+
+Required text channel:
+
+* HH
+
+Required speech channels:
+
+* S-HH
+* S-TT
+
+S-HA/S-AH/S-AAはOptionalとするが、含める場合は§5.1.4・§21のAI channel要件に従う。
+
+標準IL-AではX3のRequired empirical cellをS-HHとする。
+
+公式written surfaceを持たないoral-only派生profileではX1–X3をN/Aとできるが、その結果をtext–speech interoperableなIL-Aとして表示してはならない。
+
+Optional:
+
+* F2–F4
+* V1–V3
+* H3
+* M1
+* C5
+* D1
+
+[#sec-15-5]
+=== 15.5 Closed Ontology Profile
+
+固定語彙・固定意味領域だけを意図する言語は、C2–C3のopen-world部分をN/Aにできる。
+
+ただし、その評価結果を「一般的な共推論言語」「open-world language」として表示してはならない。
+
+*対話的修復を評価しないprofile:* C5をN/Aとした場合、その評価結果を無条件に "`interactive co-reasoning language`" として表示してはならない。
+
+*音声チャネルを限定評価したprofile:* Required speech channelに含めなかったchannelについて、「AI音声対応」「ASR互換」「人間音声で検証済み」等の表示を行ってはならない。
+
+*cross-modal変換を限定評価したprofile:* X1/X2をN/Aとした場合、「音声とテキストが相互変換可能」「multimodal interoperable」等の一般的表示を行ってはならない。X3未測定の場合は、formal interoperabilityを実音声環境のinteropとして表示してはならない。
+
+[#sec-15-6]
+=== 15.6 Canonical calibration bindings（3.4.0導入・3.8.0改訂）
+
+標準profileは用途に応じた派生を許す一方、独立評価間でscalar scoreを比較できる基準点として次のcanonical calibrationを定義する。
+
+* `CR-T/5.0.0`: §15.1のRequired metricsとHH/HA/AH/AAを固定する。
+* `CR-S/5.0.0`: 人間–AI音声インターフェースをcanonical use caseとし、S-HH/S-HA/S-AH/S-TT、X3 empirical cellとしてS-HH/S-HA/S-AHを固定する。human speaker channelを含むためP2もRequiredである。
+* `AV-M/4.0.0`: AA channelをcanonical required channelとし、C2/C3/C5およびSpeech/X/H/E/DをN/Aとするbaseline machine-verification profileである。open-worldやcross-modal capabilityをscoreへ含める場合は別calibration IDを用いる。
+* `IL-A/4.0.1`: text HH、speech S-HH/S-TT、X3 empirical S-HHを固定するwritten+spoken human profileである。
+
+3.8.0ではAI channelをRequiredに含む`CR-T`・`CR-S`・`AV-M`へ`AI-CERT-BENCH/1.0.0`を固定し、hidden certification benchmark governanceを正式certification semanticsへ追加する。このため3 profileは§16.8に従いcalibration majorを更新する。AI channelをRequiredに含まない`IL-A`はscore・Gate・certification・N/A状態が3.7.0から不変なので`IL-A/4.0.1`のPATCH更新とし、`IL-A/4` equivalenceを維持する。language score formula、Required metric/channel集合、budget値、C3a aggregation、floors、N/A policyは3.7.0から変更しない。各canonical profileの正本は§16および`spec/3.8.0/calibration/`のmanifestとする。
+
+'''

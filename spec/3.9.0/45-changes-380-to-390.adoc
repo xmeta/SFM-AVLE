@@ -1,0 +1,7 @@
+[#sec-27l]
+== 27L. 3.8.0 → 3.9.0 draft 変更要約
+
+* §22B: paired independent-cluster comparison、保守的fidelity frontier、比較可能性・外的妥当性、共推論の探索的評価を追加。
+* 既存metric、score formula、budget、calibration ID、Gate、認証条件は不変。3.8.0の基底評価を再利用する。3.9.0 draftの診断artifactには独立versionを付す。
+* 3.8.0の正本manifest等はimmutableであり、3.9.0のtreeに複製する場合もbyte-identical mirrorとする。manifest内部の3.8.0 pathとversionを意図的に維持する。
+* 3.9.0の正式certification、CVL昇格、実言語比較による妥当性主張は未実装・未実証である。draftを正式releaseと表示してはならない。

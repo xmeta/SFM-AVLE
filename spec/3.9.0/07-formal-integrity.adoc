@@ -1,0 +1,93 @@
+[#sec-7]
+== 7. F領域 — Formal Integrity
+
+[#metric-f1]
+=== F1. Structural Determinacy — SD
+
+正例集合 latexmath:[B^+]、負例集合 latexmath:[B^-] に対し、
+
+[latexmath]
+++++
+U =
+\frac{|\{s\in B^+: |T(s)|=1\}|}{|B^+|}
+++++
+
+[latexmath]
+++++
+R =
+\frac{|\{s\in B^-: |T(s)|=0\}|}{|B^-|}
+++++
+
+を報告する。
+
+標準品質値:
+
+[latexmath]
+++++
+q_{F1}=\sqrt{UR}
+++++
+
+UとRは「異なる方向の誤りに対する頑健性」という異なる性質の必要条件であり、どちらか一方が0なら言語として破綻的欠陥があるとみなすべきだが、測定ノイズによる一時的な低下まで過度に punishする調和平均は適さないため、§1.6の基準により**幾何平均**を採用する。
+
+補助値:
+
+* ambiguous parse rate
+* valid parse failure rate
+* false acceptance rate
+
+probabilistic parse entropyは公式確率モデルがある場合のみ診断値として使用する。
+
+[#metric-f2]
+=== F2. Canonical Round-trip Integrity — CRI
+
+parser latexmath:[P]、unparser latexmath:[U]、AST canonicalizer latexmath:[C^A] に対し、
+
+[latexmath]
+++++
+q_{F2}=
+\frac1N\sum_s
+\mathbf 1
+[
+C^A(P(U(P(s))))=C^A(P(s))
+]
+++++
+
+を用いる。
+
+source formattingの完全一致は要求しない。
+
+F2は原則として同一modality内のcanonical round-tripを扱う。Text↔Phonological Surfaceを跨ぐround-tripは§11A X2で評価し、F2だけを根拠にcross-modal interoperabilityを主張してはならない。
+
+[#metric-f3]
+=== F3. Semantic Canonical Fidelity — SCF
+
+言語表現 latexmath:[s] の標準意味解析を latexmath:[S(s)]、gold CMRを latexmath:[G(s)] とする。
+
+[latexmath]
+++++
+q_{F3}=
+\frac1N\sum_s
+\mathbf 1[S(s)\equiv G(s)]
+++++
+
+partial semantic scoreが必要な場合は§4.4を併記する。
+
+[#metric-f4]
+=== F4. Independent Implementation Agreement — IIA
+
+独立実装 latexmath:[P_1,\dots,P_J] に対し、
+
+[latexmath]
+++++
+q_{F4}=
+\frac1N\sum_s
+\mathbf 1[
+C^A(P_1(s))=\cdots=C^A(P_J(s))
+]
+++++
+
+意味実装についても同様にsemantic agreementを報告する。
+
+同一libraryのwrapperを独立実装として数えてはならない。
+
+'''
