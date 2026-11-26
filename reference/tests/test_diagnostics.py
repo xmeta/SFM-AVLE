@@ -117,6 +117,10 @@ class DiagnosticTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 evaluate(doc, input_sha256="a"*64)
         doc = self.example()
+        doc["rows"][0]["a"] = 1.1
+        with self.assertRaises(ValueError):
+            evaluate(doc, input_sha256="a"*64)
+        doc = self.example()
         doc["metadata"]["targets"]["B"]["report_sha256"] = "f"*64
         with self.assertRaises(ValueError):
             evaluate(doc, input_sha256="a"*64)
@@ -147,6 +151,8 @@ class DiagnosticTests(unittest.TestCase):
         r = evaluate(doc, input_sha256="a"*64)["result"]
         self.assertGreater(r["frontier"][0]["minimum_clusters_if_perfect"], 5)
         self.assertIsNone(r["frontier"][1]["minimum_clusters_if_perfect"])
+        meta["fixed_policies_independent_holdout_attested"] = False
+        self.assertEqual(evaluate(doc, input_sha256="a"*64)["result"]["status"], "NOT-ASSESSABLE")
         meta["registered_policy_ids"].pop()
         with self.assertRaises(ValueError):
             evaluate(doc, input_sha256="a"*64)
@@ -157,7 +163,7 @@ class DiagnosticTests(unittest.TestCase):
             def invoke():
                 return subprocess.run([sys.executable, "-m", "sfm_avle_ref.diagnostics", str(path)],
                                       capture_output=True, text=True)
-            for raw in ("null", "[]", '{"a":1,"a":2}', '{"a":{"b":0,"b":1}}', '{"a":NaN}', "{"):
+            for raw in ("null", "[]", '{"a":1,"a":2}', '{"a":{"b":0,"b":1}}', '{"a":NaN}', '{"a":1e999}', "{"):
                 path.write_text(raw)
                 r = invoke()
                 self.assertEqual(r.returncode, 2, raw)

@@ -54,6 +54,6 @@ raw outputはtask成功率、証明/制約の妥当性、critical failure、失�
 [#sec-22b-6]
 === 22B.6 診断artifactと実装境界
 
-入力にはA/Bまたはfrontier targetのLEU・条件・基底report digestの明示的対応、metric/scale/unit/orientation、channel/population、cluster summary/weight、comparison context、dependence manifestとpreregistration digestをMUSTとする。pairedのmeasurement定義は一致し、同一LEUでも異なる条件の比較を許す。frontierにはfidelity定義、対象分布、cost単位/集計・失敗処理、固定候補manifest digestと候補ID集合をMUSTとする。宣言と観測候補の不一致、重複JSON key、欠落・型不整合はmalformed inputとして拒否する。構造が妥当で証拠が不足する場合のみ `NOT-ASSESSABLE` とする。
+入力にはA/Bまたはfrontier targetのLEU・条件・基底report digestの明示的対応、metric/scale/unit/orientation、channel/population、cluster summary/weight、comparison context、dependence manifestとpreregistration digestをMUSTとする。pairedのmeasurement定義は一致し、`BOUNDED-0-1` の観測値は[0,1]の範囲とし、同一LEUでも異なる条件の比較を許す。frontierにはfidelity定義、対象分布、cost単位/集計・失敗処理、固定候補manifest digestと候補ID集合をMUSTとする。宣言と観測候補の不一致、重複JSON key、欠落・型不整合はmalformed inputとして拒否する。構造が妥当で証拠が不足する場合のみ `NOT-ASSESSABLE` とする。
 
 reference estimatorの入力・出力形式は `reference/DIAGNOSTICS.md` に記載する。計算器はsampling independence、事前登録の真正性、custody、外的妥当性を検証できない。これらは外部evidenceとして監査し、未確認の結果を認証に使ってはならない。CVL-2以上の証拠は本診断のunit testから得られない。

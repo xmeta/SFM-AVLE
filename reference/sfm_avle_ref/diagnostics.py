@@ -222,6 +222,10 @@ def evaluate(document, *, input_sha256):
             raise ValueError("A/B bindings must cover exactly the declared LEUs and reports")
         if meta["interval_method"] != "PAIRED-CLUSTER-PERCENTILE-BOOTSTRAP" or meta["contrast"] != "A-B":
             raise ValueError("unsupported interval method or contrast")
+        if a["measurement"]["scale"] == "BOUNDED-0-1":
+            for row in _rows(document["rows"]):
+                for key in ("a", "b"):
+                    _number(row[key], key, lo=0, hi=1)
         result = paired_comparison(document["rows"], alpha=document["alpha"],
                                    replicates=document["replicates"], seed=document["seed"])
         holdout = True
@@ -265,6 +269,13 @@ def _unique_object(pairs):
     return result
 
 
+def _finite_json_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("JSON number exceeds finite float range")
+    return result
+
+
 def _reject_constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -276,7 +287,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         raw = Path(args.input).read_bytes()
-        result = evaluate(json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_reject_constant),
+        result = evaluate(json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_reject_constant,
+                                     parse_float=_finite_json_float),
                           input_sha256=hashlib.sha256(raw).hexdigest())
         encoded = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
         if args.output:
