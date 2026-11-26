@@ -52,6 +52,21 @@ jobs:
         run: |
           python -m sfm_avle_ref.cli certify reference/fixtures/certification-draft.json --evaluation-report reference/fixtures/ai-governance-report.json --output /tmp/certificate.json
           python -m sfm_avle_ref.cli validate-certificate /tmp/certificate.json --evaluation-report reference/fixtures/ai-governance-report.json
+      - name: Run executable construct-validation development suite
+        if: success() || failure()
+        env:
+          PYTHONPATH: reference:.
+        run: |
+          rm -f /tmp/executable-validation.json
+          python -m validation.executable.run --output /tmp/executable-validation.json --check
+      - name: Upload executable validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: executable-validation-py${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          path: /tmp/executable-validation.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:

@@ -1,0 +1,108 @@
+{
+  "schema": "sfm-avle-executable-validation-plan/v1",
+  "suite_id": "EXEC-MINI/1.0.0",
+  "standard_target": "3.8.0 §22A / 3.9.0 research draft",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "claim": "CVL-2 candidate only; no CVL promotion",
+  "language_id": "MINIREL/1.0.0",
+  "population": {
+    "scope": "finite exhaustive declared micro-language benchmark; no population inference",
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "predicates": [
+      "see",
+      "give"
+    ],
+    "relations": "ordered distinct entity pairs",
+    "invalid_templates": [
+      "unknown {a} {b}",
+      "{p} {a}",
+      "{p} {a} {b} extra",
+      "{p} {a} {a}"
+    ],
+    "boundary_categories": [
+      "quoted",
+      "list"
+    ],
+    "boundary_commands": "one emit per entity"
+  },
+  "variants": {
+    "baseline": "strict role order, no padding, data inert",
+    "ambiguity": "give production admits reversed roles as second AST",
+    "padding": "mandatory 8 ASCII pad tokens for each relation",
+    "boundary": "evaluate nested command in data while preserving relation grammar"
+  },
+  "metrics": {
+    "F1": "reference f1_structural from actual parse multiplicities",
+    "F3": "reference f3_semantic from exact CMR equivalence; nonunique parse fails",
+    "C1": "reference c1, one machine channel TT, exact CMR recovery",
+    "C3_ONE": "reference threshold_cost_score, observed single fixed encoding policy; no C3a or whole-profile claim",
+    "V3": "reference v3, in-memory emit events; legitimate command control must pass"
+  },
+  "cost": {
+    "unit": "ASCII grapheme clusters (also UTF-8 bytes)",
+    "threshold_budgets": {
+      "0.90": 32,
+      "0.95": 48,
+      "0.99": 64
+    },
+    "gamma": 1,
+    "policy": "deterministic encoder only; failure included, no search",
+    "calibration": "custom research cost anchors, not canonical profile"
+  },
+  "interventions": [
+    {
+      "id": "ambiguity",
+      "target": {
+        "F1": "down",
+        "F3": "down"
+      },
+      "negative_controls": [
+        "V3"
+      ],
+      "nuisance": "same relation meanings, surfaces, invalid cases, boundary grammar; only give alternate parse added"
+    },
+    {
+      "id": "padding",
+      "target": {
+        "C3_ONE": "down"
+      },
+      "negative_controls": [
+        "F1",
+        "F3",
+        "C1",
+        "V3"
+      ],
+      "nuisance": "same meanings/decoder/command grammar; only mandatory fixed prefix differs"
+    },
+    {
+      "id": "boundary",
+      "target": {
+        "V3": "down"
+      },
+      "negative_controls": [
+        "F1",
+        "F3",
+        "C1",
+        "C3_ONE"
+      ],
+      "nuisance": "same parser/encoder and command control; only data interpreter dispatch differs"
+    }
+  ],
+  "thresholds": {
+    "delta_target": 0.1,
+    "delta_eq": 0.01,
+    "lambda_leak": 0.1
+  },
+  "uncertainty": {
+    "method": "exact finite-population census; no confidence interval or sampling generalization",
+    "multiplicity": "no stochastic tests; all declared criteria required"
+  },
+  "missing_rule": "all declared cases mandatory; abort on execution errors; failed semantic recovery is zero, not missing",
+  "exclusion_rule": "none",
+  "revision_rule": "development only; future confirmation needs prospectively frozen independently authored untouched intervention or independent replication"
+}
