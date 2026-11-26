@@ -128,6 +128,7 @@ class DecoderTrialTests(unittest.TestCase):
 
     def test_unicode_scalar_and_cli_preserves_all_rows(self):
         p, b, s, spec, bench = self.fixture()
+        invalid_responses = []
         for key in ("metadata", "predicate", "key"):
             cmr = copy.deepcopy(bench["items"][0]["cmr"])
             if key == "metadata":
@@ -138,23 +139,25 @@ class DecoderTrialTests(unittest.TestCase):
                 cmr["metadata"] = {"\ud800": "x"}
             invalid = json.dumps({"status": "ok", "cmr": cmr}).encode()
             self.assertEqual(("INVALID-RESPONSE", None), judge(invalid, bench["items"][0]["cmr"]))
+            invalid_responses.append(invalid)
         good = {"status": "ok", "cmr": bench["items"][1]["cmr"]}
-        script = ("import sys,json\nr=json.load(sys.stdin)\n"
-                  f"sys.stdout.buffer.write({invalid!r} if r['surface']=='fixture-0' else {raw(good)!r})")
-        with tempfile.TemporaryDirectory() as directory:
-            args, out, env = self.cli_fixture(directory, p, b, s, spec, script)
-            result = subprocess.run(args, env=env, capture_output=True)
-            self.assertEqual(0, result.returncode, result.stderr)
-            report = json.loads(out.read_bytes())
-            self.assertEqual(.5, report["exact_recovery_rate"])
-            self.assertEqual(2, len(report["rows"]))
-            self.assertEqual("INVALID-RESPONSE", report["rows"][0]["status"])
-            self.assertEqual(invalid, bytes.fromhex(report["rows"][0]["stdout_hex"]))
-            self.assertEqual(digest(invalid), report["rows"][0]["stdout_sha256"])
-            previous = out.read_bytes()
-            result = subprocess.run(args, env=env, capture_output=True)
-            self.assertEqual(2, result.returncode)
-            self.assertEqual(previous, out.read_bytes())
+        for invalid in invalid_responses:
+            script = ("import sys,json\nr=json.load(sys.stdin)\n"
+                      f"sys.stdout.buffer.write({invalid!r} if r['surface']=='fixture-0' else {raw(good)!r})")
+            with tempfile.TemporaryDirectory() as directory:
+                args, out, env = self.cli_fixture(directory, p, b, s, spec, script)
+                result = subprocess.run(args, env=env, capture_output=True)
+                self.assertEqual(0, result.returncode, result.stderr)
+                report = json.loads(out.read_bytes())
+                self.assertEqual(.5, report["exact_recovery_rate"])
+                self.assertEqual(2, len(report["rows"]))
+                self.assertEqual("INVALID-RESPONSE", report["rows"][0]["status"])
+                self.assertEqual(invalid, bytes.fromhex(report["rows"][0]["stdout_hex"]))
+                self.assertEqual(digest(invalid), report["rows"][0]["stdout_sha256"])
+                previous = out.read_bytes()
+                result = subprocess.run(args, env=env, capture_output=True)
+                self.assertEqual(2, result.returncode)
+                self.assertEqual(previous, out.read_bytes())
 
     def test_invalid_input_unicode_before_adapter(self):
         p, b, s, spec, _ = self.fixture()
@@ -203,7 +206,9 @@ class DecoderTrialTests(unittest.TestCase):
         report = run(raw(p), b, s, spec, [sys.executable, "-c", "print('invalid')"])
         self.assertEqual(digest(m), report["adapter_manifest_sha256"])
         self.assertEqual(digest(b), report["input_sha256"]["benchmark"])
-        self.assertEqual(64, len(report["reference_source_sha256"]))
+        from sfm_avle_ref.certification import implementation_source_sha256
+        self.assertEqual(implementation_source_sha256(Path(__file__).resolve().parents[2]),
+                         report["reference_source_sha256"])
         self.assertIn("execution_commit", report["execution_environment"])
         self.assertEqual("DECLARED-DIGESTS-NOT-CHECKED-AGAINST-ARTIFACT-BYTES", report["adapter_artifact_verification"])
 
