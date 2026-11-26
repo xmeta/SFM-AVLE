@@ -93,3 +93,7 @@ See [DIAGNOSTICS.md](DIAGNOSTICS.md) for the separately versioned comparison cal
 ## Public decoder development trials
 
 See [DECODER-TRIAL.md](DECODER-TRIAL.md) for an optional external decoder adapter runner. It collects public-development exact-recovery observations, not canonical scores or certification evidence.
+
+## ローカルLLM接続
+
+[LOCAL-DECODER.md](LOCAL-DECODER.md) に公開開発用のループバック接続と実験入力の準備手順を記載。

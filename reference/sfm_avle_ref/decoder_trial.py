@@ -304,6 +304,17 @@ def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, man
                             "No inference, full C1, CVL promotion or certification"]}
 
 
+def preflight_report(path):
+    """Probe same-directory publication before invoking an external decoder."""
+    if path.exists() or path.is_symlink():
+        raise ValueError("output already exists; use a fresh report path for each trial")
+    # Private temporary directory under the destination parent, same filesystem.
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".decoder-preflight-") as directory:
+        probe = Path(directory) / "probe.json"
+        publish_report(probe, {"preflight": True})
+    # A concurrent writer can still create the actual destination after preflight.
+
+
 def publish_report(path, report):
     # Serialize before touching any destination. Same-directory hard link atomically
     # publishes a complete file and fails if a previous report already exists.
@@ -335,6 +346,7 @@ def main(argv=None):
             raise ValueError("output already exists; use a fresh report path for each trial")
         if args.output.resolve() in {p.resolve() for p in inputs}:
             raise ValueError("output must not overwrite trial inputs")
+        preflight_report(args.output)
         report = run(*(p.read_bytes() for p in inputs[:4]), args.adapter,
                      manifest_raw=inputs[4].read_bytes())
         publish_report(args.output, report)
