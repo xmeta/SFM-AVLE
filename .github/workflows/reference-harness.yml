@@ -52,6 +52,10 @@ jobs:
         run: |
           python -m sfm_avle_ref.cli certify reference/fixtures/certification-draft.json --evaluation-report reference/fixtures/ai-governance-report.json --output /tmp/certificate.json
           python -m sfm_avle_ref.cli validate-certificate /tmp/certificate.json --evaluation-report reference/fixtures/ai-governance-report.json
+      - name: Run executable construct-validation development suite
+        env:
+          PYTHONPATH: reference:.
+        run: python -m validation.executable.run --output /tmp/executable-validation.json --check
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
