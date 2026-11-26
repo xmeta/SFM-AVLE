@@ -239,10 +239,12 @@ def execution_identity():
             "github_sha": os.environ.get("GITHUB_SHA")}
 
 
-def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, manifest_raw, diagnostics_parser=None):
+def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, manifest_raw, diagnostics_parser=None, expected_reference_sha256=None):
     plan, golds, surfaces, specification = prepare(plan_raw, benchmark_raw, surface_raw, specification_raw, manifest_raw)
     manifest = check_manifest(manifest_raw, plan)
     identity = execution_identity()
+    if expected_reference_sha256 is not None and identity["reference_source_sha256"] != expected_reference_sha256:
+        raise ValueError("prepared reference source digest mismatch before adapter launch")
     if not isinstance(adapter, (tuple, list)) or not adapter or any(not isinstance(a, str) or not a for a in adapter):
         raise ValueError("explicit adapter argv required")
     rows = []

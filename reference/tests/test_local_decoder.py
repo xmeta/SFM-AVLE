@@ -199,6 +199,26 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual("NOT-ASSESSABLE", report["status"])
             self.assertIsNone(report["exact_recovery_rate"])
             self.assertEqual("HTTP-FRAMING", report["rows"][0]["adapter_diagnostic"]["reason"])
+            self.framing = "length"
+            self.reply["choices"][0]["finish_reason"] = "length"
+            self.reply["choices"][0]["message"]["content"] = None
+            no_output = bundle / "no-output.json"
+            result = subprocess.run(args + ["--output", str(no_output)], env=env, capture_output=True)
+            self.assertEqual(0, result.returncode, result.stderr)
+            report = json.loads(no_output.read_bytes())
+            self.assertEqual("COMPUTED", report["status"])
+            self.assertEqual(0, report["exact_recovery_rate"])
+            self.assertEqual("INVALID-RESPONSE", report["rows"][0]["status"])
+            self.assertEqual({"reason": "NO-OUTPUT", "finish_reason": "length", "http_status": 200},
+                             report["rows"][0]["adapter_diagnostic"])
+            self.status = 302
+            redirected = bundle / "redirected.json"
+            result = subprocess.run(args + ["--output", str(redirected)], env=env, capture_output=True)
+            self.assertEqual(2, result.returncode, result.stderr)
+            report = json.loads(redirected.read_bytes())
+            self.assertIsNone(report["exact_recovery_rate"])
+            self.assertEqual({"reason": "HTTP-STATUS", "finish_reason": None, "http_status": 302},
+                             report["rows"][0]["adapter_diagnostic"])
 
 
     def test_http_framing(self):

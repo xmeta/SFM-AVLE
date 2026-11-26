@@ -130,6 +130,7 @@ def decode_with_diagnostic(cfg, request):
                      {"role": "user", "content": canonical_json(request)}],
     }).encode("utf-8")
     conn = http.client.HTTPConnection(cfg["host"], cfg["port"], timeout=cfg["http_timeout_seconds"])
+    response = None
     try:
         conn.request("POST", "/v1/chat/completions", body=payload,
                      headers={"Content-Type": "application/json", "Accept": "application/json"})
@@ -144,6 +145,8 @@ def decode_with_diagnostic(cfg, request):
     except (OSError, http.client.HTTPException) as exc:
         raise AdapterFailure("HTTP-TRANSPORT", "local HTTP transport failure") from exc
     finally:
+        if response is not None:
+            response.close()
         conn.close()
     try:
         envelope = trial.parse_json(raw)
@@ -271,7 +274,8 @@ def run_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, con
     argv = [sys.executable, "-m", "sfm_avle_ref.local_decoder", "adapter",
             "--config", str(config_path.resolve()), "--config-sha256", trial.digest(config_raw)]
     report = trial.run(plan_raw, benchmark_raw, surfaces_raw, spec_raw, argv, manifest_raw=manifest_raw,
-                       diagnostics_parser=parse_diagnostic)
+                       diagnostics_parser=parse_diagnostic,
+                       expected_reference_sha256=trial.parse_json(plan_raw)["prepared_reference_source_sha256"])
     if report["reference_source_sha256"] != trial.parse_json(plan_raw)["prepared_reference_source_sha256"]:
         raise ValueError("execution reference differs from prepared reference")
     if config_path.read_bytes() != config_raw or evidence_path.read_bytes() != evidence_raw:
