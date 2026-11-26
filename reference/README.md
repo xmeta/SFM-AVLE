@@ -85,3 +85,7 @@ The package version is `0.4.0`. Every generated minimum report contains:
 ```
 
 Use a clean committed checkout for certification-oriented runs. `SFM_AVLE_REFERENCE_COMMIT` may be set only when execution occurs from a source bundle without `.git`; the caller is responsible for ensuring that value identifies the exact source used.
+
+## 3.9.0 draft research diagnostics
+
+See [DIAGNOSTICS.md](DIAGNOSTICS.md) for the separately versioned comparison calculator. The 3.8.0 scoring and certificate CLI remain unchanged; this extension does not issue 3.9.0 certificates.

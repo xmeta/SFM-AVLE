@@ -1,0 +1,94 @@
+{
+  "protocol_id": "SFM-AVLE-COMPARE/1.0.0",
+  "kind": "paired",
+  "metadata": {
+    "leu_ids": [
+      "synthetic-A",
+      "synthetic-B"
+    ],
+    "benchmark_ids": [
+      "conformance-example/1"
+    ],
+    "profile_id": "AV-M",
+    "calibration_id": "AV-M/4.0.0",
+    "preregistration_id": "synthetic-example-only",
+    "evaluation_date": "2026-11-27",
+    "sampling_unit": "synthetic-cluster",
+    "estimand_scope": "conformance example only",
+    "missing_data_rule": "reject missing pairs",
+    "base_report_sha256": [
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    "iid_clusters_attested": true,
+    "comparison_context_id": "synthetic-context/1",
+    "dependence_manifest_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "preregistration_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "interval_method": "PAIRED-CLUSTER-PERCENTILE-BOOTSTRAP",
+    "contrast": "A-B",
+    "targets": {
+      "A": {
+        "target_id": "A",
+        "leu_id": "synthetic-A",
+        "condition_id": "synthetic-condition",
+        "report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "benchmark_ids": [
+          "conformance-example/1"
+        ],
+        "profile_id": "AV-M",
+        "calibration_id": "AV-M/4.0.0",
+        "measurement": {
+          "metric_id": "C1",
+          "scale": "BOUNDED-0-1",
+          "unit": "dimensionless",
+          "channel_id": "TT",
+          "population_id": "synthetic",
+          "cluster_summary_rule": "mean fidelity within cluster",
+          "cluster_weight_rule": "EQUAL",
+          "orientation": "HIGHER-BETTER"
+        }
+      },
+      "B": {
+        "target_id": "B",
+        "leu_id": "synthetic-B",
+        "condition_id": "synthetic-condition",
+        "report_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "benchmark_ids": [
+          "conformance-example/1"
+        ],
+        "profile_id": "AV-M",
+        "calibration_id": "AV-M/4.0.0",
+        "measurement": {
+          "metric_id": "C1",
+          "scale": "BOUNDED-0-1",
+          "unit": "dimensionless",
+          "channel_id": "TT",
+          "population_id": "synthetic",
+          "cluster_summary_rule": "mean fidelity within cluster",
+          "cluster_weight_rule": "EQUAL",
+          "orientation": "HIGHER-BETTER"
+        }
+      }
+    }
+  },
+  "alpha": 0.05,
+  "replicates": 1000,
+  "seed": 7,
+  "rows": [
+    {
+      "cluster_id": "a",
+      "a": 0.9,
+      "b": 0.7
+    },
+    {
+      "cluster_id": "b",
+      "a": 0.8,
+      "b": 0.6
+    },
+    {
+      "cluster_id": "c",
+      "a": 0.75,
+      "b": 0.55
+    }
+  ]
+}

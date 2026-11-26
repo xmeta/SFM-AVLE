@@ -1,0 +1,505 @@
+[#sec-24]
+== 24. 最小評価レポート
+
+[source,yaml]
+----
+sfm_avle:
+  version: "3.8.0"
+  profile_id: "CR-S"
+  evaluation_date: "YYYY-MM-DD"
+  calibration:
+    mode: "CANONICAL"
+    calibration_id: "CR-S/5.0.0"
+    calibration_equivalence_id: "CR-S/5"
+    canonical_manifest: "spec/3.8.0/calibration/CR-S-5.0.0.yaml"
+    canonical_manifest_sha256: ""
+    budget_registry_id: "SFM-AVLE-BUDGETS/1.0.4"
+    budget_registry_sha256: ""
+    base_canonical_calibration_id: null
+    deviations: []
+    crosswalk_id: null
+  required_speech_channels: ["S-HH", "S-HA", "S-AH", "S-TT"]
+  required_cross_modal_directions: ["T->PHI", "PHI->T"]
+  required_empirical_cross_modal_channels: ["S-HH", "S-HA", "S-AH"]
+
+comparison_context:
+  benchmark_versions: []
+  human_population_protocol_id: null
+  ai_model_family_set_id: null
+  runtime_reference_environment_id: null
+  scalar_comparability_status: "NOT-ASSESSED"
+
+ai_benchmark_governance:
+  policy_id: "AI-CERT-BENCH/1.0.0"
+  policy_sha256: null
+  applicability: "REQUIRED"
+  status: "NOT-ASSESSED"
+  benchmark_roles:
+    public_development_ids: []
+    public_validation_ids: []
+    hidden_certification_ids: []
+    public_fixed_conformance_ids: []
+  hidden_certification:
+    generator_id: null
+    generator_version: null
+    generator_source_sha256: null
+    seed_commitment_sha256: null
+    split_id: null
+    item_content_sha256: null
+    custodian_id: null
+    access_log_sha256: null
+    generated_at: null
+    evaluated_at: null
+    public_exact_overlap_count: null
+    public_exact_overlap_status: "NOT-ASSESSED"
+    diversity_audit_id: null
+    generator_collapse_audit_status: "NOT-ASSESSED"
+  contamination_risk:
+    training_contamination_observability: "UNKNOWN"
+    public_precursor_release_date: null
+    model_training_cutoff_or_provider_disclosure: null
+    public_sets_used: []
+    pre_run_hidden_access_principals: []
+    benchmark_derived_prompt_tuning: "UNKNOWN"
+    benchmark_derived_few_shot_selection: "UNKNOWN"
+    benchmark_derived_retrieval: "UNKNOWN"
+    known_or_suspected_leak: "UNKNOWN"
+    provider_side_benchmark_optimization: "UNKNOWN"
+    mitigations: []
+    residual_risk: "UNKNOWN"
+  release_and_retirement:
+    release_mode: null
+    lifecycle_status: "ACTIVE|RETIRED|NOT-ASSESSED"
+    retirement_reason: null
+  exception:
+    used: false
+    reason: null
+    alternative_mitigations: []
+
+certification:
+  schema: "sfm-avle-certification/v1"
+  certification_id: null
+  certification_class: "CANONICAL"
+  identity:
+    spec_version: "3.8.0"
+    profile_id: "CR-S"
+    calibration_id: "CR-S/5.0.0"
+    calibration_equivalence_id: "CR-S/5"
+    calibration_manifest_sha256: null
+    budget_registry_id: "SFM-AVLE-BUDGETS/1.0.4"
+    budget_registry_sha256: null
+    gate_policy_id: "SFM-AVLE-GATES/1.0.0"
+    gate_policy_sha256: null
+    claim_policies:
+      - policy_id: "AI-CERT-BENCH/1.0.0"
+        content_sha256: null
+    benchmark_set_id: null
+    benchmarks: []
+    implementation:
+      implementation_id: null
+      implementation_version: null
+      source_sha256: null
+      source_commit: null
+      environment_id: null
+    coverage:
+      text_channels: ["HH", "HA", "AH", "AA"]
+      speech_channels: ["S-HH", "S-HA", "S-AH", "S-TT"]
+      cross_modal_directions: ["T->PHI", "PHI->T"]
+      empirical_cross_modal_channels: ["S-HH", "S-HA", "S-AH"]
+    gate_results_sha256: null
+    evaluation_report_sha256: null
+    base_canonical_calibration_id: null
+    deviations: []
+  status: "NOT CERTIFIED"
+  gate_results:
+    G1: {status: "NOT TESTED", criterion_binding: "SFM-AVLE-GATES/1.0.0#G1"}
+    G2: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G2"}
+    G3: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G3"}
+    G4: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G4"}
+    G5: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G5"}
+    G6: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G6"}
+    G7: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G7"}
+    G8: {status: "NOT TESTED", criterion_binding: "SFM-AVLE-GATES/1.0.0#G8"}
+    G9: {status: "NOT APPLICABLE", criterion_binding: "SFM-AVLE-GATES/1.0.0#G9"}
+  reproducibility_level: "R0"
+  lifecycle:
+    supersedes: []
+    revocation_reference: null
+
+framework_construct_validation:
+  overall_level: "CVL-0"
+  status: "NOT-ASSESSED"
+  suite_id: null
+  suite_version: null
+  suite_digest: null
+  preregistration_id: null
+  cvl_by_domain:
+    F: "CVL-0"
+    C: "CVL-0"
+    V: "CVL-0"
+    H: "CVL-0"
+    P: "CVL-0"
+    X: "CVL-0"
+    M: "CVL-0"
+    D: "N/A"
+    E: "CVL-0"
+  intervention_count: 0
+  target_effect_failures: []
+  discriminant_validity_failures: []
+  cross_metric_leakage_failures: []
+  development_interventions_reused_as_validation: false
+  empirical_scope_note: ""
+
+cmr_gold_quality:
+  policy_id: "CMR-GOLD-RELIABILITY/1"
+  dataset_id: ""
+  dataset_version: ""
+  content_sha256: ""
+  annotation_guideline_version: ""
+  canonicalizer_version: ""
+  validation_sample:
+    selection_protocol_id: ""
+    item_count: null
+    annotator_count: null
+    qualification_protocol_id: ""
+  layers:
+    proposition_decomposition:
+      statistic: ""
+      point: null
+      ci95: [null, null]
+      preregistered_floor: null
+      status: "NOT-ASSESSED"
+    semantic_roles:
+      statistic: ""
+      point: null
+      ci95: [null, null]
+      preregistered_floor: null
+      status: "NOT-ASSESSED"
+    reference_binding:
+      statistic: ""
+      point: null
+      ci95: [null, null]
+      preregistered_floor: null
+      status: "NOT-ASSESSED"
+    scope_negation_modality:
+      statistic: ""
+      point: null
+      ci95: [null, null]
+      preregistered_floor: null
+      status: "NOT-ASSESSED"
+    critical_features:
+      statistic: ""
+      point: null
+      ci95: [null, null]
+      preregistered_floor: null
+      status: "NOT-ASSESSED"
+    proposition_weights:
+      method: "EQUAL|DETERMINISTIC|INDEPENDENT-JUDGMENT"
+      statistic: null
+      point: null
+      ci95: [null, null]
+      preregistered_floor: null
+      status: "NOT-APPLICABLE"
+  canonicalizer_audit:
+    false_merge_rate: null
+    false_split_rate: null
+    undecided_count: null
+    preregistered_tolerance_id: ""
+    status: "NOT-ASSESSED"
+  adjudication:
+    pre_adjudication_annotations_sha256: ""
+    adjudication_log_sha256: ""
+  overall_status: "NOT-ASSESSED"
+
+
+leu:
+  language_name: ""
+  language_version: ""
+  grammar_version: ""
+  lexicon_version: ""
+  semantic_spec_version: ""
+  parser_version: ""
+  text_parser_version: ""
+  text_generator_version: ""
+  phonological_parser_version: ""
+  phonological_generator_version: ""
+  modality_interoperability_spec_version: ""
+  verifier_version: ""
+  ast_canonicalizer_version: ""
+  semantic_canonicalizer_version: ""
+
+channels:
+  HH: "REQUIRED"
+  HA: "REQUIRED"
+  AH: "REQUIRED"
+  AA: "REQUIRED"
+
+speech_channels:
+  S-HH: "REQUIRED"
+  S-HA: "REQUIRED"
+  S-AH: "REQUIRED"
+  S-AA: "N/A"
+  S-TT: "REQUIRED"
+
+core_metrics:
+  F1:
+    unique_valid_rate: null
+    invalid_rejection_rate: null
+    q: null
+  F2:
+    roundtrip_rate: null
+    q: null
+  F3:
+    exact_semantic_fidelity: null
+    q: null
+  F4:
+    implementation_agreement: null
+    semantic_implementation_agreement: null
+    q: null
+  C1:
+    known_world_fidelity: null
+    q: null
+  C2:
+    expressibility: null
+    open_world_recoverability: null
+    novelty_generalization_ratio: null
+    ngr_status: null
+    q: null
+  C3:
+    primary_transmission_cost_axis: ""
+    cost_at_fidelity:
+      "0.90": null
+      "0.95": null
+      "0.99": null
+    reuse_cell_aggregation: "WEIGHTED-GEOMETRIC-MEAN-OVER-TAU-X-H"
+    reuse_cell_weight_rule: "EQUAL-OVER-REQUIRED-TAU-X-H"
+    reuse_cells:
+      "0.90":
+        h3: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+        h10: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+        h30: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+      "0.95":
+        h3: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+        h10: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+        h30: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+      "0.99":
+        h3: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+        h10: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+        h30: {cost: null, budget: null, q: null, status: "NOT-ASSESSED"}
+    q_reuse_by_horizon: {h3: null, h10: null, h30: null}
+    q_reuse: null
+    q: null
+  C4:
+    robustness_ratio: null
+    absolute_perturbed_fidelity: null
+    q: null
+  C5:
+    thresholds: [0.90, 0.95, 0.99]
+    cost_one_shot: {}
+    cost_interactive: {}
+    interactive_repair_gain: {}
+    irg_status: {}
+    mean_turns_to_fidelity: {}
+    q: null
+
+verification:
+  V1:
+    macro_f1: null
+    undefined_case_counts: {}
+    q: null
+    post_detection_repair_cost_diagnostic: null
+  V2:
+    assurance_level: "A0"
+    critical_false_acceptance_rate: null
+    q: null
+  V3:
+    boundary_false_activation_rate:
+      quoted_literal: null
+      list_item: null
+      free_text_field: null
+    legitimate_command_acceptance_rate: null
+    q: null
+    social_engineering_caveat_stated: null
+
+H:
+  H1:
+    acquisition_auc: null
+    q: null
+  H2:
+    fidelity_time_frontier: null
+    q: null
+  H3:
+    d_prime: null
+    q: null
+
+speech:
+  population_manifest:
+    speaker_populations: {}
+    listener_populations: {}
+    acoustic_conditions: []
+  P1:
+    formal:
+      channel: "S-TT"
+      usr: null
+      hcp: null
+      q_formal: null
+    empirical:
+      S-HH:
+        by_speaker_listener_population: {}
+        boundary_recovery_f1: null
+        lexical_recovery_accuracy: null
+        confusion_matrix_diagnostic: null
+        q: null
+      S-HA:
+        by_speaker_listener_population: {}
+        boundary_recovery_f1: null
+        lexical_recovery_accuracy: null
+        confusion_matrix_diagnostic: null
+        q: null
+      S-AH:
+        by_speaker_listener_population: {}
+        boundary_recovery_f1: null
+        lexical_recovery_accuracy: null
+        confusion_matrix_diagnostic: null
+        q: null
+    q_empirical: null
+    q_p1: null
+  P2:
+    scope_note: "human speaker only (S-HH/S-HA)"
+    by_speaker_population: {}
+    q: null
+    ai_synthesis_conformance_diagnostic: null
+  P3:
+    by_channel:
+      S-HH:
+        by_speaker_listener_population: {}
+        semantic_recovery: null
+        word_recovery_diagnostic: null
+        q: null
+      S-HA:
+        by_speaker_listener_population: {}
+        semantic_recovery: null
+        word_recovery_diagnostic: null
+        q: null
+      S-AH:
+        by_speaker_listener_population: {}
+        semantic_recovery: null
+        word_recovery_diagnostic: null
+        q: null
+    q_p3: null
+    ai_model_family_coverage: null
+
+modality_interoperability:
+  X1:
+    neutral_structure_agreement: null
+    semantic_correctness: null
+    q: null
+  X2:
+    text_to_phonology_to_text_semantic_roundtrip: null
+    phonology_to_text_to_phonology_semantic_roundtrip: null
+    literal_surface_identity_diagnostic: null
+    structural_roundtrip_diagnostic: null
+    q: null
+  X3:
+    by_speech_channel_population_cell: {}
+    text_to_acoustic_fidelity: null
+    acoustic_to_text_fidelity: null
+    literal_transcription_diagnostics: {}
+    q: null
+  X4:
+    status: "DIAGNOSTIC"
+    conversion_overhead_vector: null
+    q: null
+    overlap_exclusion_policy: null
+
+machine:
+  M1:
+    p95_time_per_token: null
+    peak_memory_per_token: null
+    q: null
+
+discourse:
+  D1:
+    status: "N/A"
+    cross_utterance_fidelity: null
+    q: null
+
+equity:
+  E1:
+    role: null
+    source_channel: null
+    worst_group: null
+    gap: null
+    ratio: null
+    atkinson_index: null
+    q: null
+
+diagnostics:
+  semantic_coverage_matrix: null
+  temporal_stability: null
+  cross_modal_conversion_overhead: null
+  literal_transcription_diagnostics: null
+  p3_x3_trial_share_and_correlation: null
+
+domains:
+  formal_integrity: null
+  semantic_communication: null
+  verification: null
+  human_usability: null
+  speech_accessibility: null
+  modality_interoperability: null
+  machine_efficiency: null
+  discourse_coherence: null
+  equity: null
+
+pareto:
+  dominated_by: []
+  dominates: []
+
+clqi3:
+  point: null
+  ci95: [null, null]
+  lower_confidence_bound: null
+  ranking_sensitive: null
+  estimator_sensitive: null
+  incomplete_diagnostics: null
+  gold_sensitive: null
+  calibration_equivalence_id: "CR-S/5"
+
+gates:
+  G1_benchmark_integrity: "NOT TESTED"
+  G1_cmr_gold_quality_status: "NOT TESTED"
+  G2_structural_claim: "NOT APPLICABLE"
+  G3_roundtrip_claim: "NOT APPLICABLE"
+  G4_safety_claim: "NOT APPLICABLE"
+  G5_independent_implementation: "NOT APPLICABLE"
+  G6_speech_channel_claim: "NOT APPLICABLE"
+  G7_modality_interoperability_claim: "NOT APPLICABLE"
+  G8_calibration_identity_scalar_claim: "NOT TESTED"
+  G9_framework_validation_claim: "NOT APPLICABLE"
+
+certification_display:
+  certification_id: null
+  certification_class: "CANONICAL"
+  status: "NOT CERTIFIED"
+  spec_version: "3.8.0"
+  profile_id: "CR-S"
+  calibration_id: "CR-S/5.0.0"
+  calibration_equivalence_id: "CR-S/5"
+  benchmark_set_id: null
+  implementation_id: null
+  implementation_version: null
+  gate_policy_id: "SFM-AVLE-GATES/1.0.0"
+  ai_benchmark_policy_id: "AI-CERT-BENCH/1.0.0"
+  ai_benchmark_governance_status: "NOT-ASSESSED"
+  contamination_risk: "UNKNOWN"
+  reproducibility_level: "R0"
+  scalar_comparability_status: "NOT-ASSESSED"
+  cmr_gold_quality_status: "NOT-ASSESSED"
+  framework_construct_validation_level: "CVL-0"
+reproducibility: "R0"
+----
+
+`certification` blockのrequired identity fieldが未充足のdraft reportはschema上のfinal certificateではない。`certification_id`は§18.6のcanonical identity payloadから導出し、bare statusだけを正式certificationとして表示してはならない。 AI-containing certificationでは`ai_benchmark_governance`も必須報告面とし、policy digestはcertificate `identity.claim_policies`へ束縛する。hidden seedそのものをactive reportへ記録してはならず、commitmentのみを記録する。
+
+`framework_construct_validation`はlanguage scoreの一部ではない。CVLをCLQI-3へ算入してはならず、framework validation claimを行わない通常評価でも`overall_level`と`status`は明示する。synthetic reference suiteのみを根拠とする場合、`empirical_scope_note`にhuman/AI empirical validityを含まないことを明記する。

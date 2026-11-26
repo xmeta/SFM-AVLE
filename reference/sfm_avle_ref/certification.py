@@ -154,6 +154,8 @@ def validate_final_certificate(certificate: object, repo: str | Path | None = No
     identity = certificate.get("identity")
     if not isinstance(identity, dict):
         return errors + ["identity must be an object"]
+    if identity.get("spec_version") == "3.9.0":
+        errors.append("3.9.0 draft certification is not supported")
     required = [
         "spec_version", "profile_id", "calibration_id", "calibration_equivalence_id",
         "calibration_manifest_sha256", "budget_registry_id", "budget_registry_sha256",

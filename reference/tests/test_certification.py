@@ -70,6 +70,15 @@ def draft_certificate():
 
 
 class CertificationTests(unittest.TestCase):
+    def test_draft_390_cannot_be_finalized_or_validated(self):
+        for cls in ('CANONICAL', 'CUSTOM'):
+            draft = draft_certificate()
+            draft['certification_class'] = cls
+            draft['identity']['spec_version'] = '3.9.0'
+            with self.assertRaisesRegex(ValueError, '3.9.0 draft certification is not supported'):
+                finalize_certificate(draft)
+            self.assertIn('3.9.0 draft certification is not supported', validate_final_certificate(draft))
+
     def test_finalize_is_deterministic_and_valid(self):
         cert = finalize_certificate(draft_certificate())
         self.assertEqual([], validate_final_certificate(cert))

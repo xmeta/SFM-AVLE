@@ -54,3 +54,14 @@ jobs:
           python -m sfm_avle_ref.cli validate-certificate /tmp/certificate.json --evaluation-report reference/fixtures/ai-governance-report.json
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
+  specification-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Asciidoctor
+        run: sudo apt-get update && sudo apt-get install -y asciidoctor
+      - name: Verify immutable mirrors and render draft
+        run: |
+          python reference/check_draft_spec.py
+          asciidoctor --failure-level WARN -o /tmp/sfm-390.html SFM-AVLE_3.9.0.adoc
+          python reference/check_draft_spec.py --html /tmp/sfm-390.html

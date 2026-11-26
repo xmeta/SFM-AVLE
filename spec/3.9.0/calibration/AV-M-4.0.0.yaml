@@ -1,0 +1,70 @@
+schema: sfm-avle-calibration/v1
+spec_version: 3.8.0
+profile_id: AV-M
+calibration_id: AV-M/4.0.0
+calibration_equivalence_id: AV-M/4
+mode: CANONICAL
+base_canonical_calibration_id: null
+deviations: []
+canonical_use_case: machine-first-verification-aa
+budget_origin: NORMATIVE-CONVENTION-NOT-NATURAL-CONSTANT
+budget_registry_id: SFM-AVLE-BUDGETS/1.0.4
+budget_registry_path: spec/3.8.0/calibration/budget-sets-1.0.4.yaml
+required_metrics:
+- F1
+- F2
+- F3
+- F4
+- C1
+- C4
+- V1
+- V2
+- V3
+- M1
+required_text_channels:
+- AA
+required_speech_channels: []
+required_cross_modal_directions: []
+required_empirical_cross_modal_channels: []
+na_policy:
+  required_metric: FORBIDDEN
+  optional_metric: EXCLUDED
+  C2_C3_C5: N/A-IN-CANONICAL-1.0.0
+  human_speech_modality_discourse_equity: N/A
+cost_axes:
+  C3:
+    status: N/A
+  C5:
+    status: N/A
+  H2:
+    status: N/A
+  X4:
+    status: N/A
+  M1:
+    budget_set_id: M1-RUNTIME/1
+aggregation:
+  metric_aggregation: WEIGHTED-GEOMETRIC-MEAN
+  domain_aggregation: WEIGHTED-GEOMETRIC-MEAN
+  metric_weight_rule: EQUAL-WITHIN-REQUIRED-DOMAIN
+  domain_weight_rule: EQUAL-ACROSS-REQUIRED-DOMAINS
+floors: {}
+hard_gates:
+  always:
+  - G1
+  - G8
+  claim_conditional:
+  - G2
+  - G3
+  - G4
+  - G5
+sensitivity:
+  required: true
+  vary:
+  - metric_weights
+  - domain_weights
+  - M1_budgets
+cmr_gold_reliability_policy_id: CMR-GOLD-RELIABILITY/1
+certification_gate_policy_id: SFM-AVLE-GATES/1.0.0
+certification_gate_policy_path: spec/3.8.0/certification/gate-policy-1.0.0.yaml
+ai_certification_benchmark_policy_id: AI-CERT-BENCH/1.0.0
+ai_certification_benchmark_policy_path: spec/3.8.0/certification/ai-benchmark-policy-1.0.0.yaml
