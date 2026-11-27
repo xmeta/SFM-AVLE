@@ -1,0 +1,38 @@
+{
+  "certification_effect": "NONE",
+  "derived_files": {
+    "offline-audit.json": "a70be7782266f2bc484b548747187d7fcf3100d63966cad276b925fe20d8f571"
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "original_files": {
+    "or-decider-no-surface-001-plan.json": "06495278e9ef0e5bb281e5fe738a673ea954a0ef5f18b52d74d7382099686ff2",
+    "or-decider-no-surface-001.results/000-attempt.json": "93e48245e80f80e237f60da101a9036af648af30dbfb064edc24e45810ee9ffa",
+    "or-decider-no-surface-001.results/000-observation.json": "fa8449576cd78d757b9333febcfbbe896c35318d7f1265cce32de8aac369a769",
+    "or-decider-no-surface-001.results/001-attempt.json": "5616b66e86e413eea8331fab61cc9798999223151241925ccb47c2518fb47839",
+    "or-decider-no-surface-001.results/001-observation.json": "9db8447b2ee1e835e936001713d1440001fe0b8707a7989c238845c3c556ae4d",
+    "or-decider-no-surface-001.results/002-attempt.json": "6187d2350178d43451dd6c400af0d4588048691e12ff74672cec396c96046b0d",
+    "or-decider-no-surface-001.results/002-observation.json": "a6affb04ffacef18558f278064f6c1972e830a7a88a4d3f07185f7a400581887",
+    "or-decider-no-surface-001.results/003-attempt.json": "9e6969754f22847f6a919e4334a0be4cc5862c54199b3aa43d8560c5e60a105e",
+    "or-decider-no-surface-001.results/003-observation.json": "d933553451a129031c31d599521cb55be1680c88fad327de036ddee7a828a9c5",
+    "or-decider-no-surface-001.results/004-attempt.json": "b1866908cee5cb306c276b18b1671b1108ad34e2d5d3a14cffd0661afc21f829",
+    "or-decider-no-surface-001.results/004-observation.json": "5938b54704f6f932f94e80c942eb313856a901a73ee6200d1c42a26e52b7929a",
+    "or-decider-no-surface-001.results/005-attempt.json": "63b79553ffc4bd6491e2cfe5f08dc0c6a5adab3feb085263492ec172807bc14b",
+    "or-decider-no-surface-001.results/005-observation.json": "184a151927a9e511ff1ad901809e5bc23ab9418a8344d982a482fdab8cf6699c",
+    "or-decider-no-surface-001.results/006-attempt.json": "e67d4161ffacc5d1741f2d60ab9a1a4dfd6ac6ceab21979494d768f525415001",
+    "or-decider-no-surface-001.results/006-observation.json": "7b216b9a96228fabc572c5e383c5d17a929ea403408238af989fb858a2696c9c",
+    "or-decider-no-surface-001.results/007-attempt.json": "6cd86493ceb81c4f366484054ba5190cb1a529445444ddabbbc4c0feb7018889",
+    "or-decider-no-surface-001.results/007-observation.json": "c15f165103e5115a0a333835cd54ed49900becf483e5e6ce6299d27b9f02eb71",
+    "or-decider-no-surface-001.results/008-attempt.json": "ec3d64fd375e37032abe95360141f465b6106e343f5ce3ddac7eeaed28e9c962",
+    "or-decider-no-surface-001.results/008-observation.json": "c76b11ea31cf2b9346bd2831f6cba1311e627b77775c5a5afb04430a58672892",
+    "or-decider-no-surface-001.results/start.json": "20a477f96f09620b4efa737db41e0d3c097f88a8885806c550aaa0f8cc0ace1f",
+    "or-decider-no-surface-001.results/summary.json": "443c148d3ca54359d59fa18981d79f71f9dfc7798a3e5850d8ce687263b0b77d"
+  },
+  "parent_plan_sha256": "fd419f2f23f3f112b02c41d524f2e3d3985e9f750253b2cef89225ebbc857c8c",
+  "parent_summary_sha256": "ca67f8af75f747dc3d7b1b6119c2add2a81709485ea0aaca5f2da99144666093",
+  "plan_sha256": "06495278e9ef0e5bb281e5fe738a673ea954a0ef5f18b52d74d7382099686ff2",
+  "reference_commit": "5eeb6467a4122909a63d05f608c448c783b6c938",
+  "reference_source_sha256": "6bf37bc3d45090b538fef776cd4bd5ab3140ac632f923f718c6ae79c12a60487",
+  "schema": "sfm-avle-no-surface-archive/v1",
+  "snapshot_sha256": "a7bba92cbdd458674e62984cd8b8897fc4115c30291fa83dcec6dddf7d52b978",
+  "summary_sha256": "443c148d3ca54359d59fa18981d79f71f9dfc7798a3e5850d8ce687263b0b77d"
+}

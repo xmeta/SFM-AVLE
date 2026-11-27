@@ -1,0 +1,570 @@
+{
+  "absence": null,
+  "attempt_sha256": "b1866908cee5cb306c276b18b1671b1108ad34e2d5d3a14cffd0661afc21f829",
+  "completed_at": "2026-11-27T14:08:09.557784+00:00",
+  "elapsed_seconds": 0.39723999006673694,
+  "http_status": 200,
+  "outcome": "SCORED",
+  "response_bytes": 1742,
+  "response_hex": "7b226d6f64656c223a22706572706c65786974792f70706c782d646563696465722d76312e332d3230323631313132222c22616e7377657273223a7b2270315f6167656e74223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f30222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e343134393739393435343636343734332c226f7074696f6e5f31223a302e323838373539333436303930303933322c226f7074696f6e5f32223a302e32393632363037303834343334333235357d2c22636f6e666964656e6365223a302e313232343639393138313939373131357d2c2270315f6d6f64616c697479223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f30222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e363736323132303235313039393333322c226f7074696f6e5f31223a302e333233373837393734383930303636397d2c22636f6e666964656e6365223a302e33353234323430353032313938363633347d2c2270315f6e656761746564223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f31222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e343333343036363734383237323336372c226f7074696f6e5f31223a302e353636353933333235313732373633337d2c22636f6e666964656e6365223a302e31333331383636353033343535323635377d2c2270315f7468656d65223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f32222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e31373537303938333337373034323134332c226f7074696f6e5f31223a302e333533393333393538343031323838392c226f7074696f6e5f32223a302e34373033353632303738323832383936337d2c22636f6e666964656e6365223a302e32303535333433313137343234333434347d2c2270325f6167656e74223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f31222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e32343730323536333936393733303736382c226f7074696f6e5f31223a302e34303637353539303239333133333632332c226f7074696f6e5f32223a302e33343632313834353733373133353631357d2c22636f6e666964656e6365223a302e31313031333338353433393730303433367d2c2270325f6d6f64616c697479223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f30222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e363536313434383530303035363630352c226f7074696f6e5f31223a302e333433383535313439393934333339367d2c22636f6e666964656e6365223a302e33313232383937303030313133323039357d2c2270325f6e656761746564223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f30222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e353232323131343637313933393130312c226f7074696f6e5f31223a302e343737373838353332383036303839397d2c22636f6e666964656e6365223a302e30343434323239333433383738323031397d2c2270325f7468656d65223a7b2274797065223a2263686f696365222c2263686f696365223a226f7074696f6e5f30222c2270726f626162696c6974696573223a7b226f7074696f6e5f30223a302e34343834333039373534353333323835352c226f7074696f6e5f31223a302e32343433313833363033313239383231322c226f7074696f6e5f32223a302e33303732353036363432333336383932347d2c22636f6e666964656e6365223a302e31373236343634363331373939393238337d7d2c227573616765223a7b22696e7075745f746f6b656e73223a3538302c226f75747075745f746f6b656e73223a382c22636f7374223a302c2269735f62796f6b223a66616c73652c22636f73745f64657461696c73223a7b22757073747265616d5f696e666572656e63655f636f7374223a302c22757073747265616d5f696e666572656e63655f70726f6d70745f636f7374223a302c22757073747265616d5f696e666572656e63655f636f6d706c6574696f6e735f636f7374223a307d7d2c226964223a2267656e2d6465632d313739353738383438392d6264794465534f4632743341464564347435425a222c2270726f7669646572223a22506572706c6578697479227d",
+  "response_sha256": "f7c00a0aab3a4624e8193c33e8cf9e8f8df430f3de3524fd896f234092916cff",
+  "score": {
+    "answers": {
+      "p1_agent": {
+        "probabilities": {
+          "a": 0.4149799454664743,
+          "b": 0.2887593460900932,
+          "c": 0.29626070844343255
+        },
+        "selected": "a",
+        "server_confidence": 0.1224699181997115,
+        "tie": false
+      },
+      "p1_modality": {
+        "probabilities": {
+          "asserted": 0.6762120251099332,
+          "possible": 0.3237879748900669
+        },
+        "selected": "asserted",
+        "server_confidence": 0.35242405021986634,
+        "tie": false
+      },
+      "p1_negated": {
+        "probabilities": {
+          "negated": 0.5665933251727633,
+          "positive": 0.4334066748272367
+        },
+        "selected": "negated",
+        "server_confidence": 0.13318665034552657,
+        "tie": false
+      },
+      "p1_theme": {
+        "probabilities": {
+          "a": 0.17570983377042143,
+          "b": 0.3539339584012889,
+          "c": 0.47035620782828963
+        },
+        "selected": "c",
+        "server_confidence": 0.20553431174243444,
+        "tie": false
+      },
+      "p2_agent": {
+        "probabilities": {
+          "a": 0.24702563969730768,
+          "b": 0.40675590293133623,
+          "c": 0.34621845737135615
+        },
+        "selected": "b",
+        "server_confidence": 0.11013385439700436,
+        "tie": false
+      },
+      "p2_modality": {
+        "probabilities": {
+          "asserted": 0.6561448500056605,
+          "possible": 0.3438551499943396
+        },
+        "selected": "asserted",
+        "server_confidence": 0.31228970001132095,
+        "tie": false
+      },
+      "p2_negated": {
+        "probabilities": {
+          "negated": 0.4777885328060899,
+          "positive": 0.5222114671939101
+        },
+        "selected": "positive",
+        "server_confidence": 0.04442293438782019,
+        "tie": false
+      },
+      "p2_theme": {
+        "probabilities": {
+          "a": 0.44843097545332855,
+          "b": 0.24431836031298212,
+          "c": 0.30725066423368924
+        },
+        "selected": "a",
+        "server_confidence": 0.17264646317999283,
+        "tie": false
+      }
+    },
+    "correct_fields": 40,
+    "exact_items": 0,
+    "gold_scores": [
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.5134008315281922,
+            "correct": true
+          },
+          "p1_modality": {
+            "brier": 0.9145254058065536,
+            "correct": false
+          },
+          "p1_negated": {
+            "brier": 0.6420559922606573,
+            "correct": false
+          },
+          "p1_theme": {
+            "brier": 0.6695102380332659,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.5328274455992799,
+            "correct": true
+          },
+          "p2_modality": {
+            "brier": 0.2364727283552595,
+            "correct": true
+          },
+          "p2_negated": {
+            "brier": 0.4565637641619921,
+            "correct": true
+          },
+          "p2_theme": {
+            "brier": 0.7406834431367127,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-000",
+        "n_correct": 4
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.5134008315281922,
+            "correct": true
+          },
+          "p1_modality": {
+            "brier": 0.20967730536682114,
+            "correct": true
+          },
+          "p1_negated": {
+            "brier": 0.3756826915696042,
+            "correct": true
+          },
+          "p1_theme": {
+            "brier": 0.6695102380332659,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.6539023367192399,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.8610521283779011,
+            "correct": false
+          },
+          "p2_negated": {
+            "brier": 0.5454096329376324,
+            "correct": false
+          },
+          "p2_theme": {
+            "brier": 0.8665480509781269,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-015",
+        "n_correct": 3
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.5134008315281922,
+            "correct": true
+          },
+          "p1_modality": {
+            "brier": 0.20967730536682114,
+            "correct": true
+          },
+          "p1_negated": {
+            "brier": 0.6420559922606573,
+            "correct": false
+          },
+          "p1_theme": {
+            "brier": 0.43666573917926427,
+            "correct": true
+          },
+          "p2_agent": {
+            "brier": 0.6539023367192399,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.8610521283779011,
+            "correct": false
+          },
+          "p2_negated": {
+            "brier": 0.4565637641619921,
+            "correct": true
+          },
+          "p2_theme": {
+            "brier": 0.8665480509781269,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-017",
+        "n_correct": 4
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.5134008315281922,
+            "correct": true
+          },
+          "p1_modality": {
+            "brier": 0.9145254058065536,
+            "correct": false
+          },
+          "p1_negated": {
+            "brier": 0.3756826915696042,
+            "correct": true
+          },
+          "p1_theme": {
+            "brier": 0.43666573917926427,
+            "correct": true
+          },
+          "p2_agent": {
+            "brier": 0.5328274455992799,
+            "correct": true
+          },
+          "p2_modality": {
+            "brier": 0.2364727283552595,
+            "correct": true
+          },
+          "p2_negated": {
+            "brier": 0.5454096329376324,
+            "correct": false
+          },
+          "p2_theme": {
+            "brier": 0.7406834431367127,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-030",
+        "n_correct": 5
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7658420302809543,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.9145254058065536,
+            "correct": false
+          },
+          "p1_negated": {
+            "brier": 0.6420559922606573,
+            "correct": false
+          },
+          "p1_theme": {
+            "brier": 1.0259584872950005,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.852287972067337,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.2364727283552595,
+            "correct": true
+          },
+          "p2_negated": {
+            "brier": 0.5454096329376324,
+            "correct": false
+          },
+          "p2_theme": {
+            "brier": 0.7406834431367127,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-034",
+        "n_correct": 1
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7658420302809543,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.20967730536682114,
+            "correct": true
+          },
+          "p1_negated": {
+            "brier": 0.3756826915696042,
+            "correct": true
+          },
+          "p1_theme": {
+            "brier": 1.0259584872950005,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.6539023367192399,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.8610521283779011,
+            "correct": false
+          },
+          "p2_negated": {
+            "brier": 0.4565637641619921,
+            "correct": true
+          },
+          "p2_theme": {
+            "brier": 0.458322820697434,
+            "correct": true
+          }
+        },
+        "item_id": "pair-comp-045",
+        "n_correct": 4
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7658420302809543,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.20967730536682114,
+            "correct": true
+          },
+          "p1_negated": {
+            "brier": 0.6420559922606573,
+            "correct": false
+          },
+          "p1_theme": {
+            "brier": 0.43666573917926427,
+            "correct": true
+          },
+          "p2_agent": {
+            "brier": 0.6539023367192399,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.8610521283779011,
+            "correct": false
+          },
+          "p2_negated": {
+            "brier": 0.5454096329376324,
+            "correct": false
+          },
+          "p2_theme": {
+            "brier": 0.458322820697434,
+            "correct": true
+          }
+        },
+        "item_id": "pair-comp-051",
+        "n_correct": 3
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7658420302809543,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.9145254058065536,
+            "correct": false
+          },
+          "p1_negated": {
+            "brier": 0.3756826915696042,
+            "correct": true
+          },
+          "p1_theme": {
+            "brier": 0.43666573917926427,
+            "correct": true
+          },
+          "p2_agent": {
+            "brier": 0.852287972067337,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.2364727283552595,
+            "correct": true
+          },
+          "p2_negated": {
+            "brier": 0.4565637641619921,
+            "correct": true
+          },
+          "p2_theme": {
+            "brier": 0.7406834431367127,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-060",
+        "n_correct": 4
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7508393055742757,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.9145254058065536,
+            "correct": false
+          },
+          "p1_negated": {
+            "brier": 0.3756826915696042,
+            "correct": true
+          },
+          "p1_theme": {
+            "brier": 1.0259584872950005,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.852287972067337,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.2364727283552595,
+            "correct": true
+          },
+          "p2_negated": {
+            "brier": 0.4565637641619921,
+            "correct": true
+          },
+          "p2_theme": {
+            "brier": 0.8665480509781269,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-068",
+        "n_correct": 3
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7508393055742757,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.20967730536682114,
+            "correct": true
+          },
+          "p1_negated": {
+            "brier": 0.6420559922606573,
+            "correct": false
+          },
+          "p1_theme": {
+            "brier": 1.0259584872950005,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.5328274455992799,
+            "correct": true
+          },
+          "p2_modality": {
+            "brier": 0.8610521283779011,
+            "correct": false
+          },
+          "p2_negated": {
+            "brier": 0.5454096329376324,
+            "correct": false
+          },
+          "p2_theme": {
+            "brier": 0.458322820697434,
+            "correct": true
+          }
+        },
+        "item_id": "pair-comp-075",
+        "n_correct": 3
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7508393055742757,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.20967730536682114,
+            "correct": true
+          },
+          "p1_negated": {
+            "brier": 0.3756826915696042,
+            "correct": true
+          },
+          "p1_theme": {
+            "brier": 0.6695102380332659,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.5328274455992799,
+            "correct": true
+          },
+          "p2_modality": {
+            "brier": 0.8610521283779011,
+            "correct": false
+          },
+          "p2_negated": {
+            "brier": 0.4565637641619921,
+            "correct": true
+          },
+          "p2_theme": {
+            "brier": 0.458322820697434,
+            "correct": true
+          }
+        },
+        "item_id": "pair-comp-085",
+        "n_correct": 5
+      },
+      {
+        "field_exact": false,
+        "fields": {
+          "p1_agent": {
+            "brier": 0.7508393055742757,
+            "correct": false
+          },
+          "p1_modality": {
+            "brier": 0.9145254058065536,
+            "correct": false
+          },
+          "p1_negated": {
+            "brier": 0.6420559922606573,
+            "correct": false
+          },
+          "p1_theme": {
+            "brier": 0.6695102380332659,
+            "correct": false
+          },
+          "p2_agent": {
+            "brier": 0.852287972067337,
+            "correct": false
+          },
+          "p2_modality": {
+            "brier": 0.2364727283552595,
+            "correct": true
+          },
+          "p2_negated": {
+            "brier": 0.5454096329376324,
+            "correct": false
+          },
+          "p2_theme": {
+            "brier": 0.8665480509781269,
+            "correct": false
+          }
+        },
+        "item_id": "pair-comp-090",
+        "n_correct": 1
+      }
+    ],
+    "mean_question_brier": 0.6095395072643215,
+    "server_reported_usage": {
+      "cost": 0,
+      "input_tokens": 580,
+      "output_tokens": 8
+    },
+    "tied_questions": 0
+  }
+}
