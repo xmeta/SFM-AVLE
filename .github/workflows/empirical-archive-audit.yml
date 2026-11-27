@@ -1,0 +1,35 @@
+name: Empirical archive audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-archive-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: current
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 61dda2e021311bf5cdfedf0a2ec69e2aa89b9317
+          path: original-reference
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify archived empirical observations without inference
+        run: |
+          python current/validation/empirical/audit_openrouter_20261127.py --archive current/validation/empirical/openrouter-20261127 --reference-checkout original-reference
+      - name: Reject changed archive, changed index, and wrong reference
+        run: |
+          python current/validation/empirical/test_archive_audit.py --archive current/validation/empirical/openrouter-20261127 --reference-checkout original-reference --wrong-reference current
