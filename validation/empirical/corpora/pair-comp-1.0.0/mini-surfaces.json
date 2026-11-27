@@ -1,0 +1,391 @@
+{
+  "benchmark_sha256": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+  "items": [
+    {
+      "item_id": "pair-comp-000",
+      "surface": "a vek b + ? | b lum c + !"
+    },
+    {
+      "item_id": "pair-comp-001",
+      "surface": "a vek b + ! | b lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-002",
+      "surface": "a vek b + ? | b lum c - !"
+    },
+    {
+      "item_id": "pair-comp-003",
+      "surface": "a vek b + ! | b lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-004",
+      "surface": "a vek b - ? | b lum c + !"
+    },
+    {
+      "item_id": "pair-comp-005",
+      "surface": "a vek b - ! | b lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-006",
+      "surface": "a vek b - ? | b lum c - !"
+    },
+    {
+      "item_id": "pair-comp-007",
+      "surface": "a vek b - ! | b lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-008",
+      "surface": "a vek b + ? | c lum b + !"
+    },
+    {
+      "item_id": "pair-comp-009",
+      "surface": "a vek b + ! | c lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-010",
+      "surface": "a vek b + ? | c lum b - !"
+    },
+    {
+      "item_id": "pair-comp-011",
+      "surface": "a vek b + ! | c lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-012",
+      "surface": "a vek b - ? | c lum b + !"
+    },
+    {
+      "item_id": "pair-comp-013",
+      "surface": "a vek b - ! | c lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-014",
+      "surface": "a vek b - ? | c lum b - !"
+    },
+    {
+      "item_id": "pair-comp-015",
+      "surface": "a vek b - ! | c lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-016",
+      "surface": "a vek c + ? | c lum b + !"
+    },
+    {
+      "item_id": "pair-comp-017",
+      "surface": "a vek c + ! | c lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-018",
+      "surface": "a vek c + ? | c lum b - !"
+    },
+    {
+      "item_id": "pair-comp-019",
+      "surface": "a vek c + ! | c lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-020",
+      "surface": "a vek c - ? | c lum b + !"
+    },
+    {
+      "item_id": "pair-comp-021",
+      "surface": "a vek c - ! | c lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-022",
+      "surface": "a vek c - ? | c lum b - !"
+    },
+    {
+      "item_id": "pair-comp-023",
+      "surface": "a vek c - ! | c lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-024",
+      "surface": "a vek c + ? | b lum c + !"
+    },
+    {
+      "item_id": "pair-comp-025",
+      "surface": "a vek c + ! | b lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-026",
+      "surface": "a vek c + ? | b lum c - !"
+    },
+    {
+      "item_id": "pair-comp-027",
+      "surface": "a vek c + ! | b lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-028",
+      "surface": "a vek c - ? | b lum c + !"
+    },
+    {
+      "item_id": "pair-comp-029",
+      "surface": "a vek c - ! | b lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-030",
+      "surface": "a vek c - ? | b lum c - !"
+    },
+    {
+      "item_id": "pair-comp-031",
+      "surface": "a vek c - ! | b lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-032",
+      "surface": "b vek a + ? | a lum c + !"
+    },
+    {
+      "item_id": "pair-comp-033",
+      "surface": "b vek a + ! | a lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-034",
+      "surface": "b vek a + ? | a lum c - !"
+    },
+    {
+      "item_id": "pair-comp-035",
+      "surface": "b vek a + ! | a lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-036",
+      "surface": "b vek a - ? | a lum c + !"
+    },
+    {
+      "item_id": "pair-comp-037",
+      "surface": "b vek a - ! | a lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-038",
+      "surface": "b vek a - ? | a lum c - !"
+    },
+    {
+      "item_id": "pair-comp-039",
+      "surface": "b vek a - ! | a lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-040",
+      "surface": "b vek a + ? | c lum a + !"
+    },
+    {
+      "item_id": "pair-comp-041",
+      "surface": "b vek a + ! | c lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-042",
+      "surface": "b vek a + ? | c lum a - !"
+    },
+    {
+      "item_id": "pair-comp-043",
+      "surface": "b vek a + ! | c lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-044",
+      "surface": "b vek a - ? | c lum a + !"
+    },
+    {
+      "item_id": "pair-comp-045",
+      "surface": "b vek a - ! | c lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-046",
+      "surface": "b vek a - ? | c lum a - !"
+    },
+    {
+      "item_id": "pair-comp-047",
+      "surface": "b vek a - ! | c lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-048",
+      "surface": "b vek c + ? | c lum a + !"
+    },
+    {
+      "item_id": "pair-comp-049",
+      "surface": "b vek c + ! | c lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-050",
+      "surface": "b vek c + ? | c lum a - !"
+    },
+    {
+      "item_id": "pair-comp-051",
+      "surface": "b vek c + ! | c lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-052",
+      "surface": "b vek c - ? | c lum a + !"
+    },
+    {
+      "item_id": "pair-comp-053",
+      "surface": "b vek c - ! | c lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-054",
+      "surface": "b vek c - ? | c lum a - !"
+    },
+    {
+      "item_id": "pair-comp-055",
+      "surface": "b vek c - ! | c lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-056",
+      "surface": "b vek c + ? | a lum c + !"
+    },
+    {
+      "item_id": "pair-comp-057",
+      "surface": "b vek c + ! | a lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-058",
+      "surface": "b vek c + ? | a lum c - !"
+    },
+    {
+      "item_id": "pair-comp-059",
+      "surface": "b vek c + ! | a lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-060",
+      "surface": "b vek c - ? | a lum c + !"
+    },
+    {
+      "item_id": "pair-comp-061",
+      "surface": "b vek c - ! | a lum c + ?"
+    },
+    {
+      "item_id": "pair-comp-062",
+      "surface": "b vek c - ? | a lum c - !"
+    },
+    {
+      "item_id": "pair-comp-063",
+      "surface": "b vek c - ! | a lum c - ?"
+    },
+    {
+      "item_id": "pair-comp-064",
+      "surface": "c vek a + ? | a lum b + !"
+    },
+    {
+      "item_id": "pair-comp-065",
+      "surface": "c vek a + ! | a lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-066",
+      "surface": "c vek a + ? | a lum b - !"
+    },
+    {
+      "item_id": "pair-comp-067",
+      "surface": "c vek a + ! | a lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-068",
+      "surface": "c vek a - ? | a lum b + !"
+    },
+    {
+      "item_id": "pair-comp-069",
+      "surface": "c vek a - ! | a lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-070",
+      "surface": "c vek a - ? | a lum b - !"
+    },
+    {
+      "item_id": "pair-comp-071",
+      "surface": "c vek a - ! | a lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-072",
+      "surface": "c vek a + ? | b lum a + !"
+    },
+    {
+      "item_id": "pair-comp-073",
+      "surface": "c vek a + ! | b lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-074",
+      "surface": "c vek a + ? | b lum a - !"
+    },
+    {
+      "item_id": "pair-comp-075",
+      "surface": "c vek a + ! | b lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-076",
+      "surface": "c vek a - ? | b lum a + !"
+    },
+    {
+      "item_id": "pair-comp-077",
+      "surface": "c vek a - ! | b lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-078",
+      "surface": "c vek a - ? | b lum a - !"
+    },
+    {
+      "item_id": "pair-comp-079",
+      "surface": "c vek a - ! | b lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-080",
+      "surface": "c vek b + ? | b lum a + !"
+    },
+    {
+      "item_id": "pair-comp-081",
+      "surface": "c vek b + ! | b lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-082",
+      "surface": "c vek b + ? | b lum a - !"
+    },
+    {
+      "item_id": "pair-comp-083",
+      "surface": "c vek b + ! | b lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-084",
+      "surface": "c vek b - ? | b lum a + !"
+    },
+    {
+      "item_id": "pair-comp-085",
+      "surface": "c vek b - ! | b lum a + ?"
+    },
+    {
+      "item_id": "pair-comp-086",
+      "surface": "c vek b - ? | b lum a - !"
+    },
+    {
+      "item_id": "pair-comp-087",
+      "surface": "c vek b - ! | b lum a - ?"
+    },
+    {
+      "item_id": "pair-comp-088",
+      "surface": "c vek b + ? | a lum b + !"
+    },
+    {
+      "item_id": "pair-comp-089",
+      "surface": "c vek b + ! | a lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-090",
+      "surface": "c vek b + ? | a lum b - !"
+    },
+    {
+      "item_id": "pair-comp-091",
+      "surface": "c vek b + ! | a lum b - ?"
+    },
+    {
+      "item_id": "pair-comp-092",
+      "surface": "c vek b - ? | a lum b + !"
+    },
+    {
+      "item_id": "pair-comp-093",
+      "surface": "c vek b - ! | a lum b + ?"
+    },
+    {
+      "item_id": "pair-comp-094",
+      "surface": "c vek b - ? | a lum b - !"
+    },
+    {
+      "item_id": "pair-comp-095",
+      "surface": "c vek b - ! | a lum b - ?"
+    }
+  ],
+  "leu_id": "PAIR-COMP-MINI/1.0.0",
+  "schema": "sfm-avle-decoder-surfaces/v1"
+}

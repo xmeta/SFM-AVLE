@@ -1,0 +1,391 @@
+{
+  "benchmark_sha256": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+  "items": [
+    {
+      "item_id": "pair-comp-000",
+      "surface": "アキがベニを見る可能性がある。 ベニがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-001",
+      "surface": "アキがベニを見る。 ベニがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-002",
+      "surface": "アキがベニを見る可能性がある。 ベニがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-003",
+      "surface": "アキがベニを見る。 ベニがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-004",
+      "surface": "アキがベニを見ない可能性がある。 ベニがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-005",
+      "surface": "アキがベニを見ない。 ベニがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-006",
+      "surface": "アキがベニを見ない可能性がある。 ベニがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-007",
+      "surface": "アキがベニを見ない。 ベニがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-008",
+      "surface": "アキがベニを見る可能性がある。 チカがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-009",
+      "surface": "アキがベニを見る。 チカがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-010",
+      "surface": "アキがベニを見る可能性がある。 チカがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-011",
+      "surface": "アキがベニを見る。 チカがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-012",
+      "surface": "アキがベニを見ない可能性がある。 チカがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-013",
+      "surface": "アキがベニを見ない。 チカがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-014",
+      "surface": "アキがベニを見ない可能性がある。 チカがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-015",
+      "surface": "アキがベニを見ない。 チカがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-016",
+      "surface": "アキがチカを見る可能性がある。 チカがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-017",
+      "surface": "アキがチカを見る。 チカがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-018",
+      "surface": "アキがチカを見る可能性がある。 チカがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-019",
+      "surface": "アキがチカを見る。 チカがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-020",
+      "surface": "アキがチカを見ない可能性がある。 チカがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-021",
+      "surface": "アキがチカを見ない。 チカがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-022",
+      "surface": "アキがチカを見ない可能性がある。 チカがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-023",
+      "surface": "アキがチカを見ない。 チカがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-024",
+      "surface": "アキがチカを見る可能性がある。 ベニがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-025",
+      "surface": "アキがチカを見る。 ベニがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-026",
+      "surface": "アキがチカを見る可能性がある。 ベニがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-027",
+      "surface": "アキがチカを見る。 ベニがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-028",
+      "surface": "アキがチカを見ない可能性がある。 ベニがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-029",
+      "surface": "アキがチカを見ない。 ベニがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-030",
+      "surface": "アキがチカを見ない可能性がある。 ベニがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-031",
+      "surface": "アキがチカを見ない。 ベニがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-032",
+      "surface": "ベニがアキを見る可能性がある。 アキがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-033",
+      "surface": "ベニがアキを見る。 アキがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-034",
+      "surface": "ベニがアキを見る可能性がある。 アキがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-035",
+      "surface": "ベニがアキを見る。 アキがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-036",
+      "surface": "ベニがアキを見ない可能性がある。 アキがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-037",
+      "surface": "ベニがアキを見ない。 アキがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-038",
+      "surface": "ベニがアキを見ない可能性がある。 アキがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-039",
+      "surface": "ベニがアキを見ない。 アキがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-040",
+      "surface": "ベニがアキを見る可能性がある。 チカがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-041",
+      "surface": "ベニがアキを見る。 チカがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-042",
+      "surface": "ベニがアキを見る可能性がある。 チカがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-043",
+      "surface": "ベニがアキを見る。 チカがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-044",
+      "surface": "ベニがアキを見ない可能性がある。 チカがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-045",
+      "surface": "ベニがアキを見ない。 チカがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-046",
+      "surface": "ベニがアキを見ない可能性がある。 チカがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-047",
+      "surface": "ベニがアキを見ない。 チカがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-048",
+      "surface": "ベニがチカを見る可能性がある。 チカがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-049",
+      "surface": "ベニがチカを見る。 チカがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-050",
+      "surface": "ベニがチカを見る可能性がある。 チカがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-051",
+      "surface": "ベニがチカを見る。 チカがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-052",
+      "surface": "ベニがチカを見ない可能性がある。 チカがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-053",
+      "surface": "ベニがチカを見ない。 チカがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-054",
+      "surface": "ベニがチカを見ない可能性がある。 チカがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-055",
+      "surface": "ベニがチカを見ない。 チカがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-056",
+      "surface": "ベニがチカを見る可能性がある。 アキがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-057",
+      "surface": "ベニがチカを見る。 アキがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-058",
+      "surface": "ベニがチカを見る可能性がある。 アキがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-059",
+      "surface": "ベニがチカを見る。 アキがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-060",
+      "surface": "ベニがチカを見ない可能性がある。 アキがチカを助ける。"
+    },
+    {
+      "item_id": "pair-comp-061",
+      "surface": "ベニがチカを見ない。 アキがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-062",
+      "surface": "ベニがチカを見ない可能性がある。 アキがチカを助けない。"
+    },
+    {
+      "item_id": "pair-comp-063",
+      "surface": "ベニがチカを見ない。 アキがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-064",
+      "surface": "チカがアキを見る可能性がある。 アキがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-065",
+      "surface": "チカがアキを見る。 アキがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-066",
+      "surface": "チカがアキを見る可能性がある。 アキがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-067",
+      "surface": "チカがアキを見る。 アキがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-068",
+      "surface": "チカがアキを見ない可能性がある。 アキがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-069",
+      "surface": "チカがアキを見ない。 アキがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-070",
+      "surface": "チカがアキを見ない可能性がある。 アキがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-071",
+      "surface": "チカがアキを見ない。 アキがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-072",
+      "surface": "チカがアキを見る可能性がある。 ベニがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-073",
+      "surface": "チカがアキを見る。 ベニがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-074",
+      "surface": "チカがアキを見る可能性がある。 ベニがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-075",
+      "surface": "チカがアキを見る。 ベニがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-076",
+      "surface": "チカがアキを見ない可能性がある。 ベニがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-077",
+      "surface": "チカがアキを見ない。 ベニがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-078",
+      "surface": "チカがアキを見ない可能性がある。 ベニがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-079",
+      "surface": "チカがアキを見ない。 ベニがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-080",
+      "surface": "チカがベニを見る可能性がある。 ベニがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-081",
+      "surface": "チカがベニを見る。 ベニがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-082",
+      "surface": "チカがベニを見る可能性がある。 ベニがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-083",
+      "surface": "チカがベニを見る。 ベニがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-084",
+      "surface": "チカがベニを見ない可能性がある。 ベニがアキを助ける。"
+    },
+    {
+      "item_id": "pair-comp-085",
+      "surface": "チカがベニを見ない。 ベニがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-086",
+      "surface": "チカがベニを見ない可能性がある。 ベニがアキを助けない。"
+    },
+    {
+      "item_id": "pair-comp-087",
+      "surface": "チカがベニを見ない。 ベニがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-088",
+      "surface": "チカがベニを見る可能性がある。 アキがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-089",
+      "surface": "チカがベニを見る。 アキがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-090",
+      "surface": "チカがベニを見る可能性がある。 アキがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-091",
+      "surface": "チカがベニを見る。 アキがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-092",
+      "surface": "チカがベニを見ない可能性がある。 アキがベニを助ける。"
+    },
+    {
+      "item_id": "pair-comp-093",
+      "surface": "チカがベニを見ない。 アキがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-comp-094",
+      "surface": "チカがベニを見ない可能性がある。 アキがベニを助けない。"
+    },
+    {
+      "item_id": "pair-comp-095",
+      "surface": "チカがベニを見ない。 アキがベニを助けない可能性がある。"
+    }
+  ],
+  "leu_id": "PAIR-COMP-JA/1.0.0",
+  "schema": "sfm-avle-decoder-surfaces/v1"
+}

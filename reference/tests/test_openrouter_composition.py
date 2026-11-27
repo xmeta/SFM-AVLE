@@ -97,7 +97,8 @@ class CompositionCloudTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             remote.prepare_files(local.json_bytes(fixture_config()),b"fixture",study_id="x",
                 preregistration_id="x",timeout_seconds=10,order=["ja","en","mini"],corpus_id=comp.CORPUS_ID)
-        with tempfile.TemporaryDirectory() as d:
+        identity=trial.execution_identity()
+        with tempfile.TemporaryDirectory() as d, patch.object(trial,"execution_identity",return_value=identity):
             bundle,pin,files=self.prepare(Path(d))
             calls,fake=fixtures.OpenRouterStudyTests().fake_subprocess(files,fail_at=2)
             with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"),patch.object(remote,"utcnow",return_value=start),patch.object(remote,"fetch_free_quota",return_value={"used":0,"limit":1000,"remaining":1000}):
