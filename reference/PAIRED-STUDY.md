@@ -1,6 +1,6 @@
-# PAIR-REL-STUDY/1.0.0：対応付きdecoder比較の実行
+# PAIR-REL-STUDY/1.0.0・PAIR-COMP-LOCAL-STUDY/1.0.0：対応付きdecoder比較の実行
 
-公開開発用の3言語限定文法を、同じモデル・設定・正解集合で各48回試行する。各armを1回だけ、指定順に実行。arm内は既存runnerの項目ID順。比較は全armが計算可能なときだけ行い、同じitem IDのexact recoveryを2×2の対応表と差 A−B で報告する。有限集合の記述統計で、信頼区間・有意差・言語の因果効果・正式C1/C3/CVL/認証を主張しない。
+公開開発用の3言語限定文法を、同じモデル・設定・正解集合で各48回（PAIR-REL、既定）または各96回（PAIR-COMP）試行する。各armを1回だけ、指定順に実行。arm内は既存runnerの項目ID順。比較は全armが計算可能なときだけ行い、同じitem IDのexact recoveryを2×2の対応表と差 A−B で報告する。有限集合の記述統計で、信頼区間・有意差・言語の因果効果・正式C1/C3/CVL/認証を主張しない。
 
 ## 準備・実行
 
@@ -30,3 +30,7 @@ python -m sfm_avle_ref.paired_study run --bundle study-001 --study-sha256 HASH \
 各arm reportはplan、入力digest、manifest、local evidence、全itemのrequest/gold/surfaceとの照合に加え、保持済みstdoutのhex・長さ・SHA-256を検査し、既存judgeでstatusとdecoded CMRを再判定する。上限超過stdoutは原本未保持のため再判定不能だが、length/digest形式とINVALID-RESPONSE契約を確認し、retention集計で区別する。通信障害のreturncode/状態矛盾は拒否する。検証失敗時は可能な範囲で別名unverified-reportを保存し、統合比較に使用しない。これは内部整合性の検査であり、悪意あるadapterやモデル真正性の証明ではない。stderr原本や上限超過stdoutの原本digestは再計算できない。
 
 CIには合成arm reportの単体試験と、実際のloopback HTTP・subprocess経由でCLI prepare/verify/runを通す全144項目の合成E2E試験、第二armでHTTP 503となる96項目の停止試験がある。goldを知るtest doubleを使用するため実LLM性能ではない。
+
+## PAIR-COMPのローカル実行
+
+prepareに `--corpus-id PAIR-COMP/1.0.0` を指定する。protocolは `PAIR-COMP-LOCAL-STUDY/1.0.0`。固定manifest SHA-256 `6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13` とGit保存9原本を照合する（OpenRouterと共通の凍結検証）。96×3=288 adapter起動、最大要求出力288×max_tokens。既定のPAIR-REL protocol・48件・144回・停止契約は変更しない。ローカルでは従来どおり基盤障害があっても当該armを収集して停止し、後続armは未開始、全arm完了まで比較null。追加実験を既存クラウド研究に混ぜない。実モデルの準備には別途モデル/サーバー/設定の固定と新規事前登録が必要。合成loopback結合試験は全288件と第二arm失敗停止192件を検証するが実モデルの性能・使用量ではない。

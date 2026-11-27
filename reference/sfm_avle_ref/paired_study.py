@@ -9,6 +9,7 @@ from pathlib import Path
 from . import decoder_trial as trial
 from . import local_decoder as local
 from . import paired_corpus as corpus
+from . import paired_composition as composition
 
 PROTOCOL = "PAIR-REL-STUDY/1.0.0"
 # Actual manifest bytes from Actions run 45915291410, artifact 15162086098.
@@ -17,6 +18,8 @@ GOLDEN_MANIFEST_SHA256 = "eed9dabd4adf19dab64b30bcd4a6408937abbd21c98d654fdfab8c
 ARMS = ("ja", "en", "mini")
 N = 48
 MANIFEST = "study-manifest.json"
+COMP_PROTOCOL = "PAIR-COMP-LOCAL-STUDY/1.0.0"
+COMP_PIN = "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13"
 POLICY = {"repetitions_per_arm": 1, "max_adapter_launches": 144,
           "item_order": "SORTED-ITEM-ID", "retry": "NONE",
           "infrastructure_failure": "FINISH-CURRENT-ARM-THEN-STOP",
@@ -36,6 +39,41 @@ def frozen_corpus():
     return files
 
 
+def frozen_composition():
+    corpus_id, pin, n, languages = composition.CORPUS_ID, COMP_PIN, composition.N, composition.LANGUAGES
+    files = composition.build()
+    raw = files["manifest.json"]
+    manifest = trial.parse_json(raw)
+    if (trial.digest(raw) != pin or manifest["corpus_id"] != corpus_id
+            or set(files) != set(manifest["files"]) | {"manifest.json"}):
+        raise ValueError("PAIR-COMP golden manifest mismatch")
+    for name, expected in manifest["files"].items():
+        if trial.digest(files[name]) != expected:
+            raise ValueError("golden corpus file mismatch")
+    # Preserve the separately reviewed original bytes in Git as well as the pin.
+    archive = Path(__file__).resolve().parents[2] / "validation/empirical/corpora/pair-comp-1.0.0"
+    if (archive.is_symlink() or set(p.name for p in archive.iterdir()) != set(files)):
+        raise ValueError("PAIR-COMP original corpus file set mismatch")
+    for name, raw in files.items():
+        path = archive / name
+        if path.is_symlink() or not path.is_file() or path.read_bytes() != raw:
+            raise ValueError("PAIR-COMP original corpus bytes mismatch")
+    for lang, leu in languages.items():
+        doc = trial.parse_json(files[f"{lang}-surfaces.json"])
+        if doc["leu_id"] != leu or len(doc["items"]) != n:
+            raise ValueError("PAIR-COMP arm contract mismatch")
+    return files
+
+
+
+def corpus_contract(corpus_id):
+    if corpus_id == corpus.CORPUS_ID:
+        return PROTOCOL, GOLDEN_MANIFEST_SHA256, N, corpus.LANGUAGES, frozen_corpus
+    if corpus_id == composition.CORPUS_ID:
+        return COMP_PROTOCOL, COMP_PIN, composition.N, composition.LANGUAGES, frozen_composition
+    raise ValueError("unsupported frozen corpus")
+
+
 def validate_order(order):
     if not isinstance(order, (list, tuple)) or len(order) != len(ARMS) or set(order) != set(ARMS):
         raise ValueError("order must be a permutation of ja, en, mini")
@@ -43,12 +81,14 @@ def validate_order(order):
 
 
 def prepare_files(config_raw, evidence_raw, *, study_id, preregistration_id,
-                  execution_kind, timeout_seconds, order):
+                  execution_kind, timeout_seconds, order, corpus_id=corpus.CORPUS_ID):
+    protocol, pin, n, languages, loader = corpus_contract(corpus_id)
+    policy = dict(POLICY, max_adapter_launches=3*n)
     order = validate_order(order)
     trial.identifier(study_id, "study_id")
     trial.identifier(preregistration_id, "preregistration_id")
     cfg = local.config_from(config_raw)
-    files = frozen_corpus()
+    files = loader()
     files.update({"config.json": config_raw, "model-evidence": evidence_raw})
     arms = []
     for lang in order:
@@ -58,13 +98,13 @@ def prepare_files(config_raw, evidence_raw, *, study_id, preregistration_id,
                                execution_kind=execution_kind, timeout_seconds=timeout_seconds)
         files[f"{lang}-plan.json"] = p
         files[f"{lang}-adapter-manifest.json"] = m
-        arms.append({"language": lang, "leu_id": corpus.LANGUAGES[lang],
+        arms.append({"language": lang, "leu_id": languages[lang],
                      "plan_sha256": trial.digest(p), "adapter_manifest_sha256": trial.digest(m)})
-    study = {"protocol_id": PROTOCOL, "study_id": study_id, "preregistration_id": preregistration_id,
+    study = {"protocol_id": protocol, "study_id": study_id, "preregistration_id": preregistration_id,
              "execution_kind": execution_kind, "benchmark_role": "PUBLIC-DEVELOPMENT",
-             "corpus_id": corpus.CORPUS_ID, "corpus_manifest_sha256": GOLDEN_MANIFEST_SHA256,
+             "corpus_id": corpus_id, "corpus_manifest_sha256": pin,
              "arm_order": order, "arms": arms, "timeout_seconds": timeout_seconds,
-             "policy": POLICY, "max_requested_completion_tokens": POLICY["max_adapter_launches"] * cfg["max_tokens"],
+             "policy": policy, "max_requested_completion_tokens": policy["max_adapter_launches"] * cfg["max_tokens"],
              "prepared_reference_source_sha256": trial.execution_identity()["reference_source_sha256"],
              "files": {name: trial.digest(raw) for name, raw in sorted(files.items())}}
     files[MANIFEST] = local.json_bytes(study)
@@ -83,7 +123,10 @@ def verify_bundle(directory, expected_sha256):
     if trial.digest(raw) != expected_sha256:
         raise ValueError("study manifest does not match externally retained digest")
     study = trial.parse_json(raw)
-    if not isinstance(study, dict) or study.get("protocol_id") != PROTOCOL:
+    if not isinstance(study, dict):
+        raise ValueError("invalid study protocol")
+    protocol, _, _, _, _ = corpus_contract(study["corpus_id"])
+    if study.get("protocol_id") != protocol:
         raise ValueError("invalid study protocol")
     # Reconstruct the complete expected file set from frozen corpus and condition.
     # No manifest-supplied filesystem paths or executable arguments.
@@ -91,7 +134,7 @@ def verify_bundle(directory, expected_sha256):
                              (directory / "model-evidence").read_bytes(),
                              study_id=study["study_id"], preregistration_id=study["preregistration_id"],
                              execution_kind=study["execution_kind"], timeout_seconds=study["timeout_seconds"],
-                             order=study["arm_order"])
+                             order=study["arm_order"], corpus_id=study["corpus_id"])
     if raw != expected[MANIFEST]:
         raise ValueError("study plan, reference source, policy or manifest mismatch; reprepare")
     if {p.name for p in directory.iterdir()} != set(expected):
@@ -243,6 +286,7 @@ def comparisons(reports, *, expected_n=N):
 
 def run_study(bundle, expected_sha256, output):
     study, files = verify_bundle(bundle, expected_sha256)
+    protocol, _, n, _, _ = corpus_contract(study["corpus_id"])
     if output.resolve().is_relative_to(bundle.resolve()):
         raise ValueError("output must be outside immutable bundle")
     output.mkdir()
@@ -262,7 +306,7 @@ def run_study(bundle, expected_sha256, output):
                                      files[f"{lang}-surfaces.json"], files[f"{lang}-specification.txt"],
                                      files[f"{lang}-adapter-manifest.json"], bundle / "config.json",
                                      bundle / "model-evidence")
-            complete, retention_counts = validate_report(report, lang, files)
+            complete, retention_counts = validate_report(report, lang, files, expected_n=n)
             checks[lang] = retention_counts
             path = output / f"{lang}-report.json"
             trial.publish_report(path, report)
@@ -282,14 +326,14 @@ def run_study(bundle, expected_sha256, output):
             failure = {"arm": lang, "reason": "ARM-EXECUTION-OR-EVIDENCE-ERROR"}
             break
     complete = failure is None and set(reports) == set(ARMS)
-    summary = {"protocol_id": PROTOCOL, "study_manifest_sha256": expected_sha256,
+    summary = {"protocol_id": protocol, "study_manifest_sha256": expected_sha256,
                "study": study, "evidence_role": "PUBLIC-DEVELOPMENT", "certification_effect": "NONE",
                "status": "COMPUTED" if complete else "NOT-ASSESSABLE",
                "started_arms": started, "not_started_arms": [lang for lang in study["arm_order"] if lang not in started],
                "failure": failure, "arm_report_sha256": saved,
                "observation_retention_counts": checks, "unverified_arm_report_sha256": unverified,
                "arm_rates": {lang: reports[lang]["exact_recovery_rate"] if lang in reports else None for lang in ARMS},
-               "paired_comparisons": comparisons(reports) if complete else None,
+               "paired_comparisons": comparisons(reports, expected_n=n) if complete else None,
                "limitations": ["Descriptive finite census only; no statistical inference or causal language effect",
                                "One ordered pass; no repeated sampling, order effects or prior model knowledge control",
                                "Model identity/configuration compliance not independently verified",
@@ -310,6 +354,7 @@ def main(argv=None):
     prepare.add_argument("--timeout-seconds", type=float, required=True)
     prepare.add_argument("--order", nargs=3, choices=ARMS, required=True)
     prepare.add_argument("--bundle", type=Path, required=True)
+    prepare.add_argument("--corpus-id", choices=(corpus.CORPUS_ID, composition.CORPUS_ID), default=corpus.CORPUS_ID)
     for name in ("verify", "run"):
         cmd = commands.add_parser(name)
         cmd.add_argument("--bundle", type=Path, required=True)
@@ -321,7 +366,8 @@ def main(argv=None):
         if args.command == "prepare":
             files = prepare_files(args.config.read_bytes(), args.model_evidence.read_bytes(),
                                   study_id=args.study_id, preregistration_id=args.preregistration_id,
-                                  execution_kind=args.execution_kind, timeout_seconds=args.timeout_seconds, order=args.order)
+                                  execution_kind=args.execution_kind, timeout_seconds=args.timeout_seconds, order=args.order,
+                                  corpus_id=args.corpus_id)
             write_bundle(args.bundle, files)
             print(trial.digest(files[MANIFEST]))
         elif args.command == "verify":

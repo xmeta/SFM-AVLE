@@ -21,7 +21,7 @@ PROTOCOL = "PAIR-REL-OPENROUTER-FREE/1.1.0"
 ADAPTER_ID = "sfm-avle-openrouter-free"
 ADAPTER_REVISION = "1.3.0"
 COMP_PROTOCOL = "PAIR-COMP-OPENROUTER-FREE/1.0.0"
-COMP_PIN = "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13"
+COMP_PIN = paired.COMP_PIN
 CORPUS_IDS = (corpus.CORPUS_ID, composition.CORPUS_ID)
 HOST = "openrouter.ai"
 ENDPOINT = "/api/v1/chat/completions"
@@ -49,31 +49,8 @@ def corpus_contract(corpus_id):
 
 
 def frozen_files(corpus_id):
-    _, pin, n, languages = corpus_contract(corpus_id)
-    if corpus_id == corpus.CORPUS_ID:
-        return paired.frozen_corpus()
-    files = composition.build()
-    raw = files["manifest.json"]
-    manifest = trial.parse_json(raw)
-    if (trial.digest(raw) != pin or manifest["corpus_id"] != corpus_id
-            or set(files) != set(manifest["files"]) | {"manifest.json"}):
-        raise ValueError("PAIR-COMP golden manifest mismatch")
-    for name, expected in manifest["files"].items():
-        if trial.digest(files[name]) != expected:
-            raise ValueError("golden corpus file mismatch")
-    # Preserve the separately reviewed original bytes in Git as well as the pin.
-    archive = Path(__file__).resolve().parents[2] / "validation/empirical/corpora/pair-comp-1.0.0"
-    if (archive.is_symlink() or set(p.name for p in archive.iterdir()) != set(files)):
-        raise ValueError("PAIR-COMP original corpus file set mismatch")
-    for name, raw in files.items():
-        path = archive / name
-        if path.is_symlink() or not path.is_file() or path.read_bytes() != raw:
-            raise ValueError("PAIR-COMP original corpus bytes mismatch")
-    for lang, leu in languages.items():
-        doc = trial.parse_json(files[f"{lang}-surfaces.json"])
-        if doc["leu_id"] != leu or len(doc["items"]) != n:
-            raise ValueError("PAIR-COMP arm contract mismatch")
-    return files
+    corpus_contract(corpus_id)
+    return paired.frozen_corpus() if corpus_id == corpus.CORPUS_ID else paired.frozen_composition()
 
 
 def utcnow():
