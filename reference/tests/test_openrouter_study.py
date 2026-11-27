@@ -350,7 +350,8 @@ class OpenRouterStudyTests(unittest.TestCase):
         # The child runs the actual adapter CLI. Only the HTTPS transport is
         # substituted at Python startup, in a temporary test-only import path.
         # No network, actual key, production endpoint override or model calls.
-        fixture = SYNTHETIC_HTTPS_FIXTURE        for mode in ("complete","429","cost"):
+        fixture = SYNTHETIC_HTTPS_FIXTURE
+        for mode in ("complete","429","cost"):
             with self.subTest(mode=mode),tempfile.TemporaryDirectory() as d:
                 root=Path(d)
                 hook=root/"hook"
