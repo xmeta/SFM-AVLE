@@ -1,5 +1,8 @@
 """PAIR-COMP cloud contract tests. All transport and model output are synthetic."""
+import contextlib
+import io
 import json
+import subprocess
 import os
 import tempfile
 import unittest
@@ -67,10 +70,25 @@ class CompositionCloudTests(unittest.TestCase):
             self.assertEqual(288,study["policy"]["max_requests_per_study"])
             self.assertEqual(288*128,study["max_requested_completion_tokens"])
             calls,fake = fixtures.OpenRouterStudyTests().fake_subprocess(files)
+            # Each arm has a predeclared set of failures. The first in each
+            # set is invalid JSON; the remainder are valid but wrong CMRs.
+            misses = {"mini": {1,6,7,8}, "ja": {0,1,2,3,4}, "en": {0,5,6}}
             def child(argv,**kw):
                 self.assertIn("--corpus-id",argv)
                 self.assertEqual(comp.CORPUS_ID,argv[argv.index("--corpus-id")+1])
-                return fake(argv,**kw)
+                result = fake(argv,**kw)
+                lang = argv[argv.index("--language")+1]
+                index = (len(calls)-1) % 96
+                if index not in misses[lang]:
+                    return result
+                if index == min(misses[lang]):
+                    raw = b"bad JSON"
+                else:
+                    decoded = json.loads(result.stdout)
+                    p = decoded["cmr"]["propositions"][0]
+                    p["negated"] = not p["negated"]
+                    raw = local.json_bytes(decoded)
+                return subprocess.CompletedProcess(argv,0,raw,result.stderr)
             with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=child),patch.object(trial.time,"sleep"):
                 with patch.object(remote,"utcnow",return_value=start),patch.object(remote,"fetch_free_quota",return_value={"used":713,"limit":1000,"remaining":287}):
                     with self.assertRaises(ValueError):
@@ -81,16 +99,41 @@ class CompositionCloudTests(unittest.TestCase):
                     remaining=288-96*i
                     at=start+timedelta(minutes=10*i)
                     with patch.object(remote,"utcnow",return_value=at),patch.object(remote,"fetch_free_quota",return_value={"used":1000-remaining,"limit":1000,"remaining":remaining}):
+                        # Every arm must refuse a manual attestation and one
+                        # request less than the entire remaining study needs.
+                        before = len(calls)
+                        with self.assertRaises(ValueError):
+                            remote.run_arm(bundle,pin,remaining,ack_public_cloud=True)
+                        with patch.object(remote,"fetch_free_quota",return_value={"used":1001-remaining,"limit":1000,"remaining":remaining-1}):
+                            with self.assertRaises(ValueError):
+                                remote.run_arm(bundle,pin,ack_public_cloud=True)
+                        self.assertEqual(before,len(calls))
+                        self.assertFalse((remote.result_dir(bundle)/f"{lang}-started.json").exists())
                         report=remote.run_arm(bundle,pin,ack_public_cloud=True)
                         self.assertEqual(96,len(report["rows"]))
-                        self.assertEqual(1,report["exact_recovery_rate"])
+                        self.assertEqual((96-len(misses[lang]))/96,report["exact_recovery_rate"])
+                        self.assertEqual(1,report["counts"]["INVALID-RESPONSE"])
+                        self.assertEqual(len(misses[lang])-1,report["counts"]["NONMATCH"])
+                        self.assertEqual(96-len(misses[lang]),report["counts"]["EXACT-MATCH"])
                 self.assertEqual(288,len(calls))
                 with self.assertRaises(ValueError):
                     remote.run_arm(bundle,pin,ack_public_cloud=True)
             summary=remote.summarize(bundle,pin)
             self.assertEqual("COMPUTED",summary["status"])
             self.assertEqual({"ja":96,"en":96,"mini":96},summary["attempted_items"])
-            self.assertTrue(all(x["n"]==96 and x["counts"]["both_match"]==96 for x in summary["paired_comparisons"]))
+            self.assertEqual({"ja":91/96,"en":93/96,"mini":92/96},summary["arm_rates"])
+            expected = {("ja","en"):(89,2,4,1,-2/96),
+                        ("ja","mini"):(88,3,4,1,-1/96),
+                        ("en","mini"):(90,3,2,1,1/96)}
+            self.assertEqual(3,len(summary["paired_comparisons"]))
+            for pair in summary["paired_comparisons"]:
+                a,b = pair["a"],pair["b"]
+                both,ao,bo,neither,delta = expected[(a,b)]
+                self.assertEqual(96,pair["n"])
+                self.assertEqual(dict(both_match=both,a_only=ao,b_only=bo,neither_match=neither),pair["counts"])
+                self.assertEqual(delta,pair["exact_recovery_difference_a_minus_b"])
+                self.assertEqual([{"item_id":f"pair-comp-{i:03d}","a_match":i not in misses[a],
+                                   "b_match":i not in misses[b]} for i in range(96)],pair["paired_rows"])
 
     def test_failure_no_retry_or_comparison_and_manifest_reject(self):
         start = datetime(2026,11,27,1,0,tzinfo=timezone.utc)
@@ -113,3 +156,85 @@ class CompositionCloudTests(unittest.TestCase):
             path.write_bytes(files[path.name]+b" ")
             with self.assertRaises(ValueError):
                 remote.verify_bundle(bundle,pin)
+
+
+    def test_real_child_cli_with_pinned_composition(self):
+        # Reuse the legacy test-only HTTPS startup hook; actual adapter subprocess,
+        # corpus selection, send window, stdout/stderr and replay all remain real.
+        for mode in ("complete","429"):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as d:
+                root=Path(d)
+                hook=root/"hook"
+                hook.mkdir()
+                (hook/"sitecustomize.py").write_text(fixtures.SYNTHETIC_HTTPS_FIXTURE,encoding="utf-8")
+                config=root/"config.json"
+                evidence=root/"model-evidence"
+                config.write_bytes(local.json_bytes(fixture_config()))
+                evidence.write_bytes(b"synthetic HTTPS fixture only")
+                bundle=root/"study"
+                log=root/"calls.jsonl"
+                files=remote.frozen_files(comp.CORPUS_ID)
+                golds={i["id"]:i["cmr"] for i in json.loads(files["benchmark.json"])["items"]}
+                spec=files["mini-specification.txt"].decode()
+                rows=sorted(json.loads(files["mini-surfaces.json"])["items"],key=lambda r:r["item_id"])
+                expected=[trial.request_for(r["surface"],spec) for r in rows]
+                gold_file=root/"fixture-golds.json"
+                gold_file.write_bytes(local.json_bytes({r["surface"]:golds[r["item_id"]] for r in rows}))
+                env={"OPENROUTER_API_KEY":"fixture-secret",
+                     "SFM_TEST_CALLS":str(log),"SFM_TEST_MODE":mode,"SFM_TEST_GOLDS":str(gold_file),
+                     "PYTHONPATH":str(hook)+os.pathsep+str(Path(__file__).resolve().parents[1])}
+                prepare=["prepare","--config",str(config),"--model-evidence",str(evidence),
+                         "--bundle",str(bundle),"--study-id","comp-fixture-cli","--preregistration-id","fixture",
+                         "--timeout-seconds","10","--order","mini","ja","en",
+                         "--corpus-id",comp.CORPUS_ID,"--schedule","same-utc-day"]
+                captured=io.StringIO()
+                with patch.dict(os.environ,env),contextlib.redirect_stdout(captured):
+                    self.assertEqual(0,remote.main(prepare))
+                pin=captured.getvalue().strip()
+                common=["--bundle",str(bundle),"--study-sha256",pin]
+                args=["run-arm"]+common+["--ack-public-cloud"]
+                quota={"used":0,"limit":1000,"remaining":1000}
+                # Only quota metadata and pacing are mocked in the parent.
+                # Children use the actual same-day clock guard and fake HTTPS.
+                with patch.dict(os.environ,env),patch.object(trial.time,"sleep"),patch.object(remote,"fetch_free_quota",return_value=quota),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(0,remote.main(["verify"]+common))
+                    self.assertFalse(log.exists())
+                    self.assertEqual(0 if mode=="complete" else 2,remote.main(args))
+                    calls=[json.loads(x) for x in log.read_text().splitlines()]
+                    n=96 if mode=="complete" else 2
+                    self.assertEqual(expected[:n],calls)
+                    output=remote.result_dir(bundle)
+                    self.assertTrue((output/"mini-started.json").is_file())
+                    report=trial.parse_json((output/"mini-report.json").read_bytes())
+                    self.assertEqual(n,len(report["rows"]))
+                    self.assertEqual(96,report["n_planned"])
+                    self.assertEqual("EXACT-MATCH",report["rows"][0]["status"])
+                    for row in report["rows"][:96 if mode=="complete" else 1]:
+                        remote.validate_diagnostic(row)
+                        self.assertEqual("EXACT-MATCH",row["status"])
+                        self.assertEqual(0,row["adapter_diagnostic"]["usage"]["cost"])
+                        self.assertEqual(12,row["adapter_diagnostic"]["usage"]["prompt_tokens"])
+                        self.assertEqual("RETAINED-BYTES-VERIFIED",remote.paired.verify_observation(row,golds[row["item_id"]]))
+                    if mode=="complete":
+                        self.assertEqual("COMPUTED",report["status"])
+                        self.assertEqual(1,report["exact_recovery_rate"])
+                    else:
+                        self.assertEqual("NOT-ASSESSABLE",report["status"])
+                        self.assertIsNone(report["exact_recovery_rate"])
+                        last=report["rows"][-1]["adapter_diagnostic"]
+                        self.assertEqual("HTTP-STATUS",last["reason"])
+                        self.assertEqual(429,last["http_status"])
+                        self.assertIsNone(last["usage"])
+                        self.assertEqual(2,remote.main(args))
+                        self.assertEqual(2,len(log.read_text().splitlines()))
+                    summary=root/"summary.json"
+                    self.assertEqual(2,remote.main(["summarize"]+common+["--output",str(summary)]))
+                    saved=trial.parse_json(summary.read_bytes())
+                    self.assertEqual(remote.summarize(bundle,pin),saved)
+                    self.assertEqual(["mini"],saved["started_arms"])
+                    self.assertEqual(["ja","en"],saved["not_started_arms"])
+                    self.assertEqual(n,saved["attempted_items"]["mini"])
+                    self.assertEqual(1 if mode=="complete" else None,saved["arm_rates"]["mini"])
+                    self.assertIsNone(saved["paired_comparisons"])
+                    self.assertFalse((output/"ja-started.json").exists())
+                    self.assertNotIn(b"fixture-secret",(output/"mini-report.json").read_bytes())
