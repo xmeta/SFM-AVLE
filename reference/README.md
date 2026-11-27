@@ -97,3 +97,7 @@ See [DECODER-TRIAL.md](DECODER-TRIAL.md) for an optional external decoder adapte
 ## ローカルLLM接続
 
 [LOCAL-DECODER.md](LOCAL-DECODER.md) に公開開発用のループバック接続と実験入力の準備手順を記載。
+
+## 対応付き公開開発コーパス
+
+[PAIRED-CORPUS.md](PAIRED-CORPUS.md) は共通CMRを用いた3つの限定言語表現の実験入力と制約を記述する。
