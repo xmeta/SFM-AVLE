@@ -60,3 +60,7 @@ python -m sfm_avle_ref.openrouter_study summarize \
 ```
 
 全armがCOMPUTEDの場合のみ、既存の対応付き2×2表・差を算出。未完/失敗では比較null（exit 2）。部分armは試行済み行を保持し、残りを採点しない。raw stdoutの再採点と証拠束縛を既存paired validatorで確認。usageは成功transportの報告値であり、失敗通信の使用量・HTTP原本・課金明細の完全監査ではない。各armの日付が言語と交絡し、順序・説明言語・tokenizer・モデル事前知識・サーバー更新の影響は未統制。形式適合性とcanonical意味復元は別。実験は有限集合の記述統計のみ、正式C1/C3/CVL/認証には使わない。CIは模擬HTTPS/サブプロセスであり外部API・実モデルを呼ばない。
+
+### 外部送信境界と診断監査
+
+run-armの明示同意はライブラリ入口・子adapterへ伝搬する。子adapterとdecodeの送信直前に固定armの仕様・表現・request全体が凍結コーパスの正確な組に含まれることを検査する。直接adapter CLIは内部診断用の単発送信であり、`--language`と`--ack-public-cloud`が必須。studyの日次枠・marker管理を行わないため実験にはrun-armを使うこと。成功診断は子stderrの正規化バイト列の長さ・SHA-256、HTTP 200、reason/status/finish、ゼロ料金と使用量を照合する。非zero料金の数値報告が得られた場合は失敗診断に記録する。子診断不正・欠落なら次のリクエスト前に停止し、未検証reportを保存する。親タイムアウト・起動失敗のstderr原本は検証不能。試行後のbundle改変も未検証reportとして保全し、比較に使わない。既存local経路の既定は不変。

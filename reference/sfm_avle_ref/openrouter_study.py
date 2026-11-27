@@ -18,7 +18,7 @@ from .util import canonical_json, sha256_json
 
 PROTOCOL = "PAIR-REL-OPENROUTER-FREE/1.0.0"
 ADAPTER_ID = "sfm-avle-openrouter-free"
-ADAPTER_REVISION = "1.0.0"
+ADAPTER_REVISION = "1.1.0"
 HOST = "openrouter.ai"
 ENDPOINT = "/api/v1/chat/completions"
 GAP_SECONDS = 3.2
@@ -65,14 +65,25 @@ def api_key():
     return key
 
 
-def request_payload(cfg, request):
+def require_consent(ack_public_cloud):
+    if ack_public_cloud is not True:
+        raise ValueError("explicit consent to send the public-development corpus is required")
+
+
+def request_payload(cfg, request, *, ack_public_cloud=False, language=None):
+    require_consent(ack_public_cloud)
     cfg = config_from(local.json_bytes(cfg))
     if (not isinstance(request, dict) or set(request) != {"schema","task","language_specification","surface"}
             or request["schema"] != "sfm-avle-decoder-request/v1"
             or request["task"] != "decode the surface into CMR"):
         raise ValueError("invalid decoder request")
-    for field in ("language_specification", "surface"):
-        trial.identifier(request[field], field)
+    if language not in paired.ARMS:
+        raise ValueError("explicit frozen corpus arm required")
+    files = paired.frozen_corpus()
+    spec = files[f"{language}-specification.txt"].decode("utf-8")
+    surfaces = trial.parse_json(files[f"{language}-surfaces.json"])["items"]
+    if not any(request == trial.request_for(row["surface"], spec) for row in surfaces):
+        raise ValueError("request is not an exact frozen corpus item in the selected arm")
     return {"model": cfg["model_id"], "temperature": cfg["temperature"],
             "max_tokens": cfg["max_tokens"], "stream": False,
             "provider": {"only": [cfg["provider_slug"]], "allow_fallbacks": False,
@@ -82,8 +93,8 @@ def request_payload(cfg, request):
                          {"role": "user", "content": canonical_json(request)}]}
 
 
-def decode(cfg, request):
-    payload = canonical_json(request_payload(cfg, request)).encode("utf-8")
+def decode(cfg, request, *, ack_public_cloud=False, language=None):
+    payload = canonical_json(request_payload(cfg, request, ack_public_cloud=ack_public_cloud, language=language)).encode("utf-8")
     key = api_key()
     # Fixed TLS endpoint, certificate verification, no proxy, redirect or retry.
     conn = http.client.HTTPSConnection(HOST, 443, timeout=cfg["http_timeout_seconds"],
@@ -124,7 +135,10 @@ def decode(cfg, request):
             or usage["cost"] != 0
             or any(type(usage.get(k)) is not int or usage[k] < 0
                    for k in ("prompt_tokens","completion_tokens","total_tokens"))):
-        raise local.AdapterFailure("COST-OR-USAGE", "zero reported cost and token usage required")
+        exc = local.AdapterFailure("COST-OR-USAGE", "zero reported cost and token usage required")
+        if isinstance(usage, dict) and type(usage.get("cost")) in (int, float):
+            exc.reported_cost = usage["cost"]
+        raise exc
     choices = envelope.get("choices")
     if isinstance(choices, list) and any(isinstance(c, dict) and "error" in c for c in choices):
         raise local.AdapterFailure("API-ERROR", "remote choice error")
@@ -141,7 +155,9 @@ def parse_diagnostic(stderr, status):
         return fallback
     try:
         info = trial.parse_json(stderr[len(PREFIX):])
-        if not isinstance(info, dict) or set(info) != {"reason","finish_reason","http_status","usage"}:
+        if not isinstance(info, dict) or set(info) not in (
+                {"reason","finish_reason","http_status","usage"},
+                {"reason","finish_reason","http_status","usage","reported_cost"}):
             return fallback
         if info["reason"] not in ERRORS or info["finish_reason"] not in local.FINISH_REASONS | {None,"UNSUPPORTED"}:
             return fallback
@@ -154,9 +170,53 @@ def parse_diagnostic(stderr, status):
                 or type(usage["cost"]) not in (int,float) or usage["cost"] != 0
                 or any(type(usage[k]) is not int or usage[k] < 0 for k in ("prompt_tokens","completion_tokens","total_tokens"))):
             return fallback
+        if "reported_cost" in info and (info["reason"] != "COST-OR-USAGE"
+                or usage is not None or type(info["reported_cost"]) not in (int,float)):
+            return fallback
         return info
     except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
         return fallback
+
+
+SUCCESS_REASONS = {"CONTENT", "REFUSAL", "NO-OUTPUT", "UNREQUESTED-TOOL", "CONTENT-FILTER"}
+
+
+def validate_diagnostic(row):
+    """Bind sanitized diagnostics to the actual child's stderr digest; no raw stderr disclosure."""
+    info = row.get("adapter_diagnostic")
+    if not isinstance(info, dict):
+        raise ValueError("missing remote diagnostic")
+    status, rc = row["status"], row["returncode"]
+    if rc is None:
+        # Parent timeout/launch failures cannot promise a complete child diagnostic.
+        if status not in ("TIMEOUT", "ADAPTER-ERROR") or info != parse_diagnostic(None, status):
+            raise ValueError("invalid parent failure diagnostic")
+        return
+    raw = PREFIX + local.json_bytes(info)
+    if (parse_diagnostic(raw, status) != info
+            or info["reason"] in ("PARENT-TIMEOUT", "DIAGNOSTIC-UNAVAILABLE")
+            or row["stderr_bytes"] != len(raw) or row["stderr_sha256"] != trial.digest(raw)):
+        raise ValueError("remote diagnostic does not match child stderr")
+    reason, finish, http_status, usage = (info[k] for k in ("reason","finish_reason","http_status","usage"))
+    if rc != 0:
+        if status != "ADAPTER-ERROR" or reason in SUCCESS_REASONS or usage is not None:
+            raise ValueError("inconsistent remote failure diagnostic")
+        if reason == "HTTP-STATUS" and (http_status is None or http_status == 200):
+            raise ValueError("inconsistent HTTP failure")
+        return
+    if (http_status != 200 or reason not in SUCCESS_REASONS or usage is None
+            or status in ("TIMEOUT", "ADAPTER-ERROR") or "reported_cost" in info):
+        raise ValueError("invalid successful remote diagnostic")
+    if reason == "REFUSAL" and (status != "ABSTAIN" or row["stdout_hex"] != b'{"status":"abstain"}'.hex()):
+        raise ValueError("inconsistent refusal")
+    if reason in ("NO-OUTPUT", "UNREQUESTED-TOOL", "CONTENT-FILTER"):
+        if status != "INVALID-RESPONSE" or row["stdout_bytes"] != 0:
+            raise ValueError("inconsistent empty output")
+    if (reason == "NO-OUTPUT" and finish not in ("stop","length")
+            or reason == "CONTENT-FILTER" and finish != "content_filter"
+            or reason in ("CONTENT","REFUSAL","NO-OUTPUT") and finish in ("tool_calls","function_call","content_filter")
+            or finish == "UNSUPPORTED"):
+        raise ValueError("inconsistent finish reason")
 
 
 def manifest_for(cfg, cfg_raw, evidence_raw, reference):
@@ -259,6 +319,7 @@ def collected(bundle, pin, study, files):
             raise ValueError("study result order violation")
         started = trial.parse_json(marker.read_bytes())
         if (started.get("study_manifest_sha256") != pin or started.get("language") != lang
+                or started.get("ack_public_cloud") is not True
                 or type(started.get("remaining_daily_quota_attested")) is not int
                 or started["remaining_daily_quota_attested"] < 48):
             raise ValueError("invalid attempt marker")
@@ -278,17 +339,15 @@ def collected(bundle, pin, study, files):
             raise ValueError("invalid completion timestamp")
         previous_end = end
         for row in report["rows"]:
-            if row["returncode"] == 0:
-                info = row.get("adapter_diagnostic")
-                if not isinstance(info,dict) or parse_diagnostic(PREFIX+local.json_bytes(info),row["status"]) != info or info.get("usage") is None:
-                    raise ValueError("successful remote row missing zero-cost usage")
+            validate_diagnostic(row)
         reports[lang] = report
         if not complete:
             stop = True
     return reports
 
 
-def run_arm(bundle, pin, remaining):
+def run_arm(bundle, pin, remaining, *, ack_public_cloud=False):
+    require_consent(ack_public_cloud)
     if type(remaining) is not int or remaining < 48:
         raise ValueError("attest at least 48 remaining daily requests before an arm")
     study,files = verify_bundle(bundle,pin)
@@ -309,26 +368,26 @@ def run_arm(bundle, pin, remaining):
     trial.preflight_report(path)
     marker = output/f"{lang}-started.json"
     trial.publish_report(marker,{"study_manifest_sha256":pin,"language":lang,
-        "started_at":utcnow().isoformat(),"remaining_daily_quota_attested":remaining})
+        "started_at":utcnow().isoformat(),"remaining_daily_quota_attested":remaining,"ack_public_cloud":True})
     marker_pin = trial.digest(marker.read_bytes())
     plan_raw,manifest = files[f"{lang}-plan.json"],files[f"{lang}-adapter-manifest.json"]
     argv = [sys.executable,"-m","sfm_avle_ref.openrouter_study","adapter","--config",str((bundle/"config.json").resolve()),
-            "--config-sha256",trial.digest(files["config.json"])]
+            "--config-sha256",trial.digest(files["config.json"]),"--language",lang,"--ack-public-cloud"]
     report = trial.run(plan_raw,files["benchmark.json"],files[f"{lang}-surfaces.json"],
         files[f"{lang}-specification.txt"],argv,manifest_raw=manifest,
         diagnostics_parser=parse_diagnostic,expected_reference_sha256=study["prepared_reference_source_sha256"],
-        stop_on_infrastructure_error=True,minimum_gap_seconds=GAP_SECONDS)
-    verify_bundle(bundle,pin)
+        stop_on_infrastructure_error=True,minimum_gap_seconds=GAP_SECONDS,
+        diagnostic_validator=validate_diagnostic)
     report.update(openrouter_adapter_evidence=evidence_for(files),openrouter_study_manifest_sha256=pin,
                   attempt_marker_sha256=marker_pin,completed_at=utcnow().isoformat())
     try:
+        verify_bundle(bundle,pin)
+        if any(row.get("diagnostic_contract_failure") for row in report["rows"]):
+            raise ValueError("remote diagnostic contract failed during trial")
         paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True)
         for row in report["rows"]:
-            if row["returncode"] == 0:
-                info = row.get("adapter_diagnostic")
-                if not isinstance(info,dict) or parse_diagnostic(PREFIX+local.json_bytes(info),row["status"]) != info or info.get("usage") is None:
-                    raise ValueError("successful remote row missing zero-cost usage")
-    except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+            validate_diagnostic(row)
+    except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError):
         trial.publish_report(output/f"{lang}-unverified-report.json",report)
         raise
     trial.publish_report(path,report)
@@ -377,13 +436,16 @@ def main(argv=None):
     adapter=sub.add_parser("adapter")
     adapter.add_argument("--config",type=Path,required=True)
     adapter.add_argument("--config-sha256",required=True)
+    adapter.add_argument("--language",choices=paired.ARMS,required=True)
+    adapter.add_argument("--ack-public-cloud",action="store_true",required=True)
     args=parser.parse_args(argv)
     try:
         if args.command=="adapter":
             raw=args.config.read_bytes()
             if trial.digest(raw)!=args.config_sha256:
                 raise ValueError("adapter config digest mismatch")
-            content,info=decode(config_from(raw),trial.parse_json(sys.stdin.buffer.read()))
+            content,info=decode(config_from(raw),trial.parse_json(sys.stdin.buffer.read()),
+                ack_public_cloud=args.ack_public_cloud,language=args.language)
             sys.stderr.buffer.write(PREFIX+local.json_bytes(info))
             sys.stdout.buffer.write(content)
         elif args.command=="prepare":
@@ -396,7 +458,7 @@ def main(argv=None):
             verify_bundle(args.bundle,args.study_sha256)
             print("study bundle verified")
         elif args.command=="run-arm":
-            report=run_arm(args.bundle,args.study_sha256,args.remaining_requests)
+            report=run_arm(args.bundle,args.study_sha256,args.remaining_requests,ack_public_cloud=args.ack_public_cloud)
             print(report["status"])
             return 0 if report["status"]=="COMPUTED" else 2
         else:
@@ -410,6 +472,8 @@ def main(argv=None):
         if args.command=="adapter":
             info=local.diagnostic(exc.code,exc.finish,exc.http_status) if isinstance(exc,local.AdapterFailure) else local.diagnostic("CONFIG-OR-REQUEST")
             info["usage"]=None
+            if isinstance(exc,local.AdapterFailure) and hasattr(exc,"reported_cost"):
+                info["reported_cost"]=exc.reported_cost
             sys.stderr.buffer.write(PREFIX+local.json_bytes(info))
         else:
             # Avoid rendering remote content, key or untrusted configuration.

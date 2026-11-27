@@ -38,14 +38,20 @@ def http_response(value, status=200):
     return resp
 
 
+def frozen_request(lang="mini"):
+    files=remote.paired.frozen_corpus()
+    return trial.request_for(json.loads(files[f"{lang}-surfaces.json"])["items"][0]["surface"],
+                             files[f"{lang}-specification.txt"].decode())
+
+
 class OpenRouterTransportTests(unittest.TestCase):
     def test_free_request_and_secret_handling(self):
         cfg=fixture_config()
-        req=trial.request_for("a vek b + !","synthetic")
+        req=frozen_request()
         with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}), patch.object(remote.http.client,"HTTPSConnection") as connect:
             conn=connect.return_value
             conn.getresponse.return_value=http_response(fixture_envelope())
-            raw, info=remote.decode(cfg,req)
+            raw, info=remote.decode(cfg,req,ack_public_cloud=True,language="mini")
             self.assertEqual(b"bad JSON",raw)
             self.assertEqual(0,info["usage"]["cost"])
             self.assertEqual(info,remote.parse_diagnostic(remote.PREFIX+local.json_bytes(info),"INVALID-RESPONSE"))
@@ -72,12 +78,26 @@ class OpenRouterTransportTests(unittest.TestCase):
             remote.config_from(local.json_bytes(dict(fixture_config(),api_key="secret")))
         with patch.dict(os.environ,{},clear=True),patch.object(remote.http.client,"HTTPSConnection") as connect:
             with self.assertRaises(local.AdapterFailure) as caught:
-                remote.decode(fixture_config(),trial.request_for("surface","spec"))
+                remote.decode(fixture_config(),frozen_request(),ack_public_cloud=True,language="mini")
             self.assertEqual("KEY-UNAVAILABLE",caught.exception.code)
             connect.assert_not_called()
 
+    def test_send_boundary(self):
+        good=frozen_request()
+        ja=frozen_request("ja")
+        variants=[(good,False,"mini"),(good,True,"ja"),
+                  (dict(good,language_specification="arbitrary"),True,"mini"),
+                  (dict(good,surface=ja["surface"]),True,"mini"),
+                  (dict(good,surface=good["surface"]+" "),True,"mini"),
+                  (dict(good,task="other"),True,"mini")]
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote.http.client,"HTTPSConnection") as connect:
+            for req,consent,lang in variants:
+                with self.subTest(consent=consent,lang=lang),self.assertRaises(ValueError):
+                    remote.decode(fixture_config(),req,ack_public_cloud=consent,language=lang)
+                connect.assert_not_called()
+
     def test_fail_closed_on_price_identity_and_http(self):
-        req=trial.request_for("surface","spec")
+        req=frozen_request()
         for change,code in (({"model":"example/other:free"},"MODEL-ECHO"),
                             ({"provider":"other"},"PROVIDER-ECHO"),
                             ({"usage":{"cost":0.001}},"COST-OR-USAGE"),
@@ -87,14 +107,14 @@ class OpenRouterTransportTests(unittest.TestCase):
             with self.subTest(code=code),patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote.http.client,"HTTPSConnection") as connect:
                 connect.return_value.getresponse.return_value=http_response(dict(fixture_envelope(),**change))
                 with self.assertRaises(local.AdapterFailure) as caught:
-                    remote.decode(fixture_config(),req)
+                    remote.decode(fixture_config(),req,ack_public_cloud=True,language="mini")
                 self.assertEqual(code,caught.exception.code)
                 connect.return_value.request.assert_called_once()
         for status in (302,402,429,503):
             with self.subTest(status=status),patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote.http.client,"HTTPSConnection") as connect:
                 connect.return_value.getresponse.return_value=http_response({},status)
                 with self.assertRaises(local.AdapterFailure) as caught:
-                    remote.decode(fixture_config(),req)
+                    remote.decode(fixture_config(),req,ack_public_cloud=True,language="mini")
                 self.assertEqual("HTTP-STATUS",caught.exception.code)
                 self.assertEqual(status,caught.exception.http_status)
                 connect.return_value.request.assert_called_once()
@@ -140,24 +160,24 @@ class OpenRouterStudyTests(unittest.TestCase):
             self.assertEqual("NOT-ASSESSABLE",remote.summarize(bundle,pin)["status"])
             with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep") as sleep:
                 with self.assertRaises(ValueError):
-                    remote.run_arm(bundle,pin,47)
+                    remote.run_arm(bundle,pin,47,ack_public_cloud=True)
                 self.assertEqual([],calls)
                 with patch.object(remote,"utcnow",return_value=start):
-                    report=remote.run_arm(bundle,pin,48)
+                    report=remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                     self.assertEqual(48,len(report["rows"]))
                     self.assertEqual(1,report["exact_recovery_rate"])
                     self.assertEqual(47,sleep.call_count)
                     sleep.assert_called_with(3.2)
                     with self.assertRaises(ValueError):
-                        remote.run_arm(bundle,pin,48)
+                        remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 self.assertEqual(48,len(calls))
                 with patch.object(remote,"utcnow",return_value=start+timedelta(hours=24)):
-                    remote.run_arm(bundle,pin,48)
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 with patch.object(remote,"utcnow",return_value=start+timedelta(hours=48)):
-                    remote.run_arm(bundle,pin,48)
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 self.assertEqual(144,len(calls))
                 with self.assertRaises(ValueError):
-                    remote.run_arm(bundle,pin,48)
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
             expected=[]
             for lang in ("ja","en","mini"):
                 spec=files[f"{lang}-specification.txt"].decode()
@@ -181,14 +201,14 @@ class OpenRouterStudyTests(unittest.TestCase):
             bundle,pin,files=self.prepare(Path(d))
             calls,fake=self.fake_subprocess(files,fail_at=3)
             with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"):
-                report=remote.run_arm(bundle,pin,48)
+                report=remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 self.assertEqual(3,len(calls))
                 self.assertEqual(3,len(report["rows"]))
                 self.assertEqual("NOT-ASSESSABLE",report["status"])
                 self.assertIsNone(report["exact_recovery_rate"])
                 self.assertEqual(429,report["rows"][-1]["adapter_diagnostic"]["http_status"])
                 with self.assertRaises(ValueError):
-                    remote.run_arm(bundle,pin,48)
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 self.assertEqual(3,len(calls))
             summary=remote.summarize(bundle,pin)
             self.assertIsNone(summary["paired_comparisons"])
@@ -200,12 +220,76 @@ class OpenRouterStudyTests(unittest.TestCase):
             bundle,pin,files=self.prepare(Path(d))
             with patch.dict(os.environ,{},clear=True),patch.object(trial,"run") as launch:
                 with self.assertRaises(local.AdapterFailure):
-                    remote.run_arm(bundle,pin,48)
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 self.assertFalse(remote.result_dir(bundle).exists())
                 launch.assert_not_called()
             path=bundle/"en-plan.json"
             path.write_bytes(files["en-plan.json"]+b" ")
             with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial,"run") as launch:
                 with self.assertRaises(ValueError):
-                    remote.run_arm(bundle,pin,48)
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
                 launch.assert_not_called()
+
+    def test_diagnostic_tampering_and_missing_diagnostic_stop(self):
+        identity=trial.execution_identity()
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d))
+            calls,fake=self.fake_subprocess(files)
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"):
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48)
+                self.assertEqual([],calls)
+                report=remote.run_arm(bundle,pin,48,ack_public_cloud=True)
+                row=report["rows"][0]
+                import copy
+                changed=copy.deepcopy(row)
+                changed["adapter_diagnostic"]["usage"]["prompt_tokens"]=999
+                with self.assertRaises(ValueError):
+                    remote.validate_diagnostic(changed)
+                changed=copy.deepcopy(row)
+                changed["adapter_diagnostic"].update(reason="HTTP-STATUS",http_status=429)
+                raw=remote.PREFIX+local.json_bytes(changed["adapter_diagnostic"])
+                changed.update(stderr_bytes=len(raw),stderr_sha256=trial.digest(raw))
+                with self.assertRaises(ValueError):
+                    remote.validate_diagnostic(changed)
+                report["rows"][0]["adapter_diagnostic"]["usage"]["prompt_tokens"]=999
+                (remote.result_dir(bundle)/"ja-report.json").write_bytes(local.json_bytes(report))
+                with self.assertRaises(ValueError):
+                    remote.summarize(bundle,pin)
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
+                self.assertEqual(48,len(calls))
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d))
+            calls,fake=self.fake_subprocess(files)
+            def missing(*args,**kwargs):
+                p=fake(*args,**kwargs)
+                return subprocess.CompletedProcess(p.args,0,p.stdout,b"")
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=missing),patch.object(trial.time,"sleep"):
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
+                self.assertEqual(1,len(calls))
+                report=json.loads((remote.result_dir(bundle)/"ja-unverified-report.json").read_bytes())
+                self.assertEqual("NOT-ASSESSABLE",report["status"])
+                self.assertTrue(report["rows"][0]["diagnostic_contract_failure"])
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
+                self.assertEqual(1,len(calls))
+            self.assertIsNone(remote.summarize(bundle,pin)["paired_comparisons"])
+
+    def test_post_run_bundle_change_preserves_unverified_report(self):
+        identity=trial.execution_identity()
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d))
+            calls,fake=self.fake_subprocess(files)
+            def mutate(*args,**kwargs):
+                result=fake(*args,**kwargs)
+                if len(calls)==48:
+                    (bundle/"en-plan.json").write_bytes(b"changed")
+                return result
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=mutate),patch.object(trial.time,"sleep"):
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48,ack_public_cloud=True)
+            path=remote.result_dir(bundle)/"ja-unverified-report.json"
+            self.assertEqual(48,len(json.loads(path.read_bytes())["rows"]))
+            self.assertFalse((remote.result_dir(bundle)/"ja-report.json").exists())

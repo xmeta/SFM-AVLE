@@ -240,7 +240,7 @@ def execution_identity():
 
 
 def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, manifest_raw, diagnostics_parser=None, expected_reference_sha256=None,
-        stop_on_infrastructure_error=False, minimum_gap_seconds=0):
+        stop_on_infrastructure_error=False, minimum_gap_seconds=0, diagnostic_validator=None):
     plan, golds, surfaces, specification = prepare(plan_raw, benchmark_raw, surface_raw, specification_raw, manifest_raw)
     manifest = check_manifest(manifest_raw, plan)
     identity = execution_identity()
@@ -286,11 +286,18 @@ def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, man
                      "elapsed_seconds": time.monotonic() - start})
         if diagnostics_parser is not None:
             rows[-1]["adapter_diagnostic"] = diagnostics_parser(stderr, status)
+        if diagnostic_validator is not None:
+            try:
+                diagnostic_validator(rows[-1])
+            except (ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError):
+                rows[-1]["diagnostic_contract_failure"] = True
+                break
         if stop_on_infrastructure_error and status in ("TIMEOUT", "ADAPTER-ERROR"):
             break
     counts = {s: sum(r["status"] == s for r in rows) for s in
               ("EXACT-MATCH", "NONMATCH", "ABSTAIN", "INVALID-RESPONSE", "TIMEOUT", "ADAPTER-ERROR")}
-    complete = len(rows) == len(golds) and counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
+    complete = (len(rows) == len(golds) and counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
+                and not any(row.get("diagnostic_contract_failure") for row in rows))
     if execution_identity() != identity:
         raise ValueError("reference execution identity changed during trial")
     return {"protocol_id": PROTOCOL, "reference_version": __version__,
