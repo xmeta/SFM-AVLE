@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 REFERENCE = "1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b"
 SOURCE_PIN = "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9"
@@ -164,38 +165,88 @@ print(json.dumps(openrouter_study.summarize(Path(sys.argv[2]),sys.argv[3]),ensur
 """
 
 
-def run(bundle, ref):
-    bundle, ref = bundle.resolve(), ref.resolve()
-    require(not bundle.is_relative_to(ref),"bundle must be outside reference checkout")
-    verify_reference(ref)
-    proc = subprocess.run([sys.executable,"-I","-B","-c",CHILD,str(ref/"reference"),str(bundle),STUDY_PIN],
-                          cwd=ref,env=clean_env(),capture_output=True,text=True,check=True)
-    summary = json.loads(proc.stdout)
-    require(summary["study_manifest_sha256"]==STUDY_PIN and
-            summary["study"]["prepared_reference_source_sha256"]==SOURCE_PIN and
-            summary["study"]["corpus_id"]=="PAIR-COMP/1.0.0" and
-            summary["study"]["arm_order"]==list(LANGS),"unexpected study identity")
-    arms = {}
-    result_dir=bundle.with_name(bundle.name+".results")
-    for lang in LANGS:
-        if lang not in summary["arm_report_sha256"] or summary["arm_rates"][lang] is None:
-            arms[lang]={"status":"NOT-ASSESSABLE","reason":"no verified complete arm"}
+def capture_directory(path, *, optional=False):
+    require(not path.is_symlink(), "symlink directory")
+    if optional and not path.exists():
+        return None
+    require(path.is_dir(), "expected evidence directory")
+    files = {}
+    for p in sorted(path.iterdir()):
+        require(not p.is_symlink() and p.is_file(), "non-regular evidence entry")
+        files[p.name] = p.read_bytes()
+    return files
+
+
+def capture(bundle):
+    results = bundle.with_name(bundle.name+".results")
+    return capture_directory(bundle), capture_directory(results, optional=True)
+
+
+def materialize_snapshot(bundle, captured):
+    for path, files in zip((bundle, bundle.with_name(bundle.name+".results")), captured):
+        if files is None:
             continue
-        raw=(result_dir/(lang+"-report.json")).read_bytes()
-        sha=hashlib.sha256(raw).hexdigest()
-        require(sha==summary["arm_report_sha256"][lang],"report changed after verification")
-        arms[lang]=analyze_report(json.loads(raw))
-        arms[lang]["report_sha256"]=sha
+        path.mkdir()
+        for name, raw in files.items():
+            with (path/name).open("xb") as out:
+                out.write(raw)
+
+
+def digest_snapshot(captured):
+    values = [None if files is None else
+              {name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()}
+              for files in captured]
+    return hashlib.sha256(json.dumps(values,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+
+def run(bundle, ref):
+    require(not bundle.is_symlink() and not ref.is_symlink(), "symlink root")
+    bundle, ref = bundle.resolve(), ref.resolve()
+    require(not bundle.is_relative_to(ref) and not ref.is_relative_to(bundle),
+            "bundle and reference checkout must be separate")
+    verify_reference(ref)
+    captured = capture(bundle)
+    # A normal arm publication during capture is not a trial failure. Reject
+    # this read and let the operator rerun only the offline diagnostic.
+    require(capture(bundle) == captured, "evidence changed during capture; reread offline")
+    require(hashlib.sha256(captured[0]["openrouter-study.json"]).hexdigest()==STUDY_PIN,
+            "unexpected study digest")
+    with tempfile.TemporaryDirectory(prefix="sfm-comp-diagnostic-") as tmp:
+        snapshot = Path(tmp)/bundle.name
+        materialize_snapshot(snapshot,captured)
+        require(capture(snapshot)==captured,"snapshot materialization mismatch")
+        proc = subprocess.run([sys.executable,"-I","-B","-c",CHILD,str(ref/"reference"),str(snapshot),STUDY_PIN],
+                              cwd=ref,env=clean_env(),capture_output=True,text=True,check=True)
+        summary = json.loads(proc.stdout)
+        require(capture(snapshot)==captured,"snapshot changed during verification")
+        require(summary["study_manifest_sha256"]==STUDY_PIN and
+                summary["study"]["prepared_reference_source_sha256"]==SOURCE_PIN and
+                summary["study"]["corpus_id"]=="PAIR-COMP/1.0.0" and
+                summary["study"]["arm_order"]==list(LANGS),"unexpected study identity")
+        arms = {}
+        for lang in LANGS:
+            if lang not in summary["arm_report_sha256"] or summary["arm_rates"][lang] is None:
+                arms[lang]={"status":"NOT-ASSESSABLE","reason":"no verified complete arm"}
+                continue
+            # Diagnose exactly the captured bytes the unchanged private snapshot
+            # gave to the original verifier, never a subsequent live-file read.
+            raw=captured[1][lang+"-report.json"]
+            sha=hashlib.sha256(raw).hexdigest()
+            require(sha==summary["arm_report_sha256"][lang],"report digest mismatch")
+            arms[lang]=analyze_report(json.loads(raw))
+            arms[lang]["report_sha256"]=sha
+        require(capture(snapshot)==captured,"snapshot changed during diagnosis")
     verify_reference(ref)
     return {"study_manifest_sha256":STUDY_PIN,"reference_commit":REFERENCE,
+            "snapshot_sha256":digest_snapshot(captured),
             "status":summary["status"],"started_arms":summary["started_arms"],
             "arm_diagnostics":arms,"paired_comparisons":summary["paired_comparisons"],
             "evidence_role":"PUBLIC-DEVELOPMENT","certification_effect":"NONE",
             "limitations":["Exploratory preregistered field diagnostics; no change to primary exact recovery.",
+                           "Private snapshot of stable captured bytes; later arm publications are not included.",
                            "Unique proposition ID means addressable, not semantically correct.",
                            "Invalid/abstain and missing/duplicate propositions do not enter field denominators.",
                            "No independent model, gold, billing or replication evidence."]}
-
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
