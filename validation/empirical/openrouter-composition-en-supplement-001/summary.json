@@ -1,0 +1,29 @@
+{
+  "api_reported_usage": {
+    "completion_tokens": 3122,
+    "cost": 0,
+    "prompt_tokens": 3568,
+    "total_tokens": 6690
+  },
+  "attempted": 8,
+  "certification_effect": "NONE",
+  "counts": {
+    "ABSTAIN": 0,
+    "ADAPTER-ERROR": 1,
+    "EXACT-MATCH": 7,
+    "INVALID-RESPONSE": 0,
+    "NONMATCH": 0,
+    "TIMEOUT": 0
+  },
+  "elapsed_seconds_sum": 23.13152509997599,
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "exact_recovery_rate": null,
+  "marker_sha256": "88afa3f2f0f3aa061dac66d802b2ebe8241dbe6fb6a01ad512d0d1d07868f4f9",
+  "n_planned": 96,
+  "paired_comparisons": null,
+  "parent_study_manifest_sha256": "d59ec8408615b5f0e90a625ec5ff29054a01a5e4af344438b3b8dae3921ba543",
+  "parent_study_status": "NOT-ASSESSABLE",
+  "report_sha256": "b4375a9e8589abbcb92b661442e84a127f8d1a08951e1449589548181b5d9e80",
+  "status": "NOT-ASSESSABLE",
+  "supplement_sha256": "c2e912b51ddb55b4e17ee0129a8347c9c9caff4b98dce8db34658e22bf40d4cd"
+}

@@ -1,0 +1,33 @@
+{
+  "endpoint": "https://openrouter.ai/api/v1/models/baidu/ernie-5.5-flash-preview:free/endpoints",
+  "limitations": "API metadata, not independent backend/weights/billing verification or reservation.",
+  "observation_utc": "2026-11-27T05:25:48.398715+00:00",
+  "pricing": {
+    "completion": "0",
+    "discount": 0,
+    "prompt": "0"
+  },
+  "provider_name": "Baidu",
+  "provider_tag": "baidu",
+  "quota_observation": {
+    "endpoint": "https://openrouter.ai/api/v1/key",
+    "limit": 1000,
+    "remaining": 856,
+    "used": 144
+  },
+  "reported_endpoint_name": "Baidu | baidu/ernie-5.5-flash-preview-20261110:free",
+  "selection": "Same model and config as or-pilot-003, selected before this corpus's outcomes. Catalog-reported identity only.",
+  "status": 0,
+  "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "max_tokens",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+  ]
+}

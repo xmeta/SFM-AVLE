@@ -1,0 +1,1124 @@
+{
+  "adapter_argv_sha256": "bf726fc9577dd2909b4a8ea0a84fa7d813fa6e2e95c087fdbb6d3635703b8cb5",
+  "adapter_artifact_verification": "DECLARED-DIGESTS-NOT-CHECKED-AGAINST-ARTIFACT-BYTES",
+  "adapter_identity_status": "CALLER-ATTESTED-NOT-VERIFIED",
+  "adapter_manifest": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_revision": "1.3.0",
+    "artifacts": [
+      {
+        "artifact_id": "adapter-source",
+        "role": "ADAPTER-CODE",
+        "sha256": "489176f2fadb826fef241dde2f9f06a5a1b7e426122d9035c06f593e76256bb8"
+      },
+      {
+        "artifact_id": "adapter-config",
+        "role": "ADAPTER-CONFIG",
+        "sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473"
+      },
+      {
+        "artifact_id": "model-revision-evidence",
+        "role": "MODEL-REVISION-EVIDENCE",
+        "sha256": "b61827797c768c4688016ea1796d67581e494d47994380b5bbf215148c3897f6"
+      }
+    ],
+    "model_config_sha256": "a03c33534f769ce38324f45a1355b5d58a1b27ed60abfe2c2ffe0f3182853fdf",
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "prepared_reference_source_sha256": "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9",
+    "schema": "sfm-avle-adapter-evidence/v1"
+  },
+  "adapter_manifest_sha256": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+  "attempt_marker_sha256": "88afa3f2f0f3aa061dac66d802b2ebe8241dbe6fb6a01ad512d0d1d07868f4f9",
+  "certification_effect": "NONE",
+  "completed_at": "2026-11-27T06:39:56.071418+00:00",
+  "counts": {
+    "ABSTAIN": 0,
+    "ADAPTER-ERROR": 1,
+    "EXACT-MATCH": 7,
+    "INVALID-RESPONSE": 0,
+    "NONMATCH": 0,
+    "TIMEOUT": 0
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "exact_recovery_rate": null,
+  "execution_environment": {
+    "execution_commit": "1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b",
+    "github_run_attempt": null,
+    "github_run_id": null,
+    "github_sha": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6",
+    "python_implementation": "CPython",
+    "reference_source_sha256": "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9",
+    "tracked_checkout_dirty": false
+  },
+  "input_sha256": {
+    "adapter_manifest": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+    "benchmark": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "plan": "459da3780c61cf75bff5ba71bf20e20b98a0af0d41175675edf2dd04c78e0034",
+    "specification": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "surfaces": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8"
+  },
+  "limitations": [
+    "No proof checker, independent gold audit, model identity verification or process isolation",
+    "No retries; adapter infrastructure errors invalidate complete rate",
+    "Abstention and invalid model responses count as zero on successful transport",
+    "No inference, full C1, CVL promotion or certification"
+  ],
+  "metric_scope": "C1 exact-recovery component; decoder only; no canonical channel/profile score",
+  "n_planned": 96,
+  "openrouter_adapter_evidence": {
+    "config_sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model_evidence_sha256": "b61827797c768c4688016ea1796d67581e494d47994380b5bbf215148c3897f6",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "price_ceiling": {
+      "completion": 0,
+      "prompt": 0,
+      "request": 0
+    },
+    "prompt_sha256": "1575897e4c1b2d65c0a9e1de84066994d2ee08be6acab3648cd89261f0fe4028",
+    "provider_name": "Baidu",
+    "provider_slug": "baidu",
+    "server_identity_verified": false,
+    "status": "LOCAL-FILE-DIGESTS-MATCHED-REMOTE-IDENTITY-UNVERIFIED"
+  },
+  "plan": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_manifest_sha256": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+    "adapter_revision": "1.3.0",
+    "benchmark_role": "PUBLIC-DEVELOPMENT",
+    "benchmark_sha256": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "channel_scope": "TEXT-DECODER-ONLY",
+    "execution_kind": "MODEL-ATTESTED",
+    "leu_id": "PAIR-COMP-EN/1.0.0",
+    "model_config": {
+      "http_timeout_seconds": 60,
+      "max_tokens": 1024,
+      "model_family": "ernie",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "model_revision": "catalog-reported-20261110-weights-unverified",
+      "provider_name": "Baidu",
+      "provider_slug": "baidu",
+      "schema": "sfm-avle-openrouter-free-config/v1",
+      "temperature": 0
+    },
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "prepared_reference_source_sha256": "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9",
+    "preregistration_id": "issue-45-en-supplement-001",
+    "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+    "specification_sha256": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "surface_sha256": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+    "timeout_seconds": 90,
+    "trial_id": "or-comp-en-supplement-001/en"
+  },
+  "plan_sha256": "459da3780c61cf75bff5ba71bf20e20b98a0af0d41175675edf2dd04c78e0034",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "reference_source_sha256": "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9",
+  "reference_spec_version": "3.8.0",
+  "reference_version": "0.4.0",
+  "rows": [
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 349,
+          "cost": 0,
+          "prompt_tokens": 508,
+          "total_tokens": 857
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.568906401982531,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-000",
+      "request_sha256": "2ce8964d3f98471f8eb32e6fbbaa1c4cda96572dd037b80cfb7bec8a7919ee1b",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "2f0c4216eca6cf8e8048fb23a856274f1ec3e6bfd887b2cc022297e8e3ebf17d",
+      "stdout_bytes": 445,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "843325e4b570ab2d62be6d211923b7e495f3cd5d8982ee9adff9edccea7a771d",
+      "surface": "It is possible that Aki sees Beni. Beni helps Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 390,
+          "cost": 0,
+          "prompt_tokens": 508,
+          "total_tokens": 898
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.265124067896977,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-001",
+      "request_sha256": "fb34e1e595728ceec83b274bcdb56a82e9a7eb3ba534782ae575555a50980175",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "15ae5dff51cb30467a8c6976489d94d22cf537186b6a3ce64a65e8557334ff57",
+      "stdout_bytes": 445,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "ea79e8e91a387c4e63b7075d22c1e14b8e2870a234a9e2839caad6aea9761aeb",
+      "surface": "Aki sees Beni. It is possible that Beni helps Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 740,
+          "cost": 0,
+          "prompt_tokens": 510,
+          "total_tokens": 1250
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 4.052767125889659,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-002",
+      "request_sha256": "a6d1b2acbbc2f21fe95c0a6af01e27042a96e059c263889c6b010a9b7ce33e1e",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "70903eba1302a98faff365de2c75310a7bf95dcc86edf5af552f54557d76c258",
+      "stdout_bytes": 455,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "0a4f5745cff30e2daace65f59d0287f93ab37446f0d17132e6420408696b81d5",
+      "surface": "It is possible that Aki sees Beni. Beni does not help Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 366,
+          "cost": 0,
+          "prompt_tokens": 510,
+          "total_tokens": 876
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.2038239289540797,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-003",
+      "request_sha256": "76f9e9b0c0ee4ab84e7997e0ac56f93138e25fec5e98c7818f6682174f423cf3",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c1329c5a6853a83985b0b87e1162f9a3cf7be6f124c8a1b2403023fa5cd3ee52",
+      "stdout_bytes": 455,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "e542c611f3efe7857cfdb41e827d60a0d33db4377b8c617bc6cd2c3c5edd6a2c",
+      "surface": "Aki sees Beni. It is possible that Beni does not help Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 234,
+          "cost": 0,
+          "prompt_tokens": 510,
+          "total_tokens": 744
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.2305438600014895,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-004",
+      "request_sha256": "7527e61869d12cf33ab50361787c77e0bab928054ce9602d2d5c4965242da41a",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "5d6e7be00d657054bdc0b8a70aa50d304d5e0f59e96c5da231298ec81e7bbfe6",
+      "stdout_bytes": 455,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "7411cba80090d8a99e406e281dc54c9b19ac37bfaa7290a5d2a7cb03ffd5c144",
+      "surface": "It is possible that Aki does not see Beni. Beni helps Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 228,
+          "cost": 0,
+          "prompt_tokens": 510,
+          "total_tokens": 738
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.13703814195469,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-005",
+      "request_sha256": "e32d80fdabe05c9a768da45f21251712394ec5dd776744619e2d12ad47374c8d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "201f56f4092b1773aaa0d81cc9de6fcede1fd604d42e3f56d302584dd0f9de18",
+      "stdout_bytes": 455,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "f57e8ba246a3a3c757837aba4992b6452292f2d3fc7c9f776a1c152c7310b692",
+      "surface": "Aki does not see Beni. It is possible that Beni helps Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 815,
+          "cost": 0,
+          "prompt_tokens": 512,
+          "total_tokens": 1327
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 5.237782454118133,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-006",
+      "request_sha256": "e86c7acf2e3c5e703c80d8c543a8dc67041b48920eccab5242525fcd70140b6c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "97a14da653075846494c9821e4b878f5ef9a6dd75e5febf963ab6cb77e2eb8a5",
+      "stdout_bytes": 454,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a227031222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d2c7b226964223a227032222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "721329963715b46c79e431c077297ba7b3de81d143116e7a6edc6935ba29f242",
+      "surface": "It is possible that Aki does not see Beni. Beni does not help Chika."
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": null,
+        "http_status": 429,
+        "reason": "HTTP-STATUS",
+        "usage": null
+      },
+      "decoded_cmr": null,
+      "elapsed_seconds": 0.43553911917842925,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-comp-007",
+      "request_sha256": "7a51f14781e4584ddf1f04896cd5b00ba3f3f55dc28d4508e22c6ddc9d562e51",
+      "returncode": 2,
+      "status": "ADAPTER-ERROR",
+      "stderr_bytes": 122,
+      "stderr_sha256": "30ba58454c5723f196c8abd5b669f4460fa11ad1cdb606a5a90679b61c4f9291",
+      "stdout_bytes": 0,
+      "stdout_hex": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "surface": "Aki does not see Beni. It is possible that Beni does not help Chika."
+    }
+  ],
+  "runner_sha256": "858321a0091a7ae27f0a9e4313dca20fc55ce46503193ec2dd5afc17370a38c4",
+  "status": "NOT-ASSESSABLE",
+  "supplement_sha256": "c2e912b51ddb55b4e17ee0129a8347c9c9caff4b98dce8db34658e22bf40d4cd"
+}
