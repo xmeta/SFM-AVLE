@@ -95,6 +95,16 @@ jobs:
           path: /tmp/paired-composition/
           if-no-files-found: error
           retention-days: 90
+      - name: Check out original composition diagnostic reference
+        uses: actions/checkout@v4
+        with:
+          ref: 1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b
+          path: diagnostic-original-reference
+          persist-credentials: false
+      - name: Run preregistered composition diagnostic tests
+        env:
+          SFM_DIAGNOSTIC_TEST_REFERENCE: ${{ github.workspace }}/diagnostic-original-reference
+        run: python -B -m unittest discover -s validation/empirical -p test_comp_diagnostics.py -v
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
