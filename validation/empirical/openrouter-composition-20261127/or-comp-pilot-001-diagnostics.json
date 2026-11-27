@@ -1,0 +1,6075 @@
+{
+  "arm_diagnostics": {
+    "en": {
+      "reason": "no verified complete arm",
+      "status": "NOT-ASSESSABLE"
+    },
+    "ja": {
+      "adapter_elapsed_seconds_sum": 274.8611131745856,
+      "api_reported_usage": {
+        "completion_tokens": 48429,
+        "cost": 0,
+        "prompt_tokens": 50160,
+        "total_tokens": 98589
+      },
+      "clause_diagnostics": {
+        "p1": {
+          "agent": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "modality": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "negated": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "predicate": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "structure": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "theme": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          }
+        },
+        "p2": {
+          "agent": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "modality": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "negated": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "predicate": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "structure": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          },
+          "theme": {
+            "MATCH": 96,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 0,
+            "assessable": 96
+          }
+        }
+      },
+      "primary_counts": {
+        "ABSTAIN": 0,
+        "ADAPTER-ERROR": 0,
+        "EXACT-MATCH": 96,
+        "INVALID-RESPONSE": 0,
+        "NONMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "primary_exact_recovery_rate": 1.0,
+      "report_sha256": "97cb1b6d20d1cdb16f85c5eb68574ff1b5645f5301cff24651cafa3a19eb36ba",
+      "rows": [
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-000",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-001",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-002",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-003",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-004",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-005",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-006",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-007",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-008",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-009",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-010",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-011",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-012",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-013",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-014",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-015",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-016",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-017",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-018",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-019",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-020",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-021",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-022",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-023",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-024",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-025",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-026",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-027",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-028",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-029",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-030",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-031",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-032",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-033",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-034",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-035",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-036",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-037",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-038",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-039",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-040",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-041",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-042",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-043",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-044",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-045",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-046",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-047",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-048",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-049",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-050",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-051",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-052",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-053",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-054",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-055",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-056",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-057",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-058",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-059",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-060",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-061",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-062",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-063",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-064",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-065",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-066",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-067",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-068",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-069",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-070",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-071",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-072",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-073",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-074",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-075",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-076",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-077",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-078",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-079",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-080",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-081",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-082",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-083",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-084",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-085",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-086",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-087",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-088",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-089",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-090",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-091",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-092",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-093",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-094",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-095",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        }
+      ],
+      "status": "COMPUTED",
+      "structural_diagnostics": {
+        "duplicate_entity_ids": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "duplicate_proposition_ids": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "extra_entities": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "extra_fields": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "extra_propositions": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "missing_entities": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "missing_fields": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        },
+        "missing_propositions": {
+          "affected_items": 0,
+          "assessable_items": 96,
+          "occurrences": 0
+        }
+      },
+      "surface_mean_codepoints": 27.0,
+      "surface_mean_utf8_bytes": 79.0
+    },
+    "mini": {
+      "adapter_elapsed_seconds_sum": 289.2483130765613,
+      "api_reported_usage": {
+        "completion_tokens": 57307,
+        "cost": 0,
+        "prompt_tokens": 46848,
+        "total_tokens": 104155
+      },
+      "clause_diagnostics": {
+        "p1": {
+          "agent": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "modality": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "negated": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "predicate": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "structure": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "theme": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          }
+        },
+        "p2": {
+          "agent": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "modality": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "negated": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "predicate": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "structure": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          },
+          "theme": {
+            "MATCH": 93,
+            "MISMATCH": 0,
+            "NOT-ASSESSABLE": 3,
+            "assessable": 93
+          }
+        }
+      },
+      "primary_counts": {
+        "ABSTAIN": 0,
+        "ADAPTER-ERROR": 0,
+        "EXACT-MATCH": 93,
+        "INVALID-RESPONSE": 3,
+        "NONMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "primary_exact_recovery_rate": 0.96875,
+      "report_sha256": "52a20188a0a0a74336d5feb8bc6d5775e3c2e5a908515a374b1281cbb95818db",
+      "rows": [
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-000",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-001",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-002",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-003",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-004",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-005",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-006",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-007",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-008",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-009",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-010",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-011",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-012",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-013",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-014",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-015",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-016",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "NOT-ASSESSABLE",
+              "modality": "NOT-ASSESSABLE",
+              "negated": "NOT-ASSESSABLE",
+              "predicate": "NOT-ASSESSABLE",
+              "structure": "NOT-ASSESSABLE",
+              "theme": "NOT-ASSESSABLE"
+            },
+            "p2": {
+              "agent": "NOT-ASSESSABLE",
+              "modality": "NOT-ASSESSABLE",
+              "negated": "NOT-ASSESSABLE",
+              "predicate": "NOT-ASSESSABLE",
+              "structure": "NOT-ASSESSABLE",
+              "theme": "NOT-ASSESSABLE"
+            }
+          },
+          "duplicate_entity_ids": null,
+          "duplicate_proposition_ids": null,
+          "extra_entities": null,
+          "extra_fields": [],
+          "extra_propositions": null,
+          "item_id": "pair-comp-017",
+          "missing_entities": null,
+          "missing_fields": [],
+          "missing_propositions": null,
+          "primary_status": "INVALID-RESPONSE"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-018",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-019",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-020",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-021",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-022",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-023",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-024",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-025",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-026",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-027",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-028",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-029",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-030",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-031",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-032",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-033",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-034",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-035",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-036",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-037",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-038",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-039",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-040",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-041",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-042",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-043",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-044",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-045",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-046",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-047",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-048",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-049",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-050",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-051",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-052",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-053",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-054",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-055",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-056",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-057",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-058",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-059",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-060",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-061",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-062",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-063",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-064",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-065",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-066",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-067",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "NOT-ASSESSABLE",
+              "modality": "NOT-ASSESSABLE",
+              "negated": "NOT-ASSESSABLE",
+              "predicate": "NOT-ASSESSABLE",
+              "structure": "NOT-ASSESSABLE",
+              "theme": "NOT-ASSESSABLE"
+            },
+            "p2": {
+              "agent": "NOT-ASSESSABLE",
+              "modality": "NOT-ASSESSABLE",
+              "negated": "NOT-ASSESSABLE",
+              "predicate": "NOT-ASSESSABLE",
+              "structure": "NOT-ASSESSABLE",
+              "theme": "NOT-ASSESSABLE"
+            }
+          },
+          "duplicate_entity_ids": null,
+          "duplicate_proposition_ids": null,
+          "extra_entities": null,
+          "extra_fields": [],
+          "extra_propositions": null,
+          "item_id": "pair-comp-068",
+          "missing_entities": null,
+          "missing_fields": [],
+          "missing_propositions": null,
+          "primary_status": "INVALID-RESPONSE"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-069",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-070",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-071",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-072",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-073",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-074",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-075",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-076",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-077",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-078",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-079",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-080",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-081",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-082",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-083",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-084",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-085",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-086",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-087",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-088",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-089",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-090",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-091",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-092",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "NOT-ASSESSABLE",
+              "modality": "NOT-ASSESSABLE",
+              "negated": "NOT-ASSESSABLE",
+              "predicate": "NOT-ASSESSABLE",
+              "structure": "NOT-ASSESSABLE",
+              "theme": "NOT-ASSESSABLE"
+            },
+            "p2": {
+              "agent": "NOT-ASSESSABLE",
+              "modality": "NOT-ASSESSABLE",
+              "negated": "NOT-ASSESSABLE",
+              "predicate": "NOT-ASSESSABLE",
+              "structure": "NOT-ASSESSABLE",
+              "theme": "NOT-ASSESSABLE"
+            }
+          },
+          "duplicate_entity_ids": null,
+          "duplicate_proposition_ids": null,
+          "extra_entities": null,
+          "extra_fields": [],
+          "extra_propositions": null,
+          "item_id": "pair-comp-093",
+          "missing_entities": null,
+          "missing_fields": [],
+          "missing_propositions": null,
+          "primary_status": "INVALID-RESPONSE"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-094",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        },
+        {
+          "clauses": {
+            "p1": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            },
+            "p2": {
+              "agent": "MATCH",
+              "modality": "MATCH",
+              "negated": "MATCH",
+              "predicate": "MATCH",
+              "structure": "MATCH",
+              "theme": "MATCH"
+            }
+          },
+          "duplicate_entity_ids": 0,
+          "duplicate_proposition_ids": 0,
+          "extra_entities": 0,
+          "extra_fields": [],
+          "extra_propositions": 0,
+          "item_id": "pair-comp-095",
+          "missing_entities": 0,
+          "missing_fields": [],
+          "missing_propositions": 0,
+          "primary_status": "EXACT-MATCH"
+        }
+      ],
+      "status": "COMPUTED",
+      "structural_diagnostics": {
+        "duplicate_entity_ids": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "duplicate_proposition_ids": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "extra_entities": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "extra_fields": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "extra_propositions": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "missing_entities": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "missing_fields": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        },
+        "missing_propositions": {
+          "affected_items": 0,
+          "assessable_items": 93,
+          "occurrences": 0
+        }
+      },
+      "surface_mean_codepoints": 25.0,
+      "surface_mean_utf8_bytes": 25.0
+    }
+  },
+  "certification_effect": "NONE",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "limitations": [
+    "Exploratory preregistered field diagnostics; no change to primary exact recovery.",
+    "Private snapshot of stable captured bytes; later arm publications are not included.",
+    "Unique proposition ID means addressable, not semantically correct.",
+    "Invalid/abstain and missing/duplicate propositions do not enter field denominators.",
+    "No independent model, gold, billing or replication evidence."
+  ],
+  "paired_comparisons": null,
+  "reference_commit": "1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b",
+  "snapshot_sha256": "fddd7933ded700a43a47882a77552efca1e8cc2512fa1d7e54dad55d15cb3605",
+  "started_arms": [
+    "mini",
+    "ja",
+    "en"
+  ],
+  "status": "NOT-ASSESSABLE",
+  "study_manifest_sha256": "d59ec8408615b5f0e90a625ec5ff29054a01a5e4af344438b3b8dae3921ba543"
+}

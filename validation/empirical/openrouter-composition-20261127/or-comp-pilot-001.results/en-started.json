@@ -1,0 +1,13 @@
+{
+  "ack_public_cloud": true,
+  "api_reported_free_quota": {
+    "limit": 1000,
+    "remaining": 667,
+    "used": 333
+  },
+  "language": "en",
+  "quota_observed_at": "2026-11-27T05:46:22.243305+00:00",
+  "quota_requested_at": "2026-11-27T05:46:22.158780+00:00",
+  "started_at": "2026-11-27T05:46:22.243326+00:00",
+  "study_manifest_sha256": "d59ec8408615b5f0e90a625ec5ff29054a01a5e4af344438b3b8dae3921ba543"
+}

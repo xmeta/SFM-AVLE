@@ -1,0 +1,20 @@
+Return one JSON envelope {"status":"ok","cmr":{...}} or {"status":"abstain"}.
+The CMR object has schema "sfm-avle-cmr/v1", entities, propositions, critical_features.
+Use exactly the three participants a,b,c as entities, each {"id":<participant id>,"type":"entity"}.
+There are exactly two independent clauses. Use proposition id "p1" for the first clause
+(predicate "see"), "p2" for the second clause (predicate "help").
+Each proposition has arguments in order {"role":"agent","ref":<agent id>},
+{"role":"theme","ref":<theme id>}. Include negated as a Boolean in EACH proposition,
+including false for a positive clause. Include modality:"possible" ONLY in the proposition
+whose clause expresses possibility; omit modality otherwise. Possibility applies only
+to its own clause, including that clause's polarity. Do not spread it to the other clause.
+critical_features contains "negation" iff at least one clause is negated, and
+"modality" iff at least one clause is possible; list each feature once.
+No extra propositions, fields or entities. No Markdown or explanatory text.
+
+Experimental compact relation language.
+a,b,c are participant IDs. Each clause: AGENT PRED THEME POLARITY MODALITY.
+Tokens are separated by one ASCII space. vek=see, lum=help.
++ means positive; - means negated. ! means asserted; ? means possible.
+Join two independent clauses with space, vertical bar, space ( | ).
+Polarity and possibility are local to each clause.

@@ -1,0 +1,20 @@
+Return one JSON envelope {"status":"ok","cmr":{...}} or {"status":"abstain"}.
+The CMR object has schema "sfm-avle-cmr/v1", entities, propositions, critical_features.
+Use exactly the three participants a,b,c as entities, each {"id":<participant id>,"type":"entity"}.
+There are exactly two independent clauses. Use proposition id "p1" for the first clause
+(predicate "see"), "p2" for the second clause (predicate "help").
+Each proposition has arguments in order {"role":"agent","ref":<agent id>},
+{"role":"theme","ref":<theme id>}. Include negated as a Boolean in EACH proposition,
+including false for a positive clause. Include modality:"possible" ONLY in the proposition
+whose clause expresses possibility; omit modality otherwise. Possibility applies only
+to its own clause, including that clause's polarity. Do not spread it to the other clause.
+critical_features contains "negation" iff at least one clause is negated, and
+"modality" iff at least one clause is possible; list each feature once.
+No extra propositions, fields or entities. No Markdown or explanatory text.
+
+制御日本語の限定文法（一般の日本語全体ではない）。
+アキ=a、ベニ=b、チカ=c。「が」の前の参加者がagent、「を」の前の参加者がtheme。
+見る=see、助ける=help、見ない・助けないはそれぞれ否定。
+「可能性がある」は否定を含む命題全体の可能性を表す。ない場合は断定。
+末尾の句点は意味を変えない。
+二つの独立した文を空白一つで連結する。可能性と否定は各文内だけに作用する。

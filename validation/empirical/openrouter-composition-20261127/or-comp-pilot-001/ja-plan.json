@@ -1,0 +1,31 @@
+{
+  "adapter_id": "sfm-avle-openrouter-free",
+  "adapter_manifest_sha256": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+  "adapter_revision": "1.3.0",
+  "benchmark_role": "PUBLIC-DEVELOPMENT",
+  "benchmark_sha256": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+  "channel_scope": "TEXT-DECODER-ONLY",
+  "execution_kind": "MODEL-ATTESTED",
+  "leu_id": "PAIR-COMP-JA/1.0.0",
+  "model_config": {
+    "http_timeout_seconds": 60,
+    "max_tokens": 1024,
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "provider_name": "Baidu",
+    "provider_slug": "baidu",
+    "schema": "sfm-avle-openrouter-free-config/v1",
+    "temperature": 0
+  },
+  "model_family": "ernie",
+  "model_id": "baidu/ernie-5.5-flash-preview:free",
+  "model_revision": "catalog-reported-20261110-weights-unverified",
+  "prepared_reference_source_sha256": "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9",
+  "preregistration_id": "issue-45-comp-001",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "specification_sha256": "bb48208ae9273234486ee03af722254cf0302920c6f1b8fc45c459453d53fb80",
+  "surface_sha256": "605c17913901446a1da0986708fbb511a099c900a56d6474ce828a87c8fb92f4",
+  "timeout_seconds": 90.0,
+  "trial_id": "or-comp-pilot-001/ja"
+}

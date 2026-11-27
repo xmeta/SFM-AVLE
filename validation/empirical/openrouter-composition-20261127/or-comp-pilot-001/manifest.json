@@ -1,0 +1,16 @@
+{
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "dependency_source_sha256": "0d1fed948417372d7891ae3bdcbd58a9b4c77b59ec5871171471ef315a823be1",
+  "files": {
+    "benchmark.json": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "corpus-report.json": "07ee7e57b9bc33a84b99ff41c32b00c924984b18605c891d8eb6e03001a3930e",
+    "en-specification.txt": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "en-surfaces.json": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+    "ja-specification.txt": "bb48208ae9273234486ee03af722254cf0302920c6f1b8fc45c459453d53fb80",
+    "ja-surfaces.json": "605c17913901446a1da0986708fbb511a099c900a56d6474ce828a87c8fb92f4",
+    "mini-specification.txt": "ac6b2a5d7d957f29f5a8c64d5860ed0d8e7bf4dad9bcaa2a9b59a1cd9210ec3a",
+    "mini-surfaces.json": "69b8e27e9976223c4b19b52fa2525c3e67559dbccbf44970dcdb0b6ea5e92d23"
+  },
+  "generator_source_sha256": "ce3d5dfee1415641be091cab1e4a811acd42baf01a8668680858718c6d53a00a",
+  "schema": "sfm-avle-paired-corpus-manifest/v1"
+}
