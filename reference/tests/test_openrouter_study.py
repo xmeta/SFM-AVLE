@@ -1,0 +1,211 @@
+import http.client
+import io
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from sfm_avle_ref import decoder_trial as trial
+from sfm_avle_ref import local_decoder as local
+from sfm_avle_ref import openrouter_study as remote
+
+
+def fixture_config():
+    return {"schema":"sfm-avle-openrouter-free-config/v1",
+            "model_family":"fixture","model_id":"example/fixture:free","model_revision":"fixture/1",
+            "provider_slug":"fixture-provider","provider_name":"Fixture Provider",
+            "temperature":0,"max_tokens":128,"http_timeout_seconds":5}
+
+
+def fixture_envelope():
+    return {"model":"example/fixture:free","provider":"Fixture Provider",
+            "choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"bad JSON"}}],
+            "usage":{"prompt_tokens":12,"completion_tokens":2,"total_tokens":14,"cost":0}}
+
+
+def http_response(value, status=200):
+    body=local.json_bytes(value)
+    data=(f"HTTP/1.1 {status} Test\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n").encode()+body
+    class Socket:
+        def makefile(self,*args,**kwargs):
+            return io.BytesIO(data)
+    resp=http.client.HTTPResponse(Socket())
+    resp.begin()
+    return resp
+
+
+class OpenRouterTransportTests(unittest.TestCase):
+    def test_free_request_and_secret_handling(self):
+        cfg=fixture_config()
+        req=trial.request_for("a vek b + !","synthetic")
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}), patch.object(remote.http.client,"HTTPSConnection") as connect:
+            conn=connect.return_value
+            conn.getresponse.return_value=http_response(fixture_envelope())
+            raw, info=remote.decode(cfg,req)
+            self.assertEqual(b"bad JSON",raw)
+            self.assertEqual(0,info["usage"]["cost"])
+            self.assertEqual(info,remote.parse_diagnostic(remote.PREFIX+local.json_bytes(info),"INVALID-RESPONSE"))
+            self.assertEqual(("openrouter.ai",443),connect.call_args.args)
+            self.assertTrue(connect.call_args.kwargs["context"].check_hostname)
+            args,kwargs=conn.request.call_args
+            self.assertEqual(("POST","/api/v1/chat/completions"),args)
+            self.assertEqual("Bearer fixture-secret",kwargs["headers"]["Authorization"])
+            payload=json.loads(kwargs["body"])
+            self.assertEqual(cfg["model_id"],payload["model"])
+            self.assertEqual({"prompt":0,"completion":0,"request":0},payload["provider"]["max_price"])
+            self.assertEqual(["fixture-provider"],payload["provider"]["only"])
+            self.assertFalse(payload["provider"]["allow_fallbacks"])
+            self.assertNotIn("models",payload)
+            self.assertEqual(req,json.loads(payload["messages"][1]["content"]))
+            self.assertNotIn(b"fixture-secret",kwargs["body"])
+            self.assertNotIn("fixture-secret",str(info))
+
+    def test_reject_paid_router_and_missing_key(self):
+        for model in ("example/fixture","openrouter/free","openrouter/auto","openrouter/fixture:free"):
+            with self.subTest(model=model), self.assertRaises(ValueError):
+                remote.config_from(local.json_bytes(dict(fixture_config(),model_id=model)))
+        with self.assertRaises(ValueError):
+            remote.config_from(local.json_bytes(dict(fixture_config(),api_key="secret")))
+        with patch.dict(os.environ,{},clear=True),patch.object(remote.http.client,"HTTPSConnection") as connect:
+            with self.assertRaises(local.AdapterFailure) as caught:
+                remote.decode(fixture_config(),trial.request_for("surface","spec"))
+            self.assertEqual("KEY-UNAVAILABLE",caught.exception.code)
+            connect.assert_not_called()
+
+    def test_fail_closed_on_price_identity_and_http(self):
+        req=trial.request_for("surface","spec")
+        for change,code in (({"model":"example/other:free"},"MODEL-ECHO"),
+                            ({"provider":"other"},"PROVIDER-ECHO"),
+                            ({"usage":{"cost":0.001}},"COST-OR-USAGE"),
+                            ({"usage":None},"COST-OR-USAGE"),
+                            ({"error":{"message":"secret body"}},"API-ERROR"),
+                            ({"choices":None},"API-CHOICES")):
+            with self.subTest(code=code),patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote.http.client,"HTTPSConnection") as connect:
+                connect.return_value.getresponse.return_value=http_response(dict(fixture_envelope(),**change))
+                with self.assertRaises(local.AdapterFailure) as caught:
+                    remote.decode(fixture_config(),req)
+                self.assertEqual(code,caught.exception.code)
+                connect.return_value.request.assert_called_once()
+        for status in (302,402,429,503):
+            with self.subTest(status=status),patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote.http.client,"HTTPSConnection") as connect:
+                connect.return_value.getresponse.return_value=http_response({},status)
+                with self.assertRaises(local.AdapterFailure) as caught:
+                    remote.decode(fixture_config(),req)
+                self.assertEqual("HTTP-STATUS",caught.exception.code)
+                self.assertEqual(status,caught.exception.http_status)
+                connect.return_value.request.assert_called_once()
+
+
+class OpenRouterStudyTests(unittest.TestCase):
+    def prepare(self, root):
+        files=remote.prepare_files(local.json_bytes(fixture_config()),b"synthetic fixture evidence",
+            study_id="fixture",preregistration_id="fixture-registration",timeout_seconds=10,
+            order=["ja","en","mini"])
+        bundle=root/"study"
+        remote.paired.write_bundle(bundle,files)
+        return bundle,trial.digest(files[remote.MANIFEST]),files
+
+    def fake_subprocess(self, files, fail_at=None):
+        golds={i["id"]:i["cmr"] for i in json.loads(files["benchmark.json"])["items"]}
+        expected={}
+        for lang in remote.paired.ARMS:
+            spec=files[f"{lang}-specification.txt"].decode()
+            for row in json.loads(files[f"{lang}-surfaces.json"])["items"]:
+                expected[(spec,row["surface"])]=golds[row["item_id"]]
+        calls=[]
+        def fake(argv,*,input,**kwargs):
+            req=json.loads(input)
+            calls.append(req)
+            if len(calls)==fail_at:
+                info={"reason":"HTTP-STATUS","finish_reason":None,"http_status":429,"usage":None}
+                return subprocess.CompletedProcess(argv,2,b"",remote.PREFIX+local.json_bytes(info))
+            cmr=expected[(req["language_specification"],req["surface"])]
+            info={"reason":"CONTENT","finish_reason":"stop","http_status":200,
+                  "usage":{"prompt_tokens":12,"completion_tokens":2,"total_tokens":14,"cost":0}}
+            return subprocess.CompletedProcess(argv,0,local.json_bytes({"status":"ok","cmr":cmr}),
+                                               remote.PREFIX+local.json_bytes(info))
+        return calls,fake
+
+    def test_staged_complete_and_quota_preflight(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,0,0,tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d))
+            calls,fake=self.fake_subprocess(files)
+            self.assertNotIn(b"fixture-secret",files[remote.MANIFEST])
+            self.assertEqual("NOT-ASSESSABLE",remote.summarize(bundle,pin)["status"])
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep") as sleep:
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,47)
+                self.assertEqual([],calls)
+                with patch.object(remote,"utcnow",return_value=start):
+                    report=remote.run_arm(bundle,pin,48)
+                    self.assertEqual(48,len(report["rows"]))
+                    self.assertEqual(1,report["exact_recovery_rate"])
+                    self.assertEqual(47,sleep.call_count)
+                    sleep.assert_called_with(3.2)
+                    with self.assertRaises(ValueError):
+                        remote.run_arm(bundle,pin,48)
+                self.assertEqual(48,len(calls))
+                with patch.object(remote,"utcnow",return_value=start+timedelta(hours=24)):
+                    remote.run_arm(bundle,pin,48)
+                with patch.object(remote,"utcnow",return_value=start+timedelta(hours=48)):
+                    remote.run_arm(bundle,pin,48)
+                self.assertEqual(144,len(calls))
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48)
+            expected=[]
+            for lang in ("ja","en","mini"):
+                spec=files[f"{lang}-specification.txt"].decode()
+                rows=json.loads(files[f"{lang}-surfaces.json"])["items"]
+                expected.extend(trial.request_for(row["surface"],spec) for row in sorted(rows,key=lambda r:r["item_id"]))
+            self.assertEqual(expected,calls)
+            summary=remote.summarize(bundle,pin)
+            self.assertEqual("COMPUTED",summary["status"])
+            self.assertEqual({"ja":1,"en":1,"mini":1},summary["arm_rates"])
+            self.assertEqual(3,len(summary["paired_comparisons"]))
+            self.assertTrue(all(p["counts"]["both_match"]==48 for p in summary["paired_comparisons"]))
+            self.assertEqual(144,sum(summary["attempted_items"].values()))
+            for lang,sha in summary["arm_report_sha256"].items():
+                raw=(remote.result_dir(bundle)/f"{lang}-report.json").read_bytes()
+                self.assertEqual(sha,trial.digest(raw))
+                self.assertNotIn(b"fixture-secret",raw)
+
+    def test_429_stops_immediately_without_retry_or_imputation(self):
+        identity=trial.execution_identity()
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d))
+            calls,fake=self.fake_subprocess(files,fail_at=3)
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"):
+                report=remote.run_arm(bundle,pin,48)
+                self.assertEqual(3,len(calls))
+                self.assertEqual(3,len(report["rows"]))
+                self.assertEqual("NOT-ASSESSABLE",report["status"])
+                self.assertIsNone(report["exact_recovery_rate"])
+                self.assertEqual(429,report["rows"][-1]["adapter_diagnostic"]["http_status"])
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48)
+                self.assertEqual(3,len(calls))
+            summary=remote.summarize(bundle,pin)
+            self.assertIsNone(summary["paired_comparisons"])
+            self.assertEqual(["ja"],summary["started_arms"])
+            self.assertEqual(["en","mini"],summary["not_started_arms"])
+
+    def test_tamper_or_missing_key_before_attempt(self):
+        with tempfile.TemporaryDirectory() as d:
+            bundle,pin,files=self.prepare(Path(d))
+            with patch.dict(os.environ,{},clear=True),patch.object(trial,"run") as launch:
+                with self.assertRaises(local.AdapterFailure):
+                    remote.run_arm(bundle,pin,48)
+                self.assertFalse(remote.result_dir(bundle).exists())
+                launch.assert_not_called()
+            path=bundle/"en-plan.json"
+            path.write_bytes(files["en-plan.json"]+b" ")
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial,"run") as launch:
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,48)
+                launch.assert_not_called()

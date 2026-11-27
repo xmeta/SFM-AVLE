@@ -125,7 +125,8 @@ def decode(cfg, request):
             or any(type(usage.get(k)) is not int or usage[k] < 0
                    for k in ("prompt_tokens","completion_tokens","total_tokens"))):
         raise local.AdapterFailure("COST-OR-USAGE", "zero reported cost and token usage required")
-    if any(isinstance(c, dict) and "error" in c for c in envelope.get("choices", []) if isinstance(envelope.get("choices"), list)):
+    choices = envelope.get("choices")
+    if isinstance(choices, list) and any(isinstance(c, dict) and "error" in c for c in choices):
         raise local.AdapterFailure("API-ERROR", "remote choice error")
     content, info = local.interpret_envelope(envelope, cfg["model_id"])
     # Only typed, non-secret diagnostics; never store headers or the HTTP envelope.
@@ -323,8 +324,10 @@ def run_arm(bundle, pin, remaining):
     try:
         paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True)
         for row in report["rows"]:
-            if row["returncode"] == 0 and row.get("adapter_diagnostic",{}).get("usage") is None:
-                raise ValueError("missing remote usage")
+            if row["returncode"] == 0:
+                info = row.get("adapter_diagnostic")
+                if not isinstance(info,dict) or parse_diagnostic(PREFIX+local.json_bytes(info),row["status"]) != info or info.get("usage") is None:
+                    raise ValueError("successful remote row missing zero-cost usage")
     except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
         trial.publish_report(output/f"{lang}-unverified-report.json",report)
         raise
@@ -336,7 +339,11 @@ def summarize(bundle,pin):
     study,files = verify_bundle(bundle,pin)
     reports = collected(bundle,pin,study,files)
     complete = len(reports)==3 and all(r["status"]=="COMPUTED" for r in reports.values())
+    output = result_dir(bundle)
+    attempted = [lang for lang in study["arm_order"] if (output/f"{lang}-started.json").exists()]
     return {"protocol_id":PROTOCOL,"study_manifest_sha256":pin,"study":study,
+            "started_arms":attempted,"not_started_arms":[lang for lang in study["arm_order"] if lang not in attempted],
+            "attempted_items":{lang:len(reports[lang]["rows"]) if lang in reports else None for lang in paired.ARMS},
             "status":"COMPUTED" if complete else "NOT-ASSESSABLE",
             "evidence_role":"PUBLIC-DEVELOPMENT","certification_effect":"NONE",
             "arm_rates":{lang:reports[lang]["exact_recovery_rate"] if lang in reports else None for lang in paired.ARMS},
