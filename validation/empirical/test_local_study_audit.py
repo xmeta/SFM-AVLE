@@ -39,6 +39,9 @@ def fake(argv,*,input,**kwargs):
     calls.append(lang)
     if sys.argv[3]=="failure" and lang=="mini" and calls.count("mini")==1:
         return subprocess.CompletedProcess(argv,2,b"",b"")
+    if lang=="mini" and calls.count("mini")>48:
+        g=json.loads(json.dumps(g))
+        g["propositions"][0]["negated"]=not g["propositions"][0]["negated"]
     payload=local.json_bytes({"status":"ok","cmr":g})
     return subprocess.CompletedProcess(argv,0,payload,b"")
 with patch.object(trial,"execution_identity",return_value=identity),patch.object(trial.subprocess,"run",side_effect=fake):
@@ -69,7 +72,9 @@ def main():
             assert (result["paired_comparisons"] is None)==(mode=="failure")
             if mode=="complete":
                 assert len(result["paired_comparisons"])==3
-                assert all(p["counts"]["both_match"]==96 for p in result["paired_comparisons"])
+                assert [p["counts"]["both_match"] for p in result["paired_comparisons"]]==[96,48,48]
+                assert result["paired_comparisons"][1]["counts"]=={"both_match":48,"a_only":48,"b_only":0,"neither_match":0}
+                assert result["paired_comparisons"][1]["exact_recovery_difference_a_minus_b"]==.5
             summary=o/"study-report.json"
             original=summary.read_bytes()
             summary.unlink()
@@ -95,6 +100,49 @@ def main():
             extra.unlink()
             extra.symlink_to(report)
             reject(lambda:a.audit(b,o,ref,pin),"nonregular evidence entry")
+            extra.unlink()
+            if mode=="failure":
+                for final_present in (True,False):
+                    if final_present:
+                        summary.write_bytes(original)
+                    else:
+                        summary.unlink()
+                    bad=o/"ja-unverified-report.json"
+                    bad.write_bytes(b"{}")
+                    reject(lambda:a.audit(b,o,ref,pin),"unverified arm after infrastructure failure")
+                    bad.unlink()
+                    # A correctly bound ja report would require separate original observations.
+                    # Copying en under ja is also rejected by original provenance checks.
+                    bad=o/"ja-report.json"
+                    bad.write_bytes(raw)
+                    reject(lambda:a.audit(b,o,ref,pin),"arm report provenance mismatch")
+                    bad.unlink()
+                summary.write_bytes(original)
+            else:
+                changed=json.loads(original)
+                changed["paired_comparisons"][1]["counts"]["both_match"]=49
+                summary.write_text(json.dumps(changed))
+                reject(lambda:a.audit(b,o,ref,pin),"summary outcome mismatch")
+                summary.write_bytes(original)
+                # Valid prefix + unverified next arm on an execution exception.
+                (o/"ja-report.json").unlink()
+                (o/"mini-report.json").unlink()
+                bad=o/"mini-unverified-report.json"
+                bad.write_bytes(b"{}")
+                summary.unlink()
+                partial=a.audit(b,o,ref,pin)
+                assert partial["status"]=="NO-FINAL-REPORT" and partial["paired_comparisons"] is None
+                assert partial["unverified_report_sha256"]=={"mini":a.digest(b"{}")}
+                failed=json.loads(original)
+                failed.update(status="NOT-ASSESSABLE",started_arms=["en","mini"],not_started_arms=["ja"],
+                    failure={"arm":"mini","reason":"ARM-EXECUTION-OR-EVIDENCE-ERROR"},
+                    paired_comparisons=None,arm_rates={"en":1.0,"mini":None,"ja":None},
+                    arm_report_sha256={"en":failed["arm_report_sha256"]["en"]},
+                    observation_retention_counts={"en":failed["observation_retention_counts"]["en"]},
+                    unverified_arm_report_sha256={"mini":a.digest(b"{}")})
+                summary.write_text(json.dumps(failed))
+                checked=a.audit(b,o,ref,pin)
+                assert checked["status"]=="NOT-ASSESSABLE" and checked["paired_comparisons"] is None
             print("PASS",mode,flush=True)
     print("Local study offline replay tests passed")
 

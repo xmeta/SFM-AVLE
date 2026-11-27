@@ -73,6 +73,8 @@ def replay(bundle, results, pin):
             "verified arm after infrastructure failure")
     require(len(unverified)<=1 and (not unverified or (len(prefix)<len(order) and
             set(unverified)=={order[len(prefix)]})), "nonprefix unverified arm")
+    require(not (prefix and reports[prefix[-1]]["status"]=="NOT-ASSESSABLE" and unverified),
+            "unverified arm after infrastructure failure")
     if "study-report.json" not in raw:
         # A snapshot cannot distinguish a running process from an interrupted one.
         status="NO-FINAL-REPORT"
