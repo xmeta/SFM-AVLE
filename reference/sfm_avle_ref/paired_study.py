@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import re
 from pathlib import Path
 
 from . import decoder_trial as trial
@@ -101,13 +102,86 @@ def verify_bundle(directory, expected_sha256):
     return study, expected
 
 
+def same_json(a, b):
+    return local.canonical_json(a) == local.canonical_json(b)
+
+
+def check_digest(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def verify_observation(row, gold):
+    """Rejudge retained scoring bytes; oversized bodies remain unverifiable originals."""
+    length, sha, encoded = row["stdout_bytes"], row["stdout_sha256"], row["stdout_hex"]
+    raw = None
+    if length is None:
+        if sha is not None or encoded is not None:
+            raise ValueError("absent stdout has inconsistent metadata")
+        retention = "NO-STDOUT"
+    else:
+        if type(length) is not int or length < 0 or not check_digest(sha):
+            raise ValueError("invalid stdout length or digest")
+        if length > trial.MAX_RESPONSE_BYTES:
+            if encoded is not None:
+                raise ValueError("oversized stdout must not be retained")
+            retention = "OVERSIZED-ORIGINAL-NOT-RETAINED"
+        else:
+            if not isinstance(encoded, str) or len(encoded) != 2 * length or re.fullmatch(r"[0-9a-f]*", encoded) is None:
+                raise ValueError("invalid retained stdout hex")
+            raw = bytes.fromhex(encoded)
+            if len(raw) != length or trial.digest(raw) != sha:
+                raise ValueError("stdout digest or length mismatch")
+            retention = "RETAINED-BYTES-VERIFIED"
+    stderr_len, stderr_sha = row["stderr_bytes"], row["stderr_sha256"]
+    if stderr_len is None:
+        if stderr_sha is not None:
+            raise ValueError("absent stderr has digest")
+    elif type(stderr_len) is not int or stderr_len < 0 or not check_digest(stderr_sha):
+        raise ValueError("invalid stderr metadata")
+    status, rc, cmr = row["status"], row["returncode"], row["decoded_cmr"]
+    if rc is not None and type(rc) is not int:
+        raise ValueError("invalid returncode")
+    if status == "TIMEOUT":
+        if rc is not None or cmr is not None:
+            raise ValueError("timeout observation contradiction")
+    elif status == "ADAPTER-ERROR":
+        if rc == 0 or cmr is not None or (rc is None and length is not None) or (rc is not None and length is None):
+            raise ValueError("adapter error observation contradiction")
+    else:
+        if rc != 0 or length is None:
+            raise ValueError("scored observation requires successful adapter and stdout")
+        expected, decoded = trial.judge(raw, gold) if raw is not None else ("INVALID-RESPONSE", None)
+        if status != expected or not same_json(cmr, decoded):
+            raise ValueError("observation does not match rejudged stdout")
+    return retention
+
+
 def validate_report(report, lang, files):
     plan_raw = files[f"{lang}-plan.json"]
     plan, golds, surfaces, spec = trial.prepare(plan_raw, files["benchmark.json"],
                                                files[f"{lang}-surfaces.json"],
                                                files[f"{lang}-specification.txt"],
                                                files[f"{lang}-adapter-manifest.json"])
-    if (report.get("plan_sha256") != trial.digest(plan_raw) or report.get("plan") != plan
+    manifest_raw = files[f"{lang}-adapter-manifest.json"]
+    expected_inputs = {"plan": trial.digest(plan_raw), "benchmark": trial.digest(files["benchmark.json"]),
+                       "surfaces": trial.digest(files[f"{lang}-surfaces.json"]),
+                       "specification": trial.digest(files[f"{lang}-specification.txt"]),
+                       "adapter_manifest": trial.digest(manifest_raw)}
+    expected_evidence = {"status": "LOCAL-FILE-DIGESTS-MATCHED",
+                         "scope": "adapter module/config/model-evidence file bytes checked; server identity and weights not verified",
+                         "config_sha256": trial.digest(files["config.json"]),
+                         "model_evidence_sha256": trial.digest(files["model-evidence"]),
+                         "prompt_sha256": trial.digest(local.SYSTEM.encode("utf-8")),
+                         "endpoint_policy": "NUMERIC-LOOPBACK-ONLY-NO-REDIRECT",
+                         "server_model_echo_required": True,
+                         "prepared_reference_source_sha256": plan["prepared_reference_source_sha256"]}
+    if (report.get("protocol_id") != trial.PROTOCOL
+            or report.get("plan_sha256") != trial.digest(plan_raw) or not same_json(report.get("plan"), plan)
+            or not same_json(report.get("input_sha256"), expected_inputs)
+            or report.get("adapter_manifest_sha256") != trial.digest(manifest_raw)
+            or not same_json(report.get("adapter_manifest"), trial.parse_json(manifest_raw))
+            or not same_json(report.get("local_adapter_evidence"), expected_evidence)
+            or report.get("execution_environment", {}).get("reference_source_sha256") != plan["prepared_reference_source_sha256"]
             or report.get("reference_source_sha256") != plan["prepared_reference_source_sha256"]
             or report.get("evidence_role") != "PUBLIC-DEVELOPMENT" or report.get("certification_effect") != "NONE"
             or report.get("n_planned") != N):
@@ -117,18 +191,20 @@ def validate_report(report, lang, files):
         raise ValueError("arm report item coverage mismatch")
     statuses = ("EXACT-MATCH", "NONMATCH", "ABSTAIN", "INVALID-RESPONSE", "TIMEOUT", "ADAPTER-ERROR")
     counts = dict.fromkeys(statuses, 0)
+    retention_counts = dict.fromkeys(("NO-STDOUT", "OVERSIZED-ORIGINAL-NOT-RETAINED", "RETAINED-BYTES-VERIFIED"), 0)
     for row in rows:
         ident = row["item_id"]
         request = (local.canonical_json(trial.request_for(surfaces[ident], spec)) + "\n").encode("utf-8")
-        if (row["surface"] != surfaces[ident] or row["gold"] != golds[ident]
+        if (row["surface"] != surfaces[ident] or not same_json(row["gold"], golds[ident])
                 or row["request_sha256"] != trial.digest(request) or row["status"] not in counts):
             raise ValueError("arm observation mismatch")
+        retention_counts[verify_observation(row, golds[ident])] += 1
         counts[row["status"]] += 1
     complete = counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
-    if (report["counts"] != counts or report["status"] != ("COMPUTED" if complete else "NOT-ASSESSABLE")
-            or report["exact_recovery_rate"] != (counts["EXACT-MATCH"] / N if complete else None)):
+    if (not same_json(report["counts"], counts) or report["status"] != ("COMPUTED" if complete else "NOT-ASSESSABLE")
+            or not same_json(report["exact_recovery_rate"], counts["EXACT-MATCH"] / N if complete else None)):
         raise ValueError("arm report outcome mismatch")
-    return complete
+    return complete, retention_counts
 
 
 def comparisons(reports):
@@ -161,10 +237,11 @@ def run_study(bundle, expected_sha256, output):
     output.mkdir()
     for name in ("study-report.json", *(f"{lang}-report.json" for lang in ARMS)):
         trial.preflight_report(output / name)
-    reports, saved = {}, {}
+    reports, saved, checks, unverified = {}, {}, {}, {}
     failure = None
     started = []
     for lang in study["arm_order"]:
+        report = None
         try:
             # Revalidate every original byte before each arm; local runner also
             # checks the actual config/evidence and frozen reference at launch.
@@ -174,7 +251,8 @@ def run_study(bundle, expected_sha256, output):
                                      files[f"{lang}-surfaces.json"], files[f"{lang}-specification.txt"],
                                      files[f"{lang}-adapter-manifest.json"], bundle / "config.json",
                                      bundle / "model-evidence")
-            complete = validate_report(report, lang, files)
+            complete, retention_counts = validate_report(report, lang, files)
+            checks[lang] = retention_counts
             path = output / f"{lang}-report.json"
             trial.publish_report(path, report)
             saved[lang] = trial.digest(path.read_bytes())
@@ -183,6 +261,13 @@ def run_study(bundle, expected_sha256, output):
                 failure = {"arm": lang, "reason": "ARM-NOT-ASSESSABLE"}
                 break
         except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError):
+            if report is not None and lang not in saved:
+                try:
+                    path = output / f"{lang}-unverified-report.json"
+                    trial.publish_report(path, report)
+                    unverified[lang] = trial.digest(path.read_bytes())
+                except (OSError, ValueError, TypeError, RecursionError, OverflowError):
+                    pass
             failure = {"arm": lang, "reason": "ARM-EXECUTION-OR-EVIDENCE-ERROR"}
             break
     complete = failure is None and set(reports) == set(ARMS)
@@ -191,6 +276,7 @@ def run_study(bundle, expected_sha256, output):
                "status": "COMPUTED" if complete else "NOT-ASSESSABLE",
                "started_arms": started, "not_started_arms": [lang for lang in study["arm_order"] if lang not in started],
                "failure": failure, "arm_report_sha256": saved,
+               "observation_retention_counts": checks, "unverified_arm_report_sha256": unverified,
                "arm_rates": {lang: reports[lang]["exact_recovery_rate"] if lang in reports else None for lang in ARMS},
                "paired_comparisons": comparisons(reports) if complete else None,
                "limitations": ["Descriptive finite census only; no statistical inference or causal language effect",

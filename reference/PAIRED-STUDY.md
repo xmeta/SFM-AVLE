@@ -27,4 +27,6 @@ python -m sfm_avle_ref.paired_study run --bundle study-001 --study-sha256 HASH \
 
 計画上の上限は144回のadapter起動（3×48）、要求completion token上限の総和は144×max_tokens。実際のサーバー側使用量、プロンプト費用、総実行時間、サーバー側の再試行/キャンセルは制御していない。順序の交絡、言語説明の使用言語、モデル既有知識、トークナイザ、言語習得コストも未統制。共通出力指示への形式適合性とcanonical CMR recoveryは別であり、metadata除去などの既存canonicalization契約を維持する。
 
-CIのstudy試験は合成されたarm reportと既存ローカル接続試験であり、実LLM性能ではない。
+各arm reportはplan、入力digest、manifest、local evidence、全itemのrequest/gold/surfaceとの照合に加え、保持済みstdoutのhex・長さ・SHA-256を検査し、既存judgeでstatusとdecoded CMRを再判定する。上限超過stdoutは原本未保持のため再判定不能だが、length/digest形式とINVALID-RESPONSE契約を確認し、retention集計で区別する。通信障害のreturncode/状態矛盾は拒否する。検証失敗時は可能な範囲で別名unverified-reportを保存し、統合比較に使用しない。これは内部整合性の検査であり、悪意あるadapterやモデル真正性の証明ではない。stderr原本や上限超過stdoutの原本digestは再計算できない。
+
+CIには合成arm reportの単体試験と、実際のloopback HTTP・subprocess経由でCLI prepare/verify/runを通す全144項目の合成E2E試験、第二armでHTTP 503となる96項目の停止試験がある。goldを知るtest doubleを使用するため実LLM性能ではない。
