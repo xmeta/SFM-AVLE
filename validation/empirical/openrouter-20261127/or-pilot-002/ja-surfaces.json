@@ -1,0 +1,199 @@
+{
+  "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+  "items": [
+    {
+      "item_id": "pair-rel-000",
+      "surface": "アキがベニを見る。"
+    },
+    {
+      "item_id": "pair-rel-001",
+      "surface": "アキがベニを見る可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-002",
+      "surface": "アキがベニを見ない。"
+    },
+    {
+      "item_id": "pair-rel-003",
+      "surface": "アキがベニを見ない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-004",
+      "surface": "アキがベニを助ける。"
+    },
+    {
+      "item_id": "pair-rel-005",
+      "surface": "アキがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-006",
+      "surface": "アキがベニを助けない。"
+    },
+    {
+      "item_id": "pair-rel-007",
+      "surface": "アキがベニを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-008",
+      "surface": "アキがチカを見る。"
+    },
+    {
+      "item_id": "pair-rel-009",
+      "surface": "アキがチカを見る可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-010",
+      "surface": "アキがチカを見ない。"
+    },
+    {
+      "item_id": "pair-rel-011",
+      "surface": "アキがチカを見ない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-012",
+      "surface": "アキがチカを助ける。"
+    },
+    {
+      "item_id": "pair-rel-013",
+      "surface": "アキがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-014",
+      "surface": "アキがチカを助けない。"
+    },
+    {
+      "item_id": "pair-rel-015",
+      "surface": "アキがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-016",
+      "surface": "ベニがアキを見る。"
+    },
+    {
+      "item_id": "pair-rel-017",
+      "surface": "ベニがアキを見る可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-018",
+      "surface": "ベニがアキを見ない。"
+    },
+    {
+      "item_id": "pair-rel-019",
+      "surface": "ベニがアキを見ない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-020",
+      "surface": "ベニがアキを助ける。"
+    },
+    {
+      "item_id": "pair-rel-021",
+      "surface": "ベニがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-022",
+      "surface": "ベニがアキを助けない。"
+    },
+    {
+      "item_id": "pair-rel-023",
+      "surface": "ベニがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-024",
+      "surface": "ベニがチカを見る。"
+    },
+    {
+      "item_id": "pair-rel-025",
+      "surface": "ベニがチカを見る可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-026",
+      "surface": "ベニがチカを見ない。"
+    },
+    {
+      "item_id": "pair-rel-027",
+      "surface": "ベニがチカを見ない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-028",
+      "surface": "ベニがチカを助ける。"
+    },
+    {
+      "item_id": "pair-rel-029",
+      "surface": "ベニがチカを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-030",
+      "surface": "ベニがチカを助けない。"
+    },
+    {
+      "item_id": "pair-rel-031",
+      "surface": "ベニがチカを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-032",
+      "surface": "チカがアキを見る。"
+    },
+    {
+      "item_id": "pair-rel-033",
+      "surface": "チカがアキを見る可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-034",
+      "surface": "チカがアキを見ない。"
+    },
+    {
+      "item_id": "pair-rel-035",
+      "surface": "チカがアキを見ない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-036",
+      "surface": "チカがアキを助ける。"
+    },
+    {
+      "item_id": "pair-rel-037",
+      "surface": "チカがアキを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-038",
+      "surface": "チカがアキを助けない。"
+    },
+    {
+      "item_id": "pair-rel-039",
+      "surface": "チカがアキを助けない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-040",
+      "surface": "チカがベニを見る。"
+    },
+    {
+      "item_id": "pair-rel-041",
+      "surface": "チカがベニを見る可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-042",
+      "surface": "チカがベニを見ない。"
+    },
+    {
+      "item_id": "pair-rel-043",
+      "surface": "チカがベニを見ない可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-044",
+      "surface": "チカがベニを助ける。"
+    },
+    {
+      "item_id": "pair-rel-045",
+      "surface": "チカがベニを助ける可能性がある。"
+    },
+    {
+      "item_id": "pair-rel-046",
+      "surface": "チカがベニを助けない。"
+    },
+    {
+      "item_id": "pair-rel-047",
+      "surface": "チカがベニを助けない可能性がある。"
+    }
+  ],
+  "leu_id": "PAIR-REL-JA/1.0.0",
+  "schema": "sfm-avle-decoder-surfaces/v1"
+}

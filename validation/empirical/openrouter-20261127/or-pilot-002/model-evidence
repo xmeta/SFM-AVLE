@@ -1,0 +1,37 @@
+{
+  "endpoint": "https://openrouter.ai/api/v1/models/inclusionai/ling-3.2-flash:free/endpoints",
+  "limitations": "API catalog and quota reported by server, not independent weights, backend, billing, or quota reservation verification. Observation time marks start of metadata query.",
+  "observation_utc": "2026-11-27T01:31:14.611668+00:00",
+  "pricing": {
+    "completion": "0",
+    "discount": 0,
+    "prompt": "0"
+  },
+  "provider_name": "Ant Digital",
+  "provider_tag": "antdigital/fp8",
+  "quota_observation": {
+    "endpoint": "https://openrouter.ai/api/v1/key",
+    "limit": 1000,
+    "remaining": 1000,
+    "used": 0
+  },
+  "reported_endpoint_name": "Ant Digital | inclusionai/ling-3.2-flash-20261113:free",
+  "selection": "Different provider from failed or-pilot-001; multilingual candidate, catalog zero price and temperature/max_tokens supported. No performance observation used in selection.",
+  "status": 0,
+  "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "max_tokens",
+    "stop",
+    "seed",
+    "frequency_penalty",
+    "presence_penalty",
+    "response_format",
+    "tools",
+    "tool_choice",
+    "structured_outputs"
+  ]
+}

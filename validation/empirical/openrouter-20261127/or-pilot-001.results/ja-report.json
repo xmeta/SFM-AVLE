@@ -1,0 +1,181 @@
+{
+  "adapter_argv_sha256": "6afe1b9ddfa063d273ca46257a224431a03975f797d117ff9d57bc2a9e734c4c",
+  "adapter_artifact_verification": "DECLARED-DIGESTS-NOT-CHECKED-AGAINST-ARTIFACT-BYTES",
+  "adapter_identity_status": "CALLER-ATTESTED-NOT-VERIFIED",
+  "adapter_manifest": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_revision": "1.2.1",
+    "artifacts": [
+      {
+        "artifact_id": "adapter-source",
+        "role": "ADAPTER-CODE",
+        "sha256": "3e6cf79de285cf218f5e8c003fb23c51938fd2fb89f4ce518deee394bc797c24"
+      },
+      {
+        "artifact_id": "adapter-config",
+        "role": "ADAPTER-CONFIG",
+        "sha256": "9d6b6e07f5d2edc045792999d5a3e91000a34d030d45b831269d06534bdec82f"
+      },
+      {
+        "artifact_id": "model-revision-evidence",
+        "role": "MODEL-REVISION-EVIDENCE",
+        "sha256": "c67e5d2140ebdedf56ccc7c5895fee1cc54e8622f59bed8ed69a4cdaa5836f18"
+      }
+    ],
+    "model_config_sha256": "d3335d94cdc83ac307df9878139b216f8bf449a614740b97f1368364a344313c",
+    "model_family": "gemma",
+    "model_id": "google/gemma-4-31b-it:free",
+    "model_revision": "catalog-reported-20260402-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "schema": "sfm-avle-adapter-evidence/v1"
+  },
+  "adapter_manifest_sha256": "8f96e86cafcbcd41c796a4ae9e9baf2bf2560f4fd7b8c55536b1ab94bee6dd81",
+  "attempt_marker_sha256": "0081920b429851f87a014992646cbf4b1c65933aad1ba75c2c8f0bc074fead3f",
+  "certification_effect": "NONE",
+  "completed_at": "2026-11-27T01:25:11.669092+00:00",
+  "counts": {
+    "ABSTAIN": 0,
+    "ADAPTER-ERROR": 1,
+    "EXACT-MATCH": 0,
+    "INVALID-RESPONSE": 0,
+    "NONMATCH": 0,
+    "TIMEOUT": 0
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "exact_recovery_rate": null,
+  "execution_environment": {
+    "execution_commit": "61dda2e021311bf5cdfedf0a2ec69e2aa89b9317",
+    "github_run_attempt": null,
+    "github_run_id": null,
+    "github_sha": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6",
+    "python_implementation": "CPython",
+    "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "tracked_checkout_dirty": false
+  },
+  "input_sha256": {
+    "adapter_manifest": "8f96e86cafcbcd41c796a4ae9e9baf2bf2560f4fd7b8c55536b1ab94bee6dd81",
+    "benchmark": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "plan": "2225a6ea155ec00081d92a3d495de1ebe0c7617d470ec537a00955fa3fc3ea9f",
+    "specification": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "surfaces": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6"
+  },
+  "limitations": [
+    "No proof checker, independent gold audit, model identity verification or process isolation",
+    "No retries; adapter infrastructure errors invalidate complete rate",
+    "Abstention and invalid model responses count as zero on successful transport",
+    "No inference, full C1, CVL promotion or certification"
+  ],
+  "metric_scope": "C1 exact-recovery component; decoder only; no canonical channel/profile score",
+  "n_planned": 48,
+  "openrouter_adapter_evidence": {
+    "config_sha256": "9d6b6e07f5d2edc045792999d5a3e91000a34d030d45b831269d06534bdec82f",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model_evidence_sha256": "c67e5d2140ebdedf56ccc7c5895fee1cc54e8622f59bed8ed69a4cdaa5836f18",
+    "model_id": "google/gemma-4-31b-it:free",
+    "price_ceiling": {
+      "completion": 0,
+      "prompt": 0,
+      "request": 0
+    },
+    "prompt_sha256": "1575897e4c1b2d65c0a9e1de84066994d2ee08be6acab3648cd89261f0fe4028",
+    "provider_name": "Google AI Studio",
+    "provider_slug": "google-ai-studio",
+    "server_identity_verified": false,
+    "status": "LOCAL-FILE-DIGESTS-MATCHED-REMOTE-IDENTITY-UNVERIFIED"
+  },
+  "openrouter_study_manifest_sha256": "1250ba5c8a179b8b458e54fda126bf204b35c038b46701c42008df7f44946bba",
+  "plan": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_manifest_sha256": "8f96e86cafcbcd41c796a4ae9e9baf2bf2560f4fd7b8c55536b1ab94bee6dd81",
+    "adapter_revision": "1.2.1",
+    "benchmark_role": "PUBLIC-DEVELOPMENT",
+    "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "channel_scope": "TEXT-DECODER-ONLY",
+    "execution_kind": "MODEL-ATTESTED",
+    "leu_id": "PAIR-REL-JA/1.0.0",
+    "model_config": {
+      "http_timeout_seconds": 60,
+      "max_tokens": 1024,
+      "model_family": "gemma",
+      "model_id": "google/gemma-4-31b-it:free",
+      "model_revision": "catalog-reported-20260402-weights-unverified",
+      "provider_name": "Google AI Studio",
+      "provider_slug": "google-ai-studio",
+      "schema": "sfm-avle-openrouter-free-config/v1",
+      "temperature": 0
+    },
+    "model_family": "gemma",
+    "model_id": "google/gemma-4-31b-it:free",
+    "model_revision": "catalog-reported-20260402-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "preregistration_id": "issue-45",
+    "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+    "specification_sha256": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "surface_sha256": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6",
+    "timeout_seconds": 90.0,
+    "trial_id": "or-pilot-001/ja"
+  },
+  "plan_sha256": "2225a6ea155ec00081d92a3d495de1ebe0c7617d470ec537a00955fa3fc3ea9f",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "reference_spec_version": "3.8.0",
+  "reference_version": "0.4.0",
+  "rows": [
+    {
+      "adapter_diagnostic": {
+        "finish_reason": null,
+        "http_status": 429,
+        "reason": "HTTP-STATUS",
+        "usage": null
+      },
+      "decoded_cmr": null,
+      "elapsed_seconds": 0.26600824599154294,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-000",
+      "request_sha256": "04de2c8852070050334e64d860c5c3deaaea9ccdc0e1ce22694838da0f24718c",
+      "returncode": 2,
+      "status": "ADAPTER-ERROR",
+      "stderr_bytes": 122,
+      "stderr_sha256": "30ba58454c5723f196c8abd5b669f4460fa11ad1cdb606a5a90679b61c4f9291",
+      "stdout_bytes": 0,
+      "stdout_hex": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "surface": "アキがベニを見る。"
+    }
+  ],
+  "runner_sha256": "858321a0091a7ae27f0a9e4313dca20fc55ce46503193ec2dd5afc17370a38c4",
+  "status": "NOT-ASSESSABLE"
+}

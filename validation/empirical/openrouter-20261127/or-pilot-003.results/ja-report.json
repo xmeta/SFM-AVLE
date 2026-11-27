@@ -1,0 +1,4471 @@
+{
+  "adapter_argv_sha256": "4b2a94eabf352332d812c3f24ffe88854bc2c9bcb109deb8a691f7805c83314f",
+  "adapter_artifact_verification": "DECLARED-DIGESTS-NOT-CHECKED-AGAINST-ARTIFACT-BYTES",
+  "adapter_identity_status": "CALLER-ATTESTED-NOT-VERIFIED",
+  "adapter_manifest": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_revision": "1.2.1",
+    "artifacts": [
+      {
+        "artifact_id": "adapter-source",
+        "role": "ADAPTER-CODE",
+        "sha256": "3e6cf79de285cf218f5e8c003fb23c51938fd2fb89f4ce518deee394bc797c24"
+      },
+      {
+        "artifact_id": "adapter-config",
+        "role": "ADAPTER-CONFIG",
+        "sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473"
+      },
+      {
+        "artifact_id": "model-revision-evidence",
+        "role": "MODEL-REVISION-EVIDENCE",
+        "sha256": "5ec0b7f36dd1830981417aeb9469f53cc1025922947b01574ce1c19014af11f3"
+      }
+    ],
+    "model_config_sha256": "a03c33534f769ce38324f45a1355b5d58a1b27ed60abfe2c2ffe0f3182853fdf",
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "schema": "sfm-avle-adapter-evidence/v1"
+  },
+  "adapter_manifest_sha256": "72937bf6e2f0a50de682ca5b0297b08de8adccd34f756f9013504841005ad7a0",
+  "attempt_marker_sha256": "24f40a0b5c1409cb35a23f2c6b3def558679b723d8a0f20be46869e59e7be3b7",
+  "certification_effect": "NONE",
+  "completed_at": "2026-11-27T01:39:59.760472+00:00",
+  "counts": {
+    "ABSTAIN": 0,
+    "ADAPTER-ERROR": 0,
+    "EXACT-MATCH": 45,
+    "INVALID-RESPONSE": 0,
+    "NONMATCH": 3,
+    "TIMEOUT": 0
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "exact_recovery_rate": 0.9375,
+  "execution_environment": {
+    "execution_commit": "61dda2e021311bf5cdfedf0a2ec69e2aa89b9317",
+    "github_run_attempt": null,
+    "github_run_id": null,
+    "github_sha": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6",
+    "python_implementation": "CPython",
+    "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "tracked_checkout_dirty": false
+  },
+  "input_sha256": {
+    "adapter_manifest": "72937bf6e2f0a50de682ca5b0297b08de8adccd34f756f9013504841005ad7a0",
+    "benchmark": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "plan": "e2de142787a887cfdde4e79650cacb0292b4e6c99fca9c25462a0ca9b5c199e9",
+    "specification": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "surfaces": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6"
+  },
+  "limitations": [
+    "No proof checker, independent gold audit, model identity verification or process isolation",
+    "No retries; adapter infrastructure errors invalidate complete rate",
+    "Abstention and invalid model responses count as zero on successful transport",
+    "No inference, full C1, CVL promotion or certification"
+  ],
+  "metric_scope": "C1 exact-recovery component; decoder only; no canonical channel/profile score",
+  "n_planned": 48,
+  "openrouter_adapter_evidence": {
+    "config_sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model_evidence_sha256": "5ec0b7f36dd1830981417aeb9469f53cc1025922947b01574ce1c19014af11f3",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "price_ceiling": {
+      "completion": 0,
+      "prompt": 0,
+      "request": 0
+    },
+    "prompt_sha256": "1575897e4c1b2d65c0a9e1de84066994d2ee08be6acab3648cd89261f0fe4028",
+    "provider_name": "Baidu",
+    "provider_slug": "baidu",
+    "server_identity_verified": false,
+    "status": "LOCAL-FILE-DIGESTS-MATCHED-REMOTE-IDENTITY-UNVERIFIED"
+  },
+  "openrouter_study_manifest_sha256": "748b2a12c0763be27d42e762768d2de87e21d23edf9037820ab8ea5ab30e1033",
+  "plan": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_manifest_sha256": "72937bf6e2f0a50de682ca5b0297b08de8adccd34f756f9013504841005ad7a0",
+    "adapter_revision": "1.2.1",
+    "benchmark_role": "PUBLIC-DEVELOPMENT",
+    "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "channel_scope": "TEXT-DECODER-ONLY",
+    "execution_kind": "MODEL-ATTESTED",
+    "leu_id": "PAIR-REL-JA/1.0.0",
+    "model_config": {
+      "http_timeout_seconds": 60,
+      "max_tokens": 1024,
+      "model_family": "ernie",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "model_revision": "catalog-reported-20261110-weights-unverified",
+      "provider_name": "Baidu",
+      "provider_slug": "baidu",
+      "schema": "sfm-avle-openrouter-free-config/v1",
+      "temperature": 0
+    },
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "preregistration_id": "issue-45",
+    "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+    "specification_sha256": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "surface_sha256": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6",
+    "timeout_seconds": 90.0,
+    "trial_id": "or-pilot-003/ja"
+  },
+  "plan_sha256": "e2de142787a887cfdde4e79650cacb0292b4e6c99fca9c25462a0ca9b5c199e9",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "reference_spec_version": "3.8.0",
+  "reference_version": "0.4.0",
+  "rows": [
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 163,
+          "cost": 0,
+          "prompt_tokens": 416,
+          "total_tokens": 579
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.7388093757908791,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-000",
+      "request_sha256": "04de2c8852070050334e64d860c5c3deaaea9ccdc0e1ce22694838da0f24718c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "02f53dd4bdd00d5362811d7930e38b86d0b512a1f13473b29958b2f531874fc7",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "42f901128040027623e322ac0938b488a13ab13ab687b0a7f1a6d6390e27d00d",
+      "surface": "アキがベニを見る。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 156,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 574
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.5109619710128754,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-001",
+      "request_sha256": "d952b16eb0cc09e15f10399e73d4696b1d5eeae929971f31ef645036cf8d668b",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "7bbe0610bf32052caa91dd41d36dc1ddc598350894381ad0836d5458ee8fdb30",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "f4c55211714735df2cdfeba089e4140b656b39fefee987d1f56e681beb0ab6dc",
+      "surface": "アキがベニを見る可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 198,
+          "cost": 0,
+          "prompt_tokens": 417,
+          "total_tokens": 615
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.3017486529424787,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-002",
+      "request_sha256": "5741ebfebaae951a4ccc98eb52f1e42c3e20a6b75c7afeaf1822be1992ef4376",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "925b04ac9d2053596a79821375650e6e4565c83921370c3d8b63bf7011927f89",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "980a53b25372f5ede38a47b000fbcad5b8698bb2e6ec2bfe4c639821fc1d351b",
+      "surface": "アキがベニを見ない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 447,
+          "cost": 0,
+          "prompt_tokens": 419,
+          "total_tokens": 866
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.9541782399173826,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-003",
+      "request_sha256": "a14f69cb73aad9805f05b6aaeb0d4c30b364f7c3137556fe2900aba6e5f05fa5",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "3da449d0b611cd4ccc0dace9301e042510def4bca9f8ca47a801162f96b021b7",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "79b6987aa95c976aedecd77f825f4b53738bea0f195ef13c0a998455f5f34989",
+      "surface": "アキがベニを見ない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 189,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 607
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.8206117891240865,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-004",
+      "request_sha256": "1ca6bf348e979ba76f7974e3aeec5be64ba51b3359e59a3b5cdfc4a8257c9ebb",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "635c3fdcc6f434f491553379c7d818dd4efbdc521ac84d18484b479932015b59",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "e018e2c9126b89d3ba6326e39c037b7625a192ec4b4084674c95e57ea6a60e9a",
+      "surface": "アキがベニを助ける。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 314,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 734
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.3195908109191805,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-005",
+      "request_sha256": "6869c9732f1c9cbd3a2e41fd1581b5033b41749e768e84d6d6606cde5ab53470",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "0e5c68dd8055b34990f19a122b849c86c2dba77cc18244c184e0cec50c40b0cc",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "29457ee71507f211d4a6e3afaa9fc097f85cf710c3a15c4b0267b8279f592c6b",
+      "surface": "アキがベニを助ける可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 148,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 566
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.8501324690878391,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-006",
+      "request_sha256": "a178410d80d0dd3a6553cb8b67b935d69aa86264631a6d988c142e7c69d35166",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "84d1439658932abb6ac75d7f7ee1a6b098e20b6a78a26e1b7915f11bf6edec4b",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "1f20955d6af47f9c14b850d87f23aa7bfdb2cc0bb2b82842e87a00753dd9b4e2",
+      "surface": "アキがベニを助けない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 469,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 889
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.945702616823837,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-007",
+      "request_sha256": "fd8e862e9b73eb914133f64c02bd21a9a5f62bba899ee2701a1c901b4c9b81a6",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "d3409b8f44f8f0ab2e2bb0918d31019c4b92ca86502b2c9d9108a70decb7ddeb",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "c4e010a926de68ad6521a8ea69185ff716453ec53d3535a3a5648b20dbc1124a",
+      "surface": "アキがベニを助けない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 357,
+          "cost": 0,
+          "prompt_tokens": 416,
+          "total_tokens": 773
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.5765030570328236,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-008",
+      "request_sha256": "093584ee65f95251e9ac506286743e805d60b2d7cb4dee04501fd5fcf3d548f2",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "d790a718e55aa5d160d9cc6d69bd6ee25f0ab1d1fec94727db87a5600e69dd2a",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "18018ac66be28c2a87431b9e102b3a75efecef161357d2eda6193a9510e633ec",
+      "surface": "アキがチカを見る。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 471,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 889
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.7436924800276756,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-009",
+      "request_sha256": "de76fcfc9649e872f5f32652fd95f8787f673482f88e38ce5f935642bf1bdb89",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "aa919d3455281d652e385125f6058d4f3fc6adb9e7b97fe7baf18abec436f248",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "d13a42693c35e2171926b4beee5ef1372a498494807cbe2c47d7037451c67c3c",
+      "surface": "アキがチカを見る可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 512,
+          "cost": 0,
+          "prompt_tokens": 417,
+          "total_tokens": 929
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.547972881933674,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-010",
+      "request_sha256": "37fd19d9f378f02c9d60e101c349d65791d8b7ca78504c2e0dbccc666a990f10",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "b91f3887695aa1651a366a9d2aa173a23bc04c10acc45e4439f34e9fe9a50909",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "5f968866e0f09641c18683bedbb229a7e9309af85617f1021fc7905c0119da2a",
+      "surface": "アキがチカを見ない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 386,
+          "cost": 0,
+          "prompt_tokens": 419,
+          "total_tokens": 805
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.2536899829283357,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-011",
+      "request_sha256": "fb815132c4c5ab2a125b16fa0abb2ecfaa28c06ceb4673d49a0aa5fa8a091ef4",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "5213a08760b2a5f26b407dd0336a66736570287b236004d397ba1de9c0f7de72",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "9c976fa1810bf9391e3cbeec2ba32d62461774f461964578d385552943b61f78",
+      "surface": "アキがチカを見ない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 233,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 651
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.3551780281122774,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-012",
+      "request_sha256": "6b12fecdb54f252b9b79ae1d66f9efb995c1048fb29035b69a95310e5ed9cf40",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "d095347e95ed43fba2a9524970d8fe41d1a4084126bff3e8f5a9c674044a6d68",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "e70842513879349e1c41d1b29067ee7f5ddae207d6fc8cac24ed3a80f9848bb5",
+      "surface": "アキがチカを助ける。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 141,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 561
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.672635035123676,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-013",
+      "request_sha256": "86a6a6824ef40e01cd32c703863ac5f2f0b110ccb4af454d7eb41b0a9ef2c725",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "821ff15ee7cfe0104f7f4c32085f76ccf2dc46496fe61889c35a17cc5906b69c",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "29f05c8564ec2d3fa9831bada4dc6eda7c6c9e27d3a27cfa739260628b580126",
+      "surface": "アキがチカを助ける可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 145,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 563
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.767189203063026,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-014",
+      "request_sha256": "794bccdf0627a04e2b0120d0bef5a9d932d8b895fbcf3ded65caeb8fdd2e4ed9",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e563cbf566a84afa8fab5ea860d42be52e6ddb4c7c94b9f672074d0362bc328b",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "85eb5a91bed0a5bbb3e9f2f9bfe409cca721f26f8d3f28c0d1f51fb140bd3f9c",
+      "surface": "アキがチカを助けない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 187,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 607
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.7511718939058483,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-015",
+      "request_sha256": "460cada8c2b603d280e945de2dd05efd5883284e26e639f8ffe7de482d4445a6",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "d466354cc63d8de50601ee8ef5ebfe2b6f8e9f9df535172b2fccdce10802b246",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "49fcb03a0aae87b6ac87508bfb88551d83f559bc9d4857d745e5bd874b7acb4f",
+      "surface": "アキがチカを助けない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 384,
+          "cost": 0,
+          "prompt_tokens": 416,
+          "total_tokens": 800
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.3137787198647857,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-016",
+      "request_sha256": "069d1f4a564a6dc523a73265651c852bd06b960e424984db7be5cda1f99143f3",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "ee9422f4469835fab5b85b85c76505f9101d1fee747af2fcb9a6c0d66b09c9af",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "570c945bb4be6a32871c90574f8f571768d5e5197cbd66b1e346e1fb18dd8125",
+      "surface": "ベニがアキを見る。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 522,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 940
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.526065347949043,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-017",
+      "request_sha256": "85e6a32505e5b00420c356bc881d4ab929900c86123637a4775e96143fa207b3",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "ea6399601b6d28f20561e5cf16717e18892961075937f691af31901b7fdc91a3",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "4aedf89cf3254e57f87a30fc4083ecdc7deec342b5d52061d5703a6bc6c8ab84",
+      "surface": "ベニがアキを見る可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 300,
+          "cost": 0,
+          "prompt_tokens": 417,
+          "total_tokens": 717
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.9925189360510558,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-018",
+      "request_sha256": "2941dd24452499a9e861d753c3a4012c796f66181b2ec641d809c63f9a8e31ff",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "7218051a6e0b7a70301578748f2d7283b73da26939a8ce3b79a14989d447ef18",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "1f0816a73dca873ca01ad5f0c62aa3d335c2f32ec59780194870d98e00d3f763",
+      "surface": "ベニがアキを見ない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 558,
+          "cost": 0,
+          "prompt_tokens": 419,
+          "total_tokens": 977
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.584986233152449,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-019",
+      "request_sha256": "3c588d6d4f1e3fff0b6ca6e4a2e55e579c392452e23bbf9590cacb444808acc1",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "70def0dcc0ae15a2b9caee2b2d38b634612a4a833cb9a011a24267d19f913163",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "d560ff82a7362c58d0bea48d662bc720dc7684c45de4420216d225db229a9637",
+      "surface": "ベニがアキを見ない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 245,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 663
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.6588471678551286,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-020",
+      "request_sha256": "8a43dede8d809f650908b1d5c04ff57dfb680c9fb39cf44fa4b47cd12502684d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "2b44a7e7518f7568a12eb9c73886ad1bfdc66864c3444f9bb7be9a27fd353615",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "4a493281f729a0148c0124bb0607cc052ff54e939fdbb8fc12409a17a1cc3025",
+      "surface": "ベニがアキを助ける。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 317,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 737
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.035001212032512,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-021",
+      "request_sha256": "2fc03925e1b2c49207f3623aa50e92eee37a8ad7347c315d70a8f983cfb33ac0",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "24dee7fcde34bce254f34334b7c7b064922dd1e18e6f7ff74b767cc19b89b7af",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "9eb095771339d26d06d14e0bb266d0b6cdbd77c4d20d4a6b134e094acb926b9d",
+      "surface": "ベニがアキを助ける可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 151,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 569
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.736920255003497,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-022",
+      "request_sha256": "437a93d00b8b405b2901e606decc29bc4f376e9f9f028bb3468d464e45449c81",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "7f505c34552138b6633eb1981e0749eeb1bc219634184250de19643e06600ceb",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "0252e126110840addf04e66b093bde838b937d3b1b684cb91ab61750ea47e3d2",
+      "surface": "ベニがアキを助けない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 546,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 966
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.865448233205825,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-023",
+      "request_sha256": "8aa0f944671fe15b9da4069057b2f6a6ecc7e17785a8086752ab3c0300e85a8b",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "56b1e92d504daf14cc765745257df41f19f7d4747e63164737c5858ace747a83",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "7640bf55b3af8aa26be0519e9a8ccb6461c0831e1db45b6f7d19a32d312c5f1c",
+      "surface": "ベニがアキを助けない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 120,
+          "cost": 0,
+          "prompt_tokens": 416,
+          "total_tokens": 536
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 5.380331352120265,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-024",
+      "request_sha256": "e12eed2df88050db4a314dc60feb8c9e2f216a4d7497d15ae9beded18a4b3c3b",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e89c0127ace5fcc86440fdb0301a79021189763808c261973aba51b53ff4cc87",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "65a2058eac6c81ff98640e3696218a0746874faea12af81bd199d6f98cd2fb4b",
+      "surface": "ベニがチカを見る。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 249,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 667
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.784737648209557,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-025",
+      "request_sha256": "1a90871a9093a4ad33334cd9986a63b2ce59ea6575a604713f137ad78840da6a",
+      "returncode": 0,
+      "status": "NONMATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "bda112b561bf8a3b1bdb40c1204513921551dc042628223f6416a8704f493ffe",
+      "stdout_bytes": 286,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "bfe8a03be5cd1ca31341ac5eaf5e020d710c227a14112cd7cce6fc9d64ad7429",
+      "surface": "ベニがチカを見る可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 435,
+          "cost": 0,
+          "prompt_tokens": 417,
+          "total_tokens": 852
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.121164401061833,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-026",
+      "request_sha256": "338ff22ecab1a99ef2cf3ee2fba48410c6e513afe586dea3890fae1c0077dbee",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "469cb022be80890288601c9b3aed996e1f81b6a0c1ca6d2de79c28816373d016",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "5dc67c8a3cec212251114c6c248ea6a74208248adb972fd3c6408ceadcfedae3",
+      "surface": "ベニがチカを見ない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 226,
+          "cost": 0,
+          "prompt_tokens": 419,
+          "total_tokens": 645
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.040891563054174,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-027",
+      "request_sha256": "318efc2418bdbe8ffb01e6dbf26d468e95f418ea02153654dcdb187633eb42ca",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "2aaae84588ecc48d67c40b4e0f08b7249fbc3c1335fa43fe93a777cb0a910880",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "d46dac9c3589833c9c7e35610d9b7e1aedf11cd4d9e1a68a22d408f803d398c5",
+      "surface": "ベニがチカを見ない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 192,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 610
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.7856622389517725,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-028",
+      "request_sha256": "128302a0cdbf4b45137584be9b1aa11866c67c892e1bbc7c7a3aa3408a33c857",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "7d24b949b02cb971a7ae89494a9b0a08a9d8c91c3328fdbc999202a1f02a69fd",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "c9062a7743ffde2a72fd47b669151ec66774bdd2ed8ba78c827ddbe4f3e15487",
+      "surface": "ベニがチカを助ける。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 223,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 643
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.581237843958661,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-029",
+      "request_sha256": "96c52046d0d49312b041394dcb7d6b7f5232621f0afe736d2796f31f3ca6fc40",
+      "returncode": 0,
+      "status": "NONMATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "5ec7979a655077bbfdbe92bd878f02f5ce4fb4fa71e2df9e71aef6ccd1783218",
+      "stdout_bytes": 287,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "47aa643157a99f2fb6d84bec7bb668a1f7399d3a4372df4bdccc79225d26a381",
+      "surface": "ベニがチカを助ける可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 205,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 623
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.8705118491780013,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-030",
+      "request_sha256": "a6bddbc53cb942768f8636ef77effc9d1cb398d7f35ffbdf7c66374b0a303560",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c890e61a1d829ece8e9d70ac32f40afa6d8f098e5609e4efb7568a02aa455478",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "344f676ff5773db684f4f9238d70ee7b7cc7631189032f7f1688cfabf5f1b3ef",
+      "surface": "ベニがチカを助けない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 302,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 722
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.981198509922251,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-031",
+      "request_sha256": "ea5246346285526bd00093264b6697b14dbb56b2f8be70ba7da300494f447b70",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "6327730f6b2568e959a598d662603c8ec378c3cd6b60cadc026df62eed60485a",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "c0f219d6bb22340579434ac44050b2f250266838af9b6f82570250a176d8e286",
+      "surface": "ベニがチカを助けない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 210,
+          "cost": 0,
+          "prompt_tokens": 416,
+          "total_tokens": 626
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.8903216649778187,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-032",
+      "request_sha256": "bb194cf5ca4d9d9beb30b15bd806fd551cb02be4ba105329b8ce7a7e48d61f38",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "aa01a6f7b10f90a578ea9c22c8266e0aa948e32d0483047da480f3a85526edd4",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "385a8e85ac57be94708453f053087f799f74ef6c3813ab0dc5bce61543fbdacb",
+      "surface": "チカがアキを見る。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 335,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 753
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.27348889503628,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-033",
+      "request_sha256": "80b1179e7d0a27734ee92bbae1b8e088e1e509832155891c4e02187cc601ee0d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "fcd280830b7055187b6fb1d14d1195fdceeba94983965a4881eef0ca87113e88",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "e106129b77e8ea2ac5bdac95f2c6624e7f720f09233ffcc68c25dda7d52e4d01",
+      "surface": "チカがアキを見る可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 326,
+          "cost": 0,
+          "prompt_tokens": 417,
+          "total_tokens": 743
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.283355623949319,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-034",
+      "request_sha256": "512f331fb60f5fc6521431029d5895d5c76618b27d35f6e0d84d555fa43cb557",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "38ca73e0fef4d31993e9cf8666ba1a5e169002ba9aa532518f71d56b12c3975a",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "0be630c190541ff2f453164164b84f37434d4264293decab33374758f711bc68",
+      "surface": "チカがアキを見ない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 628,
+          "cost": 0,
+          "prompt_tokens": 419,
+          "total_tokens": 1047
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.265695777023211,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-035",
+      "request_sha256": "c677b6bd2594e3c890d210d4c939aee17293aeff317be2d4b4fd1636e9ee077c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "fa971f1eed9f65b50bc1610d472ebb34df3d77cd4b0c128fa00c171c117ae73a",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "a37018182cfda9f9f18d676f848b9185f39023e375fc306759a2cff556760282",
+      "surface": "チカがアキを見ない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 158,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 576
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.6367803481407464,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-036",
+      "request_sha256": "401a28b0c226dc1b7d7e7863d9f6a93ecc86f4a54596e26b045e0c205cbd1e11",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "5c06e4bda1f7f0cbac7984c108d346e8948815c013bccd6a4ed4a6d496fe2ee4",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "061897a44cb8adf982cfdab9d8d0fa44601dfed7ec31c91023b62ad96be26275",
+      "surface": "チカがアキを助ける。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 249,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 669
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.3901187139563262,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-037",
+      "request_sha256": "c99ee4cc5999f3dd2c108cd97b2aa515e2bce3119e7fdd13497d60d4d2d29d89",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "2b7fb578cb0cdeb9694d3850176cdd69bb401c45e10515427b989051c97bb3af",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "3b504cc50b8a31957603ce5fe39ff5939ed34919631822b8bc4d4c6b1c16ecb8",
+      "surface": "チカがアキを助ける可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 524,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 942
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.2342633879743516,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-038",
+      "request_sha256": "61d4365b67dd9656e9355a92c7ab2362589378d5992154dbf1e9b05c7c294b6c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "b308faf4055ae8413850956520b4b3cb8179dc0805411daf0436c804d2011ead",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "00b3b53cd63ccb53e6f34e803a252e6b4b136cc5aac8d44bd69a324e0dcea189",
+      "surface": "チカがアキを助けない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 223,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 643
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.1510924270842224,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-039",
+      "request_sha256": "1ceae2de6233d10a44156ba599d957f6a734fcb45ddca3de6271677dbffd545e",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "5ec7979a655077bbfdbe92bd878f02f5ce4fb4fa71e2df9e71aef6ccd1783218",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "a5ecae209ee341d31b0153a894ba2782807e3130680c5e4042ef6f86d7293565",
+      "surface": "チカがアキを助けない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 120,
+          "cost": 0,
+          "prompt_tokens": 416,
+          "total_tokens": 536
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.357638067798689,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-040",
+      "request_sha256": "ef9c8937653e934e9875f4210fcf2e54351add5e04505dd34f7dee96c5c7aa6c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e89c0127ace5fcc86440fdb0301a79021189763808c261973aba51b53ff4cc87",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "d991c1771646eb908ed4961ab69524ad9311b0b54e3942120709a8f5cd1d9238",
+      "surface": "チカがベニを見る。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 241,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 659
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.725694574182853,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-041",
+      "request_sha256": "6eb9c5d98452eb41e4af18dbec5e29d716be2fa8aa662006bfff556335db925f",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c23c7950e009bd6effc29480d66c3485be81d001ff1ec81ee1b1f200b4acc75e",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "026aa902048fc889cc62bfd582e1b7cb940c4ef4d694f0efad68861381021e1a",
+      "surface": "チカがベニを見る可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 414,
+          "cost": 0,
+          "prompt_tokens": 417,
+          "total_tokens": 831
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.2755149810109288,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-042",
+      "request_sha256": "5c9393d902a5c21183ed0c9ebfc55b1e1f851a3323f917c9ad992017be01dcc4",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "40a3cd511e9fe08981758ed65f11b3d8deb9cb91fea1a7bed8fe0a48609793b2",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "f44b1c3166203860ab8b0ef9208839ca83f0756cd5314ebe443cdb512fc7fc65",
+      "surface": "チカがベニを見ない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 402,
+          "cost": 0,
+          "prompt_tokens": 419,
+          "total_tokens": 821
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.366563618881628,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-043",
+      "request_sha256": "296d471384913bc0a3aa40fc3bfb279323bc12cf60c961e221e4e723dde3d627",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "f7527c83de039a25634d01ec1d0fc90c07680dba64e1565b5e1416d8128421ba",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "3f7b14ec936a1e3df86a7cdf5bd5aa29866bc95028e6fe076452ffef564693a4",
+      "surface": "チカがベニを見ない可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 285,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 703
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.086549677187577,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-044",
+      "request_sha256": "2847bda4cee23c3fa109b2c7fb17a9df4c8145d9edb386c4841d45ea098dd5d9",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "ba48a5b41c548482f18782357129b7327227a52abcbbd46c8e0f4a5092a86960",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "bcfbdf45e7d3c2c1ecb3346f6407987256d11f00af28f869a9dd8d3b3ed4e6a7",
+      "surface": "チカがベニを助ける。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 249,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 669
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.9482825370505452,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-045",
+      "request_sha256": "3d578ee02f56091ab0fac78ee9e2a256a78ccd135a13cddaeacce5d707713415",
+      "returncode": 0,
+      "status": "NONMATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "2b7fb578cb0cdeb9694d3850176cdd69bb401c45e10515427b989051c97bb3af",
+      "stdout_bytes": 287,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "476bdc75804ceb5915aaf18d208cbf96b4e60b6f05ad06863e492e4b83c9389a",
+      "surface": "チカがベニを助ける可能性がある。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 382,
+          "cost": 0,
+          "prompt_tokens": 418,
+          "total_tokens": 800
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.196685343980789,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-046",
+      "request_sha256": "1bdf6f809ddc7e6c04c29b4c3f64cf2b6585c3a5510cb77e5d9254c06cf4bbc7",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "8a3e2ddf831ce0428e0638708527ee87a158f538fa88dc9d273db8a9a26771f2",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "f0fc010b7719d546cab89d4b6d6f6274c1a5d11ca4515092e68ea5e1248067e4",
+      "surface": "チカがベニを助けない。"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 365,
+          "cost": 0,
+          "prompt_tokens": 420,
+          "total_tokens": 785
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.0975531269796193,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-047",
+      "request_sha256": "4cda6b7d7812ca85dc61fd1a16a8136869ffc57f896568835e1965b13068de7d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "eda4c9c90dff7ec5359d7d5dfff3dc64618c5a7f130df697ea222503c4de5c18",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "594af009e8ecf8d6ae451992c333542c47ee9d74f8d5e49587f2fbe1d7091449",
+      "surface": "チカがベニを助けない可能性がある。"
+    }
+  ],
+  "runner_sha256": "858321a0091a7ae27f0a9e4313dca20fc55ce46503193ec2dd5afc17370a38c4",
+  "status": "COMPUTED"
+}

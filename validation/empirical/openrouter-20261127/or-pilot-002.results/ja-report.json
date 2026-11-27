@@ -1,0 +1,181 @@
+{
+  "adapter_argv_sha256": "2ac85048945d566fa35bb9d7cd73eef9200700a219e4e9d9e24b07058f55aded",
+  "adapter_artifact_verification": "DECLARED-DIGESTS-NOT-CHECKED-AGAINST-ARTIFACT-BYTES",
+  "adapter_identity_status": "CALLER-ATTESTED-NOT-VERIFIED",
+  "adapter_manifest": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_revision": "1.2.1",
+    "artifacts": [
+      {
+        "artifact_id": "adapter-source",
+        "role": "ADAPTER-CODE",
+        "sha256": "3e6cf79de285cf218f5e8c003fb23c51938fd2fb89f4ce518deee394bc797c24"
+      },
+      {
+        "artifact_id": "adapter-config",
+        "role": "ADAPTER-CONFIG",
+        "sha256": "fb48e96402f6492b155150170fc55ca796e7e97d797a493413b837f59fec8796"
+      },
+      {
+        "artifact_id": "model-revision-evidence",
+        "role": "MODEL-REVISION-EVIDENCE",
+        "sha256": "41e9dc3608d296ed6bbd575d1c6032f53e125cedbe6429abbc16d623c640d4fb"
+      }
+    ],
+    "model_config_sha256": "960dd313d04e2b801ba1dccb57a4be436aafc2d0e18bcc3e9975e42559d46567",
+    "model_family": "ling",
+    "model_id": "inclusionai/ling-3.2-flash:free",
+    "model_revision": "catalog-reported-20261113-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "schema": "sfm-avle-adapter-evidence/v1"
+  },
+  "adapter_manifest_sha256": "8eb676f93bb7582d4f7a387036559d1bdcc8f23f4d4dfd2d5fe3a95777450414",
+  "attempt_marker_sha256": "ff171cd83f453330047d83af57f98289d6d13a9c11acbb32db7497167c1c9896",
+  "certification_effect": "NONE",
+  "completed_at": "2026-11-27T01:31:52.392279+00:00",
+  "counts": {
+    "ABSTAIN": 0,
+    "ADAPTER-ERROR": 1,
+    "EXACT-MATCH": 0,
+    "INVALID-RESPONSE": 0,
+    "NONMATCH": 0,
+    "TIMEOUT": 0
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "exact_recovery_rate": null,
+  "execution_environment": {
+    "execution_commit": "61dda2e021311bf5cdfedf0a2ec69e2aa89b9317",
+    "github_run_attempt": null,
+    "github_run_id": null,
+    "github_sha": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6",
+    "python_implementation": "CPython",
+    "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "tracked_checkout_dirty": false
+  },
+  "input_sha256": {
+    "adapter_manifest": "8eb676f93bb7582d4f7a387036559d1bdcc8f23f4d4dfd2d5fe3a95777450414",
+    "benchmark": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "plan": "41b0b3bde17473e2e6f1496ad50fa89fcd8142f0cd5ff513c129d146b54a83fb",
+    "specification": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "surfaces": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6"
+  },
+  "limitations": [
+    "No proof checker, independent gold audit, model identity verification or process isolation",
+    "No retries; adapter infrastructure errors invalidate complete rate",
+    "Abstention and invalid model responses count as zero on successful transport",
+    "No inference, full C1, CVL promotion or certification"
+  ],
+  "metric_scope": "C1 exact-recovery component; decoder only; no canonical channel/profile score",
+  "n_planned": 48,
+  "openrouter_adapter_evidence": {
+    "config_sha256": "fb48e96402f6492b155150170fc55ca796e7e97d797a493413b837f59fec8796",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model_evidence_sha256": "41e9dc3608d296ed6bbd575d1c6032f53e125cedbe6429abbc16d623c640d4fb",
+    "model_id": "inclusionai/ling-3.2-flash:free",
+    "price_ceiling": {
+      "completion": 0,
+      "prompt": 0,
+      "request": 0
+    },
+    "prompt_sha256": "1575897e4c1b2d65c0a9e1de84066994d2ee08be6acab3648cd89261f0fe4028",
+    "provider_name": "Ant Digital",
+    "provider_slug": "antdigital/fp8",
+    "server_identity_verified": false,
+    "status": "LOCAL-FILE-DIGESTS-MATCHED-REMOTE-IDENTITY-UNVERIFIED"
+  },
+  "openrouter_study_manifest_sha256": "56dd9962ed39330614cadb1e8ca37e9fce50ba0e2bdf3809cd691fd315a2fc8a",
+  "plan": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_manifest_sha256": "8eb676f93bb7582d4f7a387036559d1bdcc8f23f4d4dfd2d5fe3a95777450414",
+    "adapter_revision": "1.2.1",
+    "benchmark_role": "PUBLIC-DEVELOPMENT",
+    "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "channel_scope": "TEXT-DECODER-ONLY",
+    "execution_kind": "MODEL-ATTESTED",
+    "leu_id": "PAIR-REL-JA/1.0.0",
+    "model_config": {
+      "http_timeout_seconds": 60,
+      "max_tokens": 1024,
+      "model_family": "ling",
+      "model_id": "inclusionai/ling-3.2-flash:free",
+      "model_revision": "catalog-reported-20261113-weights-unverified",
+      "provider_name": "Ant Digital",
+      "provider_slug": "antdigital/fp8",
+      "schema": "sfm-avle-openrouter-free-config/v1",
+      "temperature": 0
+    },
+    "model_family": "ling",
+    "model_id": "inclusionai/ling-3.2-flash:free",
+    "model_revision": "catalog-reported-20261113-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "preregistration_id": "issue-45",
+    "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+    "specification_sha256": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "surface_sha256": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6",
+    "timeout_seconds": 90.0,
+    "trial_id": "or-pilot-002/ja"
+  },
+  "plan_sha256": "41b0b3bde17473e2e6f1496ad50fa89fcd8142f0cd5ff513c129d146b54a83fb",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "reference_spec_version": "3.8.0",
+  "reference_version": "0.4.0",
+  "rows": [
+    {
+      "adapter_diagnostic": {
+        "finish_reason": null,
+        "http_status": 429,
+        "reason": "HTTP-STATUS",
+        "usage": null
+      },
+      "decoded_cmr": null,
+      "elapsed_seconds": 0.5280312139075249,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-000",
+      "request_sha256": "04de2c8852070050334e64d860c5c3deaaea9ccdc0e1ce22694838da0f24718c",
+      "returncode": 2,
+      "status": "ADAPTER-ERROR",
+      "stderr_bytes": 122,
+      "stderr_sha256": "30ba58454c5723f196c8abd5b669f4460fa11ad1cdb606a5a90679b61c4f9291",
+      "stdout_bytes": 0,
+      "stdout_hex": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "surface": "アキがベニを見る。"
+    }
+  ],
+  "runner_sha256": "858321a0091a7ae27f0a9e4313dca20fc55ce46503193ec2dd5afc17370a38c4",
+  "status": "NOT-ASSESSABLE"
+}

@@ -1,0 +1,31 @@
+{
+  "adapter_id": "sfm-avle-openrouter-free",
+  "adapter_manifest_sha256": "8f96e86cafcbcd41c796a4ae9e9baf2bf2560f4fd7b8c55536b1ab94bee6dd81",
+  "adapter_revision": "1.2.1",
+  "benchmark_role": "PUBLIC-DEVELOPMENT",
+  "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+  "channel_scope": "TEXT-DECODER-ONLY",
+  "execution_kind": "MODEL-ATTESTED",
+  "leu_id": "PAIR-REL-MINI/1.0.0",
+  "model_config": {
+    "http_timeout_seconds": 60,
+    "max_tokens": 1024,
+    "model_family": "gemma",
+    "model_id": "google/gemma-4-31b-it:free",
+    "model_revision": "catalog-reported-20260402-weights-unverified",
+    "provider_name": "Google AI Studio",
+    "provider_slug": "google-ai-studio",
+    "schema": "sfm-avle-openrouter-free-config/v1",
+    "temperature": 0
+  },
+  "model_family": "gemma",
+  "model_id": "google/gemma-4-31b-it:free",
+  "model_revision": "catalog-reported-20260402-weights-unverified",
+  "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "preregistration_id": "issue-45",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "specification_sha256": "b409577d28bb442fd11a624d6f6d98a63ab0c81778ece382494f1818a4060d62",
+  "surface_sha256": "5e41e78e5c6173194ffffd534b8b4795214254f3b0339aab18b421e002f7435b",
+  "timeout_seconds": 90.0,
+  "trial_id": "or-pilot-001/mini"
+}

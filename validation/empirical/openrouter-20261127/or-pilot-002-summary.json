@@ -1,0 +1,92 @@
+{
+  "arm_rates": {
+    "en": null,
+    "ja": null,
+    "mini": null
+  },
+  "arm_report_sha256": {
+    "ja": "76898110a83da81742086ee76d9cb14378f53c21148d5bef0b47180a6f4bf8ef"
+  },
+  "attempted_items": {
+    "en": null,
+    "ja": 1,
+    "mini": null
+  },
+  "certification_effect": "NONE",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "limitations": [
+    "Same UTC date, fixed sequential arm order; within-day backend/time drift remains",
+    "API quota snapshots are not reservations; concurrent account use may exhaust quota",
+    "Reported zero cost and usage not an independently audited bill",
+    "No general language inference, formal C1/C3, CVL or certification"
+  ],
+  "not_started_arms": [
+    "en",
+    "mini"
+  ],
+  "paired_comparisons": null,
+  "protocol_id": "PAIR-REL-OPENROUTER-FREE/1.1.0",
+  "started_arms": [
+    "ja"
+  ],
+  "status": "NOT-ASSESSABLE",
+  "study": {
+    "arm_order": [
+      "ja",
+      "en",
+      "mini"
+    ],
+    "certification_effect": "NONE",
+    "corpus_id": "PAIR-REL/1.0.0",
+    "corpus_manifest_sha256": "eed9dabd4adf19dab64b30bcd4a6408937abbd21c98d654fdfab8c73e3670544",
+    "evidence_role": "PUBLIC-DEVELOPMENT",
+    "execution_kind": "MODEL-ATTESTED",
+    "files": {
+      "benchmark.json": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+      "config.json": "fb48e96402f6492b155150170fc55ca796e7e97d797a493413b837f59fec8796",
+      "corpus-report.json": "ab69f38f05042d76223fd2570e544bb9725c320213fd1b062e933bfd2fa67658",
+      "en-adapter-manifest.json": "8eb676f93bb7582d4f7a387036559d1bdcc8f23f4d4dfd2d5fe3a95777450414",
+      "en-plan.json": "b952d50a733bd3286cd0c43a2fa9e86aed7f1930c3cc51514b62ae1467262e12",
+      "en-specification.txt": "84944cee6d68512269658124c676c79b2d690550cf87485f029a31743f803030",
+      "en-surfaces.json": "a1a820cc1db2580a07da06d81f3509b1acac20b47b2e192c255b3c456223003c",
+      "ja-adapter-manifest.json": "8eb676f93bb7582d4f7a387036559d1bdcc8f23f4d4dfd2d5fe3a95777450414",
+      "ja-plan.json": "41b0b3bde17473e2e6f1496ad50fa89fcd8142f0cd5ff513c129d146b54a83fb",
+      "ja-specification.txt": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+      "ja-surfaces.json": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6",
+      "manifest.json": "eed9dabd4adf19dab64b30bcd4a6408937abbd21c98d654fdfab8c73e3670544",
+      "mini-adapter-manifest.json": "8eb676f93bb7582d4f7a387036559d1bdcc8f23f4d4dfd2d5fe3a95777450414",
+      "mini-plan.json": "c42e23bb47716f25bb2a3ded8793667cd29d763993ff6618fdfdab4ce27d7521",
+      "mini-specification.txt": "b409577d28bb442fd11a624d6f6d98a63ab0c81778ece382494f1818a4060d62",
+      "mini-surfaces.json": "5e41e78e5c6173194ffffd534b8b4795214254f3b0339aab18b421e002f7435b",
+      "model-evidence": "41e9dc3608d296ed6bbd575d1c6032f53e125cedbe6429abbc16d623c640d4fb"
+    },
+    "max_requested_completion_tokens": 147456,
+    "policy": {
+      "child_send_date_guard": true,
+      "comparison": "COMPLETE-THREE-ARM-CENSUS-ONLY",
+      "date_rule": "ALL-ARMS-START-AND-COMPLETE-ON-SAME-UTC-DATE",
+      "infrastructure_failure": "STOP-IMMEDIATELY",
+      "max_requests_per_arm": 48,
+      "max_requests_per_study": 144,
+      "minimum_gap_seconds_after_response": 3.2,
+      "minimum_seconds_between_arms": 3.2,
+      "price_ceiling": {
+        "completion": 0,
+        "prompt": 0,
+        "request": 0
+      },
+      "quota_freshness": "QUERY-START-TO-FIRST-COMPLETION-SEND-AT-MOST-60-SECONDS",
+      "remaining_daily_quota": "API-REPORTED-AT-LEAST-ALL-UNSTARTED-ARM-REQUESTS",
+      "repetitions_per_arm": 1,
+      "retry": "NONE",
+      "routing": "FIXED-FREE-MODEL-AND-PROVIDER-NO-FALLBACK"
+    },
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "preregistration_id": "issue-45",
+    "protocol_id": "PAIR-REL-OPENROUTER-FREE/1.1.0",
+    "schedule": "same-utc-day",
+    "study_id": "or-pilot-002",
+    "timeout_seconds": 90.0
+  },
+  "study_manifest_sha256": "56dd9962ed39330614cadb1e8ca37e9fce50ba0e2bdf3809cd691fd315a2fc8a"
+}

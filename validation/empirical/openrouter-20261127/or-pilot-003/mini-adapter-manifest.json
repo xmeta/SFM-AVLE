@@ -1,0 +1,27 @@
+{
+  "adapter_id": "sfm-avle-openrouter-free",
+  "adapter_revision": "1.2.1",
+  "artifacts": [
+    {
+      "artifact_id": "adapter-source",
+      "role": "ADAPTER-CODE",
+      "sha256": "3e6cf79de285cf218f5e8c003fb23c51938fd2fb89f4ce518deee394bc797c24"
+    },
+    {
+      "artifact_id": "adapter-config",
+      "role": "ADAPTER-CONFIG",
+      "sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473"
+    },
+    {
+      "artifact_id": "model-revision-evidence",
+      "role": "MODEL-REVISION-EVIDENCE",
+      "sha256": "5ec0b7f36dd1830981417aeb9469f53cc1025922947b01574ce1c19014af11f3"
+    }
+  ],
+  "model_config_sha256": "a03c33534f769ce38324f45a1355b5d58a1b27ed60abfe2c2ffe0f3182853fdf",
+  "model_family": "ernie",
+  "model_id": "baidu/ernie-5.5-flash-preview:free",
+  "model_revision": "catalog-reported-20261110-weights-unverified",
+  "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "schema": "sfm-avle-adapter-evidence/v1"
+}

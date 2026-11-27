@@ -1,0 +1,11 @@
+{
+  "http_timeout_seconds": 60,
+  "max_tokens": 1024,
+  "model_family": "gemma",
+  "model_id": "google/gemma-4-31b-it:free",
+  "model_revision": "catalog-reported-20260402-weights-unverified",
+  "provider_name": "Google AI Studio",
+  "provider_slug": "google-ai-studio",
+  "schema": "sfm-avle-openrouter-free-config/v1",
+  "temperature": 0
+}
