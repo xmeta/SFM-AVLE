@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "http_timeout_seconds": 120,
+  "max_tokens": 1024,
+  "model_family": "Qwen2.5",
+  "model_id": "sfm-qwen25-3b-q4km",
+  "model_revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "port": 18081,
+  "schema": "sfm-avle-local-chat-config/v1",
+  "temperature": 0
+}

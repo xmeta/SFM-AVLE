@@ -1,0 +1,27 @@
+{
+  "adapter_id": "sfm-avle-local-chat",
+  "adapter_revision": "1.1.0",
+  "artifacts": [
+    {
+      "artifact_id": "adapter-source",
+      "role": "ADAPTER-CODE",
+      "sha256": "1be23ab0891d668efe7f00f519525b0ce7312d123bd6a093a6b28669d6385b81"
+    },
+    {
+      "artifact_id": "adapter-config",
+      "role": "ADAPTER-CONFIG",
+      "sha256": "079b471938a4929c2cc280fa9c59ce2937769b6cf0e283e27c16cc10d0f2c915"
+    },
+    {
+      "artifact_id": "model-revision-evidence",
+      "role": "MODEL-REVISION-EVIDENCE",
+      "sha256": "c2d5648cb06c697ac38323997cfaa2fa8b3fd4e2fb1890dcf0fab0f1849760df"
+    }
+  ],
+  "model_config_sha256": "8fc98281cd2bc99aeca33b37d8f30ba839e298d64615753334cda8cee69dd098",
+  "model_family": "Qwen2.5",
+  "model_id": "sfm-qwen25-3b-q4km",
+  "model_revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "prepared_reference_source_sha256": "e0977ab4f2fb035421f5ad4a75e768fff54d186a6c88e469b4951ec0608989da",
+  "schema": "sfm-avle-adapter-evidence/v1"
+}

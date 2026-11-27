@@ -1,0 +1,31 @@
+{
+  "adapter_id": "sfm-avle-local-chat",
+  "adapter_manifest_sha256": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+  "adapter_revision": "1.1.0",
+  "benchmark_role": "PUBLIC-DEVELOPMENT",
+  "benchmark_sha256": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+  "channel_scope": "TEXT-DECODER-ONLY",
+  "execution_kind": "MODEL-ATTESTED",
+  "leu_id": "PAIR-COMP-EN/1.0.0",
+  "model_config": {
+    "host": "127.0.0.1",
+    "http_timeout_seconds": 120,
+    "max_tokens": 1024,
+    "model_family": "Qwen2.5",
+    "model_id": "sfm-qwen25-3b-q4km",
+    "model_revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "port": 18081,
+    "schema": "sfm-avle-local-chat-config/v1",
+    "temperature": 0
+  },
+  "model_family": "Qwen2.5",
+  "model_id": "sfm-qwen25-3b-q4km",
+  "model_revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "prepared_reference_source_sha256": "e0977ab4f2fb035421f5ad4a75e768fff54d186a6c88e469b4951ec0608989da",
+  "preregistration_id": "issue-45-local-comp-cpu-001",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "specification_sha256": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+  "surface_sha256": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+  "timeout_seconds": 150.0,
+  "trial_id": "local-comp-qwen25-3b-cpu-001/en"
+}

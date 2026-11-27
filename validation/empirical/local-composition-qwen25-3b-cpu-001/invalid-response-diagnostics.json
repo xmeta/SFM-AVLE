@@ -1,0 +1,21 @@
+{
+  "certification_effect": "NONE",
+  "counts": {
+    "en": {
+      "duplicate_key": 78,
+      "missing_schema_after_strict_json_parse": 18
+    },
+    "ja": {
+      "duplicate_key": 35,
+      "missing_schema_after_strict_json_parse": 61
+    },
+    "mini": {
+      "duplicate_key": 2,
+      "missing_schema_after_strict_json_parse": 87,
+      "other_json_error": 7
+    }
+  },
+  "scope": "post-hoc first-failure classification, strict original parse_json then missing schema; no repair or rescoring",
+  "snapshot_sha256": "d163651e2b313898b30e48d4520d42f7313c204cb3035feeda3b3788b357ac03",
+  "study_manifest_sha256": "cf8fa93eb782c0416cc8ccb3fa40d9144d7a95c6f980a84622062bf3880f86b8"
+}
