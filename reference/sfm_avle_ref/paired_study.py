@@ -26,6 +26,12 @@ def frozen_corpus():
     files = corpus.build()
     if corpus.CORPUS_ID != "PAIR-REL/1.0.0" or trial.digest(files["manifest.json"]) != GOLDEN_MANIFEST_SHA256:
         raise ValueError("PAIR-REL/1.0.0 golden manifest mismatch; use a new corpus version")
+    manifest = trial.parse_json(files["manifest.json"])
+    if set(files) != set(manifest["files"]) | {"manifest.json"}:
+        raise ValueError("golden corpus file set mismatch")
+    for name, expected in manifest["files"].items():
+        if trial.digest(files[name]) != expected:
+            raise ValueError(f"golden corpus file digest mismatch: {name}")
     return files
 
 

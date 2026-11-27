@@ -4,7 +4,7 @@
 
 ## 準備・実行
 
-既存の[ローカル接続](LOCAL-DECODER.md)のconfig/model-evidenceを用意する。初版PAIR-REL/1.0.0のmanifest原本SHA-256を、PR #43のCI成果物（run 45915291410, artifact 15162086098）から固定した。将来の変更でhashが異なる場合、同じcorpus IDでの実行を拒否する。バージョンを変更し、旧原本と固定値は保全すること。独立した事前登録の証明ではない。
+既存の[ローカル接続](LOCAL-DECODER.md)のconfig/model-evidenceを用意する。初版PAIR-REL/1.0.0のmanifest原本SHA-256を、PR #43のCI成果物（run 45915291410, artifact 15162086098）から固定した。取得したZIPのSHA-256はGitHubの記録と照合済み。原本manifestを `reference/fixtures/PAIR-REL-1.0.0-manifest.json` に長期保管し、CIでバイト一致と全対象ファイルのdigestを検証する。将来の変更でhashが異なる場合、同じcorpus IDでの実行を拒否する。バージョンを変更し、旧原本と固定値は保全すること。独立した事前登録の証明ではない。
 
 ```sh
 export PYTHONPATH=reference

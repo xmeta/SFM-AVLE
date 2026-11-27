@@ -44,6 +44,8 @@ class PairedStudyTests(unittest.TestCase):
     def test_golden_manifest_and_full_factorial(self):
         files = study.frozen_corpus()
         self.assertEqual(study.GOLDEN_MANIFEST_SHA256, trial.digest(files["manifest.json"]))
+        archive = Path(__file__).resolve().parents[1] / "fixtures/PAIR-REL-1.0.0-manifest.json"
+        self.assertEqual(files["manifest.json"], archive.read_bytes())
         items = json.loads(files["benchmark.json"])["items"]
         expected = {(a, b, p, n, m) for a, b in itertools.permutations(("a", "b", "c"), 2)
                     for p, n, m in itertools.product(("see", "help"), (False, True), ("asserted", "possible"))}
@@ -111,4 +113,11 @@ class PairedStudyTests(unittest.TestCase):
         files["manifest.json"] += b" "
         with patch.object(study.corpus, "build", return_value=files):
             with self.assertRaisesRegex(ValueError, "golden manifest mismatch"):
+                study.frozen_corpus()
+
+    def test_file_bytes_must_match_golden_manifest(self):
+        files = study.frozen_corpus()
+        files["ja-surfaces.json"] += b" "
+        with patch.object(study.corpus, "build", return_value=files):
+            with self.assertRaisesRegex(ValueError, "golden corpus file digest mismatch"):
                 study.frozen_corpus()
