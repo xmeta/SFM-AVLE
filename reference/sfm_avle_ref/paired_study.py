@@ -258,8 +258,8 @@ def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=
     if (not same_json(report["counts"], counts) or report["status"] != ("COMPUTED" if complete else "NOT-ASSESSABLE")
             or not same_json(report["exact_recovery_rate"], counts["EXACT-MATCH"] / expected_n if complete else None)):
         raise ValueError("arm report outcome mismatch")
-    if remote_evidence is None and "server_reported_usage" in report:
-        if not same_json(report["server_reported_usage"], local.summarize_usage(rows, expected_n)):
+    if remote_evidence is None:
+        if "server_reported_usage" not in report or not same_json(report["server_reported_usage"], local.summarize_usage(rows, expected_n)):
             raise ValueError("server-reported usage summary mismatch")
     return complete, retention_counts
 
