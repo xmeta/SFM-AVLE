@@ -25,10 +25,11 @@ def main():
     args=p.parse_args()
     data=a.capture(args.archive)
     ref=args.reference_checkout.resolve()
-    reject(lambda:a.audit(args.archive,args.wrong_reference.resolve()),"wrong reference revision")
     with TemporaryDirectory() as tmp:
         root=Path(tmp)/"archive"
         materialize(root,data)
+        reject(lambda:a.audit(root,args.wrong_reference.resolve()),"wrong reference revision")
+        reject(lambda:a.audit(root,root),"archive and checkout must be separate")
         for name,msg in [
             ("archive-index.json","index digest mismatch"),
             (a.PLAN,"archive digest mismatch"),
