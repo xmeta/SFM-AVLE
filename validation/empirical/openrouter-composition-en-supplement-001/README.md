@@ -8,6 +8,8 @@
 
 ## オフライン再検証
 
+**保存runnerは過去の実験証拠であり、summarize専用として扱う。prepare/runを再実行しない。** 排他性は結果ディレクトリ単位であり、別コピーでの実行を技術的に禁止するものではない。将来の推論には新規事前登録・査読済みの実行経路が必要。ハッシュ固定されたrunner原本は編集しない。
+
 元参照commit 1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b を別のclean checkoutに用意する。アーカイブはその外に置く。元参照checkoutをカレントディレクトリとして以下を実行する（ARCHIVEはこのディレクトリの絶対パス）。
 
     PYTHONPATH=reference python3 -B "$ARCHIVE/en-supplement-runner.py" summarize --bundle "$ARCHIVE/or-comp-en-supplement-001" --pin c2e912b51ddb55b4e17ee0129a8347c9c9caff4b98dce8db34658e22bf40d4cd

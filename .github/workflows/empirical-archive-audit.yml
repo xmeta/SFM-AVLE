@@ -33,3 +33,19 @@ jobs:
       - name: Reject changed archive, changed index, and wrong reference
         run: |
           python current/validation/empirical/test_archive_audit.py --archive current/validation/empirical/openrouter-20261127 --reference-checkout original-reference --wrong-reference current
+      - uses: actions/checkout@v4
+        with:
+          ref: 1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b
+          path: composition-reference
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c657576343246021136fc948c09db28b828326c6
+          path: composition-diagnostics
+          persist-credentials: false
+      - name: Replay both composition archives offline
+        run: |
+          python -B current/validation/empirical/audit_composition_archives.py --parent current/validation/empirical/openrouter-composition-20261127 --supplement current/validation/empirical/openrouter-composition-en-supplement-001 --reference-checkout composition-reference --diagnostics-checkout composition-diagnostics
+      - name: Reject altered composition evidence and wrong checkouts
+        run: |
+          python -B current/validation/empirical/test_composition_archive_audit.py --parent current/validation/empirical/openrouter-composition-20261127 --supplement current/validation/empirical/openrouter-composition-en-supplement-001 --reference-checkout composition-reference --diagnostics-checkout composition-diagnostics
