@@ -1,5 +1,7 @@
 import http.client
 import io
+import contextlib
+import sys
 import json
 import os
 import subprocess
@@ -293,3 +295,110 @@ class OpenRouterStudyTests(unittest.TestCase):
             path=remote.result_dir(bundle)/"ja-unverified-report.json"
             self.assertEqual(48,len(json.loads(path.read_bytes())["rows"]))
             self.assertFalse((remote.result_dir(bundle)/"ja-report.json").exists())
+
+
+    def test_real_child_cli_with_synthetic_https_only(self):
+        # The child runs the actual adapter CLI. Only the HTTPS transport is
+        # substituted at Python startup, in a temporary test-only import path.
+        # No network, actual key, production endpoint override or model calls.
+        fixture = '''
+import http.client
+import io
+import json
+import os
+from pathlib import Path
+class FakeHTTPS:
+    def __init__(self, host, port, *, timeout, context):
+        assert host == "openrouter.ai" and port == 443 and context.check_hostname
+    def request(self, method, path, *, body, headers):
+        assert method == "POST" and path == "/api/v1/chat/completions"
+        assert headers["Authorization"] == "Bearer fixture-secret"
+        p = json.loads(body)
+        assert p["model"] == "example/fixture:free"
+        assert p["provider"]["only"] == ["fixture-provider"]
+        assert p["provider"]["allow_fallbacks"] is False
+        assert p["provider"]["max_price"] == {"prompt":0,"completion":0,"request":0}
+        log = Path(os.environ["SFM_TEST_CALLS"])
+        with log.open("a", encoding="utf-8") as out:
+            out.write(json.dumps(json.loads(p["messages"][1]["content"]))+"\\n")
+        n = len(log.read_text().splitlines())
+        mode = os.environ["SFM_TEST_MODE"]
+        status = 429 if n == 2 and mode == "429" else 200
+        cost = 0.125 if n == 2 and mode == "cost" else 0
+        value = {"model":"example/fixture:free","provider":"Fixture Provider",
+                 "choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"bad JSON"}}],
+                 "usage":{"prompt_tokens":12,"completion_tokens":2,"total_tokens":14,"cost":cost}}
+        raw = json.dumps(value).encode()
+        wire = ("HTTP/1.1 %d Test\\r\\nContent-Length: %d\\r\\nConnection: close\\r\\n\\r\\n" % (status,len(raw))).encode()+raw
+        class Socket:
+            def makefile(self,*args,**kwargs):
+                return io.BytesIO(wire)
+        self.response = http.client.HTTPResponse(Socket())
+        self.response.begin()
+    def getresponse(self):
+        return self.response
+    def close(self):
+        pass
+http.client.HTTPSConnection = FakeHTTPS
+'''
+        for mode in ("complete","429","cost"):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as d:
+                root=Path(d)
+                hook=root/"hook"
+                hook.mkdir()
+                (hook/"sitecustomize.py").write_text(fixture,encoding="utf-8")
+                config=root/"config.json"
+                evidence=root/"model-evidence"
+                config.write_bytes(local.json_bytes(fixture_config()))
+                evidence.write_bytes(b"synthetic HTTPS fixture only")
+                bundle=root/"study"
+                log=root/"calls.jsonl"
+                env={"OPENROUTER_API_KEY":"fixture-secret",
+                     "SFM_TEST_CALLS":str(log),"SFM_TEST_MODE":mode,
+                     "PYTHONPATH":str(hook)+os.pathsep+str(Path(__file__).resolve().parents[1])}
+                prepare=["prepare","--config",str(config),"--model-evidence",str(evidence),
+                    "--bundle",str(bundle),"--study-id","fixture-cli","--preregistration-id","fixture",
+                    "--timeout-seconds","10","--order","ja","en","mini"]
+                captured=io.StringIO()
+                with patch.dict(os.environ,env),contextlib.redirect_stdout(captured):
+                    self.assertEqual(0,remote.main(prepare))
+                pin=captured.getvalue().strip()
+                common=["--bundle",str(bundle),"--study-sha256",pin]
+                args=["run-arm"]+common+["--remaining-requests","48","--ack-public-cloud"]
+                # Suppress only pacing in parent; real subprocess and child CLI remain intact.
+                with patch.dict(os.environ,env),patch.object(trial.time,"sleep"),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(0,remote.main(["verify"]+common))
+                    self.assertFalse(log.exists())
+                    self.assertEqual(0 if mode=="complete" else 2,remote.main(args))
+                    calls=[json.loads(x) for x in log.read_text().splitlines()]
+                    files=remote.paired.frozen_corpus()
+                    spec=files["ja-specification.txt"].decode()
+                    rows=json.loads(files["ja-surfaces.json"])["items"]
+                    expected=[trial.request_for(r["surface"],spec) for r in sorted(rows,key=lambda r:r["item_id"])]
+                    self.assertEqual(expected[:48 if mode=="complete" else 2],calls)
+                    output=remote.result_dir(bundle)
+                    self.assertTrue((output/"ja-started.json").exists())
+                    report=json.loads((output/"ja-report.json").read_bytes())
+                    self.assertEqual("INVALID-RESPONSE",report["rows"][0]["status"])
+                    self.assertEqual(0,report["rows"][0]["adapter_diagnostic"]["usage"]["cost"])
+                    self.assertEqual(12,report["rows"][0]["adapter_diagnostic"]["usage"]["prompt_tokens"])
+                    remote.validate_diagnostic(report["rows"][0])
+                    if mode=="complete":
+                        self.assertEqual(0,report["exact_recovery_rate"])
+                        self.assertEqual(48,len(report["rows"]))
+                    else:
+                        self.assertIsNone(report["exact_recovery_rate"])
+                        self.assertEqual(2,len(report["rows"]))
+                        last=report["rows"][-1]["adapter_diagnostic"]
+                        self.assertEqual("HTTP-STATUS" if mode=="429" else "COST-OR-USAGE",last["reason"])
+                        if mode=="429":
+                            self.assertEqual(429,last["http_status"])
+                        else:
+                            self.assertEqual(.125,last["reported_cost"])
+                        self.assertEqual(2,remote.main(args))
+                        self.assertEqual(2,len(log.read_text().splitlines()))
+                    summary=root/"summary.json"
+                    self.assertEqual(2,remote.main(["summarize"]+common+["--output",str(summary)]))
+                    self.assertIsNone(json.loads(summary.read_bytes())["paired_comparisons"])
+                    self.assertFalse((output/"en-started.json").exists())
+                    self.assertNotIn(b"fixture-secret",(output/"ja-report.json").read_bytes())

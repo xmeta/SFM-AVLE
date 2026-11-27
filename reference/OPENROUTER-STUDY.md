@@ -59,7 +59,7 @@ python -m sfm_avle_ref.openrouter_study summarize \
   --bundle or-pilot-001 --study-sha256 HASH --output or-pilot-001-summary.json
 ```
 
-全armがCOMPUTEDの場合のみ、既存の対応付き2×2表・差を算出。未完/失敗では比較null（exit 2）。部分armは試行済み行を保持し、残りを採点しない。raw stdoutの再採点と証拠束縛を既存paired validatorで確認。usageは成功transportの報告値であり、失敗通信の使用量・HTTP原本・課金明細の完全監査ではない。各armの日付が言語と交絡し、順序・説明言語・tokenizer・モデル事前知識・サーバー更新の影響は未統制。形式適合性とcanonical意味復元は別。実験は有限集合の記述統計のみ、正式C1/C3/CVL/認証には使わない。CIは模擬HTTPS/サブプロセスであり外部API・実モデルを呼ばない。
+全armがCOMPUTEDの場合のみ、既存の対応付き2×2表・差を算出。未完/失敗では比較null（exit 2）。部分armは試行済み行を保持し、残りを採点しない。raw stdoutの再採点と証拠束縛を既存paired validatorで確認。usageは成功transportの報告値であり、失敗通信の使用量・HTTP原本・課金明細の完全監査ではない。各armの日付が言語と交絡し、順序・説明言語・tokenizer・モデル事前知識・サーバー更新の影響は未統制。形式適合性とcanonical意味復元は別。実験は有限集合の記述統計のみ、正式C1/C3/CVL/認証には使わない。CIは模擬HTTPS/サブプロセスの単体試験に加え、テスト専用HTTPS差替えで実子adapter CLIを起動する結合試験（48件正常・429/非zero料金即停止）を行う。外部API・実モデルを呼ばない。
 
 ### 外部送信境界と診断監査
 
