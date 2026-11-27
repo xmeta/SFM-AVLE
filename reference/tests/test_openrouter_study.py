@@ -431,6 +431,7 @@ http.client.HTTPSConnection = FakeHTTPS
                 marker=json.loads((remote.result_dir(bundle)/f"{lang}-started.json").read_bytes())
                 self.assertEqual(q,marker["api_reported_free_quota"])
                 self.assertEqual(at.isoformat(),marker["quota_observed_at"])
+                self.assertEqual(at.isoformat(),marker["quota_requested_at"])
                 self.assertNotIn("remaining_daily_quota_attested",marker)
             self.assertEqual(144,len(calls))
             summary=remote.summarize(bundle,pin)
@@ -493,4 +494,84 @@ http.client.HTTPSConnection = FakeHTTPS
             path=remote.result_dir(bundle)/"ja-unverified-report.json"
             self.assertEqual(48,len(json.loads(path.read_bytes())["rows"]))
             self.assertFalse((remote.result_dir(bundle)/"ja-report.json").exists())
+            self.assertIsNone(remote.summarize(bundle,pin)["paired_comparisons"])
+
+
+    def test_quota_query_time_counts_toward_freshness(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        clock=[start]
+        def slow_quota(_):
+            clock[0]=start+timedelta(seconds=61)
+            return {"used":0,"limit":1000,"remaining":1000}
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",side_effect=lambda:clock[0]),patch.object(remote,"fetch_free_quota",side_effect=slow_quota),patch.object(trial,"run") as launch:
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+                launch.assert_not_called()
+                self.assertFalse((remote.result_dir(bundle)/"ja-started.json").exists())
+
+    def test_child_send_deadline_and_date(self):
+        files=remote.paired.frozen_corpus()
+        spec=files["ja-specification.txt"].decode()
+        rows=sorted(json.loads(files["ja-surfaces.json"])["items"],key=lambda r:r["item_id"])
+        first,later=[trial.request_for(r["surface"],spec) for r in rows[:2]]
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        params={"ack_public_cloud":True,"language":"ja","quota_requested_at":start.isoformat(),
+                "arm_started_at":start.isoformat()}
+        for now,request in ((start+timedelta(seconds=61),first),
+                            (start+timedelta(days=1),first),
+                            (start+timedelta(days=1),later)):
+            with self.subTest(now=now,request=request),patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",return_value=now),patch.object(remote.http.client,"HTTPSConnection") as conn:
+                with self.assertRaises(local.AdapterFailure) as caught:
+                    remote.decode(fixture_config(),request,**params)
+                self.assertEqual("QUOTA-WINDOW",caught.exception.code)
+                conn.assert_not_called()
+        # TLS establishment can itself consume the remaining freshness window.
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",side_effect=[start+timedelta(seconds=59),start+timedelta(seconds=61)]),patch.object(remote.http.client,"HTTPSConnection") as conn:
+            with self.assertRaises(local.AdapterFailure) as caught:
+                remote.decode(fixture_config(),first,**params)
+            self.assertEqual("QUOTA-WINDOW",caught.exception.code)
+            conn.return_value.connect.assert_called_once()
+            conn.return_value.request.assert_not_called()
+        # A later item within the same arm does not have a 60-second quota limit.
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",return_value=start+timedelta(minutes=5)),patch.object(remote.http.client,"HTTPSConnection") as conn:
+            conn.return_value.getresponse.return_value=http_response(fixture_envelope())
+            raw,info=remote.decode(fixture_config(),later,**params)
+            self.assertEqual(b"bad JSON",raw)
+            conn.return_value.request.assert_called_once()
+
+    def test_marker_delay_stops_first_child_without_completion(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        clock=[start]
+        real_publish=trial.publish_report
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            def delayed_publish(path,report):
+                real_publish(path,report)
+                if path.name.endswith("-started.json"):
+                    clock[0]=start+timedelta(seconds=61)
+            def child(argv,*,input,**kwargs):
+                # Execute the actual child CLI entrypoint, without a network.
+                # Bridge binary stdin/stdout/stderr and propagate its exit code.
+                import sys
+                from types import SimpleNamespace
+                inp,out,err=io.BytesIO(input),io.BytesIO(),io.BytesIO()
+                with patch.object(sys,"stdin",SimpleNamespace(buffer=inp)),patch.object(sys,"stdout",SimpleNamespace(buffer=out)),patch.object(sys,"stderr",SimpleNamespace(buffer=err)):
+                    rc=remote.main(argv[3:])
+                return subprocess.CompletedProcess(argv,rc,out.getvalue(),err.getvalue())
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",side_effect=lambda:clock[0]),patch.object(remote,"fetch_free_quota",return_value={"used":0,"limit":1000,"remaining":1000}),patch.object(trial,"publish_report",side_effect=delayed_publish),patch.object(trial.subprocess,"run",side_effect=child) as launch,patch.object(remote.http.client,"HTTPSConnection") as conn:
+                report=remote.run_arm(bundle,pin,ack_public_cloud=True)
+                self.assertEqual("NOT-ASSESSABLE",report["status"])
+                self.assertEqual(1,len(report["rows"]))
+                self.assertEqual("QUOTA-WINDOW",report["rows"][0]["adapter_diagnostic"]["reason"])
+                conn.assert_not_called()
+                self.assertEqual(1,launch.call_count)
+                self.assertTrue((remote.result_dir(bundle)/"ja-started.json").exists())
+                self.assertTrue((remote.result_dir(bundle)/"ja-report.json").exists())
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+                self.assertEqual(1,launch.call_count)
             self.assertIsNone(remote.summarize(bundle,pin)["paired_comparisons"])

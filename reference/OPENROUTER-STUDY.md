@@ -69,7 +69,7 @@ run-armの明示同意はライブラリ入口・子adapterへ伝搬する。子
 
 2026-11-27の実アカウントの認証済み `GET /api/v1/key` 応答では `data.free_model_daily_requests = {"used":0,"limit":1000,"remaining":1000}` を確認した。無料枠を十分に確保できる場合、日付と言語の交絡を減らすため、prepare時に `--schedule same-utc-day` を追加できる。旧24時間間隔方式は既定の `daily-spaced` として維持する。scheduleはmanifestに固定し、結果を見た後の切替は禁止する。protocol 1.1.0に対応する新規bundleをprepareすること。旧版bundleは旧版コードで保全する。
 
-same-utc-dayのrun-armでは `--remaining-requests` を指定しない。各armの開始前に固定TLS接続先のkey metadataを確認し、未開始armすべてに必要な無料枠（初回144、2回目96、3回目48）を下回れば推論前に拒否する。認証、quota field欠落、型・値不整合も拒否。記録するのはused/limit/remainingと取得UTC時刻のみ。キー、label、アカウント情報、HTTP原本は保存しない。60秒以内の取得値を開始markerへ束縛する。既存の0価格・固定モデル/provider・明示同意・即停止は維持する。各arm間は最低3.2秒、全armの開始・終了が同一UTC日にあることを要求。UTC日付をまたいだarmは未検証reportとして保全し、比較には使わない。日付切替後の残りarmも開始しない。UTC日は研究上の観測窓で、OpenRouterの日次枠リセット時刻を意味しない。API残枠は予約ではなく並行利用による枯渇やprovider独自制限を防げない。同日化は固定順や同日内のバックエンド変動の交絡を除去しない。API照会は推論リクエストとは区別する。
+same-utc-dayのrun-armでは `--remaining-requests` を指定しない。各armの開始前に固定TLS接続先のkey metadataを確認し、未開始armすべてに必要な無料枠（初回144、2回目96、3回目48）を下回れば推論前に拒否する。認証、quota field欠落、型・値不整合も拒否。記録するのはused/limit/remainingと取得UTC時刻のみ。キー、label、アカウント情報、HTTP原本は保存しない。問い合わせ開始・取得完了UTC時刻を開始markerへ束縛し、問い合わせ開始から最初のcompletion送信まで60秒以内を要求する。子adapterは送信前およびTLS接続後にも期限を検査し、期限切れは送信せず停止・失敗reportを保存する。後続項目は同じUTC日だけ送信可能とし、60秒制限は課さない。実際の送信境界の時刻検査は信頼されたホスト時計と通常の同期実行を前提とし、ネットワーク到着時刻の保証ではない。既存の0価格・固定モデル/provider・明示同意・即停止は維持する。各arm間は最低3.2秒、全armの開始・終了が同一UTC日にあることを要求。UTC日付をまたいだarmは未検証reportとして保全し、比較には使わない。日付切替後の残りarmも開始しない。UTC日は研究上の観測窓で、OpenRouterの日次枠リセット時刻を意味しない。API残枠は予約ではなく並行利用による枯渇やprovider独自制限を防げない。同日化は固定順や同日内のバックエンド変動の交絡を除去しない。API照会は推論リクエストとは区別する。
 
 ```sh
 # prepare時に --schedule same-utc-day を付け、外部にmanifest hashを保存済みとする。
@@ -77,3 +77,7 @@ python -m sfm_avle_ref.openrouter_study run-arm \\
   --bundle or-pilot-001 --study-sha256 HASH --ack-public-cloud
 # 完了から3.2秒以上経過後、同じコマンドで次の固定armを開始。
 ```
+
+### 残枠フィールドの根拠と運用
+
+[公式Get current API key](https://openrouter.ai/docs/api/api-reference/api-keys/get-current-key) が記載する認証済みGET `/api/v1/key` の実応答で `free_model_daily_requests` 拡張フィールドを2026-11-27に観測した（匿名化されたused=0, limit=1000, remaining=1000）。公開仕様の保証とは区別する。欠落・異常・期限切れの場合は推論せず拒否する。必要なら未実施の新規研究をdaily-spacedで登録し、既存studyのscheduleは変更しない。全armで同じ専用APIキーとアカウント設定を維持すること。キーの同一性は独立に検証しておらず、キー原本やlabelは保存しない。

@@ -18,7 +18,7 @@ from .util import canonical_json, sha256_json
 
 PROTOCOL = "PAIR-REL-OPENROUTER-FREE/1.1.0"
 ADAPTER_ID = "sfm-avle-openrouter-free"
-ADAPTER_REVISION = "1.2.0"
+ADAPTER_REVISION = "1.2.1"
 HOST = "openrouter.ai"
 ENDPOINT = "/api/v1/chat/completions"
 GAP_SECONDS = 3.2
@@ -32,7 +32,7 @@ POLICY = {"repetitions_per_arm": 1, "max_requests_per_arm": 48,
           "comparison": "COMPLETE-THREE-ARM-CENSUS-ONLY",
           "routing": "FIXED-FREE-MODEL-AND-PROVIDER-NO-FALLBACK",
           "price_ceiling": {"prompt": 0, "completion": 0, "request": 0}}
-ERRORS = local.REASON_CODES | {"API-ERROR", "PROVIDER-ECHO", "COST-OR-USAGE", "KEY-UNAVAILABLE"}
+ERRORS = local.REASON_CODES | {"API-ERROR", "PROVIDER-ECHO", "COST-OR-USAGE", "KEY-UNAVAILABLE", "QUOTA-WINDOW"}
 
 
 def utcnow():
@@ -93,14 +93,41 @@ def request_payload(cfg, request, *, ack_public_cloud=False, language=None):
                          {"role": "user", "content": canonical_json(request)}]}
 
 
-def decode(cfg, request, *, ack_public_cloud=False, language=None):
+def check_send_window(request, language, quota_requested_at, arm_started_at):
+    """Check the trusted host clock at the actual child send boundary."""
+    if quota_requested_at is None and arm_started_at is None:
+        return
+    if quota_requested_at is None or arm_started_at is None:
+        raise ValueError("incomplete send window")
+    requested, started = parse_time(quota_requested_at), parse_time(arm_started_at)
+    now = utcnow()
+    if not requested <= started <= now or started-requested > timedelta(seconds=60):
+        raise local.AdapterFailure("QUOTA-WINDOW", "invalid quota timing")
+    if requested.date() != started.date() or now.date() != started.date():
+        raise local.AdapterFailure("QUOTA-WINDOW", "UTC study day expired")
+    files = paired.frozen_corpus()
+    items = trial.parse_json(files[f"{language}-surfaces.json"])["items"]
+    first = min(items, key=lambda row: row["item_id"])
+    spec = files[f"{language}-specification.txt"].decode("utf-8")
+    # Only the first request of an arm needs a fresh quota snapshot.
+    if request == trial.request_for(first["surface"], spec) and now-requested > timedelta(seconds=60):
+        raise local.AdapterFailure("QUOTA-WINDOW", "quota evidence expired before first completion")
+
+
+def decode(cfg, request, *, ack_public_cloud=False, language=None,
+           quota_requested_at=None, arm_started_at=None):
     payload = canonical_json(request_payload(cfg, request, ack_public_cloud=ack_public_cloud, language=language)).encode("utf-8")
     key = api_key()
+    check_send_window(request, language, quota_requested_at, arm_started_at)
     # Fixed TLS endpoint, certificate verification, no proxy, redirect or retry.
     conn = http.client.HTTPSConnection(HOST, 443, timeout=cfg["http_timeout_seconds"],
                                        context=ssl.create_default_context())
     response = None
     try:
+        if quota_requested_at is not None:
+            # Establish TLS first, then recheck after any connection/handshake delay.
+            conn.connect()
+            check_send_window(request, language, quota_requested_at, arm_started_at)
         conn.request("POST", ENDPOINT, body=payload,
                      headers={"Content-Type": "application/json", "Accept": "application/json",
                               "Authorization": "Bearer " + key})
@@ -242,7 +269,9 @@ def schedule_policy(schedule):
         policy.pop("minimum_hours_between_completed_arm_and_next_start")
         policy.update(remaining_daily_quota="API-REPORTED-AT-LEAST-ALL-UNSTARTED-ARM-REQUESTS",
                       minimum_seconds_between_arms=GAP_SECONDS,
-                      date_rule="ALL-ARMS-START-AND-COMPLETE-ON-SAME-UTC-DATE")
+                      date_rule="ALL-ARMS-START-AND-COMPLETE-ON-SAME-UTC-DATE",
+                      quota_freshness="QUERY-START-TO-FIRST-COMPLETION-SEND-AT-MOST-60-SECONDS",
+                      child_send_date_guard=True)
     return policy
 
 
@@ -257,7 +286,7 @@ def quota_fields(value):
 
 
 def fetch_free_quota(timeout):
-    """Read only the documented API key metadata; never save the whole key response."""
+    """Read observed free quota extension on documented key endpoint; retain only counters."""
     conn = http.client.HTTPSConnection(HOST, 443, timeout=timeout, context=ssl.create_default_context())
     response = None
     try:
@@ -387,9 +416,12 @@ def collected(bundle, pin, study, files):
                 raise ValueError("invalid attested quota")
         else:
             quota = quota_fields(started.get("api_reported_free_quota"))
+            requested = parse_time(started["quota_requested_at"])
             observed = parse_time(started["quota_observed_at"])
             if (quota["remaining"] < 48*(3-len(reports))
-                    or not timedelta(0) <= start_time-observed <= timedelta(seconds=60)):
+                    or not requested <= observed <= start_time
+                    or requested.date() != start_time.date()
+                    or start_time-requested > timedelta(seconds=60)):
                 raise ValueError("invalid or stale quota evidence")
         check_arm_window(study["schedule"],start_time,previous_end=previous_end,first_start=first_start)
         if first_start is None:
@@ -442,16 +474,19 @@ def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
     trial.preflight_report(path)
     marker = output/f"{lang}-started.json"
     if study["schedule"] == "same-utc-day":
+        requested = utcnow()
         quota = fetch_free_quota(config_from(files["config.json"])["http_timeout_seconds"])
         observed = utcnow()
         if quota["remaining"] < 48*(3-len(reports)):
             raise ValueError("insufficient API-reported free quota for all remaining arms")
-        evidence = {"api_reported_free_quota":quota,"quota_observed_at":observed.isoformat()}
+        evidence = {"api_reported_free_quota":quota,"quota_requested_at":requested.isoformat(),
+                    "quota_observed_at":observed.isoformat()}
     else:
         evidence = {"remaining_daily_quota_attested":remaining}
     started_at = utcnow()
     check_arm_window(study["schedule"],started_at,previous_end=previous_end,first_start=first_start)
-    if study["schedule"] == "same-utc-day" and not timedelta(0) <= started_at-observed <= timedelta(seconds=60):
+    if study["schedule"] == "same-utc-day" and (not requested <= observed <= started_at
+            or requested.date() != started_at.date() or started_at-requested > timedelta(seconds=60)):
         raise ValueError("quota evidence expired")
     trial.publish_report(marker,{"study_manifest_sha256":pin,"language":lang,
         "started_at":started_at.isoformat(),"ack_public_cloud":True,**evidence})
@@ -459,6 +494,8 @@ def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
     plan_raw,manifest = files[f"{lang}-plan.json"],files[f"{lang}-adapter-manifest.json"]
     argv = [sys.executable,"-m","sfm_avle_ref.openrouter_study","adapter","--config",str((bundle/"config.json").resolve()),
             "--config-sha256",trial.digest(files["config.json"]),"--language",lang,"--ack-public-cloud"]
+    if study["schedule"] == "same-utc-day":
+        argv += ["--quota-requested-at",requested.isoformat(),"--arm-started-at",started_at.isoformat()]
     report = trial.run(plan_raw,files["benchmark.json"],files[f"{lang}-surfaces.json"],
         files[f"{lang}-specification.txt"],argv,manifest_raw=manifest,
         diagnostics_parser=parse_diagnostic,expected_reference_sha256=study["prepared_reference_source_sha256"],
@@ -528,6 +565,8 @@ def main(argv=None):
     adapter.add_argument("--config-sha256",required=True)
     adapter.add_argument("--language",choices=paired.ARMS,required=True)
     adapter.add_argument("--ack-public-cloud",action="store_true",required=True)
+    adapter.add_argument("--quota-requested-at")
+    adapter.add_argument("--arm-started-at")
     args=parser.parse_args(argv)
     try:
         if args.command=="adapter":
@@ -535,7 +574,8 @@ def main(argv=None):
             if trial.digest(raw)!=args.config_sha256:
                 raise ValueError("adapter config digest mismatch")
             content,info=decode(config_from(raw),trial.parse_json(sys.stdin.buffer.read()),
-                ack_public_cloud=args.ack_public_cloud,language=args.language)
+                ack_public_cloud=args.ack_public_cloud,language=args.language,
+                quota_requested_at=args.quota_requested_at,arm_started_at=args.arm_started_at)
             sys.stderr.buffer.write(PREFIX+local.json_bytes(info))
             sys.stdout.buffer.write(content)
         elif args.command=="prepare":
