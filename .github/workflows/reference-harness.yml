@@ -95,6 +95,8 @@ jobs:
           path: /tmp/paired-composition/
           if-no-files-found: error
           retention-days: 90
+      - name: Run preregistered composition diagnostic unit tests
+        run: python -m unittest discover -s validation/empirical -p test_comp_diagnostics.py -v
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
