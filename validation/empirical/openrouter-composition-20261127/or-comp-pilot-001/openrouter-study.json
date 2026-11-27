@@ -1,0 +1,58 @@
+{
+  "arm_order": [
+    "mini",
+    "ja",
+    "en"
+  ],
+  "certification_effect": "NONE",
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "corpus_manifest_sha256": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "execution_kind": "MODEL-ATTESTED",
+  "files": {
+    "benchmark.json": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "config.json": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473",
+    "corpus-report.json": "07ee7e57b9bc33a84b99ff41c32b00c924984b18605c891d8eb6e03001a3930e",
+    "en-adapter-manifest.json": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+    "en-plan.json": "824a6de35c1c37bdef01b39b3d59f30dfd8f8b79fb2c311378af9eb913ce846a",
+    "en-specification.txt": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "en-surfaces.json": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+    "ja-adapter-manifest.json": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+    "ja-plan.json": "5f88992edf391596d1d7dc2319949b0a12d6ea71120c65aeed2b406efed8b806",
+    "ja-specification.txt": "bb48208ae9273234486ee03af722254cf0302920c6f1b8fc45c459453d53fb80",
+    "ja-surfaces.json": "605c17913901446a1da0986708fbb511a099c900a56d6474ce828a87c8fb92f4",
+    "manifest.json": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+    "mini-adapter-manifest.json": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+    "mini-plan.json": "f4c6c779b0aa26ad588b8f167ffe223b42dc51d507c64d2e6909451204ddefa3",
+    "mini-specification.txt": "ac6b2a5d7d957f29f5a8c64d5860ed0d8e7bf4dad9bcaa2a9b59a1cd9210ec3a",
+    "mini-surfaces.json": "69b8e27e9976223c4b19b52fa2525c3e67559dbccbf44970dcdb0b6ea5e92d23",
+    "model-evidence": "b61827797c768c4688016ea1796d67581e494d47994380b5bbf215148c3897f6"
+  },
+  "max_requested_completion_tokens": 294912,
+  "policy": {
+    "child_send_date_guard": true,
+    "comparison": "COMPLETE-THREE-ARM-CENSUS-ONLY",
+    "date_rule": "ALL-ARMS-START-AND-COMPLETE-ON-SAME-UTC-DATE",
+    "infrastructure_failure": "STOP-IMMEDIATELY",
+    "max_requests_per_arm": 96,
+    "max_requests_per_study": 288,
+    "minimum_gap_seconds_after_response": 3.2,
+    "minimum_seconds_between_arms": 3.2,
+    "price_ceiling": {
+      "completion": 0,
+      "prompt": 0,
+      "request": 0
+    },
+    "quota_freshness": "QUERY-START-TO-FIRST-COMPLETION-SEND-AT-MOST-60-SECONDS",
+    "remaining_daily_quota": "API-REPORTED-AT-LEAST-ALL-UNSTARTED-ARM-REQUESTS",
+    "repetitions_per_arm": 1,
+    "retry": "NONE",
+    "routing": "FIXED-FREE-MODEL-AND-PROVIDER-NO-FALLBACK"
+  },
+  "prepared_reference_source_sha256": "b7310672dc5c73bfc4f486daf9db5b07f25ca021047d2db177702d4ad8b840e9",
+  "preregistration_id": "issue-45-comp-001",
+  "protocol_id": "PAIR-COMP-OPENROUTER-FREE/1.0.0",
+  "schedule": "same-utc-day",
+  "study_id": "or-comp-pilot-001",
+  "timeout_seconds": 90.0
+}
