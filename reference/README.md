@@ -101,3 +101,7 @@ See [DECODER-TRIAL.md](DECODER-TRIAL.md) for an optional external decoder adapte
 ## 対応付き公開開発コーパス
 
 [PAIRED-CORPUS.md](PAIRED-CORPUS.md) は共通CMRを用いた3つの限定言語表現の実験入力と制約を記述する。
+
+## 対応付きdecoder比較実験
+
+[PAIRED-STUDY.md](PAIRED-STUDY.md) は初版コーパスの固定、全armの計画束縛・実行・対応比較を記述する。
