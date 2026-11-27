@@ -57,3 +57,14 @@ jobs:
       - name: Replay synthetic local study evidence without inference
         run: |
           python -B current/validation/empirical/test_local_study_audit.py --reference-checkout local-study-reference
+      - uses: actions/checkout@v4
+        with:
+          ref: 08f9a8396e5afb123ed9d379082fcf495f10b288
+          path: decider-reference
+          persist-credentials: false
+      - name: Replay original Decider pilot and descriptive diagnostics
+        run: |
+          python -B current/validation/empirical/audit_decider_archive.py --archive current/validation/empirical/openrouter-decider-choice-pilot-001 --reference-checkout decider-reference
+      - name: Reject modified Decider evidence and wrong reference
+        run: |
+          python -B current/validation/empirical/test_decider_archive_audit.py --archive current/validation/empirical/openrouter-decider-choice-pilot-001 --reference-checkout decider-reference --wrong-reference current
