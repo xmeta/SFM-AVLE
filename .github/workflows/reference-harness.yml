@@ -82,6 +82,19 @@ jobs:
           path: /tmp/paired-corpus/
           if-no-files-found: error
           retention-days: 90
+      - name: Generate and verify paired composition corpus
+        env:
+          PYTHONPATH: reference
+        run: |
+          python -m sfm_avle_ref.paired_composition generate --directory /tmp/paired-composition
+          python -m sfm_avle_ref.paired_composition verify --directory /tmp/paired-composition
+      - name: Upload paired composition corpus
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-composition-py${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          path: /tmp/paired-composition/
+          if-no-files-found: error
+          retention-days: 90
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
