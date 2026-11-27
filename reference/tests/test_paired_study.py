@@ -239,7 +239,7 @@ class PairedStudyTests(unittest.TestCase):
                     self.end_headers()
                     return
                 answer = expected[index][1]
-                body = local.json_bytes({"model":"fixture","choices":[{"finish_reason":"stop",
+                body = local.json_bytes({"model":"fixture","usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15},"choices":[{"finish_reason":"stop",
                     "message":{"role":"assistant","content":answer}}]})
                 self.send_response(200)
                 self.send_header("Content-Length",str(len(body)))
@@ -298,6 +298,14 @@ class PairedStudyTests(unittest.TestCase):
                     self.assertEqual(population,len(json.loads(raw)["rows"]))
                 self.assertEqual(pin,summary["study_manifest_sha256"])
                 self.assertEqual(1,summary["arm_rates"]["mini"])
+                usage = summary["server_reported_usage"]
+                self.assertEqual(population,usage["mini"]["coverage"]["REPORTED"])
+                self.assertEqual(population*15,usage["mini"]["reported_token_sums"]["total_tokens"])
+                self.assertTrue(usage["mini"]["all_planned_usage_reported"])
+                self.assertEqual(population-(1 if failure else 0),usage["ja"]["coverage"]["REPORTED"])
+                self.assertEqual(not failure,usage["ja"]["all_planned_usage_reported"])
+                self.assertEqual(None if failure else population*15,
+                                 None if usage["en"] is None else usage["en"]["reported_token_sums"]["total_tokens"])
                 if failure:
                     self.assertIsNone(summary["paired_comparisons"])
                     self.assertFalse((out/"en-report.json").exists())
