@@ -206,8 +206,15 @@ class PairedStudyTests(unittest.TestCase):
             study.verify_observation(dict(row, status="ADAPTER-ERROR"), {})
 
     def test_cli_real_loopback_full_and_failed_study(self):
+        self.exercise_loopback(study.corpus.CORPUS_ID, 48)
+
+    def test_cli_real_loopback_composition_full_and_failed_study(self):
+        self.exercise_loopback(study.composition.CORPUS_ID, 96)
+
+    def exercise_loopback(self, corpus_id, population):
         # This server uses gold exclusively as a test double, never as model evidence.
-        files = study.frozen_corpus()
+        protocol, pin_expected, _, _, loader = study.corpus_contract(corpus_id)
+        files = loader()
         golds = {item["id"]: item["cmr"] for item in json.loads(files["benchmark.json"])["items"]}
         expected = []
         for lang in ("mini", "ja", "en"):
@@ -215,7 +222,7 @@ class PairedStudyTests(unittest.TestCase):
             rows = sorted(json.loads(files[f"{lang}-surfaces.json"])["items"], key=lambda r:r["item_id"])
             for i, row in enumerate(rows):
                 req = trial.request_for(row["surface"], spec)
-                good = i < {"mini":48,"ja":24,"en":12}[lang]
+                good = i < {"mini":population,"ja":population//2,"en":population//4}[lang]
                 answer = local.json_bytes({"status":"ok","cmr":golds[row["item_id"]]}).decode() if good else "invalid"
                 expected.append((req, answer))
         calls = []
@@ -259,7 +266,7 @@ class PairedStudyTests(unittest.TestCase):
             bundle = root/"bundle"
             result = subprocess.run(cmd+["prepare","--config",str(config),"--model-evidence",str(evidence),
                 "--study-id","e2e","--preregistration-id","fixture","--execution-kind","SYNTHETIC-CONFORMANCE",
-                "--timeout-seconds","10","--order","mini","ja","en","--bundle",str(bundle)],
+                "--timeout-seconds","10","--order","mini","ja","en","--corpus-id",corpus_id,"--bundle",str(bundle)],
                 env=env,capture_output=True,timeout=120)
             self.assertEqual(0,result.returncode,result.stderr)
             pin = result.stdout.decode().strip()
@@ -267,15 +274,20 @@ class PairedStudyTests(unittest.TestCase):
             result = subprocess.run(cmd+["verify"]+common,env=env,capture_output=True,timeout=120)
             self.assertEqual(0,result.returncode,result.stderr)
             self.assertEqual([],calls)
+            manifest = json.loads((bundle/study.MANIFEST).read_bytes())
+            self.assertEqual(protocol,manifest["protocol_id"])
+            self.assertEqual(pin_expected,manifest["corpus_manifest_sha256"])
+            self.assertEqual(population*3,manifest["policy"]["max_adapter_launches"])
+            self.assertEqual(population*3*128,manifest["max_requested_completion_tokens"])
             for failure in (False,True):
                 calls.clear()
-                fail_at[0] = 48 if failure else None
+                fail_at[0] = population if failure else None
                 out = root/("failed" if failure else "complete")
                 result = subprocess.run(cmd+["run"]+common+["--output-directory",str(out)],
                                       env=env,capture_output=True,timeout=240)
                 self.assertEqual(2 if failure else 0,result.returncode,result.stderr)
                 summary = json.loads((out/"study-report.json").read_bytes())
-                n = 96 if failure else 144
+                n = population*2 if failure else population*3
                 self.assertEqual([("/v1/chat/completions",x[0],"fixture") for x in expected[:n]],calls)
                 self.assertEqual("NOT-ASSESSABLE" if failure else "COMPUTED",summary["status"])
                 self.assertEqual(["mini","ja"] if failure else ["mini","ja","en"],summary["started_arms"])
@@ -283,7 +295,7 @@ class PairedStudyTests(unittest.TestCase):
                 for lang, sha in summary["arm_report_sha256"].items():
                     raw = (out/f"{lang}-report.json").read_bytes()
                     self.assertEqual(sha,trial.digest(raw))
-                    self.assertEqual(48,len(json.loads(raw)["rows"]))
+                    self.assertEqual(population,len(json.loads(raw)["rows"]))
                 self.assertEqual(pin,summary["study_manifest_sha256"])
                 self.assertEqual(1,summary["arm_rates"]["mini"])
                 if failure:
@@ -294,6 +306,45 @@ class PairedStudyTests(unittest.TestCase):
                     self.assertEqual(503,ja["rows"][0]["adapter_diagnostic"]["http_status"])
                 else:
                     self.assertEqual({"ja":.5,"en":.25,"mini":1},summary["arm_rates"])
-                    self.assertEqual({"both_match":12,"a_only":12,"b_only":0,"neither_match":24},
+                    self.assertEqual({"both_match":population//4,"a_only":population//4,"b_only":0,"neither_match":population//2},
                                      summary["paired_comparisons"][0]["counts"])
                     self.assertEqual(3,len(summary["paired_comparisons"]))
+                    self.assertEqual(population,summary["paired_comparisons"][0]["n"])
+                    self.assertEqual(.25,summary["paired_comparisons"][0]["exact_recovery_difference_a_minus_b"])
+                    self.assertEqual(population,len(summary["paired_comparisons"][0]["paired_rows"]))
+
+    def test_composition_identity_and_tamper(self):
+        old = self.fixture()
+        files = study.prepare_files(old["config.json"],old["model-evidence"],
+            study_id="composition",preregistration_id="fixture",execution_kind="SYNTHETIC-CONFORMANCE",
+            timeout_seconds=5,order=["mini","ja","en"],corpus_id=study.composition.CORPUS_ID)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            bundle=root/"bundle"
+            study.write_bundle(bundle,files)
+            pin=trial.digest(files[study.MANIFEST])
+            manifest,_=study.verify_bundle(bundle,pin)
+            self.assertEqual(study.COMP_PROTOCOL,manifest["protocol_id"])
+            self.assertEqual(study.COMP_PIN,manifest["corpus_manifest_sha256"])
+            self.assertEqual(288,manifest["policy"]["max_adapter_launches"])
+            with patch.object(local,"run_local") as launch:
+                for name in ("mini-surfaces.json","en-plan.json","config.json"):
+                    path=bundle/name
+                    path.write_bytes(files[name]+b" ")
+                    with self.assertRaises(ValueError):
+                        study.run_study(bundle,pin,root/"out")
+                    path.write_bytes(files[name])
+                changed=json.loads(files[study.MANIFEST])
+                changed["protocol_id"]=study.PROTOCOL
+                raw=local.json_bytes(changed)
+                (bundle/study.MANIFEST).write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    study.run_study(bundle,trial.digest(raw),root/"out")
+                launch.assert_not_called()
+                self.assertFalse((root/"out").exists())
+        with self.assertRaises(ValueError):
+            study.corpus_contract("arbitrary")
+        with patch.object(study.composition,"build",return_value=dict(study.frozen_composition(),**{"manifest.json":b"{}"})):
+            with self.assertRaisesRegex(ValueError,"golden manifest mismatch"):
+                study.frozen_composition()
+

@@ -21,4 +21,4 @@ PYTHONPATH=reference python -m sfm_avle_ref.paired_composition verify --director
 
 生成元と依存PAIR-RELソースのdigest、入力ファイルhashをmanifestに記録する。独立実験の事前登録ではない。旧PAIR-RELのgolden manifest、採点や既存実験は変更しない。CIで全数対応・一意性、意味変異、原本照合、既存local decoder prepare互換性を検査する。
 
-既存のlocal decoderを各arm単位で利用できるが、既存の48項目固定paired-study/OpenRouter studyは本コーパスを受け付けない。新たな事前登録・固定コーパスdigest・288件の予算/停止契約・対応集計経路を独立の変更で設計してから実モデル実験を行う。OpenRouter許可範囲を本PRでは拡張しない。高難度化、モデル差、順序効果は #34 等の後続研究として扱う。
+ローカルの[paired study](PAIRED-STUDY.md) は `--corpus-id PAIR-COMP/1.0.0` で本コーパスを選択できる。OpenRouterの対応経路は [OPENROUTER-COMPOSITION.md](OPENROUTER-COMPOSITION.md) を参照。いずれも新規事前登録・固定コーパスdigest・288件の予算/停止契約・対応集計を使用し、既存実験結果は変更しない。高難度化、モデル差、順序効果は #34 等の後続研究として扱う。
