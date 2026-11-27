@@ -1,0 +1,10 @@
+{
+  "preregistration": "https://github.com/xmeta/SFM-AVLE/issues/45#issuecomment-7217552646",
+  "quota": {
+    "limit": 1000,
+    "remaining": 630,
+    "used": 370
+  },
+  "request_sha256": "3142dd230f9e7b99cf5ab2e6d21937b10a37bb7315dd7c43e160c7237bf55016",
+  "started_at": "2026-11-27T11:52:24.883212+00:00"
+}
