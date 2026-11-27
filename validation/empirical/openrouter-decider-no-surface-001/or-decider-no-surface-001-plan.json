@@ -1,0 +1,96 @@
+{
+  "certification_effect": "NONE",
+  "choice_protocol": "PAIR-COMP-CHOICE/1.0.0",
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "corpus_manifest_sha256": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "execution_order": [
+    {
+      "item_id": "repeat-1",
+      "language": "en",
+      "request_sha256": "554aa7d99fa9b8534af884924ac7df829a92bd83dabfc572e4dc2e771f69577a"
+    },
+    {
+      "item_id": "repeat-1",
+      "language": "mini",
+      "request_sha256": "ba15b643b96b8bb179a082eb8412c3c42e70e1c8f533f7cf1a91b6a058d504c3"
+    },
+    {
+      "item_id": "repeat-1",
+      "language": "ja",
+      "request_sha256": "4475b1996f1a03bf87e62fbc9caa6643852fe9df9f6ae86031e4c436839c4343"
+    },
+    {
+      "item_id": "repeat-2",
+      "language": "mini",
+      "request_sha256": "ba15b643b96b8bb179a082eb8412c3c42e70e1c8f533f7cf1a91b6a058d504c3"
+    },
+    {
+      "item_id": "repeat-2",
+      "language": "ja",
+      "request_sha256": "4475b1996f1a03bf87e62fbc9caa6643852fe9df9f6ae86031e4c436839c4343"
+    },
+    {
+      "item_id": "repeat-2",
+      "language": "en",
+      "request_sha256": "554aa7d99fa9b8534af884924ac7df829a92bd83dabfc572e4dc2e771f69577a"
+    },
+    {
+      "item_id": "repeat-3",
+      "language": "ja",
+      "request_sha256": "4475b1996f1a03bf87e62fbc9caa6643852fe9df9f6ae86031e4c436839c4343"
+    },
+    {
+      "item_id": "repeat-3",
+      "language": "en",
+      "request_sha256": "554aa7d99fa9b8534af884924ac7df829a92bd83dabfc572e4dc2e771f69577a"
+    },
+    {
+      "item_id": "repeat-3",
+      "language": "mini",
+      "request_sha256": "ba15b643b96b8bb179a082eb8412c3c42e70e1c8f533f7cf1a91b6a058d504c3"
+    }
+  ],
+  "items": [
+    "pair-comp-000",
+    "pair-comp-015",
+    "pair-comp-017",
+    "pair-comp-030",
+    "pair-comp-034",
+    "pair-comp-045",
+    "pair-comp-051",
+    "pair-comp-060",
+    "pair-comp-068",
+    "pair-comp-075",
+    "pair-comp-085",
+    "pair-comp-090"
+  ],
+  "model": "perplexity/pplx-decider-v1.3:free",
+  "model_echo": "perplexity/pplx-decider-v1.3-20261112",
+  "parent_plan_sha256": "fd419f2f23f3f112b02c41d524f2e3d3985e9f750253b2cef89225ebbc857c8c",
+  "parent_summary_sha256": "ca67f8af75f747dc3d7b1b6119c2add2a81709485ea0aaca5f2da99144666093",
+  "policy": {
+    "comparison": "COMPLETE-CONTROL-ONLY",
+    "endpoint": "https://openrouter.ai/api/alpha/decisions",
+    "failure": "STOP-FIRST",
+    "gap_seconds": 10,
+    "golds_per_response": 12,
+    "http_timeout_seconds": 60,
+    "max_requests": 9,
+    "price_ceiling": 0,
+    "public_cloud_consent_required": true,
+    "questions_per_request": 8,
+    "repetitions_per_language": 3,
+    "retry": "NONE",
+    "schedule": "SAME-UTC-DAY",
+    "surface_replacement": "[SURFACE OMITTED]"
+  },
+  "preregistration_id": "issue-45-decider-no-surface-001",
+  "protocol_id": "PAIR-COMP-CHOICE-NO-SURFACE/1.0.0",
+  "provider": "Perplexity",
+  "reference": {
+    "execution_commit": "5eeb6467a4122909a63d05f608c448c783b6c938",
+    "reference_source_sha256": "6bf37bc3d45090b538fef776cd4bd5ab3140ac632f923f718c6ae79c12a60487"
+  },
+  "study_id": "or-decider-no-surface-001"
+}

@@ -1,0 +1,54 @@
+{
+  "arms": {
+    "en": {
+      "distinct_selected_vectors": 1,
+      "field_accuracy": 0.4166666666666667,
+      "field_exact_rate": 0.0,
+      "mean_question_brier": 0.6248202925324787,
+      "observed_correct_fields": 120,
+      "observed_exact_items": 0,
+      "observed_input_tokens": 1719,
+      "observed_output_tokens": 24,
+      "observed_tied_questions": 0,
+      "planned_responses": 3,
+      "scored_responses": 3
+    },
+    "ja": {
+      "distinct_selected_vectors": 1,
+      "field_accuracy": 0.4166666666666667,
+      "field_exact_rate": 0.0,
+      "mean_question_brier": 0.6095395072643215,
+      "observed_correct_fields": 120,
+      "observed_exact_items": 0,
+      "observed_input_tokens": 1740,
+      "observed_output_tokens": 24,
+      "observed_tied_questions": 0,
+      "planned_responses": 3,
+      "scored_responses": 3
+    },
+    "mini": {
+      "distinct_selected_vectors": 1,
+      "field_accuracy": 0.4166666666666667,
+      "field_exact_rate": 0.0,
+      "mean_question_brier": 0.5948291072759456,
+      "observed_correct_fields": 120,
+      "observed_exact_items": 0,
+      "observed_input_tokens": 1671,
+      "observed_output_tokens": 24,
+      "observed_tied_questions": 0,
+      "planned_responses": 3,
+      "scored_responses": 3
+    }
+  },
+  "attempted": 9,
+  "certification_effect": "NONE",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "paired_comparisons": null,
+  "pending_attempt": false,
+  "plan_sha256": "06495278e9ef0e5bb281e5fe738a673ea954a0ef5f18b52d74d7382099686ff2",
+  "protocol_id": "PAIR-COMP-CHOICE-NO-SURFACE/1.0.0",
+  "scope": "Each response evaluated against the same 12 fixed golds; not independent item observations.",
+  "scored": 9,
+  "status": "COMPUTED",
+  "stop": null
+}
