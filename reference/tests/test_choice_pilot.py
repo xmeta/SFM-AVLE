@@ -48,6 +48,13 @@ class ChoicePilotTests(TestCase):
                     for q,m in case["option_mapping"].items():
                         v=next(k for k,value in m.items() if value==fields[q])
                         answers[q]={"type":"choice","choice":v,"probabilities":{k:float(k==v) for k in m}}
+                    if not fail and i in (0,1):
+                        a=answers["p1_modality"]
+                        if i==0:
+                            a["choice"]=next(k for k in a["probabilities"] if k!=a["choice"])
+                            a["probabilities"]={k:float(k==a["choice"]) for k in a["probabilities"]}
+                        else:
+                            a["probabilities"]={k:.5 for k in a["probabilities"]}
                     return 200,local.json_bytes({"model":c.MODEL_ECHO,"provider":c.PROVIDER,
                         "answers":answers,"usage":{"input_tokens":100,"output_tokens":8,"cost":0,"is_byok":False}})
                 out=root/"results"
@@ -68,8 +75,33 @@ class ChoicePilotTests(TestCase):
                     self.assertIsNone(summary["paired_comparisons"])
                     self.assertEqual({"sequence":4,"reason":"HTTP-STATUS"},summary["stop"])
                 else:
-                    self.assertTrue(all(v["field_accuracy"]==1 for v in summary["arms"].values()))
-                    self.assertTrue(all(x["counts"]["both_match"]==12 for x in summary["paired_comparisons"]))
+                    arms=summary["arms"]
+                    self.assertEqual([95/96,95/96,1],[arms[l]["field_accuracy"] for l in p.LANGS])
+                    self.assertEqual([0,1,0],[arms[l]["observed_tied_fields"] for l in p.LANGS])
+                    self.assertEqual([2/96,.5/96,0],[arms[l]["mean_question_brier"] for l in p.LANGS])
+                    self.assertEqual([{"both_match":11,"a_only":0,"b_only":0,"neither_match":1},
+                        {"both_match":11,"a_only":0,"b_only":1,"neither_match":0},
+                        {"both_match":11,"a_only":0,"b_only":1,"neither_match":0}],
+                        [x["counts"] for x in summary["paired_comparisons"]])
+                    self.assertEqual([0,-1/12,-1/12],[x["exact_difference"] for x in summary["paired_comparisons"]])
+                    final=out/"summary.json"
+                    final_raw=final.read_bytes()
+                    changed=trial.parse_json(final_raw)
+                    changed["paired_comparisons"][1]["exact_difference"]=0
+                    final.write_bytes(local.json_bytes(changed))
+                    with self.assertRaisesRegex(ValueError,"final summary mismatch"):
+                        p.audit(plan,pin,out)
+                    final.unlink()
+                    last=out/p.name(35,"observation")
+                    last_raw=last.read_bytes()
+                    last.unlink()
+                    incomplete=p.audit(plan,pin,out)
+                    self.assertFalse(incomplete["final_report_present"])
+                    self.assertTrue(incomplete["summary"]["pending_attempt"])
+                    self.assertEqual(35,incomplete["summary"]["scored"])
+                    self.assertIsNone(incomplete["summary"]["paired_comparisons"])
+                    last.write_bytes(last_raw)
+                    final.write_bytes(final_raw)
                 r=out/p.name(0,"observation")
                 original=r.read_bytes()
                 altered=trial.parse_json(original)
@@ -162,10 +194,16 @@ class ChoicePilotTests(TestCase):
                     clock.t=datetime(2026,11,27,23,59,40,tzinfo=timezone.utc)
                 out=root/"results"
                 calls=[]
+                def http_response(body,*,truncated=False):
+                    sock=MagicMock()
+                    sock.makefile.return_value=io.BytesIO(b"HTTP/1.1 200 OK\r\nContent-Length: "+
+                        str(len(body)+int(truncated)).encode()+b"\r\n\r\n"+body)
+                    response=http.client.HTTPResponse(sock)
+                    response.begin()
+                    return response
                 quota_conn=MagicMock()
-                quota_conn.getresponse.return_value.status=200
-                quota_conn.getresponse.return_value.fixture_body=local.json_bytes({
-                    "data":{"free_model_daily_requests":{"used":0,"limit":1000,"remaining":1000}}})
+                quota_conn.getresponse.return_value=http_response(local.json_bytes({
+                    "data":{"free_model_daily_requests":{"used":0,"limit":1000,"remaining":1000}}}))
                 conns=[quota_conn]
                 def make_connection(*args,**kwargs):
                     if len(conns)==1 and not calls and not quota_conn.request.called:
@@ -193,24 +231,15 @@ class ChoicePilotTests(TestCase):
                             raise http.client.BadStatusLine("fixture-sensitive-response")
                     conn.connect.side_effect=connect
                     conn.request.side_effect=request
-                    response=conn.getresponse.return_value
-                    response.status=200
-                    response.fixture_body=body
-                    if fail_here and mode=="framing":
-                        response.fixture_body=None
-                    elif fail_here and mode=="bad-contract":
-                        response.fixture_body=b'{"answers":{}}'
+                    if fail_here and mode=="bad-contract":
+                        body=b'{"answers":{}}'
                     elif fail_here and mode in ("secret","secret-hex"):
-                        response.fixture_body=key.encode() if mode=="secret" else key.encode().hex().encode()
+                        body=key.encode() if mode=="secret" else key.encode().hex().encode()
+                    conn.getresponse.return_value=http_response(body,truncated=fail_here and mode=="framing")
                     return conn
-                def read_body(response):
-                    if response.fixture_body is None:
-                        raise local.AdapterFailure("HTTP-FRAMING","fixture-sensitive-response")
-                    return response.fixture_body
                 with patch.object(p,"now",clock.now),patch.object(p.time,"sleep",clock.sleep), \
                      patch.object(p.remote,"api_key",return_value=key), \
-                     patch.object(p.http.client,"HTTPSConnection",side_effect=make_connection), \
-                     patch.object(p.local,"read_body",side_effect=read_body):
+                     patch.object(p.http.client,"HTTPSConnection",side_effect=make_connection):
                     summary=p.run(plan,pin,out,ack_public_cloud=True)
                 reason={"stale-tls":"SEND-WINDOW","midnight-tls":"SEND-WINDOW",
                     "transport":"TRANSPORT-OR-FRAMING","framing":"TRANSPORT-OR-FRAMING",
