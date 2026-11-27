@@ -1,0 +1,160 @@
+{
+  "all_reported_cost_zero": true,
+  "arms": {
+    "en": {
+      "fields": 96,
+      "items": 12,
+      "mean_correct_probability": 0.9990077829716676,
+      "median_request_seconds": 0.4068942329613492,
+      "minimum_correct_probability": 0.9964671685999628,
+      "per_question": {
+        "p1_agent": {
+          "mean_brier": 1.4967455914418229e-06,
+          "mean_correct_probability": 0.9990958282560938,
+          "n": 12
+        },
+        "p1_modality": {
+          "mean_brier": 4.623945740785171e-06,
+          "mean_correct_probability": 0.9987693153790257,
+          "n": 12
+        },
+        "p1_negated": {
+          "mean_brier": 1.7721398629889534e-06,
+          "mean_correct_probability": 0.9992134910048974,
+          "n": 12
+        },
+        "p1_theme": {
+          "mean_brier": 1.9852086347458945e-06,
+          "mean_correct_probability": 0.9990509335903499,
+          "n": 12
+        },
+        "p2_agent": {
+          "mean_brier": 1.614830887019641e-06,
+          "mean_correct_probability": 0.9990906980344646,
+          "n": 12
+        },
+        "p2_modality": {
+          "mean_brier": 4.273921354726082e-06,
+          "mean_correct_probability": 0.9987830129034422,
+          "n": 12
+        },
+        "p2_negated": {
+          "mean_brier": 3.7781777691417732e-06,
+          "mean_correct_probability": 0.9989947889225598,
+          "n": 12
+        },
+        "p2_theme": {
+          "mean_brier": 1.5941634139292598e-06,
+          "mean_correct_probability": 0.9990641956825073,
+          "n": 12
+        }
+      },
+      "sum_request_seconds": 5.024816849036142
+    },
+    "ja": {
+      "fields": 96,
+      "items": 12,
+      "mean_correct_probability": 0.9979601958994453,
+      "median_request_seconds": 0.4084311914630234,
+      "minimum_correct_probability": 0.9760020843112055,
+      "per_question": {
+        "p1_agent": {
+          "mean_brier": 8.872658682765222e-07,
+          "mean_correct_probability": 0.9992741403425638,
+          "n": 12
+        },
+        "p1_modality": {
+          "mean_brier": 4.094459343117771e-06,
+          "mean_correct_probability": 0.9988004404659915,
+          "n": 12
+        },
+        "p1_negated": {
+          "mean_brier": 3.2914223177382184e-05,
+          "mean_correct_probability": 0.9969693710355721,
+          "n": 12
+        },
+        "p1_theme": {
+          "mean_brier": 5.044270411771128e-06,
+          "mean_correct_probability": 0.9988713821428191,
+          "n": 12
+        },
+        "p2_agent": {
+          "mean_brier": 4.5122799067829563e-07,
+          "mean_correct_probability": 0.999467436989488,
+          "n": 12
+        },
+        "p2_modality": {
+          "mean_brier": 3.5042264859328273e-06,
+          "mean_correct_probability": 0.9989278641472988,
+          "n": 12
+        },
+        "p2_negated": {
+          "mean_brier": 0.00028101758231059113,
+          "mean_correct_probability": 0.9920202168674205,
+          "n": 12
+        },
+        "p2_theme": {
+          "mean_brier": 6.894162271562162e-07,
+          "mean_correct_probability": 0.9993507152044082,
+          "n": 12
+        }
+      },
+      "sum_request_seconds": 5.137620426015928
+    },
+    "mini": {
+      "fields": 96,
+      "items": 12,
+      "mean_correct_probability": 0.9998426252279367,
+      "median_request_seconds": 0.40791371592786163,
+      "minimum_correct_probability": 0.9996595846823678,
+      "per_question": {
+        "p1_agent": {
+          "mean_brier": 1.1402673401193021e-07,
+          "mean_correct_probability": 0.9997378521174459,
+          "n": 12
+        },
+        "p1_modality": {
+          "mean_brier": 2.8038916773529787e-08,
+          "mean_correct_probability": 0.9998830230338147,
+          "n": 12
+        },
+        "p1_negated": {
+          "mean_brier": 2.0403664893723664e-08,
+          "mean_correct_probability": 0.9999003238832418,
+          "n": 12
+        },
+        "p1_theme": {
+          "mean_brier": 5.670184393963951e-08,
+          "mean_correct_probability": 0.9998152846306709,
+          "n": 12
+        },
+        "p2_agent": {
+          "mean_brier": 6.905329500505348e-08,
+          "mean_correct_probability": 0.9997935908998196,
+          "n": 12
+        },
+        "p2_modality": {
+          "mean_brier": 3.062018516263502e-08,
+          "mean_correct_probability": 0.9998768487891524,
+          "n": 12
+        },
+        "p2_negated": {
+          "mean_brier": 1.302108372064613e-08,
+          "mean_correct_probability": 0.9999206852583072,
+          "n": 12
+        },
+        "p2_theme": {
+          "mean_brier": 5.8795007196731955e-08,
+          "mean_correct_probability": 0.9998133932110403,
+          "n": 12
+        }
+      },
+      "sum_request_seconds": 4.946083814138547
+    }
+  },
+  "certification_effect": "NONE",
+  "last_observation_completed_at": "2026-11-27T12:22:15.730591+00:00",
+  "plan_sha256": "fd419f2f23f3f112b02c41d524f2e3d3985e9f750253b2cef89225ebbc857c8c",
+  "scope": "Post-hoc descriptive statistics on 12 fixed items per arm, all correct; not calibration validity, statistical inference, independent replication or certification.",
+  "snapshot_sha256": "22c23941755ceb6d85060fccc37bde1dd5845488593320640a80b4cdf7197fdc"
+}

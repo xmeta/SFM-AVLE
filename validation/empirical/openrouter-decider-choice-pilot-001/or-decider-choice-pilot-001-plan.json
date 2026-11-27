@@ -1,0 +1,226 @@
+{
+  "certification_effect": "NONE",
+  "choice_protocol": "PAIR-COMP-CHOICE/1.0.0",
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "corpus_manifest_sha256": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "execution_order": [
+    {
+      "item_id": "pair-comp-000",
+      "language": "en",
+      "request_sha256": "e760f86a28d82fdca0262c97eb35ee3a34023377aa67cc910f9b1fdcb019d4ff"
+    },
+    {
+      "item_id": "pair-comp-000",
+      "language": "mini",
+      "request_sha256": "480cb298716b1d6714ba9de095f6267d998bbec79de86139f71919e57e0a9ebd"
+    },
+    {
+      "item_id": "pair-comp-000",
+      "language": "ja",
+      "request_sha256": "ed20e9bd80e2dad221ffc4a40fccddf485e4ad2e46cc9b13d1a4ef3836bf3360"
+    },
+    {
+      "item_id": "pair-comp-015",
+      "language": "mini",
+      "request_sha256": "1db6390aacdbc8ecac74628ad43f2b368d7e1548dd4a7787b329fa4284baaafa"
+    },
+    {
+      "item_id": "pair-comp-015",
+      "language": "ja",
+      "request_sha256": "0fb65452b65b98c7000a56caa76cdf8425b3a8be64be8072fc3fa1c9931c400e"
+    },
+    {
+      "item_id": "pair-comp-015",
+      "language": "en",
+      "request_sha256": "2004af62ee6c289dfb3acb5d4fc091b5998713360cc342ef6490517cf6a2acea"
+    },
+    {
+      "item_id": "pair-comp-017",
+      "language": "ja",
+      "request_sha256": "303c53b2113c7a76cedb0ec8ca8e35ee6b436321477c0165313c908491e8b6c1"
+    },
+    {
+      "item_id": "pair-comp-017",
+      "language": "en",
+      "request_sha256": "20976a60d65f83002eb601c101402f944af7c124acd31b794b581cc66071e756"
+    },
+    {
+      "item_id": "pair-comp-017",
+      "language": "mini",
+      "request_sha256": "ef59f9286b51a46226eaeed60e619e5159cd8fdcdf77d8716fe46b73a919c2f7"
+    },
+    {
+      "item_id": "pair-comp-030",
+      "language": "en",
+      "request_sha256": "7e445dbb4a28844bfb49e14e5c7bc273ae140ebd88859d6e05bdb0b380788147"
+    },
+    {
+      "item_id": "pair-comp-030",
+      "language": "mini",
+      "request_sha256": "b2b904cc51800063bb0ce2b4964f9ea7d94e66e641be99eb03c2fc862bac7c3f"
+    },
+    {
+      "item_id": "pair-comp-030",
+      "language": "ja",
+      "request_sha256": "e7778254bddb6b82b880c9f4fe8bbee986d5386cddf8094490fac5c26093ac9a"
+    },
+    {
+      "item_id": "pair-comp-034",
+      "language": "mini",
+      "request_sha256": "fe5841dcd0e0fa574731e83e8c34c119d38c4a101686dfd4db9f2c20182d40e4"
+    },
+    {
+      "item_id": "pair-comp-034",
+      "language": "ja",
+      "request_sha256": "3537b47ac2b6767a6262fca61e7c46fca70303365900e106794cd810af674b67"
+    },
+    {
+      "item_id": "pair-comp-034",
+      "language": "en",
+      "request_sha256": "40f438240eb309bb86d2f72f1722c73f15edc99cb03fd4fdc2c8812e51968a81"
+    },
+    {
+      "item_id": "pair-comp-045",
+      "language": "ja",
+      "request_sha256": "256a86fe47248c0a496c3288479f76fab01331a73cce7431fd43a367afe1a4b4"
+    },
+    {
+      "item_id": "pair-comp-045",
+      "language": "en",
+      "request_sha256": "1666674477db9f218102f60f4662a5f37e0699b1e53fab575c347a3365140dbe"
+    },
+    {
+      "item_id": "pair-comp-045",
+      "language": "mini",
+      "request_sha256": "4647fe9ca1dc65ce892a4de1e35123c62ff3df9fb1d8e43e550350c31a033802"
+    },
+    {
+      "item_id": "pair-comp-051",
+      "language": "en",
+      "request_sha256": "d3c497cb80f4f307ddb73c076d81a8b823ff17ae4814d9a290b913cdce587026"
+    },
+    {
+      "item_id": "pair-comp-051",
+      "language": "mini",
+      "request_sha256": "edcdf03791d32a6f13a77f471bf559a71e655e8eaf7028054a4ce8e22dcb425b"
+    },
+    {
+      "item_id": "pair-comp-051",
+      "language": "ja",
+      "request_sha256": "b6ca43543f8a00943723142c06ceb5d82c47dfba22b3a9251079b11ca06bdeeb"
+    },
+    {
+      "item_id": "pair-comp-060",
+      "language": "mini",
+      "request_sha256": "fb4a5914115c22d7f3f360a8d150d90009f027137add96403f245f9f805c06fc"
+    },
+    {
+      "item_id": "pair-comp-060",
+      "language": "ja",
+      "request_sha256": "cff1a0b328db917433068ecb94e53d3dfc798e7b1ee4356dd4b7728d9d62b695"
+    },
+    {
+      "item_id": "pair-comp-060",
+      "language": "en",
+      "request_sha256": "b6fa69bbfc1fe5bfc3664909de99e424152edf068cc1860fda3ae2cc0cced36d"
+    },
+    {
+      "item_id": "pair-comp-068",
+      "language": "ja",
+      "request_sha256": "28484e8b83af47f7ab7b950bcfa7f05c44717e6587a53845bc3fa6a9ebe903f4"
+    },
+    {
+      "item_id": "pair-comp-068",
+      "language": "en",
+      "request_sha256": "c2191d9bdbd075fd729d3134e8cc505472d946ac9766984bbc8178d60240acfe"
+    },
+    {
+      "item_id": "pair-comp-068",
+      "language": "mini",
+      "request_sha256": "8ba3708b8ee54ba9b49e1a6751be0195ac5db4b9e8660e99b80080225fcc9341"
+    },
+    {
+      "item_id": "pair-comp-075",
+      "language": "en",
+      "request_sha256": "4562d484da9daddcbbdb9e4fbfdfaec28a7e8bcf751ade2420e0616a9ac8b7b7"
+    },
+    {
+      "item_id": "pair-comp-075",
+      "language": "mini",
+      "request_sha256": "8ccf9e995917a7fe4b56d89e687dae8f92eb1d5ff55ef2f0fe68f1ae22941f4d"
+    },
+    {
+      "item_id": "pair-comp-075",
+      "language": "ja",
+      "request_sha256": "8d068d3b1d4c0bc991f546d907f22526331d8e8d128037f7bc28b735ff42f1cf"
+    },
+    {
+      "item_id": "pair-comp-085",
+      "language": "mini",
+      "request_sha256": "914ecf030ade3214bcec3154f8606d046d42355428c53c0cbcef67c1681f3c1a"
+    },
+    {
+      "item_id": "pair-comp-085",
+      "language": "ja",
+      "request_sha256": "c9d36a799b24f9b90d6c5e935d2f7a4cf237ffa7b2ff7c1bfa9e58e4c7d3c346"
+    },
+    {
+      "item_id": "pair-comp-085",
+      "language": "en",
+      "request_sha256": "021888a8b9775e38f6ea702e81cfc14b103d2102648e0816982d99d9df6c8a85"
+    },
+    {
+      "item_id": "pair-comp-090",
+      "language": "ja",
+      "request_sha256": "365c501ce7de7e42978a5275cc04b1041ae75fed8580f71bacd9ba9a79308865"
+    },
+    {
+      "item_id": "pair-comp-090",
+      "language": "en",
+      "request_sha256": "f6094cfac8b93a90e777113d1df81c2e86c6c134f3db80213fca892e5de64540"
+    },
+    {
+      "item_id": "pair-comp-090",
+      "language": "mini",
+      "request_sha256": "5c0f9fa841a86bbaec639ed5961d6f5f68550839e0628f1aa5e92d6caa78fd7d"
+    }
+  ],
+  "items": [
+    "pair-comp-000",
+    "pair-comp-015",
+    "pair-comp-017",
+    "pair-comp-030",
+    "pair-comp-034",
+    "pair-comp-045",
+    "pair-comp-051",
+    "pair-comp-060",
+    "pair-comp-068",
+    "pair-comp-075",
+    "pair-comp-085",
+    "pair-comp-090"
+  ],
+  "model": "perplexity/pplx-decider-v1.3:free",
+  "model_echo": "perplexity/pplx-decider-v1.3-20261112",
+  "policy": {
+    "comparison": "COMPLETE-PILOT-ONLY",
+    "endpoint": "https://openrouter.ai/api/alpha/decisions",
+    "failure": "STOP-FIRST",
+    "gap_seconds": 10,
+    "http_timeout_seconds": 60,
+    "max_requests": 36,
+    "price_ceiling": 0,
+    "public_cloud_consent_required": true,
+    "questions_per_request": 8,
+    "retry": "NONE",
+    "schedule": "SAME-UTC-DAY"
+  },
+  "preregistration_id": "issue-45-decider-choice-pilot-001",
+  "protocol_id": "PAIR-COMP-CHOICE-PILOT/1.0.0",
+  "provider": "Perplexity",
+  "reference": {
+    "execution_commit": "08f9a8396e5afb123ed9d379082fcf495f10b288",
+    "reference_source_sha256": "b010eda3a060c6a00b65d58b303d533bdc80b136d1adb44a30d6c7c6506ba163"
+  },
+  "study_id": "or-decider-choice-pilot-001"
+}

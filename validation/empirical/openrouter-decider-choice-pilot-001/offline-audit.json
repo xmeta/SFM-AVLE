@@ -1,0 +1,92 @@
+{
+  "final_report_present": true,
+  "scope": "Captured-byte offline replay; no independent model execution or billing proof.",
+  "snapshot_sha256": "22c23941755ceb6d85060fccc37bde1dd5845488593320640a80b4cdf7197fdc",
+  "summary": {
+    "arms": {
+      "en": {
+        "field_accuracy": 1.0,
+        "field_exact_rate": 1.0,
+        "mean_question_brier": 2.6423916568473244e-06,
+        "observed_correct_fields": 96,
+        "observed_exact_items": 12,
+        "observed_input_tokens": 7006,
+        "observed_output_tokens": 96,
+        "observed_tied_fields": 0,
+        "planned": 12,
+        "scored": 12
+      },
+      "ja": {
+        "field_accuracy": 1.0,
+        "field_exact_rate": 1.0,
+        "mean_question_brier": 4.107533397686326e-05,
+        "observed_correct_fields": 96,
+        "observed_exact_items": 12,
+        "observed_input_tokens": 7098,
+        "observed_output_tokens": 96,
+        "observed_tied_fields": 0,
+        "planned": 12,
+        "scored": 12
+      },
+      "mini": {
+        "field_accuracy": 1.0,
+        "field_exact_rate": 1.0,
+        "mean_question_brier": 4.8832591337986227e-08,
+        "observed_correct_fields": 96,
+        "observed_exact_items": 12,
+        "observed_input_tokens": 6744,
+        "observed_output_tokens": 96,
+        "observed_tied_fields": 0,
+        "planned": 12,
+        "scored": 12
+      }
+    },
+    "attempted": 36,
+    "certification_effect": "NONE",
+    "evidence_role": "PUBLIC-DEVELOPMENT",
+    "paired_comparisons": [
+      {
+        "a": "en",
+        "b": "mini",
+        "counts": {
+          "a_only": 0,
+          "b_only": 0,
+          "both_match": 12,
+          "neither_match": 0
+        },
+        "exact_difference": 0.0,
+        "n": 12
+      },
+      {
+        "a": "en",
+        "b": "ja",
+        "counts": {
+          "a_only": 0,
+          "b_only": 0,
+          "both_match": 12,
+          "neither_match": 0
+        },
+        "exact_difference": 0.0,
+        "n": 12
+      },
+      {
+        "a": "mini",
+        "b": "ja",
+        "counts": {
+          "a_only": 0,
+          "b_only": 0,
+          "both_match": 12,
+          "neither_match": 0
+        },
+        "exact_difference": 0.0,
+        "n": 12
+      }
+    ],
+    "pending_attempt": false,
+    "plan_sha256": "fd419f2f23f3f112b02c41d524f2e3d3985e9f750253b2cef89225ebbc857c8c",
+    "protocol_id": "PAIR-COMP-CHOICE-PILOT/1.0.0",
+    "scored": 36,
+    "status": "COMPUTED",
+    "stop": null
+  }
+}

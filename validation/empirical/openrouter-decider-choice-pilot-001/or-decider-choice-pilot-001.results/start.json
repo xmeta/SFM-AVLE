@@ -1,0 +1,11 @@
+{
+  "ack_public_cloud": true,
+  "plan_sha256": "fd419f2f23f3f112b02c41d524f2e3d3985e9f750253b2cef89225ebbc857c8c",
+  "quota": {
+    "limit": 1000,
+    "remaining": 629,
+    "used": 371
+  },
+  "quota_requested_at": "2026-11-27T12:15:16.116067+00:00",
+  "started_at": "2026-11-27T12:15:16.350303+00:00"
+}
