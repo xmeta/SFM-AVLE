@@ -1,0 +1,1551 @@
+{
+  "arm_order": [
+    "en",
+    "mini",
+    "ja"
+  ],
+  "certification_effect": "NONE",
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "n_per_arm": 96,
+  "paired_comparisons": [
+    {
+      "a": "ja",
+      "b": "en",
+      "counts": {
+        "a_only": 0,
+        "b_only": 0,
+        "both_match": 0,
+        "neither_match": 96
+      },
+      "exact_recovery_difference_a_minus_b": 0.0,
+      "n": 96,
+      "paired_rows": [
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-000"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-001"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-002"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-003"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-004"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-005"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-006"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-007"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-008"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-009"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-010"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-011"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-012"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-013"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-014"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-015"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-016"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-017"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-018"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-019"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-020"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-021"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-022"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-023"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-024"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-025"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-026"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-027"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-028"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-029"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-030"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-031"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-032"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-033"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-034"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-035"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-036"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-037"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-038"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-039"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-040"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-041"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-042"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-043"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-044"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-045"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-046"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-047"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-048"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-049"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-050"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-051"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-052"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-053"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-054"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-055"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-056"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-057"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-058"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-059"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-060"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-061"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-062"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-063"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-064"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-065"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-066"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-067"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-068"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-069"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-070"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-071"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-072"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-073"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-074"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-075"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-076"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-077"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-078"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-079"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-080"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-081"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-082"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-083"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-084"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-085"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-086"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-087"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-088"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-089"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-090"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-091"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-092"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-093"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-094"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-095"
+        }
+      ]
+    },
+    {
+      "a": "ja",
+      "b": "mini",
+      "counts": {
+        "a_only": 0,
+        "b_only": 0,
+        "both_match": 0,
+        "neither_match": 96
+      },
+      "exact_recovery_difference_a_minus_b": 0.0,
+      "n": 96,
+      "paired_rows": [
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-000"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-001"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-002"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-003"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-004"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-005"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-006"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-007"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-008"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-009"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-010"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-011"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-012"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-013"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-014"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-015"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-016"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-017"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-018"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-019"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-020"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-021"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-022"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-023"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-024"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-025"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-026"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-027"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-028"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-029"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-030"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-031"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-032"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-033"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-034"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-035"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-036"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-037"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-038"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-039"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-040"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-041"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-042"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-043"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-044"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-045"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-046"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-047"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-048"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-049"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-050"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-051"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-052"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-053"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-054"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-055"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-056"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-057"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-058"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-059"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-060"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-061"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-062"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-063"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-064"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-065"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-066"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-067"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-068"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-069"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-070"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-071"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-072"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-073"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-074"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-075"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-076"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-077"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-078"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-079"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-080"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-081"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-082"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-083"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-084"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-085"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-086"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-087"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-088"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-089"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-090"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-091"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-092"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-093"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-094"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-095"
+        }
+      ]
+    },
+    {
+      "a": "en",
+      "b": "mini",
+      "counts": {
+        "a_only": 0,
+        "b_only": 0,
+        "both_match": 0,
+        "neither_match": 96
+      },
+      "exact_recovery_difference_a_minus_b": 0.0,
+      "n": 96,
+      "paired_rows": [
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-000"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-001"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-002"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-003"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-004"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-005"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-006"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-007"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-008"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-009"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-010"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-011"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-012"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-013"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-014"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-015"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-016"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-017"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-018"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-019"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-020"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-021"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-022"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-023"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-024"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-025"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-026"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-027"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-028"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-029"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-030"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-031"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-032"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-033"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-034"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-035"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-036"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-037"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-038"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-039"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-040"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-041"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-042"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-043"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-044"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-045"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-046"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-047"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-048"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-049"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-050"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-051"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-052"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-053"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-054"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-055"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-056"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-057"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-058"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-059"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-060"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-061"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-062"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-063"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-064"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-065"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-066"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-067"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-068"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-069"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-070"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-071"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-072"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-073"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-074"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-075"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-076"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-077"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-078"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-079"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-080"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-081"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-082"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-083"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-084"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-085"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-086"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-087"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-088"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-089"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-090"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-091"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-092"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-093"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-094"
+        },
+        {
+          "a_match": false,
+          "b_match": false,
+          "item_id": "pair-comp-095"
+        }
+      ]
+    }
+  ],
+  "protocol_id": "PAIR-COMP-LOCAL-STUDY/1.0.0",
+  "reference_commit": "ad4ae4f212981a6da50f84135db8ce82fd1b00ee",
+  "reported_failure": null,
+  "scope": "Original evaluator replay of captured bytes only; no model calls, token usage or independent replication.",
+  "snapshot_sha256": "d163651e2b313898b30e48d4520d42f7313c204cb3035feeda3b3788b357ac03",
+  "status": "COMPUTED",
+  "study_manifest_sha256": "cf8fa93eb782c0416cc8ccb3fa40d9144d7a95c6f980a84622062bf3880f86b8",
+  "study_report_sha256": "644ab2800d037645ad6bbbeb9258c10a5985ae0599cfb2cd688bde7420b00e86",
+  "unverified_report_sha256": {},
+  "verified_arms": {
+    "en": {
+      "counts": {
+        "ABSTAIN": 0,
+        "ADAPTER-ERROR": 0,
+        "EXACT-MATCH": 0,
+        "INVALID-RESPONSE": 96,
+        "NONMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "elapsed_seconds_sum": 1663.6028396862093,
+      "exact_recovery_rate": 0.0,
+      "observations": 96,
+      "report_sha256": "8c4cedba283ff7104d8a0760f3a4340fdf4d20677a078282da28612311e2c439",
+      "status": "COMPUTED"
+    },
+    "ja": {
+      "counts": {
+        "ABSTAIN": 0,
+        "ADAPTER-ERROR": 0,
+        "EXACT-MATCH": 0,
+        "INVALID-RESPONSE": 96,
+        "NONMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "elapsed_seconds_sum": 1250.9077784896363,
+      "exact_recovery_rate": 0.0,
+      "observations": 96,
+      "report_sha256": "0b96a1e91c2ec89065fc7843c06c5c8c141e174fd2076624b78f3f0eaf93f69f",
+      "status": "COMPUTED"
+    },
+    "mini": {
+      "counts": {
+        "ABSTAIN": 0,
+        "ADAPTER-ERROR": 0,
+        "EXACT-MATCH": 0,
+        "INVALID-RESPONSE": 96,
+        "NONMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "elapsed_seconds_sum": 1559.6153989140876,
+      "exact_recovery_rate": 0.0,
+      "observations": 96,
+      "report_sha256": "773ff1a57e8e313ecbf4cd3101e101d7e903b0266617742ca45abf09b11f9232",
+      "status": "COMPUTED"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "arm_order": [
+    "en",
+    "mini",
+    "ja"
+  ],
+  "arms": [
+    {
+      "adapter_manifest_sha256": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+      "language": "en",
+      "leu_id": "PAIR-COMP-EN/1.0.0",
+      "plan_sha256": "5b44a2c8549ac1b9ea88e3b9f560e880626a4aba5be6da951f824ca9852fffc7"
+    },
+    {
+      "adapter_manifest_sha256": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+      "language": "mini",
+      "leu_id": "PAIR-COMP-MINI/1.0.0",
+      "plan_sha256": "57af22ddb7636f71abf576ae20ce180c5d33261cebb200e163d1afadaf756678"
+    },
+    {
+      "adapter_manifest_sha256": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+      "language": "ja",
+      "leu_id": "PAIR-COMP-JA/1.0.0",
+      "plan_sha256": "01b5abd0828bcd73c94e64bc9d5d9117b2147f18487e3ae886f53f57d6771bce"
+    }
+  ],
+  "benchmark_role": "PUBLIC-DEVELOPMENT",
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "corpus_manifest_sha256": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+  "execution_kind": "MODEL-ATTESTED",
+  "files": {
+    "benchmark.json": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "config.json": "079b471938a4929c2cc280fa9c59ce2937769b6cf0e283e27c16cc10d0f2c915",
+    "corpus-report.json": "07ee7e57b9bc33a84b99ff41c32b00c924984b18605c891d8eb6e03001a3930e",
+    "en-adapter-manifest.json": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+    "en-plan.json": "5b44a2c8549ac1b9ea88e3b9f560e880626a4aba5be6da951f824ca9852fffc7",
+    "en-specification.txt": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "en-surfaces.json": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+    "ja-adapter-manifest.json": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+    "ja-plan.json": "01b5abd0828bcd73c94e64bc9d5d9117b2147f18487e3ae886f53f57d6771bce",
+    "ja-specification.txt": "bb48208ae9273234486ee03af722254cf0302920c6f1b8fc45c459453d53fb80",
+    "ja-surfaces.json": "605c17913901446a1da0986708fbb511a099c900a56d6474ce828a87c8fb92f4",
+    "manifest.json": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+    "mini-adapter-manifest.json": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+    "mini-plan.json": "57af22ddb7636f71abf576ae20ce180c5d33261cebb200e163d1afadaf756678",
+    "mini-specification.txt": "ac6b2a5d7d957f29f5a8c64d5860ed0d8e7bf4dad9bcaa2a9b59a1cd9210ec3a",
+    "mini-surfaces.json": "69b8e27e9976223c4b19b52fa2525c3e67559dbccbf44970dcdb0b6ea5e92d23",
+    "model-evidence": "c2d5648cb06c697ac38323997cfaa2fa8b3fd4e2fb1890dcf0fab0f1849760df"
+  },
+  "max_requested_completion_tokens": 294912,
+  "policy": {
+    "comparison": "COMPLETE-THREE-ARM-CENSUS-ONLY",
+    "infrastructure_failure": "FINISH-CURRENT-ARM-THEN-STOP",
+    "item_order": "SORTED-ITEM-ID",
+    "max_adapter_launches": 288,
+    "repetitions_per_arm": 1,
+    "retry": "NONE"
+  },
+  "prepared_reference_source_sha256": "e0977ab4f2fb035421f5ad4a75e768fff54d186a6c88e469b4951ec0608989da",
+  "preregistration_id": "issue-45-local-comp-cpu-001",
+  "protocol_id": "PAIR-COMP-LOCAL-STUDY/1.0.0",
+  "study_id": "local-comp-qwen25-3b-cpu-001",
+  "timeout_seconds": 150.0
+}

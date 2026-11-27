@@ -1,0 +1,391 @@
+{
+  "benchmark_sha256": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+  "items": [
+    {
+      "item_id": "pair-comp-000",
+      "surface": "It is possible that Aki sees Beni. Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-001",
+      "surface": "Aki sees Beni. It is possible that Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-002",
+      "surface": "It is possible that Aki sees Beni. Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-003",
+      "surface": "Aki sees Beni. It is possible that Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-004",
+      "surface": "It is possible that Aki does not see Beni. Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-005",
+      "surface": "Aki does not see Beni. It is possible that Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-006",
+      "surface": "It is possible that Aki does not see Beni. Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-007",
+      "surface": "Aki does not see Beni. It is possible that Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-008",
+      "surface": "It is possible that Aki sees Beni. Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-009",
+      "surface": "Aki sees Beni. It is possible that Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-010",
+      "surface": "It is possible that Aki sees Beni. Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-011",
+      "surface": "Aki sees Beni. It is possible that Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-012",
+      "surface": "It is possible that Aki does not see Beni. Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-013",
+      "surface": "Aki does not see Beni. It is possible that Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-014",
+      "surface": "It is possible that Aki does not see Beni. Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-015",
+      "surface": "Aki does not see Beni. It is possible that Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-016",
+      "surface": "It is possible that Aki sees Chika. Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-017",
+      "surface": "Aki sees Chika. It is possible that Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-018",
+      "surface": "It is possible that Aki sees Chika. Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-019",
+      "surface": "Aki sees Chika. It is possible that Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-020",
+      "surface": "It is possible that Aki does not see Chika. Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-021",
+      "surface": "Aki does not see Chika. It is possible that Chika helps Beni."
+    },
+    {
+      "item_id": "pair-comp-022",
+      "surface": "It is possible that Aki does not see Chika. Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-023",
+      "surface": "Aki does not see Chika. It is possible that Chika does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-024",
+      "surface": "It is possible that Aki sees Chika. Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-025",
+      "surface": "Aki sees Chika. It is possible that Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-026",
+      "surface": "It is possible that Aki sees Chika. Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-027",
+      "surface": "Aki sees Chika. It is possible that Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-028",
+      "surface": "It is possible that Aki does not see Chika. Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-029",
+      "surface": "Aki does not see Chika. It is possible that Beni helps Chika."
+    },
+    {
+      "item_id": "pair-comp-030",
+      "surface": "It is possible that Aki does not see Chika. Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-031",
+      "surface": "Aki does not see Chika. It is possible that Beni does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-032",
+      "surface": "It is possible that Beni sees Aki. Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-033",
+      "surface": "Beni sees Aki. It is possible that Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-034",
+      "surface": "It is possible that Beni sees Aki. Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-035",
+      "surface": "Beni sees Aki. It is possible that Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-036",
+      "surface": "It is possible that Beni does not see Aki. Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-037",
+      "surface": "Beni does not see Aki. It is possible that Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-038",
+      "surface": "It is possible that Beni does not see Aki. Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-039",
+      "surface": "Beni does not see Aki. It is possible that Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-040",
+      "surface": "It is possible that Beni sees Aki. Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-041",
+      "surface": "Beni sees Aki. It is possible that Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-042",
+      "surface": "It is possible that Beni sees Aki. Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-043",
+      "surface": "Beni sees Aki. It is possible that Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-044",
+      "surface": "It is possible that Beni does not see Aki. Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-045",
+      "surface": "Beni does not see Aki. It is possible that Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-046",
+      "surface": "It is possible that Beni does not see Aki. Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-047",
+      "surface": "Beni does not see Aki. It is possible that Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-048",
+      "surface": "It is possible that Beni sees Chika. Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-049",
+      "surface": "Beni sees Chika. It is possible that Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-050",
+      "surface": "It is possible that Beni sees Chika. Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-051",
+      "surface": "Beni sees Chika. It is possible that Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-052",
+      "surface": "It is possible that Beni does not see Chika. Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-053",
+      "surface": "Beni does not see Chika. It is possible that Chika helps Aki."
+    },
+    {
+      "item_id": "pair-comp-054",
+      "surface": "It is possible that Beni does not see Chika. Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-055",
+      "surface": "Beni does not see Chika. It is possible that Chika does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-056",
+      "surface": "It is possible that Beni sees Chika. Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-057",
+      "surface": "Beni sees Chika. It is possible that Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-058",
+      "surface": "It is possible that Beni sees Chika. Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-059",
+      "surface": "Beni sees Chika. It is possible that Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-060",
+      "surface": "It is possible that Beni does not see Chika. Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-061",
+      "surface": "Beni does not see Chika. It is possible that Aki helps Chika."
+    },
+    {
+      "item_id": "pair-comp-062",
+      "surface": "It is possible that Beni does not see Chika. Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-063",
+      "surface": "Beni does not see Chika. It is possible that Aki does not help Chika."
+    },
+    {
+      "item_id": "pair-comp-064",
+      "surface": "It is possible that Chika sees Aki. Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-065",
+      "surface": "Chika sees Aki. It is possible that Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-066",
+      "surface": "It is possible that Chika sees Aki. Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-067",
+      "surface": "Chika sees Aki. It is possible that Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-068",
+      "surface": "It is possible that Chika does not see Aki. Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-069",
+      "surface": "Chika does not see Aki. It is possible that Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-070",
+      "surface": "It is possible that Chika does not see Aki. Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-071",
+      "surface": "Chika does not see Aki. It is possible that Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-072",
+      "surface": "It is possible that Chika sees Aki. Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-073",
+      "surface": "Chika sees Aki. It is possible that Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-074",
+      "surface": "It is possible that Chika sees Aki. Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-075",
+      "surface": "Chika sees Aki. It is possible that Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-076",
+      "surface": "It is possible that Chika does not see Aki. Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-077",
+      "surface": "Chika does not see Aki. It is possible that Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-078",
+      "surface": "It is possible that Chika does not see Aki. Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-079",
+      "surface": "Chika does not see Aki. It is possible that Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-080",
+      "surface": "It is possible that Chika sees Beni. Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-081",
+      "surface": "Chika sees Beni. It is possible that Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-082",
+      "surface": "It is possible that Chika sees Beni. Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-083",
+      "surface": "Chika sees Beni. It is possible that Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-084",
+      "surface": "It is possible that Chika does not see Beni. Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-085",
+      "surface": "Chika does not see Beni. It is possible that Beni helps Aki."
+    },
+    {
+      "item_id": "pair-comp-086",
+      "surface": "It is possible that Chika does not see Beni. Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-087",
+      "surface": "Chika does not see Beni. It is possible that Beni does not help Aki."
+    },
+    {
+      "item_id": "pair-comp-088",
+      "surface": "It is possible that Chika sees Beni. Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-089",
+      "surface": "Chika sees Beni. It is possible that Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-090",
+      "surface": "It is possible that Chika sees Beni. Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-091",
+      "surface": "Chika sees Beni. It is possible that Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-092",
+      "surface": "It is possible that Chika does not see Beni. Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-093",
+      "surface": "Chika does not see Beni. It is possible that Aki helps Beni."
+    },
+    {
+      "item_id": "pair-comp-094",
+      "surface": "It is possible that Chika does not see Beni. Aki does not help Beni."
+    },
+    {
+      "item_id": "pair-comp-095",
+      "surface": "Chika does not see Beni. It is possible that Aki does not help Beni."
+    }
+  ],
+  "leu_id": "PAIR-COMP-EN/1.0.0",
+  "schema": "sfm-avle-decoder-surfaces/v1"
+}

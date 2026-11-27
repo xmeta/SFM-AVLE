@@ -1,0 +1,1757 @@
+{
+  "certification_effect": "NONE",
+  "corpus_id": "PAIR-COMP/1.0.0",
+  "cost_scope": "surface only; bytes/code points, not tokens or C3",
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "grammar_check": "SAME-AUTHOR-ROUNDTRIP-NOT-INDEPENDENT-GOLD-AUDIT",
+  "items": 96,
+  "languages": {
+    "en": "PAIR-COMP-EN/1.0.0",
+    "ja": "PAIR-COMP-JA/1.0.0",
+    "mini": "PAIR-COMP-MINI/1.0.0"
+  },
+  "length_diagnostics": [
+    {
+      "item_id": "pair-comp-000",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-001",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-002",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-003",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-004",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-005",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-006",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-007",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-008",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-009",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-010",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-011",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-012",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-013",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-014",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-015",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-016",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-017",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-018",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-019",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-020",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-021",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-022",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-023",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-024",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-025",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-026",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-027",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-028",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-029",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-030",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-031",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-032",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-033",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-034",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-035",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-036",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-037",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-038",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-039",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-040",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-041",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-042",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-043",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-044",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-045",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-046",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-047",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-048",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-049",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-050",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-051",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-052",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-053",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-054",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-055",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-056",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-057",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-058",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-059",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-060",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-061",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-062",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-063",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-064",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-065",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-066",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-067",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-068",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-069",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-070",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-071",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-072",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-073",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-074",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-075",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-076",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-077",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-078",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-079",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-080",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-081",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-082",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-083",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-084",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-085",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-086",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-087",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-088",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-089",
+      "language": "ja",
+      "unicode_code_points": 26,
+      "utf8_bytes": 76
+    },
+    {
+      "item_id": "pair-comp-090",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-091",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-092",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-093",
+      "language": "ja",
+      "unicode_code_points": 27,
+      "utf8_bytes": 79
+    },
+    {
+      "item_id": "pair-comp-094",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-095",
+      "language": "ja",
+      "unicode_code_points": 28,
+      "utf8_bytes": 82
+    },
+    {
+      "item_id": "pair-comp-000",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-001",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-002",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-003",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-004",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-005",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-006",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-007",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-008",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-009",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-010",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-011",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-012",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-013",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-014",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-015",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-016",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-017",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-018",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-019",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-020",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-021",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-022",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-023",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-024",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-025",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-026",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-027",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-028",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-029",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-030",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-031",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-032",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-033",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-034",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-035",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-036",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-037",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-038",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-039",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-040",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-041",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-042",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-043",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-044",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-045",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-046",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-047",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-048",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-049",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-050",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-051",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-052",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-053",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-054",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-055",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-056",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-057",
+      "language": "en",
+      "unicode_code_points": 53,
+      "utf8_bytes": 53
+    },
+    {
+      "item_id": "pair-comp-058",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-059",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-060",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-061",
+      "language": "en",
+      "unicode_code_points": 61,
+      "utf8_bytes": 61
+    },
+    {
+      "item_id": "pair-comp-062",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-063",
+      "language": "en",
+      "unicode_code_points": 69,
+      "utf8_bytes": 69
+    },
+    {
+      "item_id": "pair-comp-064",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-065",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-066",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-067",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-068",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-069",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-070",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-071",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-072",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-073",
+      "language": "en",
+      "unicode_code_points": 51,
+      "utf8_bytes": 51
+    },
+    {
+      "item_id": "pair-comp-074",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-075",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-076",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-077",
+      "language": "en",
+      "unicode_code_points": 59,
+      "utf8_bytes": 59
+    },
+    {
+      "item_id": "pair-comp-078",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-079",
+      "language": "en",
+      "unicode_code_points": 67,
+      "utf8_bytes": 67
+    },
+    {
+      "item_id": "pair-comp-080",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-081",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-082",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-083",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-084",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-085",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-086",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-087",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-088",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-089",
+      "language": "en",
+      "unicode_code_points": 52,
+      "utf8_bytes": 52
+    },
+    {
+      "item_id": "pair-comp-090",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-091",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-092",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-093",
+      "language": "en",
+      "unicode_code_points": 60,
+      "utf8_bytes": 60
+    },
+    {
+      "item_id": "pair-comp-094",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-095",
+      "language": "en",
+      "unicode_code_points": 68,
+      "utf8_bytes": 68
+    },
+    {
+      "item_id": "pair-comp-000",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-001",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-002",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-003",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-004",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-005",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-006",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-007",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-008",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-009",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-010",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-011",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-012",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-013",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-014",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-015",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-016",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-017",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-018",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-019",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-020",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-021",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-022",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-023",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-024",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-025",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-026",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-027",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-028",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-029",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-030",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-031",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-032",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-033",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-034",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-035",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-036",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-037",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-038",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-039",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-040",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-041",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-042",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-043",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-044",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-045",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-046",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-047",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-048",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-049",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-050",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-051",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-052",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-053",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-054",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-055",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-056",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-057",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-058",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-059",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-060",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-061",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-062",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-063",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-064",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-065",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-066",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-067",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-068",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-069",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-070",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-071",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-072",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-073",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-074",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-075",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-076",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-077",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-078",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-079",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-080",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-081",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-082",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-083",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-084",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-085",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-086",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-087",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-088",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-089",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-090",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-091",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-092",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-093",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-094",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    },
+    {
+      "item_id": "pair-comp-095",
+      "language": "mini",
+      "unicode_code_points": 25,
+      "utf8_bytes": 25
+    }
+  ],
+  "limitations": [
+    "Two independent clauses only; no logical connective, quantifier or discourse inference",
+    "Finite factorial census; no statistical inference",
+    "Increased structural complexity does not establish empirical difficulty",
+    "No independent gold audit, actual model trial, CVL or certification"
+  ],
+  "paired_surfaces": 288,
+  "population": {
+    "ordered_first_pairs": 6,
+    "polarity_patterns": 4,
+    "possibility_allocations": 2,
+    "shared_participant_patterns": 2
+  },
+  "score_status": "NOT-A-MODEL-EVALUATION"
+}

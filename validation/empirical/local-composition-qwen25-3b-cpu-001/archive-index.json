@@ -1,0 +1,42 @@
+{
+  "audit_commit": "0fd738bc3246a303a53c4c5a22ecf1dcd29c8625",
+  "certification_effect": "NONE",
+  "derived_files": {
+    "invalid-response-diagnostics.json": "70fc5e53c8c9381f06015d44c252abd1dcbe9665e6b77743742be4e9b5eee307",
+    "offline-audit.json": "1da2168972eb38af47427a9e115944cfec8d6a7b6fb1872d275837661f228920"
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "original_files": {
+    "local-comp-qwen25-3b-cpu-001.results/en-report.json": "8c4cedba283ff7104d8a0760f3a4340fdf4d20677a078282da28612311e2c439",
+    "local-comp-qwen25-3b-cpu-001.results/ja-report.json": "0b96a1e91c2ec89065fc7843c06c5c8c141e174fd2076624b78f3f0eaf93f69f",
+    "local-comp-qwen25-3b-cpu-001.results/mini-report.json": "773ff1a57e8e313ecbf4cd3101e101d7e903b0266617742ca45abf09b11f9232",
+    "local-comp-qwen25-3b-cpu-001.results/study-report.json": "644ab2800d037645ad6bbbeb9258c10a5985ae0599cfb2cd688bde7420b00e86",
+    "local-comp-qwen25-3b-cpu-001/benchmark.json": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "local-comp-qwen25-3b-cpu-001/config.json": "079b471938a4929c2cc280fa9c59ce2937769b6cf0e283e27c16cc10d0f2c915",
+    "local-comp-qwen25-3b-cpu-001/corpus-report.json": "07ee7e57b9bc33a84b99ff41c32b00c924984b18605c891d8eb6e03001a3930e",
+    "local-comp-qwen25-3b-cpu-001/en-adapter-manifest.json": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+    "local-comp-qwen25-3b-cpu-001/en-plan.json": "5b44a2c8549ac1b9ea88e3b9f560e880626a4aba5be6da951f824ca9852fffc7",
+    "local-comp-qwen25-3b-cpu-001/en-specification.txt": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "local-comp-qwen25-3b-cpu-001/en-surfaces.json": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+    "local-comp-qwen25-3b-cpu-001/ja-adapter-manifest.json": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+    "local-comp-qwen25-3b-cpu-001/ja-plan.json": "01b5abd0828bcd73c94e64bc9d5d9117b2147f18487e3ae886f53f57d6771bce",
+    "local-comp-qwen25-3b-cpu-001/ja-specification.txt": "bb48208ae9273234486ee03af722254cf0302920c6f1b8fc45c459453d53fb80",
+    "local-comp-qwen25-3b-cpu-001/ja-surfaces.json": "605c17913901446a1da0986708fbb511a099c900a56d6474ce828a87c8fb92f4",
+    "local-comp-qwen25-3b-cpu-001/manifest.json": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+    "local-comp-qwen25-3b-cpu-001/mini-adapter-manifest.json": "91cabfece71ca0a3d1fa4893a83baf67ce91b33e2ebe012e64767d3dc48bf293",
+    "local-comp-qwen25-3b-cpu-001/mini-plan.json": "57af22ddb7636f71abf576ae20ce180c5d33261cebb200e163d1afadaf756678",
+    "local-comp-qwen25-3b-cpu-001/mini-specification.txt": "ac6b2a5d7d957f29f5a8c64d5860ed0d8e7bf4dad9bcaa2a9b59a1cd9210ec3a",
+    "local-comp-qwen25-3b-cpu-001/mini-surfaces.json": "69b8e27e9976223c4b19b52fa2525c3e67559dbccbf44970dcdb0b6ea5e92d23",
+    "local-comp-qwen25-3b-cpu-001/model-evidence": "c2d5648cb06c697ac38323997cfaa2fa8b3fd4e2fb1890dcf0fab0f1849760df",
+    "local-comp-qwen25-3b-cpu-001/study-manifest.json": "cf8fa93eb782c0416cc8ccb3fa40d9144d7a95c6f980a84622062bf3880f86b8"
+  },
+  "reference_commit": "ad4ae4f212981a6da50f84135db8ce82fd1b00ee",
+  "schema": "sfm-avle-local-composition-archive/v1",
+  "snapshot_sha256": "d163651e2b313898b30e48d4520d42f7313c204cb3035feeda3b3788b357ac03",
+  "status": "COMPUTED",
+  "study_manifest_sha256": "cf8fa93eb782c0416cc8ccb3fa40d9144d7a95c6f980a84622062bf3880f86b8",
+  "supporting_log_files": {
+    "runtime/server-001.log": "705515de32675803e0b5e80237fa87462685de6f2b8b9c3dba46d48665282632",
+    "runtime/server-002-cpu.log": "5125a6b3d84330315fb4290588dd29a08fc336b3fdedeb142f131f4d2f74f237"
+  }
+}
