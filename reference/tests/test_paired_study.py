@@ -68,7 +68,8 @@ class PairedStudyTests(unittest.TestCase):
                 "reference_source_sha256": plan["prepared_reference_source_sha256"],
                 "evidence_role": "PUBLIC-DEVELOPMENT", "certification_effect": "NONE", "n_planned": 48,
                 "status": "NOT-ASSESSABLE" if fail else "COMPUTED", "rows": rows,
-                "counts": counts, "exact_recovery_rate": None if fail else counts["EXACT-MATCH"] / 48}
+                "counts": counts, "exact_recovery_rate": None if fail else counts["EXACT-MATCH"] / 48,
+                "server_reported_usage": local.summarize_usage(rows,48)}
 
     def test_golden_manifest_and_full_factorial(self):
         files = study.frozen_corpus()
@@ -239,7 +240,7 @@ class PairedStudyTests(unittest.TestCase):
                     self.end_headers()
                     return
                 answer = expected[index][1]
-                body = local.json_bytes({"model":"fixture","choices":[{"finish_reason":"stop",
+                body = local.json_bytes({"model":"fixture","usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15},"choices":[{"finish_reason":"stop",
                     "message":{"role":"assistant","content":answer}}]})
                 self.send_response(200)
                 self.send_header("Content-Length",str(len(body)))
@@ -298,6 +299,14 @@ class PairedStudyTests(unittest.TestCase):
                     self.assertEqual(population,len(json.loads(raw)["rows"]))
                 self.assertEqual(pin,summary["study_manifest_sha256"])
                 self.assertEqual(1,summary["arm_rates"]["mini"])
+                usage = summary["server_reported_usage"]
+                self.assertEqual(population,usage["mini"]["coverage"]["REPORTED"])
+                self.assertEqual(population*15,usage["mini"]["reported_token_sums"]["total_tokens"])
+                self.assertTrue(usage["mini"]["all_planned_usage_reported"])
+                self.assertEqual(population-(1 if failure else 0),usage["ja"]["coverage"]["REPORTED"])
+                self.assertEqual(not failure,usage["ja"]["all_planned_usage_reported"])
+                self.assertEqual(None if failure else population*15,
+                                 None if usage["en"] is None else usage["en"]["reported_token_sums"]["total_tokens"])
                 if failure:
                     self.assertIsNone(summary["paired_comparisons"])
                     self.assertFalse((out/"en-report.json").exists())
@@ -348,3 +357,37 @@ class PairedStudyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"golden manifest mismatch"):
                 study.frozen_composition()
 
+
+    def test_required_usage_summary(self):
+        files = self.fixture()
+        lang = "mini"
+        args = (files[f"{lang}-plan.json"], files["benchmark.json"], files[f"{lang}-surfaces.json"],
+                files[f"{lang}-specification.txt"], files[f"{lang}-adapter-manifest.json"])
+        report = self.fake_report(*args)
+        # One authentic projected usage record, other records unverified.
+        row = report["rows"][0]
+        diag = {"reason":"CONTENT","finish_reason":"stop","http_status":200,
+                "usage_status":"REPORTED","usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15}}
+        raw = local.DIAGNOSTIC_PREFIX + local.json_bytes(diag)
+        row.update(adapter_diagnostic=diag,stderr_bytes=len(raw),stderr_sha256=trial.digest(raw))
+        report["server_reported_usage"]=local.summarize_usage(report["rows"],48)
+        self.assertEqual(1,report["server_reported_usage"]["coverage"]["REPORTED"])
+        self.assertTrue(study.validate_report(report,lang,files)[0])
+        for mutate in (
+            lambda r:r.pop("server_reported_usage"),
+            lambda r:r.update(server_reported_usage=None),
+            lambda r:r["server_reported_usage"]["coverage"].update(REPORTED=2),
+            lambda r:r["server_reported_usage"]["reported_token_sums"].update(total_tokens=999),
+            lambda r:r["server_reported_usage"].update(n_planned=49),
+            lambda r:r["server_reported_usage"].update(all_planned_usage_reported=True),
+            lambda r:r["rows"][0].update(stderr_sha256="0"*64),
+        ):
+            modified=copy.deepcopy(report)
+            mutate(modified)
+            with self.assertRaisesRegex(ValueError,"server-reported usage summary mismatch"):
+                study.validate_report(modified,lang,files)
+        report["rows"][0]["stderr_sha256"]="0"*64
+        report["server_reported_usage"]=local.summarize_usage(report["rows"],48)
+        self.assertEqual(48,report["server_reported_usage"]["coverage"]["UNVERIFIED"])
+        self.assertIsNone(report["server_reported_usage"]["reported_token_sums"])
+        self.assertTrue(study.validate_report(report,lang,files)[0])

@@ -258,6 +258,9 @@ def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=
     if (not same_json(report["counts"], counts) or report["status"] != ("COMPUTED" if complete else "NOT-ASSESSABLE")
             or not same_json(report["exact_recovery_rate"], counts["EXACT-MATCH"] / expected_n if complete else None)):
         raise ValueError("arm report outcome mismatch")
+    if remote_evidence is None:
+        if "server_reported_usage" not in report or not same_json(report["server_reported_usage"], local.summarize_usage(rows, expected_n)):
+            raise ValueError("server-reported usage summary mismatch")
     return complete, retention_counts
 
 
@@ -334,10 +337,12 @@ def run_study(bundle, expected_sha256, output):
                "observation_retention_counts": checks, "unverified_arm_report_sha256": unverified,
                "arm_rates": {lang: reports[lang]["exact_recovery_rate"] if lang in reports else None for lang in ARMS},
                "paired_comparisons": comparisons(reports, expected_n=n) if complete else None,
+               "server_reported_usage": {lang: local.summarize_usage(reports[lang]["rows"], n)
+                                         if lang in reports else None for lang in ARMS},
                "limitations": ["Descriptive finite census only; no statistical inference or causal language effect",
                                "One ordered pass; no repeated sampling, order effects or prior model knowledge control",
                                "Model identity/configuration compliance not independently verified",
-                               "No actual token usage, C3, full C1, CVL promotion or certification"]}
+                               "Optional server-reported token usage is not independently verified; no C3, full C1, CVL promotion or certification"]}
     trial.publish_report(output / "study-report.json", summary)
     return summary
 

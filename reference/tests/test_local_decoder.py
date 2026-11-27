@@ -103,6 +103,8 @@ class LocalDecoderTests(unittest.TestCase):
                                preregistration_id="fixture/1", execution_kind="SYNTHETIC-CONFORMANCE",
                                timeout_seconds=5)
         self.reply["choices"][0]["message"]["content"] = json.dumps({"status": "ok", "cmr": benchmark["items"][0]["cmr"]})
+        self.reply["usage"] = {"prompt_tokens": 22, "completion_tokens": 9, "total_tokens": 31,
+                               "private_field": "do not retain"}
         with tempfile.TemporaryDirectory() as d:
             config_path, evidence_path = Path(d) / "config", Path(d) / "evidence"
             config_path.write_bytes(cfg)
@@ -114,6 +116,11 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual("NONE", report["certification_effect"])
             self.assertEqual(1, len(self.calls))
             self.assertEqual("CONTENT", report["rows"][0]["adapter_diagnostic"]["reason"])
+            self.assertEqual({"prompt_tokens":22,"completion_tokens":9,"total_tokens":31},
+                             report["rows"][0]["adapter_diagnostic"]["usage"])
+            self.assertEqual({"prompt_tokens":22,"completion_tokens":9,"total_tokens":31},
+                             report["server_reported_usage"]["reported_token_sums"])
+            self.assertTrue(report["server_reported_usage"]["all_planned_usage_reported"])
             with patch("sfm_avle_ref.decoder_trial.implementation_source_sha256", return_value="a"*64):
                 with self.assertRaisesRegex(ValueError, "prepared reference source digest mismatch"):
                     local.run_local(p, b, s, spec, m, config_path, evidence_path)
@@ -209,7 +216,8 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual("COMPUTED", report["status"])
             self.assertEqual(0, report["exact_recovery_rate"])
             self.assertEqual("INVALID-RESPONSE", report["rows"][0]["status"])
-            self.assertEqual({"reason": "NO-OUTPUT", "finish_reason": "length", "http_status": 200},
+            self.assertEqual({"reason": "NO-OUTPUT", "finish_reason": "length", "http_status": 200,
+                              "usage_status": "MISSING", "usage": None},
                              report["rows"][0]["adapter_diagnostic"])
             self.status = 302
             redirected = bundle / "redirected.json"
@@ -217,7 +225,8 @@ class LocalDecoderTests(unittest.TestCase):
             self.assertEqual(2, result.returncode, result.stderr)
             report = json.loads(redirected.read_bytes())
             self.assertIsNone(report["exact_recovery_rate"])
-            self.assertEqual({"reason": "HTTP-STATUS", "finish_reason": None, "http_status": 302},
+            self.assertEqual({"reason": "HTTP-STATUS", "finish_reason": None, "http_status": 302,
+                              "usage_status": "NOT-APPLICABLE", "usage": None},
                              report["rows"][0]["adapter_diagnostic"])
 
 
@@ -251,3 +260,44 @@ class LocalDecoderTests(unittest.TestCase):
         self.assertEqual("UNSUPPORTED", caught.exception.finish)
         self.assertEqual("DIAGNOSTIC-UNAVAILABLE", local.parse_diagnostic(b"secret", "ADAPTER-ERROR")["reason"])
         self.assertEqual("PARENT-TIMEOUT", local.parse_diagnostic(None, "TIMEOUT")["reason"])
+
+    def test_optional_usage_does_not_change_content_or_score(self):
+        for value, state in ((None,"MISSING"), ({}, "INVALID"),
+            ({"prompt_tokens":True,"completion_tokens":1,"total_tokens":2},"INVALID"),
+            ({"prompt_tokens":2,"completion_tokens":-1,"total_tokens":1},"INVALID"),
+            ({"prompt_tokens":2.0,"completion_tokens":1,"total_tokens":3},"INVALID"),
+            ({"prompt_tokens":2,"completion_tokens":1,"total_tokens":4},"INVALID"),
+            ({"prompt_tokens":2**63,"completion_tokens":0,"total_tokens":2**63},"INVALID"),
+            ({"prompt_tokens":2,"completion_tokens":1,"total_tokens":3,"secret":"discard"},"REPORTED")):
+            with self.subTest(value=value):
+                self.reply["usage"] = value
+                raw, info = local.decode_with_diagnostic(self.cfg,self.req)
+                self.assertEqual(b"bad JSON",raw)
+                self.assertEqual("INVALID-RESPONSE",trial.judge(raw,{})[0])
+                self.assertEqual(state,info["usage_status"])
+                self.assertEqual({"prompt_tokens":2,"completion_tokens":1,"total_tokens":3}
+                                 if state=="REPORTED" else None,info["usage"])
+                self.assertEqual(info,local.parse_diagnostic(local.DIAGNOSTIC_PREFIX+local.json_bytes(info),"INVALID-RESPONSE"))
+        self.reply.pop("usage")
+        self.assertEqual("MISSING",local.decode_with_diagnostic(self.cfg,self.req)[1]["usage_status"])
+
+    def test_usage_projection_integrity_and_partial_coverage(self):
+        usage = {"prompt_tokens":3,"completion_tokens":2,"total_tokens":5}
+        info = local.local_diagnostic("CONTENT","stop",200,usage_status="REPORTED",usage=usage)
+        stderr = local.DIAGNOSTIC_PREFIX+local.json_bytes(info)
+        row = {"status":"EXACT-MATCH","returncode":0,"adapter_diagnostic":info,
+               "stderr_bytes":len(stderr),"stderr_sha256":trial.digest(stderr)}
+        result = local.summarize_usage([row],2)
+        self.assertEqual(usage,result["reported_token_sums"])
+        self.assertFalse(result["all_planned_usage_reported"])
+        self.assertEqual(1,result["coverage"]["REPORTED"])
+        bad = dict(row,stderr_sha256="0"*64)
+        self.assertIsNone(local.summarize_usage([bad],1)["reported_token_sums"])
+        self.assertEqual(1,local.summarize_usage([bad],1)["coverage"]["UNVERIFIED"])
+        bad = dict(row,adapter_diagnostic=dict(info,usage=dict(usage,total_tokens=9)))
+        self.assertEqual(1,local.summarize_usage([bad],1)["coverage"]["UNVERIFIED"])
+        invalid = dict(info,usage_status="MISSING")
+        self.assertEqual("UNVERIFIED",local.parse_diagnostic(local.DIAGNOSTIC_PREFIX+local.json_bytes(invalid),"EXACT-MATCH")["usage_status"])
+        self.assertEqual("UNVERIFIED",local.parse_diagnostic(stderr,"ADAPTER-ERROR")["usage_status"])
+        self.assertEqual(1,local.summarize_usage([{"status":"TIMEOUT"}],1)["coverage"]["NOT-APPLICABLE"])
+

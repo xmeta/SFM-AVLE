@@ -13,7 +13,7 @@ from . import decoder_trial as trial
 from .util import canonical_json, sha256_json
 
 ADAPTER_ID = "sfm-avle-local-chat"
-ADAPTER_REVISION = "1.1.0"
+ADAPTER_REVISION = "1.2.0"
 MAX_HTTP_BYTES = 2_000_000
 SYSTEM = (
     "Decode the supplied language surface according to the supplied language specification. "
@@ -53,7 +53,7 @@ REASON_CODES = {
     "API-CONTENT", "CONFIG-OR-REQUEST", "CONTENT", "REFUSAL",
     "NO-OUTPUT", "UNREQUESTED-TOOL", "CONTENT-FILTER",
 }
-DIAGNOSTIC_PREFIX = b"SFM-LOCAL-DIAGNOSTIC/1 "
+DIAGNOSTIC_PREFIX = b"SFM-LOCAL-DIAGNOSTIC/2 "
 
 
 class AdapterFailure(ValueError):
@@ -152,7 +152,9 @@ def decode_with_diagnostic(cfg, request):
         envelope = trial.parse_json(raw)
     except (ValueError, TypeError, RecursionError, OverflowError) as exc:
         raise AdapterFailure("API-JSON", "invalid API envelope JSON") from exc
-    return interpret_envelope(envelope, cfg["model_id"])
+    content, info = interpret_envelope(envelope, cfg["model_id"])
+    usage_status, usage = extract_usage(envelope)
+    return content, dict(info, usage_status=usage_status, usage=usage)
 
 
 def interpret_envelope(envelope, model_id):
@@ -192,25 +194,105 @@ def decode(cfg, request):
     return decode_with_diagnostic(cfg, request)[0]
 
 
+USAGE_FIELDS = ("prompt_tokens", "completion_tokens", "total_tokens")
+USAGE_MAX = 2**63 - 1
+USAGE_STATES = ("REPORTED", "MISSING", "INVALID", "NOT-APPLICABLE", "UNVERIFIED")
+SUCCESS_REASONS = {"CONTENT", "REFUSAL", "NO-OUTPUT", "UNREQUESTED-TOOL", "CONTENT-FILTER"}
+
+
+def valid_usage(value):
+    return (isinstance(value, dict) and set(value) == set(USAGE_FIELDS)
+            and all(type(value[k]) is int and 0 <= value[k] <= USAGE_MAX for k in USAGE_FIELDS)
+            and value["total_tokens"] == value["prompt_tokens"] + value["completion_tokens"])
+
+
+def extract_usage(envelope):
+    """Keep only bounded integer usage totals; absence/invalidity is not a scoring error."""
+    if "usage" not in envelope or envelope["usage"] is None:
+        return "MISSING", None
+    value = envelope["usage"]
+    if not isinstance(value, dict):
+        return "INVALID", None
+    selected = {k: value.get(k) for k in USAGE_FIELDS}
+    if not valid_usage(selected):
+        return "INVALID", None
+    return "REPORTED", selected
+
+
+def local_diagnostic(code, finish=None, http_status=None, *, usage_status="NOT-APPLICABLE", usage=None):
+    return dict(diagnostic(code, finish, http_status), usage_status=usage_status, usage=usage)
+
+
+def valid_local_diagnostic(value):
+    if (not isinstance(value, dict)
+            or set(value) != {"reason", "finish_reason", "http_status", "usage_status", "usage"}
+            or value["reason"] not in REASON_CODES
+            or value["finish_reason"] not in FINISH_REASONS | {None, "UNSUPPORTED"}):
+        return False
+    status = value["http_status"]
+    if status is not None and (type(status) is not int or not 100 <= status <= 599):
+        return False
+    state, usage = value["usage_status"], value["usage"]
+    if value["reason"] in SUCCESS_REASONS:
+        if status != 200 or state not in ("REPORTED", "MISSING", "INVALID"):
+            return False
+    elif state != "NOT-APPLICABLE":
+        return False
+    return valid_usage(usage) if state == "REPORTED" else usage is None
+
+
 def parse_diagnostic(stderr, status):
-    """Only accept a single versioned, whitelisted, secret-free diagnostic."""
-    fallback = diagnostic("DIAGNOSTIC-UNAVAILABLE")
+    """Accept only a whitelisted diagnostic; never retain arbitrary server text."""
+    fallback = local_diagnostic("DIAGNOSTIC-UNAVAILABLE", usage_status="UNVERIFIED")
     if status == "TIMEOUT":
-        return diagnostic("PARENT-TIMEOUT")
+        return local_diagnostic("PARENT-TIMEOUT")
     if stderr is None or len(stderr) > 1024 or not stderr.startswith(DIAGNOSTIC_PREFIX):
         return fallback
     try:
         value = trial.parse_json(stderr[len(DIAGNOSTIC_PREFIX):])
-        if not isinstance(value, dict) or set(value) != {"reason", "finish_reason", "http_status"}:
+        if not valid_local_diagnostic(value):
             return fallback
-        if value["reason"] not in REASON_CODES or value["finish_reason"] not in FINISH_REASONS | {None, "UNSUPPORTED"}:
-            return fallback
-        http_status = value["http_status"]
-        if http_status is not None and (type(http_status) is not int or not 100 <= http_status <= 599):
+        if (value["reason"] in SUCCESS_REASONS) == (status == "ADAPTER-ERROR"):
             return fallback
         return value
     except (ValueError, TypeError, RecursionError, OverflowError):
         return fallback
+
+
+def summarize_usage(rows, expected_n):
+    """Sum verified diagnostic projections, not estimated token counts or billing.
+
+    No independent server attestation: the digest binds the retained projection
+    to the recorded adapter stderr, not to the original HTTP response.
+    """
+    if type(expected_n) is not int or expected_n <= 0 or len(rows) > expected_n:
+        raise ValueError("invalid usage population")
+    counts = dict.fromkeys(USAGE_STATES, 0)
+    totals = dict.fromkeys(USAGE_FIELDS, 0)
+    for row in rows:
+        state, usage = "UNVERIFIED", None
+        value = row.get("adapter_diagnostic")
+        if row.get("status") == "TIMEOUT":
+            state = "NOT-APPLICABLE"
+        else:
+            try:
+                if valid_local_diagnostic(value):
+                    raw = DIAGNOSTIC_PREFIX + json_bytes(value)
+                    if (row.get("stderr_sha256") == trial.digest(raw)
+                            and row.get("stderr_bytes") == len(raw)
+                            and (value["reason"] in SUCCESS_REASONS) ==
+                                (row.get("returncode") == 0 and row.get("status") not in ("TIMEOUT", "ADAPTER-ERROR"))):
+                        state, usage = value["usage_status"], value["usage"]
+            except (TypeError, ValueError, KeyError, RecursionError, OverflowError):
+                pass
+        counts[state] += 1
+        if state == "REPORTED":
+            for key in USAGE_FIELDS:
+                totals[key] += usage[key]
+    return {"scope": "SERVER-REPORTED-NOT-INDEPENDENTLY-VERIFIED",
+            "n_planned": expected_n, "n_observed": len(rows), "coverage": counts,
+            "reported_token_sums": totals if counts["REPORTED"] else None,
+            "all_planned_usage_reported": counts["REPORTED"] == expected_n}
 
 
 def evidence_manifest(cfg, config_raw, evidence_raw):
@@ -293,6 +375,7 @@ def run_local(plan_raw, benchmark_raw, surfaces_raw, spec_raw, manifest_raw, con
         "server_model_echo_required": True,
         "prepared_reference_source_sha256": report["reference_source_sha256"],
     }
+    report["server_reported_usage"] = summarize_usage(report["rows"], report["n_planned"])
     return report
 
 
@@ -348,8 +431,8 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, TypeError, RecursionError, OverflowError, http.client.HTTPException) as exc:
         # Do not echo server response content or request in diagnostics.
         if args.command == "adapter":
-            info = (diagnostic(exc.code, exc.finish, exc.http_status) if isinstance(exc, AdapterFailure)
-                    else diagnostic("CONFIG-OR-REQUEST"))
+            info = (local_diagnostic(exc.code, exc.finish, exc.http_status) if isinstance(exc, AdapterFailure)
+                    else local_diagnostic("CONFIG-OR-REQUEST"))
             sys.stderr.buffer.write(DIAGNOSTIC_PREFIX + json_bytes(info))
         else:
             print(f"local decoder failure: {type(exc).__name__}: {exc}", file=sys.stderr)
