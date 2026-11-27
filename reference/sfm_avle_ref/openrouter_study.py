@@ -100,17 +100,19 @@ def check_send_window(request, language, quota_requested_at, arm_started_at):
     if quota_requested_at is None or arm_started_at is None:
         raise ValueError("incomplete send window")
     requested, started = parse_time(quota_requested_at), parse_time(arm_started_at)
+    files = paired.frozen_corpus()
+    items = trial.parse_json(files[f"{language}-surfaces.json"])["items"]
+    first = min(items, key=lambda row: row["item_id"])
+    spec = files[f"{language}-specification.txt"].decode("utf-8")
+    is_first = request == trial.request_for(first["surface"], spec)
+    # Read the clock after corpus reconstruction, immediately before the send.
     now = utcnow()
     if not requested <= started <= now or started-requested > timedelta(seconds=60):
         raise local.AdapterFailure("QUOTA-WINDOW", "invalid quota timing")
     if requested.date() != started.date() or now.date() != started.date():
         raise local.AdapterFailure("QUOTA-WINDOW", "UTC study day expired")
-    files = paired.frozen_corpus()
-    items = trial.parse_json(files[f"{language}-surfaces.json"])["items"]
-    first = min(items, key=lambda row: row["item_id"])
-    spec = files[f"{language}-specification.txt"].decode("utf-8")
     # Only the first request of an arm needs a fresh quota snapshot.
-    if request == trial.request_for(first["surface"], spec) and now-requested > timedelta(seconds=60):
+    if is_first and now-requested > timedelta(seconds=60):
         raise local.AdapterFailure("QUOTA-WINDOW", "quota evidence expired before first completion")
 
 
