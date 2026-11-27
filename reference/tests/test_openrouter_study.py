@@ -123,10 +123,10 @@ class OpenRouterTransportTests(unittest.TestCase):
 
 
 class OpenRouterStudyTests(unittest.TestCase):
-    def prepare(self, root):
+    def prepare(self, root, schedule="daily-spaced"):
         files=remote.prepare_files(local.json_bytes(fixture_config()),b"synthetic fixture evidence",
             study_id="fixture",preregistration_id="fixture-registration",timeout_seconds=10,
-            order=["ja","en","mini"])
+            order=["ja","en","mini"],schedule=schedule)
         bundle=root/"study"
         remote.paired.write_bundle(bundle,files)
         return bundle,trial.digest(files[remote.MANIFEST]),files
@@ -402,3 +402,176 @@ http.client.HTTPSConnection = FakeHTTPS
                     self.assertIsNone(json.loads(summary.read_bytes())["paired_comparisons"])
                     self.assertFalse((output/"en-started.json").exists())
                     self.assertNotIn(b"fixture-secret",(output/"ja-report.json").read_bytes())
+
+
+    def test_same_day_verified_quota_and_complete_comparison(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            study=json.loads(files[remote.MANIFEST])
+            self.assertEqual("same-utc-day",study["schedule"])
+            self.assertEqual("API-REPORTED-AT-LEAST-ALL-UNSTARTED-ARM-REQUESTS",study["policy"]["remaining_daily_quota"])
+            calls,fake=self.fake_subprocess(files)
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"),patch.object(remote,"utcnow",return_value=start),patch.object(remote,"fetch_free_quota",return_value={"used":857,"limit":1000,"remaining":143}) as quota:
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,1000,ack_public_cloud=True)
+                quota.assert_not_called()
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+                self.assertEqual([],calls)
+                self.assertFalse((remote.result_dir(bundle)/"ja-started.json").exists())
+            for i,lang in enumerate(("ja","en","mini")):
+                q={"used":i*48,"limit":1000,"remaining":1000-i*48}
+                at=start+timedelta(minutes=i*10)
+                with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"),patch.object(remote,"utcnow",return_value=at),patch.object(remote,"fetch_free_quota",return_value=q) as quota:
+                    report=remote.run_arm(bundle,pin,ack_public_cloud=True)
+                    quota.assert_called_once_with(5)
+                    self.assertEqual(48,len(report["rows"]))
+                marker=json.loads((remote.result_dir(bundle)/f"{lang}-started.json").read_bytes())
+                self.assertEqual(q,marker["api_reported_free_quota"])
+                self.assertEqual(at.isoformat(),marker["quota_observed_at"])
+                self.assertEqual(at.isoformat(),marker["quota_requested_at"])
+                self.assertNotIn("remaining_daily_quota_attested",marker)
+            self.assertEqual(144,len(calls))
+            summary=remote.summarize(bundle,pin)
+            self.assertEqual("COMPUTED",summary["status"])
+            self.assertEqual(3,len(summary["paired_comparisons"]))
+
+    def test_same_day_rejects_next_date_and_low_remaining_quota(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            calls,fake=self.fake_subprocess(files)
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"),patch.object(remote,"fetch_free_quota",return_value={"used":0,"limit":1000,"remaining":1000}),patch.object(remote,"utcnow",return_value=start):
+                remote.run_arm(bundle,pin,ack_public_cloud=True)
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"),patch.object(remote,"fetch_free_quota",return_value={"used":905,"limit":1000,"remaining":95}),patch.object(remote,"utcnow",return_value=start+timedelta(minutes=10)):
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=fake),patch.object(trial.time,"sleep"),patch.object(remote,"fetch_free_quota") as quota,patch.object(remote,"utcnow",return_value=start+timedelta(days=1)):
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+                quota.assert_not_called()
+            self.assertEqual(48,len(calls))
+            self.assertFalse((remote.result_dir(bundle)/"en-started.json").exists())
+            self.assertIsNone(remote.summarize(bundle,pin)["paired_comparisons"])
+
+    def test_live_quota_metadata_only_and_fail_closed(self):
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote.http.client,"HTTPSConnection") as connect:
+            conn=connect.return_value
+            conn.getresponse.return_value=http_response({"data":{"free_model_daily_requests":{"used":0,"limit":1000,"remaining":1000},"label":"do-not-retain"}})
+            self.assertEqual({"used":0,"limit":1000,"remaining":1000},remote.fetch_free_quota(5))
+            self.assertEqual(("openrouter.ai",443),connect.call_args.args)
+            self.assertTrue(connect.call_args.kwargs["context"].check_hostname)
+            self.assertEqual(("GET","/api/v1/key"),conn.request.call_args.args)
+            self.assertEqual("Bearer fixture-secret",conn.request.call_args.kwargs["headers"]["Authorization"])
+            for value in (None,{"used":0,"limit":1000,"remaining":999},{"used":False,"limit":1000,"remaining":1000}):
+                conn.getresponse.return_value=http_response({"data":{"free_model_daily_requests":value}})
+                with self.assertRaises(ValueError):
+                    remote.fetch_free_quota(5)
+            conn.getresponse.return_value=http_response({},401)
+            with self.assertRaises(ValueError):
+                remote.fetch_free_quota(5)
+
+    def test_same_day_midnight_crossing_preserves_unverified(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,23,59,tzinfo=timezone.utc)
+        clock=[start]
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            calls,fake=self.fake_subprocess(files)
+            def cross(*args,**kwargs):
+                result=fake(*args,**kwargs)
+                if len(calls)==48:
+                    clock[0]=start+timedelta(minutes=2)
+                return result
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(trial.subprocess,"run",side_effect=cross),patch.object(trial.time,"sleep"),patch.object(remote,"fetch_free_quota",return_value={"used":0,"limit":1000,"remaining":1000}),patch.object(remote,"utcnow",side_effect=lambda:clock[0]):
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+            path=remote.result_dir(bundle)/"ja-unverified-report.json"
+            self.assertEqual(48,len(json.loads(path.read_bytes())["rows"]))
+            self.assertFalse((remote.result_dir(bundle)/"ja-report.json").exists())
+            self.assertIsNone(remote.summarize(bundle,pin)["paired_comparisons"])
+
+
+    def test_quota_query_time_counts_toward_freshness(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        clock=[start]
+        def slow_quota(_):
+            clock[0]=start+timedelta(seconds=61)
+            return {"used":0,"limit":1000,"remaining":1000}
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",side_effect=lambda:clock[0]),patch.object(remote,"fetch_free_quota",side_effect=slow_quota),patch.object(trial,"run") as launch:
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+                launch.assert_not_called()
+                self.assertFalse((remote.result_dir(bundle)/"ja-started.json").exists())
+
+    def test_child_send_deadline_and_date(self):
+        files=remote.paired.frozen_corpus()
+        spec=files["ja-specification.txt"].decode()
+        rows=sorted(json.loads(files["ja-surfaces.json"])["items"],key=lambda r:r["item_id"])
+        first,later=[trial.request_for(r["surface"],spec) for r in rows[:2]]
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        params={"ack_public_cloud":True,"language":"ja","quota_requested_at":start.isoformat(),
+                "arm_started_at":start.isoformat()}
+        for now,request in ((start+timedelta(seconds=61),first),
+                            (start+timedelta(days=1),first),
+                            (start+timedelta(days=1),later)):
+            with self.subTest(now=now,request=request),patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",return_value=now),patch.object(remote.http.client,"HTTPSConnection") as conn:
+                with self.assertRaises(local.AdapterFailure) as caught:
+                    remote.decode(fixture_config(),request,**params)
+                self.assertEqual("QUOTA-WINDOW",caught.exception.code)
+                conn.assert_not_called()
+        # TLS establishment can itself consume the remaining freshness window.
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",side_effect=[start+timedelta(seconds=59),start+timedelta(seconds=61)]),patch.object(remote.http.client,"HTTPSConnection") as conn:
+            with self.assertRaises(local.AdapterFailure) as caught:
+                remote.decode(fixture_config(),first,**params)
+            self.assertEqual("QUOTA-WINDOW",caught.exception.code)
+            conn.return_value.connect.assert_called_once()
+            conn.return_value.request.assert_not_called()
+        # A later item within the same arm does not have a 60-second quota limit.
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",return_value=start+timedelta(minutes=5)),patch.object(remote.http.client,"HTTPSConnection") as conn:
+            conn.return_value.getresponse.return_value=http_response(fixture_envelope())
+            raw,info=remote.decode(fixture_config(),later,**params)
+            self.assertEqual(b"bad JSON",raw)
+            conn.return_value.request.assert_called_once()
+
+    def test_marker_delay_stops_first_child_without_completion(self):
+        identity=trial.execution_identity()
+        start=datetime(2026,11,27,1,0,tzinfo=timezone.utc)
+        clock=[start]
+        real_publish=trial.publish_report
+        with tempfile.TemporaryDirectory() as d,patch.object(trial,"execution_identity",return_value=identity):
+            bundle,pin,files=self.prepare(Path(d),"same-utc-day")
+            def delayed_publish(path,report):
+                real_publish(path,report)
+                if path.name.endswith("-started.json"):
+                    clock[0]=start+timedelta(seconds=61)
+            def child(argv,*,input,**kwargs):
+                # Execute the actual child CLI entrypoint, without a network.
+                # Bridge binary stdin/stdout/stderr and propagate its exit code.
+                import sys
+                from types import SimpleNamespace
+                inp,out,err=io.BytesIO(input),io.BytesIO(),io.BytesIO()
+                with patch.object(sys,"stdin",SimpleNamespace(buffer=inp)),patch.object(sys,"stdout",SimpleNamespace(buffer=out)),patch.object(sys,"stderr",SimpleNamespace(buffer=err)):
+                    rc=remote.main(argv[3:])
+                return subprocess.CompletedProcess(argv,rc,out.getvalue(),err.getvalue())
+            with patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture-secret"}),patch.object(remote,"utcnow",side_effect=lambda:clock[0]),patch.object(remote,"fetch_free_quota",return_value={"used":0,"limit":1000,"remaining":1000}),patch.object(trial,"publish_report",side_effect=delayed_publish),patch.object(trial.subprocess,"run",side_effect=child) as launch,patch.object(remote.http.client,"HTTPSConnection") as conn:
+                report=remote.run_arm(bundle,pin,ack_public_cloud=True)
+                self.assertEqual("NOT-ASSESSABLE",report["status"])
+                self.assertEqual(1,len(report["rows"]))
+                self.assertEqual("QUOTA-WINDOW",report["rows"][0]["adapter_diagnostic"]["reason"])
+                conn.assert_not_called()
+                self.assertEqual(1,launch.call_count)
+                self.assertTrue((remote.result_dir(bundle)/"ja-started.json").exists())
+                self.assertTrue((remote.result_dir(bundle)/"ja-report.json").exists())
+                with self.assertRaises(ValueError):
+                    remote.run_arm(bundle,pin,ack_public_cloud=True)
+                self.assertEqual(1,launch.call_count)
+            self.assertIsNone(remote.summarize(bundle,pin)["paired_comparisons"])
