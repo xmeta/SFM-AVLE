@@ -152,7 +152,11 @@ def decode_with_diagnostic(cfg, request):
         envelope = trial.parse_json(raw)
     except (ValueError, TypeError, RecursionError, OverflowError) as exc:
         raise AdapterFailure("API-JSON", "invalid API envelope JSON") from exc
-    if not isinstance(envelope, dict) or envelope.get("model") != cfg["model_id"]:
+    return interpret_envelope(envelope, cfg["model_id"])
+
+
+def interpret_envelope(envelope, model_id):
+    if not isinstance(envelope, dict) or envelope.get("model") != model_id:
         raise AdapterFailure("MODEL-ECHO", "local server model echo mismatch")
     choices = envelope.get("choices")
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):

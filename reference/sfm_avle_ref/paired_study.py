@@ -156,7 +156,7 @@ def verify_observation(row, gold):
     return retention
 
 
-def validate_report(report, lang, files):
+def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=False):
     plan_raw = files[f"{lang}-plan.json"]
     plan, golds, surfaces, spec = trial.prepare(plan_raw, files["benchmark.json"],
                                                files[f"{lang}-surfaces.json"],
@@ -175,19 +175,24 @@ def validate_report(report, lang, files):
                          "endpoint_policy": "NUMERIC-LOOPBACK-ONLY-NO-REDIRECT",
                          "server_model_echo_required": True,
                          "prepared_reference_source_sha256": plan["prepared_reference_source_sha256"]}
+    evidence_key = "local_adapter_evidence"
+    if remote_evidence is not None:
+        expected_evidence = remote_evidence
+        evidence_key = "openrouter_adapter_evidence"
     if (report.get("protocol_id") != trial.PROTOCOL
             or report.get("plan_sha256") != trial.digest(plan_raw) or not same_json(report.get("plan"), plan)
             or not same_json(report.get("input_sha256"), expected_inputs)
             or report.get("adapter_manifest_sha256") != trial.digest(manifest_raw)
             or not same_json(report.get("adapter_manifest"), trial.parse_json(manifest_raw))
-            or not same_json(report.get("local_adapter_evidence"), expected_evidence)
+            or not same_json(report.get(evidence_key), expected_evidence)
             or report.get("execution_environment", {}).get("reference_source_sha256") != plan["prepared_reference_source_sha256"]
             or report.get("reference_source_sha256") != plan["prepared_reference_source_sha256"]
             or report.get("evidence_role") != "PUBLIC-DEVELOPMENT" or report.get("certification_effect") != "NONE"
             or report.get("n_planned") != N):
         raise ValueError("arm report provenance mismatch")
     rows = report["rows"]
-    if len(rows) != N or [r["item_id"] for r in rows] != sorted(golds):
+    if (not rows or len(rows) > N or (len(rows) != N and not allow_stopped)
+            or [r["item_id"] for r in rows] != sorted(golds)[:len(rows)]):
         raise ValueError("arm report item coverage mismatch")
     statuses = ("EXACT-MATCH", "NONMATCH", "ABSTAIN", "INVALID-RESPONSE", "TIMEOUT", "ADAPTER-ERROR")
     counts = dict.fromkeys(statuses, 0)
@@ -200,7 +205,11 @@ def validate_report(report, lang, files):
             raise ValueError("arm observation mismatch")
         retention_counts[verify_observation(row, golds[ident])] += 1
         counts[row["status"]] += 1
-    complete = counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
+    if allow_stopped:
+        errors = [i for i, row in enumerate(rows) if row["status"] in ("TIMEOUT", "ADAPTER-ERROR")]
+        if errors not in ([], [len(rows)-1]) or (len(rows) != N and not errors):
+            raise ValueError("invalid stopped arm coverage")
+    complete = len(rows) == N and counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
     if (not same_json(report["counts"], counts) or report["status"] != ("COMPUTED" if complete else "NOT-ASSESSABLE")
             or not same_json(report["exact_recovery_rate"], counts["EXACT-MATCH"] / N if complete else None)):
         raise ValueError("arm report outcome mismatch")

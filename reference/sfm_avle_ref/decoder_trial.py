@@ -239,7 +239,8 @@ def execution_identity():
             "github_sha": os.environ.get("GITHUB_SHA")}
 
 
-def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, manifest_raw, diagnostics_parser=None, expected_reference_sha256=None):
+def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, manifest_raw, diagnostics_parser=None, expected_reference_sha256=None,
+        stop_on_infrastructure_error=False, minimum_gap_seconds=0):
     plan, golds, surfaces, specification = prepare(plan_raw, benchmark_raw, surface_raw, specification_raw, manifest_raw)
     manifest = check_manifest(manifest_raw, plan)
     identity = execution_identity()
@@ -247,8 +248,12 @@ def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, man
         raise ValueError("prepared reference source digest mismatch before adapter launch")
     if not isinstance(adapter, (tuple, list)) or not adapter or any(not isinstance(a, str) or not a for a in adapter):
         raise ValueError("explicit adapter argv required")
+    if type(minimum_gap_seconds) not in (int, float) or not 0 <= minimum_gap_seconds <= 60:
+        raise ValueError("invalid inter-request gap")
     rows = []
     for ident in sorted(golds):
+        if rows and minimum_gap_seconds:
+            time.sleep(minimum_gap_seconds)
         req = request_for(surfaces[ident], specification)
         request_bytes = (canonical_json(req) + "\n").encode("utf-8")
         start = time.monotonic()
@@ -281,9 +286,11 @@ def run(plan_raw, benchmark_raw, surface_raw, specification_raw, adapter, *, man
                      "elapsed_seconds": time.monotonic() - start})
         if diagnostics_parser is not None:
             rows[-1]["adapter_diagnostic"] = diagnostics_parser(stderr, status)
+        if stop_on_infrastructure_error and status in ("TIMEOUT", "ADAPTER-ERROR"):
+            break
     counts = {s: sum(r["status"] == s for r in rows) for s in
               ("EXACT-MATCH", "NONMATCH", "ABSTAIN", "INVALID-RESPONSE", "TIMEOUT", "ADAPTER-ERROR")}
-    complete = counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
+    complete = len(rows) == len(golds) and counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
     if execution_identity() != identity:
         raise ValueError("reference execution identity changed during trial")
     return {"protocol_id": PROTOCOL, "reference_version": __version__,
