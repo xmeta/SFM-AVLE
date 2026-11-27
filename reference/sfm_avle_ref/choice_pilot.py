@@ -341,7 +341,7 @@ def main(argv=None):
             value=audit(a.plan,a.pin,a.output)
         print(local.json_bytes(value).decode(),end="")
         return 2 if a.command=="run" and value["status"]!="COMPUTED" else 0
-    except (ValueError,OSError,TypeError,KeyError,RecursionError,OverflowError,local.AdapterFailure):
+    except (ValueError,OSError,TypeError,KeyError,RecursionError,OverflowError,local.AdapterFailure,http.client.HTTPException):
         # Never print arbitrary remote bodies, secrets or exception strings.
         print("CHOICE PILOT FAILED: inspect retained local evidence")
         return 2

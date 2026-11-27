@@ -1,4 +1,7 @@
 import json
+import io
+import http.client
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -120,3 +123,131 @@ class ChoicePilotTests(TestCase):
             with self.assertRaises(p.WindowError):
                 p.exchange(b"fixture","key",lambda: (_ for _ in ()).throw(p.WindowError()))
             conn.request.assert_not_called()
+
+    def test_quota_exception_cli_redacted_and_no_retry(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            plan,pin=self.fixture(root)
+            out=root/"results"
+            conn=MagicMock()
+            sentinel="fixture-sensitive-response"
+            conn.getresponse.side_effect=http.client.BadStatusLine(sentinel)
+            args=["run","--plan",str(plan),"--pin",pin,"--output",str(out),"--ack-public-cloud"]
+            stdout,stderr=io.StringIO(),io.StringIO()
+            with patch.object(p.remote,"api_key",return_value="fixture-key"), \
+                 patch.object(p.http.client,"HTTPSConnection",return_value=conn) as ctor, \
+                 redirect_stdout(stdout),redirect_stderr(stderr):
+                self.assertEqual(2,p.main(args))
+                self.assertTrue(out.is_dir())
+                self.assertEqual([],list(out.iterdir()))
+                self.assertEqual(2,p.main(args))
+                self.assertEqual(1,ctor.call_count)
+                self.assertEqual(1,conn.request.call_count)
+                self.assertEqual(("GET","/api/v1/key"),conn.request.call_args.args)
+            self.assertNotIn(sentinel,stdout.getvalue()+stderr.getvalue())
+            self.assertIn("CHOICE PILOT FAILED",stdout.getvalue())
+            with self.assertRaisesRegex(ValueError,"missing run start"):
+                p.audit(plan,pin,out)
+
+    def test_run_real_exchange_failure_boundaries(self):
+        key="fixture-sensitive-key"
+        modes=("stale-tls","midnight-tls","transport","framing","bad-contract","secret","secret-hex")
+        for mode in modes:
+            with self.subTest(mode=mode),TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                plan,pin=self.fixture(root)
+                cases=p.frozen()
+                clock=Clock()
+                if mode=="midnight-tls":
+                    clock.t=datetime(2026,11,27,23,59,40,tzinfo=timezone.utc)
+                out=root/"results"
+                calls=[]
+                quota_conn=MagicMock()
+                quota_conn.getresponse.return_value.status=200
+                quota_conn.getresponse.return_value.fixture_body=local.json_bytes({
+                    "data":{"free_model_daily_requests":{"used":0,"limit":1000,"remaining":1000}}})
+                conns=[quota_conn]
+                def make_connection(*args,**kwargs):
+                    if len(conns)==1 and not calls and not quota_conn.request.called:
+                        return quota_conn
+                    index=len(conns)-1
+                    conn=MagicMock()
+                    conns.append(conn)
+                    case,gold,wire=cases[index]
+                    fields=c.gold_fields(gold)
+                    answers={}
+                    for q,m in case["option_mapping"].items():
+                        v=next(k for k,val in m.items() if val==fields[q])
+                        answers[q]={"type":"choice","choice":v,"probabilities":{k:float(k==v) for k in m}}
+                    body=local.json_bytes({"model":c.MODEL_ECHO,"provider":c.PROVIDER,
+                        "answers":answers,"usage":{"input_tokens":100,"output_tokens":8,"cost":0,"is_byok":False}})
+                    fail_here=(mode!="midnight-tls" and index==0) or (mode=="midnight-tls" and index==1)
+                    def connect():
+                        if fail_here and mode in ("stale-tls","midnight-tls"):
+                            clock.sleep(61 if mode=="stale-tls" else 20)
+                    def request(method,path,**kwargs):
+                        self.assertEqual(("POST",p.ENDPOINT),(method,path))
+                        self.assertEqual(wire,kwargs["body"])
+                        calls.append(index)
+                        if fail_here and mode=="transport":
+                            raise http.client.BadStatusLine("fixture-sensitive-response")
+                    conn.connect.side_effect=connect
+                    conn.request.side_effect=request
+                    response=conn.getresponse.return_value
+                    response.status=200
+                    response.fixture_body=body
+                    if fail_here and mode=="framing":
+                        response.fixture_body=None
+                    elif fail_here and mode=="bad-contract":
+                        response.fixture_body=b'{"answers":{}}'
+                    elif fail_here and mode in ("secret","secret-hex"):
+                        response.fixture_body=key.encode() if mode=="secret" else key.encode().hex().encode()
+                    return conn
+                def read_body(response):
+                    if response.fixture_body is None:
+                        raise local.AdapterFailure("HTTP-FRAMING","fixture-sensitive-response")
+                    return response.fixture_body
+                with patch.object(p,"now",clock.now),patch.object(p.time,"sleep",clock.sleep), \
+                     patch.object(p.remote,"api_key",return_value=key), \
+                     patch.object(p.http.client,"HTTPSConnection",side_effect=make_connection), \
+                     patch.object(p.local,"read_body",side_effect=read_body):
+                    summary=p.run(plan,pin,out,ack_public_cloud=True)
+                reason={"stale-tls":"SEND-WINDOW","midnight-tls":"SEND-WINDOW",
+                    "transport":"TRANSPORT-OR-FRAMING","framing":"TRANSPORT-OR-FRAMING",
+                    "bad-contract":"RESPONSE-CONTRACT","secret":"SECRET-WITHHELD",
+                    "secret-hex":"SECRET-WITHHELD"}[mode]
+                i=1 if mode=="midnight-tls" else 0
+                self.assertEqual("NOT-ASSESSABLE",summary["status"])
+                self.assertEqual(i+1,summary["attempted"])
+                self.assertEqual(i,summary["scored"])
+                self.assertEqual({"sequence":i,"reason":reason},summary["stop"])
+                self.assertIsNone(summary["paired_comparisons"])
+                self.assertEqual([] if mode=="stale-tls" else [0],calls)
+                self.assertEqual(i+2,len(conns))
+                self.assertEqual(("GET","/api/v1/key"),quota_conn.request.call_args.args)
+                self.assertEqual(i*2+4,len(list(out.iterdir())))
+                obs=trial.parse_json((out/p.name(i,"observation")).read_bytes())
+                self.assertEqual(reason,obs["outcome"])
+                if mode!="bad-contract":
+                    self.assertIsNone(obs["response_hex"])
+                    self.assertIsNone(obs["response_sha256"])
+                    self.assertIsNone(obs["response_bytes"])
+                else:
+                    self.assertEqual(b'{"answers":{}}',bytes.fromhex(obs["response_hex"]))
+                for artifact in out.iterdir():
+                    self.assertNotIn(key.encode(),artifact.read_bytes())
+                    self.assertNotIn(key.encode().hex().encode(),artifact.read_bytes())
+                self.assertEqual(summary,p.audit(plan,pin,out)["summary"])
+
+    def test_pilot_fixed_baseline(self):
+        for lang in p.LANGS:
+            rows=[(case,gold) for case,gold,_ in p.frozen() if case["language"]==lang]
+            self.assertEqual(12,len(rows))
+            n=exact=0
+            for case,gold in rows:
+                fields=c.gold_fields(gold)
+                k=sum(m["option_0"]==fields[q] for q,m in case["option_mapping"].items())
+                n+=k
+                exact+=k==8
+            self.assertEqual(40,n)
+            self.assertEqual(0,exact)
