@@ -26,13 +26,17 @@ class PairedChoiceTests(unittest.TestCase):
         for lang,cases in self.cases.items():
             self.assertEqual(96,len(cases))
             for q in c.QUESTIONS:
-                counts=Counter((k,v) for case in cases for k,v in case["option_mapping"][q].items())
-                self.assertEqual({96//len(cases[0]["option_mapping"][q])},set(counts.values()))
+                mapping=cases[0]["option_mapping"][q]
+                counts=Counter(c.gold_fields(self.gold[case["item_id"]])[q] for case in cases)
+                self.assertEqual(set(mapping.values()),set(counts))
+                self.assertEqual({96//len(mapping)},set(counts.values()))
             for case in cases:
                 wire=case["payload"]
                 self.assertEqual({"model","state","questions","provider"},set(wire))
                 self.assertNotIn(case["item_id"],json.dumps(wire))
                 self.assertEqual(self.cases["en"][c.IDS.index(case["item_id"])]["option_mapping"],case["option_mapping"])
+                self.assertEqual(cases[0]["option_mapping"],case["option_mapping"])
+                self.assertEqual(self.cases["en"][0]["payload"]["questions"],wire["questions"])
                 # Request builder sees only surface/grammar and item ID.
                 self.assertEqual(set(c.QUESTIONS),set(wire["questions"]))
 
@@ -67,6 +71,7 @@ class PairedChoiceTests(unittest.TestCase):
         self.assertIsNone(r["reconstructed_cmr"])
         self.assertEqual(7,r["n_correct"])
         self.assertTrue(r["fields"]["p2_negated"]["tie"])
+        self.assertEqual(.5,r["fields"]["p2_negated"]["brier"])
 
     def test_malformed_response_rejected(self):
         case=self.cases["ja"][0]
@@ -80,6 +85,9 @@ class PairedChoiceTests(unittest.TestCase):
             lambda x:x["answers"].pop("p1_agent"),
             lambda x:x["answers"]["p1_agent"].update(type="refusal"),
             lambda x:x["answers"]["p1_agent"].update(choice="unknown"),
+            lambda x:x["answers"]["p1_agent"].update(confidence=True),
+            lambda x:x["answers"]["p1_agent"].update(confidence=2),
+            lambda x:x["answers"]["p1_agent"]["probabilities"].update(option_0=10**400),
             lambda x:x["answers"]["p1_agent"].update(probabilities={"option_0":1}),
             lambda x:x["answers"]["p1_agent"]["probabilities"].update(option_0=True),
             lambda x:x["answers"]["p1_agent"]["probabilities"].update(option_0=-1),
@@ -92,3 +100,28 @@ class PairedChoiceTests(unittest.TestCase):
                 c.validate_response(local.json_bytes(modified),case)
         with self.assertRaises(ValueError):
             c.validate_response(b'{"model":"x","model":"y"}',case)
+
+    def test_constant_no_surface_baseline(self):
+        # Never queries a model or uses gold to choose answers.
+        for cases in self.cases.values():
+            correct=exact=0
+            for case in cases:
+                fields=c.gold_fields(self.gold[case["item_id"]])
+                n=sum(m["option_0"]==fields[q] for q,m in case["option_mapping"].items())
+                correct+=n
+                exact+=n==8
+            self.assertEqual(320,correct)
+            self.assertEqual(0,exact)  # all roles a, both clauses asserted
+
+    def test_probability_mass_boundary(self):
+        case=self.cases["en"][0]
+        env=self.envelope(case)
+        a=env["answers"]["p1_agent"]
+        loser=next(k for k in a["probabilities"] if k!=a["choice"])
+        a["probabilities"][loser]=.5e-6
+        c.validate_response(local.json_bytes(env),case)
+        a["probabilities"][loser]=2e-6
+        with self.assertRaisesRegex(ValueError,"probability mass mismatch"):
+            c.validate_response(local.json_bytes(env),case)
+        with self.assertRaises(ValueError):
+            c.validate_response(b'{"x":NaN}',case)

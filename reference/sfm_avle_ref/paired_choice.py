@@ -1,9 +1,7 @@
 """Closed, field-choice PAIR-COMP evaluation; offline core only, no API calls."""
 from __future__ import annotations
 
-import hashlib
 import math
-import re
 
 from . import decoder_trial as trial, local_decoder as local
 from . import paired_composition as composition, paired_study as paired
@@ -23,10 +21,7 @@ DESCRIPTIONS = {"a":"Participant a","b":"Participant b","c":"Participant c",
     "asserted":"Asserted, not marked possible","possible":"Expressed as possible"}
 IDS = tuple(f"pair-comp-{i:03d}" for i in range(composition.N))
 QUESTIONS = tuple(f"p{p}_{field}" for p in (1,2) for field in FIELDS)
-# Fixed hash ordering per question, independent of gold and language. Each
-# semantic option occupies each label position equally across the census.
-RANKS = {q:{ident:i for i,ident in enumerate(sorted(IDS,key=lambda x:
-    hashlib.sha256((PROTOCOL+":"+q+":"+x).encode()).digest()))} for q in QUESTIONS}
+# Fixed option order: no item-dependent question signature.
 
 
 def require(ok,message):
@@ -41,9 +36,7 @@ def case_for(lang,item_id,surface):
     for q in QUESTIONS:
         p,field=q.split("_")
         prompt,values=FIELDS[field]
-        shift=RANKS[q][item_id]%len(values)
-        rotated=values[shift:]+values[:shift]
-        mapping={f"option_{i}":value for i,value in enumerate(rotated)}
+        mapping={f"option_{i}":value for i,value in enumerate(values)}
         questions[q]={"type":"choice","instructions":f"Consider only clause {p[1]}. {prompt} Use the supplied language rules.",
                      "criteria":{k:DESCRIPTIONS[v] for k,v in mapping.items()}}
         mappings[q]=mapping
@@ -82,7 +75,7 @@ def gold_fields(gold):
 
 
 def valid_probability(x):
-    return type(x) in (int,float) and math.isfinite(x) and 0<=x<=1
+    return type(x) in (int,float) and 0<=x<=1 and math.isfinite(x)
 
 
 def validate_response(raw,case):
