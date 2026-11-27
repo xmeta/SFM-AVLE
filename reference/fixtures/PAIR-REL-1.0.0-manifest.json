@@ -1,0 +1,15 @@
+{
+  "corpus_id": "PAIR-REL/1.0.0",
+  "files": {
+    "benchmark.json": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "corpus-report.json": "ab69f38f05042d76223fd2570e544bb9725c320213fd1b062e933bfd2fa67658",
+    "en-specification.txt": "84944cee6d68512269658124c676c79b2d690550cf87485f029a31743f803030",
+    "en-surfaces.json": "a1a820cc1db2580a07da06d81f3509b1acac20b47b2e192c255b3c456223003c",
+    "ja-specification.txt": "7f3b57649ab4e57e487f6b85028e5fd7d69bcc763ae24d7ae59b914939235a61",
+    "ja-surfaces.json": "df0efc682aec2e315bdfd9131760d686c7f622ac2a4a497232689e7094d532c6",
+    "mini-specification.txt": "b409577d28bb442fd11a624d6f6d98a63ab0c81778ece382494f1818a4060d62",
+    "mini-surfaces.json": "5e41e78e5c6173194ffffd534b8b4795214254f3b0339aab18b421e002f7435b"
+  },
+  "generator_source_sha256": "0d1fed948417372d7891ae3bdcbd58a9b4c77b59ec5871171471ef315a823be1",
+  "schema": "sfm-avle-paired-corpus-manifest/v1"
+}
