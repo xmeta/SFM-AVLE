@@ -49,3 +49,11 @@ jobs:
       - name: Reject altered composition evidence and wrong checkouts
         run: |
           python -B current/validation/empirical/test_composition_archive_audit.py --parent current/validation/empirical/openrouter-composition-20261127 --supplement current/validation/empirical/openrouter-composition-en-supplement-001 --reference-checkout composition-reference --diagnostics-checkout composition-diagnostics
+      - uses: actions/checkout@v4
+        with:
+          ref: ad4ae4f212981a6da50f84135db8ce82fd1b00ee
+          path: local-study-reference
+          persist-credentials: false
+      - name: Replay synthetic local study evidence without inference
+        run: |
+          python -B current/validation/empirical/test_local_study_audit.py --reference-checkout local-study-reference
