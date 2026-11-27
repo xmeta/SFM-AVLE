@@ -16,9 +16,9 @@ from . import paired_study as paired
 from . import paired_corpus as corpus
 from .util import canonical_json, sha256_json
 
-PROTOCOL = "PAIR-REL-OPENROUTER-FREE/1.0.0"
+PROTOCOL = "PAIR-REL-OPENROUTER-FREE/1.1.0"
 ADAPTER_ID = "sfm-avle-openrouter-free"
-ADAPTER_REVISION = "1.1.0"
+ADAPTER_REVISION = "1.2.0"
 HOST = "openrouter.ai"
 ENDPOINT = "/api/v1/chat/completions"
 GAP_SECONDS = 3.2
@@ -231,7 +231,65 @@ def manifest_for(cfg, cfg_raw, evidence_raw, reference):
                           {"artifact_id":"model-revision-evidence","role":"MODEL-REVISION-EVIDENCE","sha256":trial.digest(evidence_raw)}]}
 
 
-def prepare_files(cfg_raw, evidence_raw, *, study_id, preregistration_id, timeout_seconds, order):
+SCHEDULES = ("daily-spaced", "same-utc-day")
+
+
+def schedule_policy(schedule):
+    if schedule not in SCHEDULES:
+        raise ValueError("unsupported study schedule")
+    policy = dict(POLICY)
+    if schedule == "same-utc-day":
+        policy.pop("minimum_hours_between_completed_arm_and_next_start")
+        policy.update(remaining_daily_quota="API-REPORTED-AT-LEAST-ALL-UNSTARTED-ARM-REQUESTS",
+                      minimum_seconds_between_arms=GAP_SECONDS,
+                      date_rule="ALL-ARMS-START-AND-COMPLETE-ON-SAME-UTC-DATE")
+    return policy
+
+
+def quota_fields(value):
+    if not isinstance(value, dict) or set(value) != {"used", "limit", "remaining"}:
+        raise ValueError("unsupported free quota response")
+    used, limit, remaining = (value[k] for k in ("used", "limit", "remaining"))
+    if (any(type(n) is not int or n < 0 for n in (used, limit, remaining))
+            or remaining != max(0, limit-used)):
+        raise ValueError("invalid free quota counters")
+    return dict(value)
+
+
+def fetch_free_quota(timeout):
+    """Read only the documented API key metadata; never save the whole key response."""
+    conn = http.client.HTTPSConnection(HOST, 443, timeout=timeout, context=ssl.create_default_context())
+    response = None
+    try:
+        conn.request("GET", "/api/v1/key", headers={"Authorization": "Bearer "+api_key(),
+                                                  "Accept": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise ValueError("free quota query failed")
+        body = trial.parse_json(local.read_body(response))
+        return quota_fields(body["data"]["free_model_daily_requests"])
+    finally:
+        if response is not None:
+            response.close()
+        conn.close()
+
+
+def check_arm_window(schedule, start, end=None, previous_end=None, first_start=None):
+    if previous_end is not None:
+        gap = timedelta(hours=24) if schedule == "daily-spaced" else timedelta(seconds=GAP_SECONDS)
+        if start < previous_end + gap:
+            raise ValueError("arm spacing violation")
+    if end is not None and end < start:
+        raise ValueError("invalid completion timestamp")
+    if schedule == "same-utc-day":
+        day = (first_start or start).date()
+        if start.date() != day or (end is not None and end.date() != day):
+            raise ValueError("same UTC day study window expired")
+
+
+def prepare_files(cfg_raw, evidence_raw, *, study_id, preregistration_id, timeout_seconds, order,
+                  schedule="daily-spaced"):
+    policy = schedule_policy(schedule)
     cfg = config_from(cfg_raw)
     order = paired.validate_order(order)
     trial.identifier(study_id, "study_id")
@@ -258,7 +316,7 @@ def prepare_files(cfg_raw, evidence_raw, *, study_id, preregistration_id, timeou
     study = {"protocol_id":PROTOCOL,"study_id":study_id,"preregistration_id":preregistration_id,
              "execution_kind":"MODEL-ATTESTED","evidence_role":"PUBLIC-DEVELOPMENT","certification_effect":"NONE",
              "corpus_id":corpus.CORPUS_ID,"corpus_manifest_sha256":paired.GOLDEN_MANIFEST_SHA256,
-             "arm_order":order,"timeout_seconds":timeout_seconds,"policy":POLICY,
+             "arm_order":order,"timeout_seconds":timeout_seconds,"schedule":schedule,"policy":policy,
              "prepared_reference_source_sha256":reference,"max_requested_completion_tokens":144*cfg["max_tokens"],
              "files":{k:trial.digest(v) for k,v in sorted(files.items())}}
     files[MANIFEST] = local.json_bytes(study)
@@ -274,7 +332,7 @@ def verify_bundle(bundle, pin):
         raise ValueError("invalid study protocol")
     files = prepare_files((bundle/"config.json").read_bytes(),(bundle/"model-evidence").read_bytes(),
         study_id=study["study_id"],preregistration_id=study["preregistration_id"],
-        timeout_seconds=study["timeout_seconds"],order=study["arm_order"])
+        timeout_seconds=study["timeout_seconds"],order=study["arm_order"],schedule=study["schedule"])
     if set(p.name for p in bundle.iterdir()) != set(files):
         raise ValueError("study bundle file set mismatch")
     for name,data in files.items():
@@ -310,6 +368,7 @@ def collected(bundle, pin, study, files):
     reports = {}
     stop = False
     previous_end = None
+    first_start = None
     for lang in study["arm_order"]:
         marker, path = output/f"{lang}-started.json",output/f"{lang}-report.json"
         if not marker.exists() and not path.exists():
@@ -319,13 +378,22 @@ def collected(bundle, pin, study, files):
             raise ValueError("study result order violation")
         started = trial.parse_json(marker.read_bytes())
         if (started.get("study_manifest_sha256") != pin or started.get("language") != lang
-                or started.get("ack_public_cloud") is not True
-                or type(started.get("remaining_daily_quota_attested")) is not int
-                or started["remaining_daily_quota_attested"] < 48):
+                or started.get("ack_public_cloud") is not True):
             raise ValueError("invalid attempt marker")
         start_time = parse_time(started["started_at"])
-        if previous_end is not None and start_time < previous_end + timedelta(hours=24):
-            raise ValueError("arm spacing violation")
+        if study["schedule"] == "daily-spaced":
+            if (type(started.get("remaining_daily_quota_attested")) is not int
+                    or started["remaining_daily_quota_attested"] < 48):
+                raise ValueError("invalid attested quota")
+        else:
+            quota = quota_fields(started.get("api_reported_free_quota"))
+            observed = parse_time(started["quota_observed_at"])
+            if (quota["remaining"] < 48*(3-len(reports))
+                    or not timedelta(0) <= start_time-observed <= timedelta(seconds=60)):
+                raise ValueError("invalid or stale quota evidence")
+        check_arm_window(study["schedule"],start_time,previous_end=previous_end,first_start=first_start)
+        if first_start is None:
+            first_start = start_time
         if not path.is_file():
             stop = True
             continue
@@ -335,8 +403,7 @@ def collected(bundle, pin, study, files):
             raise ValueError("arm report study binding mismatch")
         complete,_ = paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True)
         end = parse_time(report["completed_at"])
-        if end < start_time:
-            raise ValueError("invalid completion timestamp")
+        check_arm_window(study["schedule"],start_time,end,previous_end,first_start)
         previous_end = end
         for row in report["rows"]:
             validate_diagnostic(row)
@@ -346,11 +413,14 @@ def collected(bundle, pin, study, files):
     return reports
 
 
-def run_arm(bundle, pin, remaining, *, ack_public_cloud=False):
+def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
     require_consent(ack_public_cloud)
-    if type(remaining) is not int or remaining < 48:
-        raise ValueError("attest at least 48 remaining daily requests before an arm")
     study,files = verify_bundle(bundle,pin)
+    if study["schedule"] == "daily-spaced":
+        if type(remaining) is not int or remaining < 48:
+            raise ValueError("attest at least 48 remaining daily requests before an arm")
+    elif remaining is not None:
+        raise ValueError("same UTC day schedule requires API-reported quota, not an attestation")
     api_key()  # Check presence, not validity, before creating an attempt marker.
     output = result_dir(bundle)
     output.mkdir(exist_ok=True)
@@ -360,15 +430,31 @@ def run_arm(bundle, pin, remaining, *, ack_public_cloud=False):
     lang = study["arm_order"][len(reports)]
     if (output/f"{lang}-started.json").exists():
         raise ValueError("previous attempt incomplete; no retry")
+    previous_end = None
+    first_start = None
     if reports:
         end = parse_time(reports[study["arm_order"][len(reports)-1]]["completed_at"])
-        if utcnow() < end+timedelta(hours=24):
-            raise ValueError("wait at least 24 hours after the previous arm completed")
+        previous_end = end
+        first_marker = output/f'{study["arm_order"][0]}-started.json'
+        first_start = parse_time(trial.parse_json(first_marker.read_bytes())["started_at"])
+    check_arm_window(study["schedule"],utcnow(),previous_end=previous_end,first_start=first_start)
     path = output/f"{lang}-report.json"
     trial.preflight_report(path)
     marker = output/f"{lang}-started.json"
+    if study["schedule"] == "same-utc-day":
+        quota = fetch_free_quota(config_from(files["config.json"])["http_timeout_seconds"])
+        observed = utcnow()
+        if quota["remaining"] < 48*(3-len(reports)):
+            raise ValueError("insufficient API-reported free quota for all remaining arms")
+        evidence = {"api_reported_free_quota":quota,"quota_observed_at":observed.isoformat()}
+    else:
+        evidence = {"remaining_daily_quota_attested":remaining}
+    started_at = utcnow()
+    check_arm_window(study["schedule"],started_at,previous_end=previous_end,first_start=first_start)
+    if study["schedule"] == "same-utc-day" and not timedelta(0) <= started_at-observed <= timedelta(seconds=60):
+        raise ValueError("quota evidence expired")
     trial.publish_report(marker,{"study_manifest_sha256":pin,"language":lang,
-        "started_at":utcnow().isoformat(),"remaining_daily_quota_attested":remaining,"ack_public_cloud":True})
+        "started_at":started_at.isoformat(),"ack_public_cloud":True,**evidence})
     marker_pin = trial.digest(marker.read_bytes())
     plan_raw,manifest = files[f"{lang}-plan.json"],files[f"{lang}-adapter-manifest.json"]
     argv = [sys.executable,"-m","sfm_avle_ref.openrouter_study","adapter","--config",str((bundle/"config.json").resolve()),
@@ -382,6 +468,7 @@ def run_arm(bundle, pin, remaining, *, ack_public_cloud=False):
                   attempt_marker_sha256=marker_pin,completed_at=utcnow().isoformat())
     try:
         verify_bundle(bundle,pin)
+        check_arm_window(study["schedule"],started_at,parse_time(report["completed_at"]),previous_end,first_start)
         if any(row.get("diagnostic_contract_failure") for row in report["rows"]):
             raise ValueError("remote diagnostic contract failed during trial")
         paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True)
@@ -408,8 +495,10 @@ def summarize(bundle,pin):
             "arm_rates":{lang:reports[lang]["exact_recovery_rate"] if lang in reports else None for lang in paired.ARMS},
             "arm_report_sha256":{lang:trial.digest((result_dir(bundle)/f"{lang}-report.json").read_bytes()) for lang in reports},
             "paired_comparisons":paired.comparisons(reports) if complete else None,
-            "limitations":["One sequential arm per 24 hours; date/provider/backend drift confounded with language",
-                "Quota attested by operator; no account-wide quota guarantee",
+            "limitations":[("One sequential arm per 24 hours; date/provider/backend drift confounded with language"
+                 if study["schedule"]=="daily-spaced" else "Same UTC date, fixed sequential arm order; within-day backend/time drift remains"),
+                ("Quota attested by operator; no account-wide quota guarantee" if study["schedule"]=="daily-spaced"
+                 else "API quota snapshots are not reservations; concurrent account use may exhaust quota"),
                 "Reported zero cost and usage not an independently audited bill",
                 "No general language inference, formal C1/C3, CVL or certification"]}
 
@@ -424,12 +513,13 @@ def main(argv=None):
     prep.add_argument("--preregistration-id",required=True)
     prep.add_argument("--timeout-seconds",type=float,required=True)
     prep.add_argument("--order",nargs=3,choices=paired.ARMS,required=True)
+    prep.add_argument("--schedule",choices=SCHEDULES,default="daily-spaced")
     for name in ("verify","run-arm","summarize"):
         cmd=sub.add_parser(name)
         cmd.add_argument("--bundle",type=Path,required=True)
         cmd.add_argument("--study-sha256",required=True)
         if name=="run-arm":
-            cmd.add_argument("--remaining-requests",type=int,required=True)
+            cmd.add_argument("--remaining-requests",type=int)
             cmd.add_argument("--ack-public-cloud",action="store_true",required=True)
         if name=="summarize":
             cmd.add_argument("--output",type=Path,required=True)
@@ -451,7 +541,7 @@ def main(argv=None):
         elif args.command=="prepare":
             files=prepare_files(args.config.read_bytes(),args.model_evidence.read_bytes(),
                                 study_id=args.study_id,preregistration_id=args.preregistration_id,
-                                timeout_seconds=args.timeout_seconds,order=args.order)
+                                timeout_seconds=args.timeout_seconds,order=args.order,schedule=args.schedule)
             paired.write_bundle(args.bundle,files)
             print(trial.digest(files[MANIFEST]))
         elif args.command=="verify":
