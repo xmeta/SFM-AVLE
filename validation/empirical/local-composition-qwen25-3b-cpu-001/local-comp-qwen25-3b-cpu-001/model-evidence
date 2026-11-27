@@ -1,0 +1,196 @@
+{
+  "download_evidence": {
+    "files": [
+      {
+        "name": "llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "sha256": "0b21de91989e04e7cca05a320b1c075046ce427b59256ba51038df61e52bd5fe",
+        "size": 220356732,
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz"
+      },
+      {
+        "name": "cudart-llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "sha256": "b8fd3ce0bf1a3f437bcd2b2df81e635828d58f3c9f0606faddbe813d56589590",
+        "size": 594377009,
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/cudart-llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz"
+      },
+      {
+        "name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+        "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+        "size": 2104932768,
+        "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf"
+      }
+    ],
+    "llama_cpp_commit": "171527522610996f5f0acf12334e185156ca8f44",
+    "llama_cpp_release": "b12774",
+    "model_repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+    "model_revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "quantization": "Q4_K_M",
+    "server_relative_path": "runtime/llama-b12774/llama-server",
+    "server_sha256": "17b3abe5f9c5ef08cda41734faa7edf5a2d806bd91cd24ccfd1f99e07a87302a"
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 3700X",
+    "logical_cpus": 16,
+    "memory": "total        used        free      shared  buff/cache   available\nMem:            5925        3011         132          36        2968        2914\nSwap:           2048         127        1920"
+  },
+  "health": {
+    "status": "ok"
+  },
+  "model_echo_metadata": {
+    "aliases": [
+      "sfm-qwen25-3b-q4km"
+    ],
+    "architecture": {
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "created": 1795767647,
+    "id": "sfm-qwen25-3b-q4km",
+    "meta": {
+      "ftype": "Q4_K - Medium",
+      "n_ctx": 4096,
+      "n_ctx_train": 32768,
+      "n_embd": 2048,
+      "n_params": 3397103616,
+      "n_vocab": 151936,
+      "size": 2098976768,
+      "vocab_type": 2
+    },
+    "object": "model",
+    "owned_by": "llamacpp",
+    "tags": []
+  },
+  "model_file_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "neutral_smoke": {
+    "cpu_generation_tokens_per_second": 9.78,
+    "cpu_prompt_tokens_per_second": 76.82,
+    "cpu_seconds": 2.4987158561125398,
+    "gpu_generation_tokens_per_second": 0.27,
+    "gpu_prompt_tokens_per_second": 2.01,
+    "gpu_seconds": 90.83035887801088,
+    "language_specification": "The token zorp means abstain. Return {\"status\":\"abstain\"}.",
+    "observed_output": {
+      "status": "abstain"
+    },
+    "request_surface": "zorp",
+    "scope": "single short neutral smoke per backend; not corpus evaluation; not a causal CPU/GPU benchmark"
+  },
+  "observed_at": "2026-11-27T08:20:47.015234+00:00",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "reference": {
+    "execution_commit": "ad4ae4f212981a6da50f84135db8ce82fd1b00ee",
+    "github_run_attempt": null,
+    "github_run_id": null,
+    "github_sha": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6",
+    "python_implementation": "CPython",
+    "reference_source_sha256": "e0977ab4f2fb035421f5ad4a75e768fff54d186a6c88e469b4951ec0608989da",
+    "tracked_checkout_dirty": false
+  },
+  "schema": "sfm-avle-local-runtime-evidence/v1",
+  "scope": "operator-observed artifact digests, process arguments and loopback metadata; no independent execution identity, no actual usage accounting",
+  "server_argv": [
+    "runtime/llama-b12774/llama-server",
+    "--model",
+    "/home/meta/workspace/sfm-avle-openrouter-pilot-20261127/local-runtime-qwen25-3b/qwen2.5-3b-instruct-q4_k_m.gguf",
+    "--alias",
+    "sfm-qwen25-3b-q4km",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18081",
+    "--ctx-size",
+    "4096",
+    "--parallel",
+    "1",
+    "--device",
+    "none",
+    "--gpu-layers",
+    "0",
+    "--fit",
+    "off",
+    "--threads",
+    "8",
+    "--threads-batch",
+    "8",
+    "--batch-size",
+    "256",
+    "--ubatch-size",
+    "128",
+    "--cache-ram",
+    "0",
+    "--seed",
+    "42",
+    "--no-webui"
+  ],
+  "server_pid": 1500635,
+  "server_properties": {
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+    "default_generation_settings": {
+      "n_ctx": 4096,
+      "params": {
+        "adaptive_decay": 0.8999999761581421,
+        "adaptive_target": -1.0,
+        "backend_sampling": false,
+        "chat_format": "Content-only",
+        "dry_allowed_length": 2,
+        "dry_base": 1.75,
+        "dry_multiplier": 0.0,
+        "dry_penalty_last_n": 64,
+        "dynatemp_exponent": 1.0,
+        "dynatemp_range": 0.0,
+        "frequency_penalty": 0.0,
+        "generation_prompt": "",
+        "ignore_eos": false,
+        "lora": [],
+        "max_tokens": -1,
+        "min_keep": 0,
+        "min_p": 0.05000000074505806,
+        "mirostat": 0,
+        "mirostat_eta": 0.10000000149011612,
+        "mirostat_tau": 5.0,
+        "n_discard": 0,
+        "n_keep": 0,
+        "n_predict": -1,
+        "n_probs": 0,
+        "post_sampling_probs": false,
+        "presence_penalty": 0.0,
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "seed": 42,
+        "speculative.types": "none",
+        "stream": false,
+        "temperature": 0.800000011920929,
+        "timings_per_token": false,
+        "top_k": 40,
+        "top_n_sigma": -1.0,
+        "top_p": 0.949999988079071,
+        "typical_p": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612
+      }
+    },
+    "model_alias": "sfm-qwen25-3b-q4km",
+    "model_path": "/home/meta/workspace/sfm-avle-openrouter-pilot-20261127/local-runtime-qwen25-3b/qwen2.5-3b-instruct-q4_k_m.gguf",
+    "total_slots": 1
+  }
+}
