@@ -1,0 +1,11 @@
+{
+  "http_timeout_seconds": 60,
+  "max_tokens": 1024,
+  "model_family": "ling",
+  "model_id": "inclusionai/ling-3.2-flash:free",
+  "model_revision": "catalog-reported-20261113-weights-unverified",
+  "provider_name": "Ant Digital",
+  "provider_slug": "antdigital/fp8",
+  "schema": "sfm-avle-openrouter-free-config/v1",
+  "temperature": 0
+}

@@ -1,0 +1,31 @@
+{
+  "endpoint": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it:free/endpoints",
+  "limitations": "API catalog and quota reported by server, not independent weights, backend, billing, or quota reservation verification. No inference request sent during this observation.",
+  "observation_utc": "2026-11-27T01:24:11.784176+00:00",
+  "pricing": {
+    "completion": "0",
+    "discount": 0,
+    "prompt": "0"
+  },
+  "provider_name": "Google AI Studio",
+  "provider_tag": "google-ai-studio",
+  "quota_observation": {
+    "endpoint": "https://openrouter.ai/api/v1/key",
+    "limit": 1000,
+    "remaining": 1000,
+    "used": 0
+  },
+  "reported_endpoint_name": "Google AI Studio | google/gemma-4-31b-it-20260402:free",
+  "status": 0,
+  "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "seed",
+    "response_format",
+    "tools",
+    "tool_choice"
+  ]
+}

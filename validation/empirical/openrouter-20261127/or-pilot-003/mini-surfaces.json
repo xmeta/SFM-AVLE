@@ -1,0 +1,199 @@
+{
+  "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+  "items": [
+    {
+      "item_id": "pair-rel-000",
+      "surface": "a vek b + !"
+    },
+    {
+      "item_id": "pair-rel-001",
+      "surface": "a vek b + ?"
+    },
+    {
+      "item_id": "pair-rel-002",
+      "surface": "a vek b - !"
+    },
+    {
+      "item_id": "pair-rel-003",
+      "surface": "a vek b - ?"
+    },
+    {
+      "item_id": "pair-rel-004",
+      "surface": "a lum b + !"
+    },
+    {
+      "item_id": "pair-rel-005",
+      "surface": "a lum b + ?"
+    },
+    {
+      "item_id": "pair-rel-006",
+      "surface": "a lum b - !"
+    },
+    {
+      "item_id": "pair-rel-007",
+      "surface": "a lum b - ?"
+    },
+    {
+      "item_id": "pair-rel-008",
+      "surface": "a vek c + !"
+    },
+    {
+      "item_id": "pair-rel-009",
+      "surface": "a vek c + ?"
+    },
+    {
+      "item_id": "pair-rel-010",
+      "surface": "a vek c - !"
+    },
+    {
+      "item_id": "pair-rel-011",
+      "surface": "a vek c - ?"
+    },
+    {
+      "item_id": "pair-rel-012",
+      "surface": "a lum c + !"
+    },
+    {
+      "item_id": "pair-rel-013",
+      "surface": "a lum c + ?"
+    },
+    {
+      "item_id": "pair-rel-014",
+      "surface": "a lum c - !"
+    },
+    {
+      "item_id": "pair-rel-015",
+      "surface": "a lum c - ?"
+    },
+    {
+      "item_id": "pair-rel-016",
+      "surface": "b vek a + !"
+    },
+    {
+      "item_id": "pair-rel-017",
+      "surface": "b vek a + ?"
+    },
+    {
+      "item_id": "pair-rel-018",
+      "surface": "b vek a - !"
+    },
+    {
+      "item_id": "pair-rel-019",
+      "surface": "b vek a - ?"
+    },
+    {
+      "item_id": "pair-rel-020",
+      "surface": "b lum a + !"
+    },
+    {
+      "item_id": "pair-rel-021",
+      "surface": "b lum a + ?"
+    },
+    {
+      "item_id": "pair-rel-022",
+      "surface": "b lum a - !"
+    },
+    {
+      "item_id": "pair-rel-023",
+      "surface": "b lum a - ?"
+    },
+    {
+      "item_id": "pair-rel-024",
+      "surface": "b vek c + !"
+    },
+    {
+      "item_id": "pair-rel-025",
+      "surface": "b vek c + ?"
+    },
+    {
+      "item_id": "pair-rel-026",
+      "surface": "b vek c - !"
+    },
+    {
+      "item_id": "pair-rel-027",
+      "surface": "b vek c - ?"
+    },
+    {
+      "item_id": "pair-rel-028",
+      "surface": "b lum c + !"
+    },
+    {
+      "item_id": "pair-rel-029",
+      "surface": "b lum c + ?"
+    },
+    {
+      "item_id": "pair-rel-030",
+      "surface": "b lum c - !"
+    },
+    {
+      "item_id": "pair-rel-031",
+      "surface": "b lum c - ?"
+    },
+    {
+      "item_id": "pair-rel-032",
+      "surface": "c vek a + !"
+    },
+    {
+      "item_id": "pair-rel-033",
+      "surface": "c vek a + ?"
+    },
+    {
+      "item_id": "pair-rel-034",
+      "surface": "c vek a - !"
+    },
+    {
+      "item_id": "pair-rel-035",
+      "surface": "c vek a - ?"
+    },
+    {
+      "item_id": "pair-rel-036",
+      "surface": "c lum a + !"
+    },
+    {
+      "item_id": "pair-rel-037",
+      "surface": "c lum a + ?"
+    },
+    {
+      "item_id": "pair-rel-038",
+      "surface": "c lum a - !"
+    },
+    {
+      "item_id": "pair-rel-039",
+      "surface": "c lum a - ?"
+    },
+    {
+      "item_id": "pair-rel-040",
+      "surface": "c vek b + !"
+    },
+    {
+      "item_id": "pair-rel-041",
+      "surface": "c vek b + ?"
+    },
+    {
+      "item_id": "pair-rel-042",
+      "surface": "c vek b - !"
+    },
+    {
+      "item_id": "pair-rel-043",
+      "surface": "c vek b - ?"
+    },
+    {
+      "item_id": "pair-rel-044",
+      "surface": "c lum b + !"
+    },
+    {
+      "item_id": "pair-rel-045",
+      "surface": "c lum b + ?"
+    },
+    {
+      "item_id": "pair-rel-046",
+      "surface": "c lum b - !"
+    },
+    {
+      "item_id": "pair-rel-047",
+      "surface": "c lum b - ?"
+    }
+  ],
+  "leu_id": "PAIR-REL-MINI/1.0.0",
+  "schema": "sfm-avle-decoder-surfaces/v1"
+}

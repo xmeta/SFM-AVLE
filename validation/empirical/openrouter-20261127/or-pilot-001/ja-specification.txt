@@ -1,0 +1,15 @@
+Return one JSON envelope {"status":"ok","cmr":{...}} or {"status":"abstain"}.
+The CMR object has schema "sfm-avle-cmr/v1", entities, propositions, critical_features.
+Use exactly the two participants as entities, each {"id":<participant id>,"type":"entity"}.
+Use one proposition with id "p", predicate "see" or "help", arguments in this order:
+{"role":"agent","ref":<agent id>}, {"role":"theme","ref":<theme id>}.
+Include negated as a Boolean. Include modality:"possible" only for possibility,
+omit modality otherwise. Possibility has scope over the entire proposition, including negation.
+critical_features is the array containing "negation" iff negated, and "modality" iff possible.
+No extra propositions, fields, or entities. No Markdown or explanatory text.
+
+制御日本語の限定文法（一般の日本語全体ではない）。
+アキ=a、ベニ=b、チカ=c。「が」の前の参加者がagent、「を」の前の参加者がtheme。
+見る=see、助ける=help、見ない・助けないはそれぞれ否定。
+「可能性がある」は否定を含む命題全体の可能性を表す。ない場合は断定。
+末尾の句点は意味を変えない。

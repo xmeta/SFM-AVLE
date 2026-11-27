@@ -1,0 +1,33 @@
+{
+  "endpoint": "https://openrouter.ai/api/v1/models/baidu/ernie-5.5-flash-preview:free/endpoints",
+  "limitations": "API catalog and quota reported by server, not independent weights, backend, billing, or quota reservation verification. Observation time marks start of metadata query.",
+  "observation_utc": "2026-11-27T01:35:00.161633+00:00",
+  "pricing": {
+    "completion": "0",
+    "discount": 0,
+    "prompt": "0"
+  },
+  "provider_name": "Baidu",
+  "provider_tag": "baidu",
+  "quota_observation": {
+    "endpoint": "https://openrouter.ai/api/v1/key",
+    "limit": 1000,
+    "remaining": 1000,
+    "used": 0
+  },
+  "reported_endpoint_name": "Baidu | baidu/ernie-5.5-flash-preview-20261110:free",
+  "selection": "User requested this fixed model after two failed provider trials. No performance observation used.",
+  "status": 0,
+  "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "max_tokens",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+  ]
+}

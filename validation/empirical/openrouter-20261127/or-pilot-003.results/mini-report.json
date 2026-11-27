@@ -1,0 +1,4474 @@
+{
+  "adapter_argv_sha256": "a428f37790ba432bf925e951fb7379daa8cefa539f35e58c76e61d4c7c833e7d",
+  "adapter_artifact_verification": "DECLARED-DIGESTS-NOT-CHECKED-AGAINST-ARTIFACT-BYTES",
+  "adapter_identity_status": "CALLER-ATTESTED-NOT-VERIFIED",
+  "adapter_manifest": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_revision": "1.2.1",
+    "artifacts": [
+      {
+        "artifact_id": "adapter-source",
+        "role": "ADAPTER-CODE",
+        "sha256": "3e6cf79de285cf218f5e8c003fb23c51938fd2fb89f4ce518deee394bc797c24"
+      },
+      {
+        "artifact_id": "adapter-config",
+        "role": "ADAPTER-CONFIG",
+        "sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473"
+      },
+      {
+        "artifact_id": "model-revision-evidence",
+        "role": "MODEL-REVISION-EVIDENCE",
+        "sha256": "5ec0b7f36dd1830981417aeb9469f53cc1025922947b01574ce1c19014af11f3"
+      }
+    ],
+    "model_config_sha256": "a03c33534f769ce38324f45a1355b5d58a1b27ed60abfe2c2ffe0f3182853fdf",
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "schema": "sfm-avle-adapter-evidence/v1"
+  },
+  "adapter_manifest_sha256": "72937bf6e2f0a50de682ca5b0297b08de8adccd34f756f9013504841005ad7a0",
+  "attempt_marker_sha256": "3241048d9f6bf612cb7669b9538a5f69bd3384b06635598995adf4495dea220e",
+  "certification_effect": "NONE",
+  "completed_at": "2026-11-27T01:49:01.267893+00:00",
+  "counts": {
+    "ABSTAIN": 0,
+    "ADAPTER-ERROR": 0,
+    "EXACT-MATCH": 48,
+    "INVALID-RESPONSE": 0,
+    "NONMATCH": 0,
+    "TIMEOUT": 0
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "exact_recovery_rate": 1.0,
+  "execution_environment": {
+    "execution_commit": "61dda2e021311bf5cdfedf0a2ec69e2aa89b9317",
+    "github_run_attempt": null,
+    "github_run_id": null,
+    "github_sha": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6",
+    "python_implementation": "CPython",
+    "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "tracked_checkout_dirty": false
+  },
+  "input_sha256": {
+    "adapter_manifest": "72937bf6e2f0a50de682ca5b0297b08de8adccd34f756f9013504841005ad7a0",
+    "benchmark": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "plan": "693394962c6dbd5cf0adab269c98b239a04035f31ba5dea7cf3f430d48bb6ea8",
+    "specification": "b409577d28bb442fd11a624d6f6d98a63ab0c81778ece382494f1818a4060d62",
+    "surfaces": "5e41e78e5c6173194ffffd534b8b4795214254f3b0339aab18b421e002f7435b"
+  },
+  "limitations": [
+    "No proof checker, independent gold audit, model identity verification or process isolation",
+    "No retries; adapter infrastructure errors invalidate complete rate",
+    "Abstention and invalid model responses count as zero on successful transport",
+    "No inference, full C1, CVL promotion or certification"
+  ],
+  "metric_scope": "C1 exact-recovery component; decoder only; no canonical channel/profile score",
+  "n_planned": 48,
+  "openrouter_adapter_evidence": {
+    "config_sha256": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model_evidence_sha256": "5ec0b7f36dd1830981417aeb9469f53cc1025922947b01574ce1c19014af11f3",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "price_ceiling": {
+      "completion": 0,
+      "prompt": 0,
+      "request": 0
+    },
+    "prompt_sha256": "1575897e4c1b2d65c0a9e1de84066994d2ee08be6acab3648cd89261f0fe4028",
+    "provider_name": "Baidu",
+    "provider_slug": "baidu",
+    "server_identity_verified": false,
+    "status": "LOCAL-FILE-DIGESTS-MATCHED-REMOTE-IDENTITY-UNVERIFIED"
+  },
+  "openrouter_study_manifest_sha256": "748b2a12c0763be27d42e762768d2de87e21d23edf9037820ab8ea5ab30e1033",
+  "plan": {
+    "adapter_id": "sfm-avle-openrouter-free",
+    "adapter_manifest_sha256": "72937bf6e2f0a50de682ca5b0297b08de8adccd34f756f9013504841005ad7a0",
+    "adapter_revision": "1.2.1",
+    "benchmark_role": "PUBLIC-DEVELOPMENT",
+    "benchmark_sha256": "de98a2cd99b48170c8ba64d59b19b779a781e9a066613f04b1729ee5df6a3c63",
+    "channel_scope": "TEXT-DECODER-ONLY",
+    "execution_kind": "MODEL-ATTESTED",
+    "leu_id": "PAIR-REL-MINI/1.0.0",
+    "model_config": {
+      "http_timeout_seconds": 60,
+      "max_tokens": 1024,
+      "model_family": "ernie",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "model_revision": "catalog-reported-20261110-weights-unverified",
+      "provider_name": "Baidu",
+      "provider_slug": "baidu",
+      "schema": "sfm-avle-openrouter-free-config/v1",
+      "temperature": 0
+    },
+    "model_family": "ernie",
+    "model_id": "baidu/ernie-5.5-flash-preview:free",
+    "model_revision": "catalog-reported-20261110-weights-unverified",
+    "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+    "preregistration_id": "issue-45",
+    "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+    "specification_sha256": "b409577d28bb442fd11a624d6f6d98a63ab0c81778ece382494f1818a4060d62",
+    "surface_sha256": "5e41e78e5c6173194ffffd534b8b4795214254f3b0339aab18b421e002f7435b",
+    "timeout_seconds": 90.0,
+    "trial_id": "or-pilot-003/mini"
+  },
+  "plan_sha256": "693394962c6dbd5cf0adab269c98b239a04035f31ba5dea7cf3f430d48bb6ea8",
+  "protocol_id": "SFM-AVLE-DECODER-TRIAL/1.0.0",
+  "reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "reference_spec_version": "3.8.0",
+  "reference_version": "0.4.0",
+  "rows": [
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 479,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 876
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.6414293830748647,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-000",
+      "request_sha256": "d1b24c0ca8dfb2a10e13e26da9073bd456b96c412aac027c4478e81b3ce1008a",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "26bea25383e006ad6efd46466bbd32094c6f38bcee9e54f9ac9c568e2aa576e4",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "42f901128040027623e322ac0938b488a13ab13ab687b0a7f1a6d6390e27d00d",
+      "surface": "a vek b + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 155,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 552
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.4160034880042076,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-001",
+      "request_sha256": "83dea9b9b59397a360b2631c8e72ea68400b6ba1fd3cc5847ac84c72687900a5",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "9e70f7226568997c777f6a9596361fd80c5d99135294f449a0bf7ee27bc5d582",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "f4c55211714735df2cdfeba089e4140b656b39fefee987d1f56e681beb0ab6dc",
+      "surface": "a vek b + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 567,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 964
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.345831736922264,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-002",
+      "request_sha256": "3517a29690912fdb12ba3d2b8d2779fb7810f76b1c9463fde9656b0331c130f6",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c4a2288371788a59f21b347eb605bf668c147cfaea0ae796d07a77b4445f24c6",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "980a53b25372f5ede38a47b000fbcad5b8698bb2e6ec2bfe4c639821fc1d351b",
+      "surface": "a vek b - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 181,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 578
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.7997113070450723,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-003",
+      "request_sha256": "b419559acc1344c43212a5d16f4cd89e36aada9bd23133549e12490ebe3a3b23",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "58ef0b0cf29c0281cad26453d1b4461dd62706a2b194bc8d4104b944060c5dcc",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "79b6987aa95c976aedecd77f825f4b53738bea0f195ef13c0a998455f5f34989",
+      "surface": "a vek b - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 478,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 874
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.0810748448129743,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-004",
+      "request_sha256": "4e0b8577bd6263543dfafa7c25508766bdb336312d05452c07e547f68ebf3b38",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "f350582eb35ba374d21c647dedfa15e3c2febb62fcb5930e3049c61408f41942",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "e018e2c9126b89d3ba6326e39c037b7625a192ec4b4084674c95e57ea6a60e9a",
+      "surface": "a lum b + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 384,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 780
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.284901926992461,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-005",
+      "request_sha256": "e977ee7ecff81a921c2ae7d1634e02a4f33efbc7a7eb6f5f079cc0d1375696ac",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "9b70d63565a008a2c0bea04a8ea9fdf10333e833f40a8b48f80423d14b28c2ba",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "29457ee71507f211d4a6e3afaa9fc097f85cf710c3a15c4b0267b8279f592c6b",
+      "surface": "a lum b + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 520,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 916
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.689408928854391,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-006",
+      "request_sha256": "35c68f12f04ff43dc5c28aedaa65522ec2f5920e749091c82e46946e7081a02c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "5e2cee49002d7b200f2468b1226afac364339c8daf871b0cfff033f1b0bdbdf7",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "1f20955d6af47f9c14b850d87f23aa7bfdb2cc0bb2b82842e87a00753dd9b4e2",
+      "surface": "a lum b - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 335,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 731
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.622257485985756,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-007",
+      "request_sha256": "97c1abc30b0b06a7bea67037bf8f7447a360b879ab6d68acc11297f1e093e490",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "9b86dbb88717583fa813b53431dd2e6af88c252215ce7826e79ebd9c28e918ba",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "c4e010a926de68ad6521a8ea69185ff716453ec53d3535a3a5648b20dbc1124a",
+      "surface": "a lum b - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 348,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 745
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.779961872147396,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-008",
+      "request_sha256": "719764cd19d3d64379d10983a733132a410746ac6ae2ff47bf80db88637ed785",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "97a98d1724fc25eb8eccfba36a1fcf5a25d6cf9d19c2ed4deb9f685444aae51f",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "18018ac66be28c2a87431b9e102b3a75efecef161357d2eda6193a9510e633ec",
+      "surface": "a vek c + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 212,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 609
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.0663525599520653,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-009",
+      "request_sha256": "060483696e3afd987d98e56304576c7acb3f436dd49460b5ae88a0ce4b35400a",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "84c34e6e967f9a67a553db6a0d12bc0ac52a3578f67087a7c35f7c8a64e20389",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "d13a42693c35e2171926b4beee5ef1372a498494807cbe2c47d7037451c67c3c",
+      "surface": "a vek c + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 567,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 964
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.6406934671103954,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-010",
+      "request_sha256": "15c8b476b93c2333318130e7f826a1f1db57d3d2c06718e42d7bd47644b9187e",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c4a2288371788a59f21b347eb605bf668c147cfaea0ae796d07a77b4445f24c6",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "5f968866e0f09641c18683bedbb229a7e9309af85617f1021fc7905c0119da2a",
+      "surface": "a vek c - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 294,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 691
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.4762150458991528,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-011",
+      "request_sha256": "2257fa9ce49e7a797fc48c491f839f4bb9fb2d8740e5cb23052fdfb482639bb4",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "968656fc30e2c35dc923a7c40dd7c9276af2565b22ee39a85f98307a8c79fd61",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "9c976fa1810bf9391e3cbeec2ba32d62461774f461964578d385552943b61f78",
+      "surface": "a vek c - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 541,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 937
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.7436831209342927,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-012",
+      "request_sha256": "ce5eb88c0d4aa1cd0590c508e777d03440d919902da038dbace29242a76b98ac",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "8a8bdda26fb68c2579cbf24af970ba99f8ed8a106e15d1a8d4d18afe2905f667",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "e70842513879349e1c41d1b29067ee7f5ddae207d6fc8cac24ed3a80f9848bb5",
+      "surface": "a lum c + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 144,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 540
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.1638055758085102,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-013",
+      "request_sha256": "6c8dd6d973820c899d3fa6823885492e4fa336126a9bc66dfbb8b928b5ebb200",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e1336800636b7bd9fa369907379c0fc80aaaa2b620a6ba07ce704605c361bc26",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "29f05c8564ec2d3fa9831bada4dc6eda7c6c9e27d3a27cfa739260628b580126",
+      "surface": "a lum c + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 628,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 1024
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.7743313719984144,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-014",
+      "request_sha256": "9e8c6d781ed9b5f51ad6197a06c8fca3c0e0309a8985f863114f3f79d9bc82b5",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "e0c37ed7b1292fc71df859e27f3d99d8de4ba0a0981ac29f88f850cad8828832",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "85eb5a91bed0a5bbb3e9f2f9bfe409cca721f26f8d3f28c0d1f51fb140bd3f9c",
+      "surface": "a lum c - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 180,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 576
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.6682106798980385,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-015",
+      "request_sha256": "75c4d29202c97c6b41d47f41780605bfa2a948592d5e3abc7183618aa60c151d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "1d901e4a8178eb699159fbd4467b0170ae0370bb007bede79eb1f3aca762d938",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2261222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2261227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "49fcb03a0aae87b6ac87508bfb88551d83f559bc9d4857d745e5bd874b7acb4f",
+      "surface": "a lum c - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 652,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 1049
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.9902280811220407,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-016",
+      "request_sha256": "c9fb1f48e67ec2649622c352dd9dc0f35393eb353f7c40bf18407f394454fd02",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "8d808060163ddac142bbabaa56c8c97454aefb04ecb3475914eccfef809199ae",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "570c945bb4be6a32871c90574f8f571768d5e5197cbd66b1e346e1fb18dd8125",
+      "surface": "b vek a + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 283,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 680
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.157483297167346,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-017",
+      "request_sha256": "a4bb40aa7eb9ad8402b064433a720fee0dc39483de508e7e11b47b9c914f6d7b",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "10df0259fedd6b04db5ee99376e71920796fca8da1254024be596561f0237ea0",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "4aedf89cf3254e57f87a30fc4083ecdc7deec342b5d52061d5703a6bc6c8ab84",
+      "surface": "b vek a + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 583,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 980
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.1592129559721798,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-018",
+      "request_sha256": "8c3b86d749398b48d6263c3700df0e92f141c0eb3d2b41ab1a1f295ce917026d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "8bad8be6e836407a55895963c2c32e4728274fb5ff303a771b76d66d9c528037",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "1f0816a73dca873ca01ad5f0c62aa3d335c2f32ec59780194870d98e00d3f763",
+      "surface": "b vek a - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 201,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 598
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.7263740829657763,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-019",
+      "request_sha256": "f6f0f84681795f563a91b69e5e4fad68c115417369eb3ec3cf79a298f7ba0e0e",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "6c40215a3b9ccd65a29d3c5f939ed4c33ec73bd2eca7e5af937b9c869c08d177",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "d560ff82a7362c58d0bea48d662bc720dc7684c45de4420216d225db229a9637",
+      "surface": "b vek a - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 457,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 853
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.4173973340075463,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-020",
+      "request_sha256": "29de959376059d1c594244a93ed35d796411d79768601a45b0eded08213f979a",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "eb2a7cb2235d5d97893bd5463beaa84bda418574a89763bfcfffdd088dce1104",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "4a493281f729a0148c0124bb0607cc052ff54e939fdbb8fc12409a17a1cc3025",
+      "surface": "b lum a + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 305,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 701
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.0591145041398704,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-021",
+      "request_sha256": "3ce791f04ce0c807e389c9dc44961478115c41d765d378a844b9041eff476e79",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "ad5d35efeb1306d2659c36167a508043380de78a94be4ec4203b76044a3dcd36",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "9eb095771339d26d06d14e0bb266d0b6cdbd77c4d20d4a6b134e094acb926b9d",
+      "surface": "b lum a + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 609,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 1005
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.384933357127011,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-022",
+      "request_sha256": "2d00ffd0ab8f03d06ca3e30f0ff87493649d907273a860b1ff861df3f33a7f0e",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "f6a5a711ced736047c48b461fd57fd92deeec5489ad874e33d7f21efbb933aea",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "0252e126110840addf04e66b093bde838b937d3b1b684cb91ab61750ea47e3d2",
+      "surface": "b lum a - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 666,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 1062
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.492697352077812,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-023",
+      "request_sha256": "288a1840099ec656d22df67c388fba7b21b5503e2492b03f3df4065999171a1d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "4983958ca5cfc9788953253513eba4fbc1152b55a124e3f26fceb0bd14353ed9",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "7640bf55b3af8aa26be0519e9a8ccb6461c0831e1db45b6f7d19a32d312c5f1c",
+      "surface": "b lum a - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 196,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 593
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.764397670980543,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-024",
+      "request_sha256": "9f613fc867f4b6e82da31307f28690a506881eb3341ecb16ebbe7140ce5f69cf",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "cd8254ea8beb7c2efa1ed6fa91a9e6bde5c08856a0c113de6e38b52c5e2f9590",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "65a2058eac6c81ff98640e3696218a0746874faea12af81bd199d6f98cd2fb4b",
+      "surface": "b vek c + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 661,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 1058
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.4902474980335683,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-025",
+      "request_sha256": "01f6a2bd06013cb3617e8e74241acd805fd61263aed07ed6e635868d897bbe20",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "70f85f3c66dd703277876425e0ce2d811849cec8ed1282f925b8370deaa1f017",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "8cb639ad5a17baa554004a003db2b71c1fabf60b78f8a3b163ae3e8f55ff1d0d",
+      "surface": "b vek c + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 607,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 1004
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.0758524229750037,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-026",
+      "request_sha256": "3ad7a59129a002bedcd0bdad2fc7695c247cb9240d95f8263ce30a12922956d7",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "ed54250877de5f2c6503b5d29f89d4671feac740390fb66b09327f15d4966bbc",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "5dc67c8a3cec212251114c6c248ea6a74208248adb972fd3c6408ceadcfedae3",
+      "surface": "b vek c - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 526,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 923
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.141454403055832,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-027",
+      "request_sha256": "f0c5ac4f601d6153f39ac0ba5b6761492f68c95bb3df99833200fef2328f50c4",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "b4bb9fddc60caf96eef4f6a649e9a79e4506b10c9f45c9ca05d8c26ff15e1329",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "d46dac9c3589833c9c7e35610d9b7e1aedf11cd4d9e1a68a22d408f803d398c5",
+      "surface": "b vek c - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 302,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 698
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.136382055003196,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-028",
+      "request_sha256": "bdc5bcee0a8299a0b0ace60046b478ffe158ec64168bf09794066b1c0944a093",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "a99e9907f827c88a7ea44c0fc6dcc3f925370cdbad1ffd08d3b87f1a4ed8cfca",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "c9062a7743ffde2a72fd47b669151ec66774bdd2ed8ba78c827ddbe4f3e15487",
+      "surface": "b lum c + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 144,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 540
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.322799741057679,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-029",
+      "request_sha256": "8a998040654130ee00ea3c2fad3aade5ad1519aa1b4c98390a0d1090cfbc47e3",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e1336800636b7bd9fa369907379c0fc80aaaa2b620a6ba07ce704605c361bc26",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "58694c4651b1d00105d47d9078f87e7e4be4692b07b789371e73da2641a9aa81",
+      "surface": "b lum c + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 526,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 922
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.8423146090935916,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-030",
+      "request_sha256": "598f473f0c45d11d96b6201d339326ede0aeb956c35d199854e4a6679f3bf585",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "aaf97bdfc6ede5d63844a2f225d3ee814a998d0a34e31ca2d014da7978131871",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "344f676ff5773db684f4f9238d70ee7b7cc7631189032f7f1688cfabf5f1b3ef",
+      "surface": "b lum c - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 577,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 973
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.919541262090206,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-031",
+      "request_sha256": "78c4ab90772aafaf1b51bea845804948c38b63a5e4e4c348c66f8ecb9143411c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e64b8024ed2e8f0aa4746bb9743707d4dfd8cc459d3696fb9fe6d7b341017729",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2262222c2274797065223a22656e74697479227d2c7b226964223a2263222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2262227d2c7b22726f6c65223a227468656d65222c22726566223a2263227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "c0f219d6bb22340579434ac44050b2f250266838af9b6f82570250a176d8e286",
+      "surface": "b lum c - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 584,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 981
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.8052579751238227,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-032",
+      "request_sha256": "675aa4b3697d7455e5dbbcb27f29d6c227f28c3be0923766c47e922bc097fabf",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c7b9d1c5b169251a988282faaf84a1808c9e2ab2d9bde6a5d7649622cd4e5cda",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "385a8e85ac57be94708453f053087f799f74ef6c3813ab0dc5bce61543fbdacb",
+      "surface": "c vek a + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 275,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 672
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.9934067809954286,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-033",
+      "request_sha256": "481c40cdc5394ce4d087345f110634177dfce93a3e1994ae64f257b17af3f589",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "43baf72e9066e61a1c9cb4bc0ef54f751efdef6f751354323d2b101b37e9aa01",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "e106129b77e8ea2ac5bdac95f2c6624e7f720f09233ffcc68c25dda7d52e4d01",
+      "surface": "c vek a + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 446,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 843
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.460070275934413,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-034",
+      "request_sha256": "612593f0628108affa2540d7dea2db6b5130f8f81c95e286d9495be98b63cf76",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e84a6374774b1d2ba2e65c68a1dfc32875663d45e4f80fad2f4713b11053fe8b",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "0be630c190541ff2f453164164b84f37434d4264293decab33374758f711bc68",
+      "surface": "c vek a - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 245,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 642
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.5915089058689773,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-035",
+      "request_sha256": "cc32297cca6c6e0d9d72d47f6635991d45791e55b2174ed55e8a0e70e23fd08c",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "4428b49134dcc1df3aad4b51bd33fac280b376e6e796b63efb93346ab866a702",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "a37018182cfda9f9f18d676f848b9185f39023e375fc306759a2cff556760282",
+      "surface": "c vek a - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 569,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 965
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.9506714821327478,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-036",
+      "request_sha256": "d63bb04580f781d3e15ef9a9d2c797e6699fa41d99906e89e57bb3ea0b79db30",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "1f2544691e7da9c4f718d57705d700f2763791ea4062d5578f92ae7c739696e6",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "061897a44cb8adf982cfdab9d8d0fa44601dfed7ec31c91023b62ad96be26275",
+      "surface": "c lum a + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 543,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 939
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.2438612510450184,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-037",
+      "request_sha256": "c3d344bca15f65b7bb62750f3d4022fcc13bc64b7d07e2e2dfab7028774a7199",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "834521c2819edfc944f40053a88693d0a64f5ed4f858c69426dd1b4f4b061081",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "3b504cc50b8a31957603ce5fe39ff5939ed34919631822b8bc4d4c6b1c16ecb8",
+      "surface": "c lum a + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 612,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 1008
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.5388505461160094,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-038",
+      "request_sha256": "0feaddde37ee02e1fcca981e81926fe85fd685ff1c717c71d18f3a1a001bafe2",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "68e833b46ada576c299865e5255aa6fb2735b24e194b25db65e9a4db9625b7c0",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "00b3b53cd63ccb53e6f34e803a252e6b4b136cc5aac8d44bd69a324e0dcea189",
+      "surface": "c lum a - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 854,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 1250
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "a",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 4.427163203945383,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-039",
+      "request_sha256": "29b152168b71361e5eee2453b35b3875e77e27d1b846bf5b0bea9082dcf29714",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "1ddae6f4fc061d7233f52e4e954421d7db51b61f7df3a483345ca103edddf473",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2261222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2261227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "a5ecae209ee341d31b0153a894ba2782807e3130680c5e4042ef6f86d7293565",
+      "surface": "c lum a - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 480,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 877
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.2044361350126565,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-040",
+      "request_sha256": "1bb4ba478255a7ae7b51c4cf204888e0364dceebc4d401b7326e8bb3845b8d2d",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "e3a51d528aa793b59fca386bd38b45e713d31b084eeb7277fde335833fae44c1",
+      "stdout_bytes": 270,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "d991c1771646eb908ed4961ab69524ad9311b0b54e3942120709a8f5cd1d9238",
+      "surface": "c vek b + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 761,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 1158
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.8383043808862567,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-041",
+      "request_sha256": "3c4346feb84f0830379fa58a58cd5e9057ac99b7859053f46e7b9d5b6af0dae8",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "40a7d9932b801ae1e9f0123329a132ce26f31c5ae4857684d4be9d8c1590dfa4",
+      "stdout_bytes": 302,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "026aa902048fc889cc62bfd582e1b7cb940c4ef4d694f0efad68861381021e1a",
+      "surface": "c vek b + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 516,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 913
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.478095643920824,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-042",
+      "request_sha256": "7525c99685795b0e6cf54d5ed4849ea4e1b8b310fdd8b30c794a26b054fc0013",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "830f2eb46f5130ed804726b428fce78e486287feaa1dd1256464108bc768ea09",
+      "stdout_bytes": 279,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "f44b1c3166203860ab8b0ef9208839ca83f0756cd5314ebe443cdb512fc7fc65",
+      "surface": "c vek b - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 631,
+          "cost": 0,
+          "prompt_tokens": 397,
+          "total_tokens": 1028
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.974328984040767,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-043",
+      "request_sha256": "8ff6d26f4ac7eeea85d77027ad7d6c06f40f9f3b92423cf49db881c31da465e8",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 217,
+      "stderr_sha256": "1fdd51101aa4dcc3446a8c0cfd4c49af1271e6ab908055da99038cf6dc5158ec",
+      "stdout_bytes": 312,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a22736565222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "3f7b14ec936a1e3df86a7cdf5bd5aa29866bc95028e6fe076452ffef564693a4",
+      "surface": "c vek b - ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 259,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 655
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.7352703958749771,
+      "gold": {
+        "critical_features": [],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-044",
+      "request_sha256": "3658511a875eeb08d8ec5dde9f0d8fcd4e158e5ea2edaf110b81df6b3e6ac90b",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "d20ffe2bffd6dfd679b87d7c2696290a5135142aa9e2f24f45ac937651d099f0",
+      "stdout_bytes": 271,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73657d5d2c22637269746963616c5f6665617475726573223a5b5d7d7d",
+      "stdout_sha256": "bcfbdf45e7d3c2c1ecb3346f6407987256d11f00af28f869a9dd8d3b3ed4e6a7",
+      "surface": "c lum b + !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 167,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 563
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 2.3806757850106806,
+      "gold": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-045",
+      "request_sha256": "277aa58f529c8dc12d7aecbd4ad91928e9db290fcd38d48977c3216373dbfd1a",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "ae78605d22c7498412b9e8fc626c2842b7bf3b24277ad34a46957352255d9f9c",
+      "stdout_bytes": 303,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a66616c73652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226d6f64616c697479225d7d7d",
+      "stdout_sha256": "388480bb72bbb9cacc1fe165052c01b522446b6f1f15599a7ce08c04fa6c505d",
+      "surface": "c lum b + ?"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 140,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 536
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 1.6204895752016455,
+      "gold": {
+        "critical_features": [
+          "negation"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-046",
+      "request_sha256": "d25cdc566b243adec4e99d06dd62ed9e3892f3234d776a24f866461c46a51b73",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "8213282c0d96dbcd86c5dda37a10f9f9c53a7b0b497ebf9e0b6e24e9276a7914",
+      "stdout_bytes": 280,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275657d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e225d7d7d",
+      "stdout_sha256": "f0fc010b7719d546cab89d4b6d6f6274c1a5d11ca4515092e68ea5e1248067e4",
+      "surface": "c lum b - !"
+    },
+    {
+      "adapter_diagnostic": {
+        "finish_reason": "stop",
+        "http_status": 200,
+        "reason": "CONTENT",
+        "usage": {
+          "completion_tokens": 562,
+          "cost": 0,
+          "prompt_tokens": 396,
+          "total_tokens": 958
+        }
+      },
+      "decoded_cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "c",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "elapsed_seconds": 3.253148476127535,
+      "gold": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "item_id": "pair-rel-047",
+      "request_sha256": "bcc4c9b46b2db5fdb35ed3d8baa36c164b1c49d0461baa04fa5f84a6cd469e86",
+      "returncode": 0,
+      "status": "EXACT-MATCH",
+      "stderr_bytes": 216,
+      "stderr_sha256": "c17e130593f81657d524073836bddfaf614964155b1473e37c4219dbf68da594",
+      "stdout_bytes": 313,
+      "stdout_hex": "7b22737461747573223a226f6b222c22636d72223a7b22736368656d61223a2273666d2d61766c652d636d722f7631222c22656e746974696573223a5b7b226964223a2263222c2274797065223a22656e74697479227d2c7b226964223a2262222c2274797065223a22656e74697479227d5d2c2270726f706f736974696f6e73223a5b7b226964223a2270222c22707265646963617465223a2268656c70222c22617267756d656e7473223a5b7b22726f6c65223a226167656e74222c22726566223a2263227d2c7b22726f6c65223a227468656d65222c22726566223a2262227d5d2c226e656761746564223a747275652c226d6f64616c697479223a22706f737369626c65227d5d2c22637269746963616c5f6665617475726573223a5b226e65676174696f6e222c226d6f64616c697479225d7d7d",
+      "stdout_sha256": "594af009e8ecf8d6ae451992c333542c47ee9d74f8d5e49587f2fbe1d7091449",
+      "surface": "c lum b - ?"
+    }
+  ],
+  "runner_sha256": "858321a0091a7ae27f0a9e4313dca20fc55ce46503193ec2dd5afc17370a38c4",
+  "status": "COMPUTED"
+}

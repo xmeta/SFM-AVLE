@@ -1,0 +1,27 @@
+{
+  "adapter_id": "sfm-avle-openrouter-free",
+  "adapter_revision": "1.2.1",
+  "artifacts": [
+    {
+      "artifact_id": "adapter-source",
+      "role": "ADAPTER-CODE",
+      "sha256": "3e6cf79de285cf218f5e8c003fb23c51938fd2fb89f4ce518deee394bc797c24"
+    },
+    {
+      "artifact_id": "adapter-config",
+      "role": "ADAPTER-CONFIG",
+      "sha256": "9d6b6e07f5d2edc045792999d5a3e91000a34d030d45b831269d06534bdec82f"
+    },
+    {
+      "artifact_id": "model-revision-evidence",
+      "role": "MODEL-REVISION-EVIDENCE",
+      "sha256": "c67e5d2140ebdedf56ccc7c5895fee1cc54e8622f59bed8ed69a4cdaa5836f18"
+    }
+  ],
+  "model_config_sha256": "d3335d94cdc83ac307df9878139b216f8bf449a614740b97f1368364a344313c",
+  "model_family": "gemma",
+  "model_id": "google/gemma-4-31b-it:free",
+  "model_revision": "catalog-reported-20260402-weights-unverified",
+  "prepared_reference_source_sha256": "aa737eed66acc29b1bce80573e8692d39f295ecf37f21b891a2bfb2b936fe0c3",
+  "schema": "sfm-avle-adapter-evidence/v1"
+}
