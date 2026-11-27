@@ -46,6 +46,55 @@ def frozen_request(lang="mini"):
                              files[f"{lang}-specification.txt"].decode())
 
 
+SYNTHETIC_HTTPS_FIXTURE = '''
+import http.client
+import io
+import json
+import os
+from pathlib import Path
+class FakeHTTPS:
+    def __init__(self, host, port, *, timeout, context):
+        assert host == "openrouter.ai" and port == 443 and context.check_hostname
+    def connect(self):
+        pass
+    def request(self, method, path, *, body, headers):
+        assert method == "POST" and path == "/api/v1/chat/completions"
+        assert headers["Authorization"] == "Bearer fixture-secret"
+        p = json.loads(body)
+        assert p["model"] == "example/fixture:free"
+        assert p["provider"]["only"] == ["fixture-provider"]
+        assert p["provider"]["allow_fallbacks"] is False
+        assert p["provider"]["max_price"] == {"prompt":0,"completion":0,"request":0}
+        log = Path(os.environ["SFM_TEST_CALLS"])
+        with log.open("a", encoding="utf-8") as out:
+            out.write(json.dumps(json.loads(p["messages"][1]["content"]))+"\\n")
+        n = len(log.read_text().splitlines())
+        mode = os.environ["SFM_TEST_MODE"]
+        status = 429 if n == 2 and mode == "429" else 200
+        cost = 0.125 if n == 2 and mode == "cost" else 0
+        content = "bad JSON"
+        if "SFM_TEST_GOLDS" in os.environ:
+            golds = json.loads(Path(os.environ["SFM_TEST_GOLDS"]).read_text(encoding="utf-8"))
+            request = json.loads(p["messages"][1]["content"])
+            content = json.dumps({"status":"ok","cmr":golds[request["surface"]]})
+        value = {"model":"example/fixture:free","provider":"Fixture Provider",
+                 "choices":[{"finish_reason":"stop","message":{"role":"assistant","content":content}}],
+                 "usage":{"prompt_tokens":12,"completion_tokens":2,"total_tokens":14,"cost":cost}}
+        raw = json.dumps(value).encode()
+        wire = ("HTTP/1.1 %d Test\\r\\nContent-Length: %d\\r\\nConnection: close\\r\\n\\r\\n" % (status,len(raw))).encode()+raw
+        class Socket:
+            def makefile(self,*args,**kwargs):
+                return io.BytesIO(wire)
+        self.response = http.client.HTTPResponse(Socket())
+        self.response.begin()
+    def getresponse(self):
+        return self.response
+    def close(self):
+        pass
+http.client.HTTPSConnection = FakeHTTPS
+'''
+
+
 class OpenRouterTransportTests(unittest.TestCase):
     def test_free_request_and_secret_handling(self):
         cfg=fixture_config()
@@ -301,46 +350,7 @@ class OpenRouterStudyTests(unittest.TestCase):
         # The child runs the actual adapter CLI. Only the HTTPS transport is
         # substituted at Python startup, in a temporary test-only import path.
         # No network, actual key, production endpoint override or model calls.
-        fixture = '''
-import http.client
-import io
-import json
-import os
-from pathlib import Path
-class FakeHTTPS:
-    def __init__(self, host, port, *, timeout, context):
-        assert host == "openrouter.ai" and port == 443 and context.check_hostname
-    def request(self, method, path, *, body, headers):
-        assert method == "POST" and path == "/api/v1/chat/completions"
-        assert headers["Authorization"] == "Bearer fixture-secret"
-        p = json.loads(body)
-        assert p["model"] == "example/fixture:free"
-        assert p["provider"]["only"] == ["fixture-provider"]
-        assert p["provider"]["allow_fallbacks"] is False
-        assert p["provider"]["max_price"] == {"prompt":0,"completion":0,"request":0}
-        log = Path(os.environ["SFM_TEST_CALLS"])
-        with log.open("a", encoding="utf-8") as out:
-            out.write(json.dumps(json.loads(p["messages"][1]["content"]))+"\\n")
-        n = len(log.read_text().splitlines())
-        mode = os.environ["SFM_TEST_MODE"]
-        status = 429 if n == 2 and mode == "429" else 200
-        cost = 0.125 if n == 2 and mode == "cost" else 0
-        value = {"model":"example/fixture:free","provider":"Fixture Provider",
-                 "choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"bad JSON"}}],
-                 "usage":{"prompt_tokens":12,"completion_tokens":2,"total_tokens":14,"cost":cost}}
-        raw = json.dumps(value).encode()
-        wire = ("HTTP/1.1 %d Test\\r\\nContent-Length: %d\\r\\nConnection: close\\r\\n\\r\\n" % (status,len(raw))).encode()+raw
-        class Socket:
-            def makefile(self,*args,**kwargs):
-                return io.BytesIO(wire)
-        self.response = http.client.HTTPResponse(Socket())
-        self.response.begin()
-    def getresponse(self):
-        return self.response
-    def close(self):
-        pass
-http.client.HTTPSConnection = FakeHTTPS
-'''
+        fixture = SYNTHETIC_HTTPS_FIXTURE
         for mode in ("complete","429","cost"):
             with self.subTest(mode=mode),tempfile.TemporaryDirectory() as d:
                 root=Path(d)
