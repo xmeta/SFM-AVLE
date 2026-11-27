@@ -156,12 +156,14 @@ def verify_observation(row, gold):
     return retention
 
 
-def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=False):
+def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=False, expected_n=N):
     plan_raw = files[f"{lang}-plan.json"]
     plan, golds, surfaces, spec = trial.prepare(plan_raw, files["benchmark.json"],
                                                files[f"{lang}-surfaces.json"],
                                                files[f"{lang}-specification.txt"],
                                                files[f"{lang}-adapter-manifest.json"])
+    if type(expected_n) is not int or expected_n <= 0 or len(golds) != expected_n:
+        raise ValueError("unexpected benchmark population")
     manifest_raw = files[f"{lang}-adapter-manifest.json"]
     expected_inputs = {"plan": trial.digest(plan_raw), "benchmark": trial.digest(files["benchmark.json"]),
                        "surfaces": trial.digest(files[f"{lang}-surfaces.json"]),
@@ -188,10 +190,10 @@ def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=
             or report.get("execution_environment", {}).get("reference_source_sha256") != plan["prepared_reference_source_sha256"]
             or report.get("reference_source_sha256") != plan["prepared_reference_source_sha256"]
             or report.get("evidence_role") != "PUBLIC-DEVELOPMENT" or report.get("certification_effect") != "NONE"
-            or report.get("n_planned") != N):
+            or report.get("n_planned") != expected_n):
         raise ValueError("arm report provenance mismatch")
     rows = report["rows"]
-    if (not rows or len(rows) > N or (len(rows) != N and not allow_stopped)
+    if (not rows or len(rows) > expected_n or (len(rows) != expected_n and not allow_stopped)
             or [r["item_id"] for r in rows] != sorted(golds)[:len(rows)]):
         raise ValueError("arm report item coverage mismatch")
     statuses = ("EXACT-MATCH", "NONMATCH", "ABSTAIN", "INVALID-RESPONSE", "TIMEOUT", "ADAPTER-ERROR")
@@ -207,16 +209,16 @@ def validate_report(report, lang, files, *, remote_evidence=None, allow_stopped=
         counts[row["status"]] += 1
     if allow_stopped:
         errors = [i for i, row in enumerate(rows) if row["status"] in ("TIMEOUT", "ADAPTER-ERROR")]
-        if errors not in ([], [len(rows)-1]) or (len(rows) != N and not errors):
+        if errors not in ([], [len(rows)-1]) or (len(rows) != expected_n and not errors):
             raise ValueError("invalid stopped arm coverage")
-    complete = len(rows) == N and counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
+    complete = len(rows) == expected_n and counts["TIMEOUT"] == counts["ADAPTER-ERROR"] == 0
     if (not same_json(report["counts"], counts) or report["status"] != ("COMPUTED" if complete else "NOT-ASSESSABLE")
-            or not same_json(report["exact_recovery_rate"], counts["EXACT-MATCH"] / N if complete else None)):
+            or not same_json(report["exact_recovery_rate"], counts["EXACT-MATCH"] / expected_n if complete else None)):
         raise ValueError("arm report outcome mismatch")
     return complete, retention_counts
 
 
-def comparisons(reports):
+def comparisons(reports, *, expected_n=N):
     # Called only after all three validated arms completed without infrastructure failure.
     if set(reports) != set(ARMS) or any(r["status"] != "COMPUTED" for r in reports.values()):
         raise ValueError("comparisons require every completed arm")
@@ -224,7 +226,7 @@ def comparisons(reports):
                 for lang, report in reports.items()}
     result = []
     for a, b in itertools.combinations(ARMS, 2):
-        if set(outcomes[a]) != set(outcomes[b]) or len(outcomes[a]) != N:
+        if set(outcomes[a]) != set(outcomes[b]) or len(outcomes[a]) != expected_n:
             raise ValueError("paired item coverage mismatch")
         table = {"both_match": 0, "a_only": 0, "b_only": 0, "neither_match": 0}
         rows = []
@@ -233,8 +235,8 @@ def comparisons(reports):
             key = "both_match" if x and y else "a_only" if x else "b_only" if y else "neither_match"
             table[key] += 1
             rows.append({"item_id": ident, "a_match": x, "b_match": y})
-        result.append({"a": a, "b": b, "n": N, "counts": table,
-                       "exact_recovery_difference_a_minus_b": (table["a_only"] - table["b_only"]) / N,
+        result.append({"a": a, "b": b, "n": expected_n, "counts": table,
+                       "exact_recovery_difference_a_minus_b": (table["a_only"] - table["b_only"]) / expected_n,
                        "paired_rows": rows})
     return result
 

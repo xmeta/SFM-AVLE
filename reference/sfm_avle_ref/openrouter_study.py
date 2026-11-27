@@ -1,4 +1,4 @@
-"""Free-only OpenRouter PAIR-REL pilot, one fixed arm per 24 hours."""
+"""Free-only OpenRouter pilots over explicitly frozen public-development corpora."""
 from __future__ import annotations
 
 import argparse
@@ -14,11 +14,15 @@ from . import decoder_trial as trial
 from . import local_decoder as local
 from . import paired_study as paired
 from . import paired_corpus as corpus
+from . import paired_composition as composition
 from .util import canonical_json, sha256_json
 
 PROTOCOL = "PAIR-REL-OPENROUTER-FREE/1.1.0"
 ADAPTER_ID = "sfm-avle-openrouter-free"
-ADAPTER_REVISION = "1.2.1"
+ADAPTER_REVISION = "1.3.0"
+COMP_PROTOCOL = "PAIR-COMP-OPENROUTER-FREE/1.0.0"
+COMP_PIN = "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13"
+CORPUS_IDS = (corpus.CORPUS_ID, composition.CORPUS_ID)
 HOST = "openrouter.ai"
 ENDPOINT = "/api/v1/chat/completions"
 GAP_SECONDS = 3.2
@@ -33,6 +37,43 @@ POLICY = {"repetitions_per_arm": 1, "max_requests_per_arm": 48,
           "routing": "FIXED-FREE-MODEL-AND-PROVIDER-NO-FALLBACK",
           "price_ceiling": {"prompt": 0, "completion": 0, "request": 0}}
 ERRORS = local.REASON_CODES | {"API-ERROR", "PROVIDER-ECHO", "COST-OR-USAGE", "KEY-UNAVAILABLE", "QUOTA-WINDOW"}
+
+
+def corpus_contract(corpus_id):
+    # Closed registry; neither path nor caller-provided manifest grants egress.
+    if corpus_id == corpus.CORPUS_ID:
+        return PROTOCOL, paired.GOLDEN_MANIFEST_SHA256, paired.N, corpus.LANGUAGES
+    if corpus_id == composition.CORPUS_ID:
+        return COMP_PROTOCOL, COMP_PIN, composition.N, composition.LANGUAGES
+    raise ValueError("unsupported frozen corpus")
+
+
+def frozen_files(corpus_id):
+    _, pin, n, languages = corpus_contract(corpus_id)
+    if corpus_id == corpus.CORPUS_ID:
+        return paired.frozen_corpus()
+    files = composition.build()
+    raw = files["manifest.json"]
+    manifest = trial.parse_json(raw)
+    if (trial.digest(raw) != pin or manifest["corpus_id"] != corpus_id
+            or set(files) != set(manifest["files"]) | {"manifest.json"}):
+        raise ValueError("PAIR-COMP golden manifest mismatch")
+    for name, expected in manifest["files"].items():
+        if trial.digest(files[name]) != expected:
+            raise ValueError("golden corpus file mismatch")
+    # Preserve the separately reviewed original bytes in Git as well as the pin.
+    archive = Path(__file__).resolve().parents[2] / "validation/empirical/corpora/pair-comp-1.0.0"
+    if (archive.is_symlink() or set(p.name for p in archive.iterdir()) != set(files)):
+        raise ValueError("PAIR-COMP original corpus file set mismatch")
+    for name, raw in files.items():
+        path = archive / name
+        if path.is_symlink() or not path.is_file() or path.read_bytes() != raw:
+            raise ValueError("PAIR-COMP original corpus bytes mismatch")
+    for lang, leu in languages.items():
+        doc = trial.parse_json(files[f"{lang}-surfaces.json"])
+        if doc["leu_id"] != leu or len(doc["items"]) != n:
+            raise ValueError("PAIR-COMP arm contract mismatch")
+    return files
 
 
 def utcnow():
@@ -70,7 +111,7 @@ def require_consent(ack_public_cloud):
         raise ValueError("explicit consent to send the public-development corpus is required")
 
 
-def request_payload(cfg, request, *, ack_public_cloud=False, language=None):
+def request_payload(cfg, request, *, ack_public_cloud=False, language=None, corpus_id=corpus.CORPUS_ID):
     require_consent(ack_public_cloud)
     cfg = config_from(local.json_bytes(cfg))
     if (not isinstance(request, dict) or set(request) != {"schema","task","language_specification","surface"}
@@ -79,7 +120,7 @@ def request_payload(cfg, request, *, ack_public_cloud=False, language=None):
         raise ValueError("invalid decoder request")
     if language not in paired.ARMS:
         raise ValueError("explicit frozen corpus arm required")
-    files = paired.frozen_corpus()
+    files = frozen_files(corpus_id)
     spec = files[f"{language}-specification.txt"].decode("utf-8")
     surfaces = trial.parse_json(files[f"{language}-surfaces.json"])["items"]
     if not any(request == trial.request_for(row["surface"], spec) for row in surfaces):
@@ -93,14 +134,16 @@ def request_payload(cfg, request, *, ack_public_cloud=False, language=None):
                          {"role": "user", "content": canonical_json(request)}]}
 
 
-def check_send_window(request, language, quota_requested_at, arm_started_at):
+def check_send_window(request, language, quota_requested_at, arm_started_at, corpus_id=corpus.CORPUS_ID):
     """Check the trusted host clock at the actual child send boundary."""
     if quota_requested_at is None and arm_started_at is None:
+        if corpus_id != corpus.CORPUS_ID:
+            raise ValueError("PAIR-COMP requires same-day send window")
         return
     if quota_requested_at is None or arm_started_at is None:
         raise ValueError("incomplete send window")
     requested, started = parse_time(quota_requested_at), parse_time(arm_started_at)
-    files = paired.frozen_corpus()
+    files = frozen_files(corpus_id)
     items = trial.parse_json(files[f"{language}-surfaces.json"])["items"]
     first = min(items, key=lambda row: row["item_id"])
     spec = files[f"{language}-specification.txt"].decode("utf-8")
@@ -117,10 +160,10 @@ def check_send_window(request, language, quota_requested_at, arm_started_at):
 
 
 def decode(cfg, request, *, ack_public_cloud=False, language=None,
-           quota_requested_at=None, arm_started_at=None):
-    payload = canonical_json(request_payload(cfg, request, ack_public_cloud=ack_public_cloud, language=language)).encode("utf-8")
+           quota_requested_at=None, arm_started_at=None, corpus_id=corpus.CORPUS_ID):
+    payload = canonical_json(request_payload(cfg, request, ack_public_cloud=ack_public_cloud, language=language, corpus_id=corpus_id)).encode("utf-8")
     key = api_key()
-    check_send_window(request, language, quota_requested_at, arm_started_at)
+    check_send_window(request, language, quota_requested_at, arm_started_at, corpus_id)
     # Fixed TLS endpoint, certificate verification, no proxy, redirect or retry.
     conn = http.client.HTTPSConnection(HOST, 443, timeout=cfg["http_timeout_seconds"],
                                        context=ssl.create_default_context())
@@ -129,7 +172,7 @@ def decode(cfg, request, *, ack_public_cloud=False, language=None,
         if quota_requested_at is not None:
             # Establish TLS first, then recheck after any connection/handshake delay.
             conn.connect()
-            check_send_window(request, language, quota_requested_at, arm_started_at)
+            check_send_window(request, language, quota_requested_at, arm_started_at, corpus_id)
         conn.request("POST", ENDPOINT, body=payload,
                      headers={"Content-Type": "application/json", "Accept": "application/json",
                               "Authorization": "Bearer " + key})
@@ -263,10 +306,13 @@ def manifest_for(cfg, cfg_raw, evidence_raw, reference):
 SCHEDULES = ("daily-spaced", "same-utc-day")
 
 
-def schedule_policy(schedule):
+def schedule_policy(schedule, corpus_id=corpus.CORPUS_ID):
     if schedule not in SCHEDULES:
         raise ValueError("unsupported study schedule")
-    policy = dict(POLICY)
+    _, _, n, _ = corpus_contract(corpus_id)
+    if corpus_id == composition.CORPUS_ID and schedule != "same-utc-day":
+        raise ValueError("PAIR-COMP requires API-reported same-day quota")
+    policy = dict(POLICY, max_requests_per_arm=n, max_requests_per_study=n*3)
     if schedule == "same-utc-day":
         policy.pop("minimum_hours_between_completed_arm_and_next_start")
         policy.update(remaining_daily_quota="API-REPORTED-AT-LEAST-ALL-UNSTARTED-ARM-REQUESTS",
@@ -319,20 +365,21 @@ def check_arm_window(schedule, start, end=None, previous_end=None, first_start=N
 
 
 def prepare_files(cfg_raw, evidence_raw, *, study_id, preregistration_id, timeout_seconds, order,
-                  schedule="daily-spaced"):
-    policy = schedule_policy(schedule)
+                  schedule="daily-spaced", corpus_id=corpus.CORPUS_ID):
+    protocol, corpus_pin, n, languages = corpus_contract(corpus_id)
+    policy = schedule_policy(schedule, corpus_id)
     cfg = config_from(cfg_raw)
     order = paired.validate_order(order)
     trial.identifier(study_id, "study_id")
     trial.identifier(preregistration_id, "preregistration_id")
     if type(timeout_seconds) not in (int,float) or not cfg["http_timeout_seconds"] < timeout_seconds <= 3600:
         raise ValueError("trial timeout must exceed HTTP timeout")
-    files = paired.frozen_corpus()
+    files = frozen_files(corpus_id)
     files.update({"config.json":cfg_raw,"model-evidence":evidence_raw})
     reference = trial.execution_identity()["reference_source_sha256"]
     manifest = local.json_bytes(manifest_for(cfg,cfg_raw,evidence_raw,reference))
     for lang in order:
-        p = {"protocol_id":trial.PROTOCOL,"trial_id":f"{study_id}/{lang}","leu_id":corpus.LANGUAGES[lang],
+        p = {"protocol_id":trial.PROTOCOL,"trial_id":f"{study_id}/{lang}","leu_id":languages[lang],
              "preregistration_id":preregistration_id,"execution_kind":"MODEL-ATTESTED",
              "channel_scope":"TEXT-DECODER-ONLY","benchmark_role":"PUBLIC-DEVELOPMENT","timeout_seconds":timeout_seconds,
              "adapter_id":ADAPTER_ID,"adapter_revision":ADAPTER_REVISION,
@@ -344,11 +391,11 @@ def prepare_files(cfg_raw, evidence_raw, *, study_id, preregistration_id, timeou
         plan = local.json_bytes(p)
         trial.prepare(plan,files["benchmark.json"],files[f"{lang}-surfaces.json"],files[f"{lang}-specification.txt"],manifest)
         files[f"{lang}-plan.json"],files[f"{lang}-adapter-manifest.json"] = plan,manifest
-    study = {"protocol_id":PROTOCOL,"study_id":study_id,"preregistration_id":preregistration_id,
+    study = {"protocol_id":protocol,"study_id":study_id,"preregistration_id":preregistration_id,
              "execution_kind":"MODEL-ATTESTED","evidence_role":"PUBLIC-DEVELOPMENT","certification_effect":"NONE",
-             "corpus_id":corpus.CORPUS_ID,"corpus_manifest_sha256":paired.GOLDEN_MANIFEST_SHA256,
+             "corpus_id":corpus_id,"corpus_manifest_sha256":corpus_pin,
              "arm_order":order,"timeout_seconds":timeout_seconds,"schedule":schedule,"policy":policy,
-             "prepared_reference_source_sha256":reference,"max_requested_completion_tokens":144*cfg["max_tokens"],
+             "prepared_reference_source_sha256":reference,"max_requested_completion_tokens":n*3*cfg["max_tokens"],
              "files":{k:trial.digest(v) for k,v in sorted(files.items())}}
     files[MANIFEST] = local.json_bytes(study)
     return files
@@ -359,11 +406,14 @@ def verify_bundle(bundle, pin):
     if trial.digest(raw) != pin:
         raise ValueError("externally retained study digest mismatch")
     study = trial.parse_json(raw)
-    if not isinstance(study,dict) or study.get("protocol_id") != PROTOCOL:
+    if not isinstance(study,dict):
+        raise ValueError("invalid study protocol")
+    protocol, _, _, _ = corpus_contract(study["corpus_id"])
+    if study.get("protocol_id") != protocol:
         raise ValueError("invalid study protocol")
     files = prepare_files((bundle/"config.json").read_bytes(),(bundle/"model-evidence").read_bytes(),
         study_id=study["study_id"],preregistration_id=study["preregistration_id"],
-        timeout_seconds=study["timeout_seconds"],order=study["arm_order"],schedule=study["schedule"])
+        timeout_seconds=study["timeout_seconds"],order=study["arm_order"],schedule=study["schedule"],corpus_id=study["corpus_id"])
     if set(p.name for p in bundle.iterdir()) != set(files):
         raise ValueError("study bundle file set mismatch")
     for name,data in files.items():
@@ -395,6 +445,7 @@ def parse_time(value):
 
 
 def collected(bundle, pin, study, files):
+    _, _, n, _ = corpus_contract(study["corpus_id"])
     output = result_dir(bundle)
     reports = {}
     stop = False
@@ -414,13 +465,13 @@ def collected(bundle, pin, study, files):
         start_time = parse_time(started["started_at"])
         if study["schedule"] == "daily-spaced":
             if (type(started.get("remaining_daily_quota_attested")) is not int
-                    or started["remaining_daily_quota_attested"] < 48):
+                    or started["remaining_daily_quota_attested"] < n):
                 raise ValueError("invalid attested quota")
         else:
             quota = quota_fields(started.get("api_reported_free_quota"))
             requested = parse_time(started["quota_requested_at"])
             observed = parse_time(started["quota_observed_at"])
-            if (quota["remaining"] < 48*(3-len(reports))
+            if (quota["remaining"] < n*(3-len(reports))
                     or not requested <= observed <= start_time
                     or requested.date() != start_time.date()
                     or start_time-requested > timedelta(seconds=60)):
@@ -435,7 +486,7 @@ def collected(bundle, pin, study, files):
         if (report.get("openrouter_study_manifest_sha256") != pin
                 or report.get("attempt_marker_sha256") != trial.digest(marker.read_bytes())):
             raise ValueError("arm report study binding mismatch")
-        complete,_ = paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True)
+        complete,_ = paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True,expected_n=n)
         end = parse_time(report["completed_at"])
         check_arm_window(study["schedule"],start_time,end,previous_end,first_start)
         previous_end = end
@@ -450,9 +501,10 @@ def collected(bundle, pin, study, files):
 def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
     require_consent(ack_public_cloud)
     study,files = verify_bundle(bundle,pin)
+    _, _, n, _ = corpus_contract(study["corpus_id"])
     if study["schedule"] == "daily-spaced":
-        if type(remaining) is not int or remaining < 48:
-            raise ValueError("attest at least 48 remaining daily requests before an arm")
+        if type(remaining) is not int or remaining < n:
+            raise ValueError("insufficient attested remaining daily requests before arm")
     elif remaining is not None:
         raise ValueError("same UTC day schedule requires API-reported quota, not an attestation")
     api_key()  # Check presence, not validity, before creating an attempt marker.
@@ -479,7 +531,7 @@ def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
         requested = utcnow()
         quota = fetch_free_quota(config_from(files["config.json"])["http_timeout_seconds"])
         observed = utcnow()
-        if quota["remaining"] < 48*(3-len(reports)):
+        if quota["remaining"] < n*(3-len(reports)):
             raise ValueError("insufficient API-reported free quota for all remaining arms")
         evidence = {"api_reported_free_quota":quota,"quota_requested_at":requested.isoformat(),
                     "quota_observed_at":observed.isoformat()}
@@ -496,6 +548,8 @@ def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
     plan_raw,manifest = files[f"{lang}-plan.json"],files[f"{lang}-adapter-manifest.json"]
     argv = [sys.executable,"-m","sfm_avle_ref.openrouter_study","adapter","--config",str((bundle/"config.json").resolve()),
             "--config-sha256",trial.digest(files["config.json"]),"--language",lang,"--ack-public-cloud"]
+    if study["corpus_id"] != corpus.CORPUS_ID:
+        argv += ["--corpus-id",study["corpus_id"]]
     if study["schedule"] == "same-utc-day":
         argv += ["--quota-requested-at",requested.isoformat(),"--arm-started-at",started_at.isoformat()]
     report = trial.run(plan_raw,files["benchmark.json"],files[f"{lang}-surfaces.json"],
@@ -510,7 +564,7 @@ def run_arm(bundle, pin, remaining=None, *, ack_public_cloud=False):
         check_arm_window(study["schedule"],started_at,parse_time(report["completed_at"]),previous_end,first_start)
         if any(row.get("diagnostic_contract_failure") for row in report["rows"]):
             raise ValueError("remote diagnostic contract failed during trial")
-        paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True)
+        paired.validate_report(report,lang,files,remote_evidence=evidence_for(files),allow_stopped=True,expected_n=n)
         for row in report["rows"]:
             validate_diagnostic(row)
     except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError):
@@ -526,14 +580,15 @@ def summarize(bundle,pin):
     complete = len(reports)==3 and all(r["status"]=="COMPUTED" for r in reports.values())
     output = result_dir(bundle)
     attempted = [lang for lang in study["arm_order"] if (output/f"{lang}-started.json").exists()]
-    return {"protocol_id":PROTOCOL,"study_manifest_sha256":pin,"study":study,
+    _, _, n, _ = corpus_contract(study["corpus_id"])
+    return {"protocol_id":study["protocol_id"],"study_manifest_sha256":pin,"study":study,
             "started_arms":attempted,"not_started_arms":[lang for lang in study["arm_order"] if lang not in attempted],
             "attempted_items":{lang:len(reports[lang]["rows"]) if lang in reports else None for lang in paired.ARMS},
             "status":"COMPUTED" if complete else "NOT-ASSESSABLE",
             "evidence_role":"PUBLIC-DEVELOPMENT","certification_effect":"NONE",
             "arm_rates":{lang:reports[lang]["exact_recovery_rate"] if lang in reports else None for lang in paired.ARMS},
             "arm_report_sha256":{lang:trial.digest((result_dir(bundle)/f"{lang}-report.json").read_bytes()) for lang in reports},
-            "paired_comparisons":paired.comparisons(reports) if complete else None,
+            "paired_comparisons":paired.comparisons(reports,expected_n=n) if complete else None,
             "limitations":[("One sequential arm per 24 hours; date/provider/backend drift confounded with language"
                  if study["schedule"]=="daily-spaced" else "Same UTC date, fixed sequential arm order; within-day backend/time drift remains"),
                 ("Quota attested by operator; no account-wide quota guarantee" if study["schedule"]=="daily-spaced"
@@ -553,6 +608,7 @@ def main(argv=None):
     prep.add_argument("--timeout-seconds",type=float,required=True)
     prep.add_argument("--order",nargs=3,choices=paired.ARMS,required=True)
     prep.add_argument("--schedule",choices=SCHEDULES,default="daily-spaced")
+    prep.add_argument("--corpus-id",choices=CORPUS_IDS,default=corpus.CORPUS_ID)
     for name in ("verify","run-arm","summarize"):
         cmd=sub.add_parser(name)
         cmd.add_argument("--bundle",type=Path,required=True)
@@ -566,6 +622,7 @@ def main(argv=None):
     adapter.add_argument("--config",type=Path,required=True)
     adapter.add_argument("--config-sha256",required=True)
     adapter.add_argument("--language",choices=paired.ARMS,required=True)
+    adapter.add_argument("--corpus-id",choices=CORPUS_IDS,default=corpus.CORPUS_ID)
     adapter.add_argument("--ack-public-cloud",action="store_true",required=True)
     adapter.add_argument("--quota-requested-at")
     adapter.add_argument("--arm-started-at")
@@ -577,13 +634,13 @@ def main(argv=None):
                 raise ValueError("adapter config digest mismatch")
             content,info=decode(config_from(raw),trial.parse_json(sys.stdin.buffer.read()),
                 ack_public_cloud=args.ack_public_cloud,language=args.language,
-                quota_requested_at=args.quota_requested_at,arm_started_at=args.arm_started_at)
+                quota_requested_at=args.quota_requested_at,arm_started_at=args.arm_started_at,corpus_id=args.corpus_id)
             sys.stderr.buffer.write(PREFIX+local.json_bytes(info))
             sys.stdout.buffer.write(content)
         elif args.command=="prepare":
             files=prepare_files(args.config.read_bytes(),args.model_evidence.read_bytes(),
                                 study_id=args.study_id,preregistration_id=args.preregistration_id,
-                                timeout_seconds=args.timeout_seconds,order=args.order,schedule=args.schedule)
+                                timeout_seconds=args.timeout_seconds,order=args.order,schedule=args.schedule,corpus_id=args.corpus_id)
             paired.write_bundle(args.bundle,files)
             print(trial.digest(files[MANIFEST]))
         elif args.command=="verify":
