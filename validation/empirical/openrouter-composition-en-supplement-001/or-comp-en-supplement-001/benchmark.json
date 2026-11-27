@@ -1,0 +1,6999 @@
+{
+  "benchmark_role": "PUBLIC-DEVELOPMENT",
+  "content_sha256": "94bd83ff3b62e7cb114227a7cf3ee455d327bbb439e0fa47851b383514988b7c",
+  "family": "KNOWN",
+  "generator": "sfm-avle-pair-comp/1.0.0",
+  "generator_id": "sfm-avle-pair-comp",
+  "generator_version": "1.0.0",
+  "items": [
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-000",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Beni. Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-001",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Beni. It is possible that Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-002",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Beni. Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-003",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Beni. It is possible that Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-004",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Beni. Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-005",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Beni. It is possible that Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-006",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Beni. Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-007",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Beni. It is possible that Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-008",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Beni. Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-009",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Beni. It is possible that Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-010",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Beni. Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-011",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Beni. It is possible that Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-012",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Beni. Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-013",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Beni. It is possible that Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-014",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Beni. Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-015",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Beni. It is possible that Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-016",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Chika. Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-017",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Chika. It is possible that Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-018",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Chika. Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-019",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Chika. It is possible that Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-020",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Chika. Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-021",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Chika. It is possible that Chika helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-022",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Chika. Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-023",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Chika. It is possible that Chika does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-024",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Chika. Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-025",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Chika. It is possible that Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-026",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki sees Chika. Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-027",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki sees Chika. It is possible that Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-028",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Chika. Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-029",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Chika. It is possible that Beni helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-030",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Aki does not see Chika. Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "a",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-031",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Aki does not see Chika. It is possible that Beni does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-032",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Aki. Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-033",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Aki. It is possible that Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-034",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Aki. Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-035",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Aki. It is possible that Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-036",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Aki. Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-037",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Aki. It is possible that Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-038",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Aki. Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-039",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Aki. It is possible that Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-040",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Aki. Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-041",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Aki. It is possible that Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-042",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Aki. Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-043",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Aki. It is possible that Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-044",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Aki. Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-045",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Aki. It is possible that Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-046",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Aki. Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-047",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Aki. It is possible that Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-048",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Chika. Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-049",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Chika. It is possible that Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-050",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Chika. Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-051",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Chika. It is possible that Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-052",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Chika. Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-053",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Chika. It is possible that Chika helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-054",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Chika. Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-055",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Chika. It is possible that Chika does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-056",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Chika. Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-057",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Chika. It is possible that Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-058",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni sees Chika. Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-059",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni sees Chika. It is possible that Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-060",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Chika. Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-061",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Chika. It is possible that Aki helps Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-062",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Beni does not see Chika. Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "c",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "b",
+        "first_theme": "c",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-063",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Beni does not see Chika. It is possible that Aki does not help Chika."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-064",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Aki. Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-065",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Aki. It is possible that Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-066",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Aki. Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-067",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Aki. It is possible that Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-068",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Aki. Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-069",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Aki. It is possible that Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-070",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Aki. Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-071",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Aki. It is possible that Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-072",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Aki. Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-073",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Aki. It is possible that Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-074",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Aki. Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-075",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Aki. It is possible that Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-076",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Aki. Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-077",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Aki. It is possible that Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-078",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Aki. Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "a",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-079",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Aki. It is possible that Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-080",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Beni. Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-081",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Beni. It is possible that Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-082",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Beni. Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-083",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Beni. It is possible that Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-084",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Beni. Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-085",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Beni. It is possible that Beni helps Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-086",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Beni. Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "b",
+                "role": "agent"
+              },
+              {
+                "ref": "a",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "chain",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-087",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Beni. It is possible that Beni does not help Aki."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-088",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Beni. Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-089",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Beni. It is possible that Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-090",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika sees Beni. Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": false,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": false,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-091",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika sees Beni. It is possible that Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-092",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Beni. Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": false,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": false,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-093",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Beni. It is possible that Aki helps Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 1
+      },
+      "id": "pair-comp-094",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "It is possible that Chika does not see Beni. Aki does not help Beni."
+    },
+    {
+      "cmr": {
+        "critical_features": [
+          "negation",
+          "modality"
+        ],
+        "entities": [
+          {
+            "id": "a",
+            "type": "entity"
+          },
+          {
+            "id": "b",
+            "type": "entity"
+          },
+          {
+            "id": "c",
+            "type": "entity"
+          }
+        ],
+        "propositions": [
+          {
+            "arguments": [
+              {
+                "ref": "c",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p1",
+            "negated": true,
+            "predicate": "see"
+          },
+          {
+            "arguments": [
+              {
+                "ref": "a",
+                "role": "agent"
+              },
+              {
+                "ref": "b",
+                "role": "theme"
+              }
+            ],
+            "id": "p2",
+            "modality": "possible",
+            "negated": true,
+            "predicate": "help"
+          }
+        ],
+        "schema": "sfm-avle-cmr/v1"
+      },
+      "family": "KNOWN",
+      "generation_axes": {
+        "first_agent": "c",
+        "first_theme": "b",
+        "negated_p1": true,
+        "negated_p2": true,
+        "pattern": "converge",
+        "possible_clause": 2
+      },
+      "id": "pair-comp-095",
+      "novelty_class": "KNOWN",
+      "tags": [
+        "paired",
+        "public-development",
+        "two-clause"
+      ],
+      "text_surface": "Chika does not see Beni. It is possible that Aki does not help Beni."
+    }
+  ],
+  "schema": "sfm-avle-benchmark/v1",
+  "seed": 0,
+  "seed_commitment_sha256": null,
+  "spec_version": "3.8.0",
+  "split_id": "public-development"
+}

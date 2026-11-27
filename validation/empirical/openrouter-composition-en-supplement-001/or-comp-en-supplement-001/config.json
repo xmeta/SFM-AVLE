@@ -1,0 +1,11 @@
+{
+  "http_timeout_seconds": 60,
+  "max_tokens": 1024,
+  "model_family": "ernie",
+  "model_id": "baidu/ernie-5.5-flash-preview:free",
+  "model_revision": "catalog-reported-20261110-weights-unverified",
+  "provider_name": "Baidu",
+  "provider_slug": "baidu",
+  "schema": "sfm-avle-openrouter-free-config/v1",
+  "temperature": 0
+}

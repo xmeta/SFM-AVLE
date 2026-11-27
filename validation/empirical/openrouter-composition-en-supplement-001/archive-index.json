@@ -1,0 +1,31 @@
+{
+  "certification_effect": "NONE",
+  "derived_files": {
+    "summary.json": "fde74edcc266d4d5044b8845beab35079eaed15422e033541c39a257a6832290"
+  },
+  "evidence_role": "PUBLIC-DEVELOPMENT",
+  "original_files": {
+    "en-supplement-runner.py": "fd6a41a3b3765d7825b99698d409a66094627335732d3b288bf1c1a73d922b4d",
+    "or-comp-en-supplement-001.results/en-report.json": "b4375a9e8589abbcb92b661442e84a127f8d1a08951e1449589548181b5d9e80",
+    "or-comp-en-supplement-001.results/en-started.json": "88afa3f2f0f3aa061dac66d802b2ebe8241dbe6fb6a01ad512d0d1d07868f4f9",
+    "or-comp-en-supplement-001/benchmark.json": "21e127e9dc957cb51c2539ea52a38ce1c0ffce249148eed734ab823fd77a5a05",
+    "or-comp-en-supplement-001/config.json": "556c5d1942a00f5fcbb9ce2823b47805aa596e779e5af847b809d071c8ef3473",
+    "or-comp-en-supplement-001/corpus-report.json": "07ee7e57b9bc33a84b99ff41c32b00c924984b18605c891d8eb6e03001a3930e",
+    "or-comp-en-supplement-001/en-adapter-manifest.json": "4a8087af06b6fc43c415fe2a43a7195b3aee1e784f6b742f450eb3ffcc2ee7c9",
+    "or-comp-en-supplement-001/en-plan.json": "459da3780c61cf75bff5ba71bf20e20b98a0af0d41175675edf2dd04c78e0034",
+    "or-comp-en-supplement-001/en-specification.txt": "a35e1cfc24d4f299c4a68dae35af7f26f7d47f18da927990546519245f16cfa3",
+    "or-comp-en-supplement-001/en-surfaces.json": "553947b1187ff3ce5f5e4225555f507d6202c65f8f8e0b8a81f15f1fba32dbb8",
+    "or-comp-en-supplement-001/ja-specification.txt": "bb48208ae9273234486ee03af722254cf0302920c6f1b8fc45c459453d53fb80",
+    "or-comp-en-supplement-001/ja-surfaces.json": "605c17913901446a1da0986708fbb511a099c900a56d6474ce828a87c8fb92f4",
+    "or-comp-en-supplement-001/manifest.json": "6243cde572a67dc36f5a86e9a31e9d88b43916a6509b449bc2fe59d5b34b0a13",
+    "or-comp-en-supplement-001/mini-specification.txt": "ac6b2a5d7d957f29f5a8c64d5860ed0d8e7bf4dad9bcaa2a9b59a1cd9210ec3a",
+    "or-comp-en-supplement-001/mini-surfaces.json": "69b8e27e9976223c4b19b52fa2525c3e67559dbccbf44970dcdb0b6ea5e92d23",
+    "or-comp-en-supplement-001/model-evidence": "b61827797c768c4688016ea1796d67581e494d47994380b5bbf215148c3897f6",
+    "or-comp-en-supplement-001/supplement.json": "c2e912b51ddb55b4e17ee0129a8347c9c9caff4b98dce8db34658e22bf40d4cd"
+  },
+  "parent_study_manifest_sha256": "d59ec8408615b5f0e90a625ec5ff29054a01a5e4af344438b3b8dae3921ba543",
+  "reference_commit": "1d1a5a48e78dc9f6706a63a077ae8a10df72ae1b",
+  "schema": "sfm-avle-composition-en-supplement-archive/v1",
+  "status": "NOT-ASSESSABLE",
+  "supplement_sha256": "c2e912b51ddb55b4e17ee0129a8347c9c9caff4b98dce8db34658e22bf40d4cd"
+}
