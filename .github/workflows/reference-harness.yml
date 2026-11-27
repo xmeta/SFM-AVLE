@@ -67,6 +67,21 @@ jobs:
           path: /tmp/executable-validation.json
           if-no-files-found: error
           retention-days: 90
+      - name: Generate and verify paired public development corpus
+        if: success() || failure()
+        env:
+          PYTHONPATH: reference
+        run: |
+          python -m sfm_avle_ref.paired_corpus generate --directory /tmp/paired-corpus
+          python -m sfm_avle_ref.paired_corpus verify --directory /tmp/paired-corpus
+      - name: Upload paired development corpus
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-corpus-py${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          path: /tmp/paired-corpus/
+          if-no-files-found: error
+          retention-days: 90
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
