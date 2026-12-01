@@ -118,3 +118,23 @@ jobs:
           python reference/check_draft_spec.py
           asciidoctor --failure-level WARN -o /tmp/sfm-390.html SFM-AVLE_3.9.0.adoc
           python reference/check_draft_spec.py --html /tmp/sfm-390.html
+  lojban-tavi-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the pinned public parser
+        run: |
+          curl -fsSL --max-time 60 --retry 3 \
+            https://raw.githubusercontent.com/xmeta/lojban-playground/ec895fe922126b76b3e3b97a61b745e8d07c321a/docs/web/playground.html \
+            -o /tmp/lojban-playground.html
+      - name: Replay bounded Lojban and Tavi comparisons
+        run: |
+          python -B -m research.lojban_tavi.compare /tmp/lojban-playground.html --check
+          python -B research/tavi/evaluate.py > /tmp/tavi-original.json
+          cmp research/tavi/results.json /tmp/tavi-original.json
