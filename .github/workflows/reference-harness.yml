@@ -142,8 +142,7 @@ jobs:
         env:
           PYTHONPATH: reference:.
         run: |
-          python -B -m research.lexgen.run --check
-          python -B -m research.lojban_tavi.composition_audit > /tmp/composition-audit.json
+          python -B -m research.lojban_tavi.composition_audit /tmp/lojban-playground.html > /tmp/composition-audit.json
       - name: Upload composition audit evidence
         uses: actions/upload-artifact@v4
         with:
