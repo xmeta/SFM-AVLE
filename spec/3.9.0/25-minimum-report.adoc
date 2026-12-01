@@ -503,3 +503,5 @@ reproducibility: "R0"
 `certification` blockのrequired identity fieldが未充足のdraft reportはschema上のfinal certificateではない。`certification_id`は§18.6のcanonical identity payloadから導出し、bare statusだけを正式certificationとして表示してはならない。 AI-containing certificationでは`ai_benchmark_governance`も必須報告面とし、policy digestはcertificate `identity.claim_policies`へ束縛する。hidden seedそのものをactive reportへ記録してはならず、commitmentのみを記録する。
 
 `framework_construct_validation`はlanguage scoreの一部ではない。CVLをCLQI-3へ算入してはならず、framework validation claimを行わない通常評価でも`overall_level`と`status`は明示する。synthetic reference suiteのみを根拠とする場合、`empirical_scope_note`にhuman/AI empirical validityを含まないことを明記する。
+
+§22Cの識別可能性を引用する場合、評価レポートから独立した診断JSONを参照し、設計ID・設計SHA-256・条件数・仮説数・衝突群・最小距離・識別上限・二つの最頻値対照と分母を追跡可能にする。未実施の場合は診断に基づく識別可能性を主張しない。

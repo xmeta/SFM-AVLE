@@ -70,14 +70,26 @@ def draft_certificate():
 
 
 class CertificationTests(unittest.TestCase):
-    def test_draft_390_cannot_be_finalized_or_validated(self):
-        for cls in ('CANONICAL', 'CUSTOM'):
+    def test_supported_versions_for_issuance_and_verification(self):
+        for cls in ("CANONICAL", "CUSTOM"):
             draft = draft_certificate()
-            draft['certification_class'] = cls
-            draft['identity']['spec_version'] = '3.9.0'
-            with self.assertRaisesRegex(ValueError, '3.9.0 draft certification is not supported'):
-                finalize_certificate(draft)
-            self.assertIn('3.9.0 draft certification is not supported', validate_final_certificate(draft))
+            draft["certification_class"] = cls
+            current = finalize_certificate(draft)
+            self.assertEqual([], validate_final_certificate(current))
+            for version in ("3.7.0", "3.9.0", "3.9.0-rc.1", "3.9.0-rc.1+build.1",
+                            "3.9.0-rc.2", "3.9.0+build.1", "4.0.0", None):
+                with self.subTest(cls=cls, version=version):
+                    historical_or_unknown = copy.deepcopy(current)
+                    historical_or_unknown["identity"]["spec_version"] = version
+                    historical_or_unknown["certification_id"] = derive_certification_id(historical_or_unknown)
+                    for repo in (None, ROOT):
+                        with self.assertRaisesRegex(ValueError, "unsupported spec_version for certificate issuance"):
+                            finalize_certificate(historical_or_unknown, repo=repo)
+                        errors = validate_final_certificate(historical_or_unknown, repo=repo)
+                        if version == "3.7.0":
+                            self.assertEqual([], errors)
+                        else:
+                            self.assertIn("unsupported spec_version for certificate verification", errors)
 
     def test_finalize_is_deterministic_and_valid(self):
         cert = finalize_certificate(draft_certificate())

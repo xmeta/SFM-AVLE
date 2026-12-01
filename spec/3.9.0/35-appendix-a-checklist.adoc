@@ -106,3 +106,5 @@
 * ☐ 診断artifactを基底score・certificateと混同していない
 * ☐ 比較対象のbenchmark rotation・model/population・利用domainの差を開示した
 * ☐ 共推論の研究結果を言語固有性能またはCLQI-3の加点として扱っていない
+
+* ☐ §22C適用時、正答表の根拠、登録ダイジェスト、衝突群、最小距離、仮説識別上限と近道の正答数を記録した。

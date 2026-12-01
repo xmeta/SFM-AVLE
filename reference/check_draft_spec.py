@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT / "spec/3.8.0"
 NEW = ROOT / "spec/3.9.0"
 CHANGED = {"00-summary.adoc", "02-architecture.adoc", "23-uncertainty-sensitivity.adoc",
-           "35-appendix-a-checklist.adoc", "23b-comparison-diagnostics.adoc", "45-changes-380-to-390.adoc"}
+           "35-appendix-a-checklist.adoc", "23b-comparison-diagnostics.adoc", "45-changes-380-to-390.adoc",
+           "23c-identifiability.adoc", "25-minimum-report.adoc"}
 
 
 class Links(HTMLParser):
