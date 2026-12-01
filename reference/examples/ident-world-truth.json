@@ -1,0 +1,156 @@
+{
+  "protocol_id": "SFM-AVLE-IDENT/1.0.0",
+  "design_id": "PAIR-SCOPE/WORLD-TRUTH",
+  "condition_ids": [
+    "3",
+    "5",
+    "6",
+    "9"
+  ],
+  "forms": [
+    {
+      "id": "scope-00",
+      "answers": [
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-01",
+      "answers": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-02",
+      "answers": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-03",
+      "answers": [
+        "true",
+        "false",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-04",
+      "answers": [
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-05",
+      "answers": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-06",
+      "answers": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-07",
+      "answers": [
+        "true",
+        "false",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-08",
+      "answers": [
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-09",
+      "answers": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-10",
+      "answers": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-11",
+      "answers": [
+        "true",
+        "false",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-12",
+      "answers": [
+        "false",
+        "true",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "scope-13",
+      "answers": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-14",
+      "answers": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "scope-15",
+      "answers": [
+        "true",
+        "false",
+        "true",
+        "true"
+      ]
+    }
+  ]
+}

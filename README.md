@@ -13,9 +13,9 @@ AsciiDoc is the normative source format. `SFM-AVLE_3.8.0.adoc` is the entry poin
 - Framework construct-validation reference suite: `validation/` (synthetic `CVL-1` evidence only)
 - Executable reference benchmark/scoring harness: `reference/` (non-normative; targets SFM-AVLE 3.8.0, including hidden-seed commitment/audit and portable certification support)
 
-## 3.9.0 development draft
+## 最新の仕様候補 3.9.0-rc.1
 
-- [SFM-AVLE 3.9.0 draft](./SFM-AVLE_3.9.0.adoc) — comparative evidence diagnostics; the released 3.8.0 remains the certification baseline.
+- [SFM-AVLE 3.9.0-rc.1](./SFM-AVLE_3.9.0.adoc) — §22Bで比較の不確実性、§22Cで意味仮説の識別可能性を扱う。認証基準は3.8.0。
 - [Diagnostic reference implementation](./reference/DIAGNOSTICS.md) — independent-cluster comparison and conservative fidelity frontier.
 
 ## Development workflow
