@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import json
 import unittest
 from pathlib import Path
 
@@ -90,6 +91,22 @@ class CertificationTests(unittest.TestCase):
                             self.assertEqual([], errors)
                         else:
                             self.assertIn("unsupported spec_version for certificate verification", errors)
+
+    def test_certificate_emitted_by_370_issuer(self):
+        path = ROOT / "reference/fixtures/certification-3.7.0.json"
+        cert = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual("3.7.0", cert["identity"]["spec_version"])
+        self.assertEqual(
+            "SFM-AVLE-CERT/92c0f63a8b052116d726a1335cbd19be58583d68339584b1558a8804b998a03b",
+            cert["certification_id"],
+        )
+        for repo in (None, ROOT):
+            with self.subTest(repo=repo):
+                self.assertEqual([], validate_final_certificate(cert, repo=repo))
+                with self.assertRaisesRegex(ValueError, "unsupported spec_version for certificate issuance"):
+                    finalize_certificate(cert, repo=repo)
+        cert["identity"]["implementation"]["environment_id"] += "-changed"
+        self.assertTrue(any("certification_id" in error for error in validate_final_certificate(cert, repo=ROOT)))
 
     def test_finalize_is_deterministic_and_valid(self):
         cert = finalize_certificate(draft_certificate())
@@ -229,6 +246,23 @@ class CertificationTests(unittest.TestCase):
         }
         cert = finalize_certificate(draft, repo=ROOT)
         self.assertEqual([], validate_final_certificate(cert, repo=ROOT))
+
+    def test_ai_governance_rejects_unsupported_spec_versions(self):
+        certificate = finalize_certificate(draft_certificate())
+        report = {}
+        expected_errors = {
+            "3.7.0": [],
+            "3.8.0": ["AI-containing certificate missing ai_benchmark_governance report block"],
+        }
+        for version in ("3.7.0", "3.8.0", "3.9.0", "3.9.0-rc.1", "3.9.0-rc.1+build.1",
+                        "3.9.0-rc.2", "3.9.0+build.1", "4.0.0", None):
+            candidate = copy.deepcopy(certificate)
+            candidate["identity"]["spec_version"] = version
+            candidate["certification_id"] = derive_certification_id(candidate)
+            expected = expected_errors.get(version, ["unsupported spec_version for certificate verification"])
+            for repo in (None, ROOT):
+                with self.subTest(version=version, repo=repo):
+                    self.assertEqual(expected, validate_ai_governance_report(candidate, report, repo=repo))
 
     def test_ai_governance_pass_binds_policy_and_hidden_commitment(self):
         draft = draft_certificate()
