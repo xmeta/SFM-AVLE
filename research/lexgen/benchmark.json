@@ -1,0 +1,203 @@
+{
+  "version": "SIGNED-FEATURE-PAIRS/1.0.0",
+  "strata": [
+    "known",
+    "novel-combination",
+    "novel-structure",
+    "grounded-new-primitive",
+    "conventional",
+    "definition-reuse"
+  ],
+  "contexts": {
+    "shared-object": "Both endpoints see the same single displayed object."
+  },
+  "items": {
+    "k1": {
+      "stratum": "known",
+      "context": "shared-object",
+      "meaning_class": "k1",
+      "stimulus": {
+        "signed": [
+          [
+            "red",
+            1
+          ],
+          [
+            "round",
+            -1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "n1": {
+      "stratum": "novel-combination",
+      "context": "shared-object",
+      "meaning_class": "n1",
+      "stimulus": {
+        "signed": [
+          [
+            "red",
+            -1
+          ],
+          [
+            "round",
+            1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "k2": {
+      "stratum": "known",
+      "context": "shared-object",
+      "meaning_class": "k2",
+      "stimulus": {
+        "signed": [
+          [
+            "large",
+            1
+          ],
+          [
+            "heavy",
+            -1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "n2": {
+      "stratum": "novel-combination",
+      "context": "shared-object",
+      "meaning_class": "n2",
+      "stimulus": {
+        "signed": [
+          [
+            "large",
+            -1
+          ],
+          [
+            "heavy",
+            1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "k3": {
+      "stratum": "known",
+      "context": "shared-object",
+      "meaning_class": "k3",
+      "stimulus": {
+        "signed": [
+          [
+            "hard",
+            1
+          ],
+          [
+            "smooth",
+            -1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "n3": {
+      "stratum": "novel-combination",
+      "context": "shared-object",
+      "meaning_class": "n3",
+      "stimulus": {
+        "signed": [
+          [
+            "hard",
+            -1
+          ],
+          [
+            "smooth",
+            1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "k4": {
+      "stratum": "known",
+      "context": "shared-object",
+      "meaning_class": "k4",
+      "stimulus": {
+        "signed": [
+          [
+            "moving",
+            1
+          ],
+          [
+            "luminous",
+            -1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "n4": {
+      "stratum": "novel-combination",
+      "context": "shared-object",
+      "meaning_class": "n4",
+      "stimulus": {
+        "signed": [
+          [
+            "moving",
+            -1
+          ],
+          [
+            "luminous",
+            1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "k5": {
+      "stratum": "known",
+      "context": "shared-object",
+      "meaning_class": "k5",
+      "stimulus": {
+        "signed": [
+          [
+            "round",
+            1
+          ],
+          [
+            "luminous",
+            -1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    },
+    "n5": {
+      "stratum": "novel-combination",
+      "context": "shared-object",
+      "meaning_class": "n5",
+      "stimulus": {
+        "signed": [
+          [
+            "round",
+            -1
+          ],
+          [
+            "luminous",
+            1
+          ]
+        ],
+        "subject": "displayed-object"
+      }
+    }
+  },
+  "matched_known": {
+    "n1": "k1",
+    "n2": "k2",
+    "n3": "k3",
+    "n4": "k4",
+    "n5": "k5"
+  }
+}

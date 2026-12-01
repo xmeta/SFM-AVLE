@@ -13,10 +13,11 @@ AsciiDoc is the normative source format. `SFM-AVLE_3.8.0.adoc` is the entry poin
 - Framework construct-validation reference suite: `validation/` (synthetic `CVL-1` evidence only)
 - Executable reference benchmark/scoring harness: `reference/` (non-normative; targets SFM-AVLE 3.8.0, including hidden-seed commitment/audit and portable certification support)
 
-## 最新の仕様候補 3.9.0-rc.2
+## 最新の仕様候補 3.9.0-rc.3
 
-- [SFM-AVLE 3.9.0-rc.2](./SFM-AVLE_3.9.0.adoc) — §22Bで比較の不確実性、§22Cで意味仮説の識別可能性、§22Dで比較条件を限定した最適性を扱う。認証基準は3.8.0。
+- [SFM-AVLE 3.9.0-rc.3](./SFM-AVLE_3.9.0.adoc) — §22Bで比較の不確実性、§22Cで意味仮説の識別可能性、§22Dで比較条件を限定した最適性、§22Eで語彙生成・意味合成を扱う。認証基準は3.8.0。
 - [Diagnostic reference implementation](./reference/DIAGNOSTICS.md) — independent-cluster comparison and conservative fidelity frontier.
+- [§22Eの仕様と再現例](./research/lexgen/README.md) — Tavi、ロジバン、句と共有符号の比較。
 - [Tavi 0.1 の言語仕様と比較結果](./research/tavi/README.md) — §22Dを使い、意味の完全復元と一語の通信費の下界を全数検査した例。
 
 ## Development workflow

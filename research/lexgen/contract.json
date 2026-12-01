@@ -1,0 +1,46 @@
+{
+  "protocol_id": "SFM-AVLE-LEXGEN/1.0.0",
+  "design_id": "SIGNED-FEATURE-PAIRS-LEXGEN/1.0.0",
+  "benchmark_sha256": "f81df9a902084d44ecaf421c1c707b1f9338152858f3efb52e24fe289daea9d6",
+  "gold_sha256": "dbc942eeaa8d1be7d04c9a6cf1c20fede59c4ae5f6afa8e93859b2faa11a0078",
+  "shared_sha256": "fcd07ecbbb0147d3f63913aee737832671e76a2fd67550fd8eb1ab6fcbf1ce20",
+  "evidence": "public-development-formal-text",
+  "channel": "FORMAL-TEXT",
+  "budget_utf8_bytes": 128,
+  "encoder_inputs": [
+    "stimulus"
+  ],
+  "decoder_inputs": [
+    "message",
+    "context"
+  ],
+  "fidelity_rule": "EXACT-EXTENSION-AND-REGISTERED-ARGUMENTS",
+  "acquisition_state": "NOT_RUN",
+  "comparison": {
+    "axes": {
+      "coverage": "maximize",
+      "productive_yield": "maximize",
+      "mean_utf8_bytes": "minimize",
+      "max_utf8_bytes": "minimize"
+    },
+    "eligibility": "FULL-COVERAGE-WITHIN-MECHANISM"
+  },
+  "candidates": {
+    "tavi-word": {
+      "mode": "compound",
+      "mechanism": "compositional"
+    },
+    "lojban-phrase": {
+      "mode": "phrase",
+      "mechanism": "compositional"
+    },
+    "gloss-phrase": {
+      "mode": "phrase",
+      "mechanism": "compositional"
+    },
+    "tavi-code": {
+      "mode": "shared-code",
+      "mechanism": "code-control"
+    }
+  }
+}
