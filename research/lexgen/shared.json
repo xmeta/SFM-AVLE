@@ -1,0 +1,26 @@
+{
+  "feature_order": [
+    "red",
+    "round",
+    "large",
+    "heavy",
+    "hard",
+    "smooth",
+    "moving",
+    "luminous"
+  ],
+  "subject": "displayed-object",
+  "tavi-word": "Tavi 0.1 lexical feature syllables, polarity vowels and ordered conjunction.",
+  "tavi-code": "Tavi 0.1 research a-priori compact index/framing rules; inverse mapping permitted as a control.",
+  "lojban-phrase": {
+    "red": "xunre",
+    "round": "cukla",
+    "large": "barda",
+    "heavy": "tilju",
+    "hard": "jdari",
+    "smooth": "xutla",
+    "moving": "muvdu",
+    "luminous": "te gusni"
+  },
+  "gloss-phrase": "Feature names, AND for conjunction, NOT for feature negation."
+}
