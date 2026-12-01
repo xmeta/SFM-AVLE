@@ -132,7 +132,8 @@ function connect(tail) {
       "Unsupported tail connective");
     const right = literal(parts[i + 1], false);
     first.terms.push([right.terms[0][0], negative ? -1 : 1]);
-    first.syllables += right.syllables + 1 + Number(negative);
+    // The apostrophe separates i and e into two syllables. The suffix nai adds one.
+    first.syllables += right.syllables + 2 + Number(negative);
   }
   return first;
 }

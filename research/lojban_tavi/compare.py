@@ -6,6 +6,7 @@ from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
+import re
 import subprocess
 
 from research.tavi import compact, language
@@ -17,6 +18,13 @@ WORLDS = 256
 MEANINGS = tuple(states for states in product((0, 1, -1), repeat=8) if any(states))
 OUTCOMES = ("OK", "SYNTAX_REJECTED", "PARTIAL_CONSUMPTION", "AST_TRUNCATED", "RESOURCE_LIMIT",
             "UNSUPPORTED_FRAGMENT", "INVALID_CODE", "AMBIGUOUS", "DUPLICATE", "MEANING_MISMATCH")
+SYLLABLE_CONTROLS = (
+    ("xunre gi'e cukla", "payload", 6),
+    ("xunre gi'enai cukla", "payload", 7),
+    ("ti xunre gi'enai cukla", "utterance", 8),
+    ("daufei", "code", 2),
+)
+LOJBAN_DIPHTHONGS = {"ai", "au", "ei", "oi"}
 WORLD_MASK = (1 << WORLDS) - 1
 BIT_MASKS = tuple(sum(1 << world for world in range(WORLDS) if world & (1 << feature))
                   for feature in range(8))
@@ -90,6 +98,15 @@ def parser_mode(name):
     return "code"
 
 
+def reference_syllable_count(message):
+    # All registered words have single vowels or falling diphthongs as nuclei.
+    # An apostrophe splits vowel runs, so it cannot be treated as a diphthong.
+    nuclei = re.findall(r"[aeiou]+", message)
+    if any(len(nucleus) > 1 and nucleus not in LOJBAN_DIPHTHONGS for nucleus in nuclei):
+        raise ValueError(f"Vowel cluster outside the registered fragment: {message!r}")
+    return len(nuclei)
+
+
 def run_parser(html, wire):
     job = subprocess.run(
         ["node", str(HERE / "parse.mjs"), str(HERE / "contract.json"), str(html)],
@@ -97,6 +114,13 @@ def run_parser(html, wire):
     response = json.loads(job.stdout)
     if len(response) != len(wire):
         raise ValueError("Incomplete parser response")
+    for request, row in zip(wire, response, strict=True):
+        if row["status"] != "OK":
+            continue
+        message = request["message"]
+        expected = reference_syllable_count(message)
+        if row["syllables"] != expected:
+            raise ValueError(f"Syllable count mismatch in {message!r}: AST {row['syllables']}, surface {expected}")
     return response
 
 
@@ -199,6 +223,7 @@ def compare(html, rows=None):
     controls = negative_controls(contract)
     wire.extend({"message": message, "mode": mode, "grounded": grounded}
                 for _, message, mode, grounded, _ in controls)
+    wire.extend({"message": message, "mode": mode} for message, mode, _ in SYLLABLE_CONTROLS)
     replies = iter(run_parser(html, wire))
     gold = {states: gold_signature(states) for states in MEANINGS}
     if len(set(gold.values())) != len(MEANINGS):
@@ -226,6 +251,13 @@ def compare(html, rows=None):
         if status != expected:
             raise ValueError(f"Negative control {name} returned {status}, expected {expected}")
 
+    syllable_controls = {}
+    for message, _, expected in SYLLABLE_CONTROLS:
+        reading = next(replies)
+        if reading["status"] != "OK" or reading["syllables"] != expected:
+            raise ValueError(f"Syllable control failed: {message!r}")
+        syllable_controls[message] = {"expected": expected, "observed": reading["syllables"]}
+
     rankings = {}
     for group, members in contract["classes"].items():
         scores = {name: candidates[name]["successful_message_cost"]["syllables"]["total"]
@@ -246,7 +278,7 @@ def compare(html, rows=None):
     return {"protocol": contract["protocol"], "design_id": contract["design_id"], "evidence": contract["evidence"],
             "contract_sha256": CONTRACT_SHA256, "parser": contract["parser"], "world_count": WORLDS,
             "meaning_count": len(MEANINGS), "candidates": candidates, "rankings": rankings,
-            "code_bound": proof, "negative_controls": negative,
+            "code_bound": proof, "negative_controls": negative, "syllable_controls": syllable_controls,
             "sources": {name: {"sha256": sha256((ROOT / name).read_bytes()).hexdigest(),
                                "bytes": (ROOT / name).stat().st_size} for name in paths},
             "setup": {"shared_manifest_bytes": (HERE / "contract.json").stat().st_size,
