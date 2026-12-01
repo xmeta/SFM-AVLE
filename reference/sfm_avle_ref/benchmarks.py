@@ -5,12 +5,13 @@ import hashlib
 import random
 import secrets
 
-from . import SPEC_VERSION, __version__
+from . import SPEC_VERSION
 from .util import canonical_json, sha256_json
 
 FAMILIES = ("CONFORM", "KNOWN", "OPEN", "ROBUST", "VERIFY", "INTERACT", "BOUNDARY", "CROSSMODAL")
 GENERATOR_ID = "sfm-avle-reference"
-GENERATOR_VERSION = __version__
+# Identifies the generated benchmark, including its content digest.
+GENERATOR_VERSION = "0.4.0"
 
 
 def _cmr(i: int, predicate: str, *, negated: bool = False, modality: str | None = None) -> dict:

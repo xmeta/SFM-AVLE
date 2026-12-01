@@ -5,7 +5,8 @@ from pathlib import Path
 
 from sfm_avle_ref.engine import score_evaluation
 from sfm_avle_ref.scoring import (
-    UNDEFINED, c3_reuse, c4_channel, f1_counts, interactive_repair_gain, p1_cell, q_cost, semantic_fidelity,
+    UNDEFINED, c3_reuse, c4_channel, f1_counts, interactive_repair_gain, novelty_generalization_ratio,
+    p1_cell, q_cost, score_ngr_cells, semantic_fidelity,
     v1, x1, x2, x3,
 )
 
@@ -13,6 +14,35 @@ FIX = Path(__file__).resolve().parents[1] / "fixtures"
 
 
 class EdgeCaseTests(unittest.TestCase):
+    def test_ngr_threshold_cap_and_zero_baseline(self):
+        cases = [
+            (0.9, 0.75, 5, "DEFINED", 1.0),
+            (0.4, 0.8, 5, "DEFINED", 0.5),
+            (0.0, 0.8, 5, "DEFINED", 0.0),
+            (0.9, 0.0, 5, "NGR-UNDEFINED-ZERO-BASELINE", None),
+            (0.9, 0.0, 4, "NGR-UNDEFINED", None),
+            (0.9, 0.75, 4, "NGR-UNDEFINED", None),
+            (0.9, None, None, "NGR-UNDEFINED", None),
+            (0.9, 0.75, None, "NGR-UNDEFINED", None),
+        ]
+        for observed, baseline, count, status, value in cases:
+            with self.subTest(baseline=baseline, count=count, observed=observed):
+                self.assertEqual({"value": value, "status": status},
+                                 novelty_generalization_ratio(observed, baseline, count))
+
+    def test_ngr_rejects_malformed_or_duplicate_cells(self):
+        cell = {"novelty_class": "O2", "complexity_stratum": "low", "open_fidelity": 0.9,
+                "matched_set_id": "known/1", "matched_known_count": 5, "matched_known_fidelity": 0.75}
+        for changes in ({"matched_set_id": None}, {"open_fidelity": True}, {"open_fidelity": -0.1},
+                        {"matched_known_fidelity": 1.01}, {"matched_known_fidelity": math.nan},
+                        {"matched_known_count": False}, {"matched_known_count": -1},
+                        {"matched_known_count": 1.5}, {"matched_known_count": 0},
+                        {"complexity_stratum": ""}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                score_ngr_cells([{**cell, **changes}])
+        with self.assertRaisesRegex(ValueError, "unique"):
+            score_ngr_cells([cell, cell])
+
     def test_denominator_zero_v1_category_is_excluded(self):
         fixture = json.loads((FIX / "denominator-zero.json").read_text())
         inp = fixture["input"]

@@ -15,6 +15,16 @@
         },
         "HH": {
           "expressibility": 0.94,
+          "ngr_cells": [
+            {
+              "novelty_class": "O1",
+              "complexity_stratum": "low",
+              "open_fidelity": 0.90,
+              "matched_set_id": "EXAMPLE-KNOWN-HH-O1-LOW/1",
+              "matched_known_count": 5,
+              "matched_known_fidelity": 0.75
+            }
+          ],
           "recoverability": 0.92
         }
       }

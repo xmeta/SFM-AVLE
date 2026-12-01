@@ -1,6 +1,30 @@
 {
   "$id": "https://sfm-avle.example/schema/evaluation-input-v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ngrCell": {
+      "type": "object",
+      "required": ["novelty_class", "complexity_stratum", "open_fidelity"],
+      "properties": {
+        "novelty_class": {"type": "string", "pattern": "\\S"},
+        "complexity_stratum": {"type": "string", "pattern": "\\S"},
+        "open_fidelity": {"type": "number", "minimum": 0, "maximum": 1},
+        "matched_set_id": {"type": ["string", "null"], "pattern": "\\S"},
+        "matched_known_count": {"type": ["integer", "null"], "minimum": 0},
+        "matched_known_fidelity": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"matched_set_id": {"type": "null"}}},
+          "then": {"properties": {"matched_known_count": {"enum": [0, null]}, "matched_known_fidelity": {"type": "null"}}}
+        },
+        {
+          "if": {"required": ["matched_known_count"], "properties": {"matched_known_count": {"const": 0}}},
+          "then": {"properties": {"matched_known_fidelity": {"type": "null"}}}
+        }
+      ]
+    }
+  },
   "additionalProperties": true,
   "properties": {
     "evaluation_date": {
@@ -10,7 +34,24 @@
       ]
     },
     "observations": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "C2": {
+          "properties": {
+            "channels": {
+              "additionalProperties": {
+                "properties": {
+                  "ngr_cells": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/ngrCell"},
+                    "description": "One row per novelty_class and complexity_stratum in this channel."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "profile": {
       "$ref": "profile.schema.json"

@@ -4,7 +4,7 @@ from .aggregation import clqi3, domain_score
 from .scoring import (
     SCORER_CAPABILITIES, c1, c2, c3, c3_channel, c3_reuse, c4, c5, d1, e1, f1_structural,
     f2_roundtrip, f3_semantic, f4_implementation_agreement, h1, h2, h3, m1, p1,
-    p1_cell, p1_empirical, p1_formal, p2, p3, threshold_cost_score, v1, v2, v3,
+    p1_cell, p1_empirical, p1_formal, p2, p3, score_ngr_cells, threshold_cost_score, v1, v2, v3,
     x1, x2, x3, x4,
 )
 
@@ -32,7 +32,15 @@ def score_metric(metric: str, p: dict) -> tuple[float, dict]:
         q = c1(p["channel_fidelities"]); return q, {}
     if metric == "C2":
         channels = {k: (v["expressibility"], v["recoverability"]) for k, v in p["channels"].items()}
-        q = c2(channels); return q, {}
+        by_channel = {
+            name: {
+                "expressibility": obs["expressibility"],
+                "open_world_recoverability": obs["recoverability"],
+                "ngr_cells": score_ngr_cells(obs.get("ngr_cells", [])),
+            }
+            for name, obs in p["channels"].items()
+        }
+        return c2(channels), {"by_channel": by_channel}
     if metric == "C3":
         channels = {}
         detail = {}
