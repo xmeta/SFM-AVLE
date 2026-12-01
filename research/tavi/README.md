@@ -34,3 +34,5 @@ SFM-AVLE-BOUNDED/1.0.0。比較契約は [SIGNED-CONJUNCTION-8/1.0](contract.jso
 python research/tavi/evaluate.py
 python -m unittest discover -s research/tavi -p 'test_*.py'
 ```
+
+ロジバンとの対称な対象共有・対象明示の比較と、16単音節記号の符号対照は [Issue #73 の再現検証](../lojban_tavi/README.md) にある。

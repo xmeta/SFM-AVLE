@@ -1,0 +1,52 @@
+{
+  "protocol": "SFM-AVLE-BOUNDED/1.0.0",
+  "design_id": "SIGNED-CONJUNCTION-8-LOJBAN-TAVI/1.0.0",
+  "evidence": "public-development-exhaustive",
+  "design_scope": "Frozen for repository reproduction after Issue #73's preliminary exploration. The candidate set and inputs are public; this is not a blind evaluation.",
+  "parent_contract": "research/tavi/contract.json",
+  "domain": "All 6560 nonempty conjunctions of eight distinct signed Boolean observations, equally weighted. World w ranges from 0 to 255; bit i gives observation i. Semantic IR is one conjunction over one designated object, with eight ordered states from {-1, 0, +1}. Zero means no constraint, not false.",
+  "subject": {
+    "id": "shared-object-0",
+    "payload": "The sole displayed target and assertion frame are fixed and supplied outside the message.",
+    "utterance": "The message refers to the displayed target within the same shared scene. Lojban surface ti and Tavi surface duku denote this target. Tavi da marks assertion; Lojban uses its unmarked declarative form."
+  },
+  "features": [
+    {"id": "red", "predicate": "xunre", "place": 1, "syllables": 2, "observation": "The designated object meets the registered red-color predicate."},
+    {"id": "round", "predicate": "cukla", "place": 1, "syllables": 2, "observation": "The designated object meets the registered round-shape predicate."},
+    {"id": "large", "predicate": "barda", "place": 1, "syllables": 2, "observation": "The object meets a fixed dimension and comparison standard."},
+    {"id": "heavy", "predicate": "tilju", "place": 1, "syllables": 2, "observation": "The object meets a fixed weight standard in the same environment."},
+    {"id": "hard", "predicate": "jdari", "place": 1, "syllables": 2, "observation": "The object meets a fixed firmness test under fixed pressure."},
+    {"id": "smooth", "predicate": "xutla", "place": 1, "syllables": 2, "observation": "The object's surface meets the registered smoothness predicate."},
+    {"id": "moving", "predicate": "muvdu", "place": 1, "syllables": 2, "observation": "The object is in motion in the fixed frame during the observation interval; omitted path parameters are supplied by the interpretation."},
+    {"id": "luminous", "predicate": "gusni", "place": 3, "syllables": 2, "conversion": "te", "observation": "The object is the source of the illumination in the fixed scene. This is the operational proxy for the eighth Boolean, not a full lexical equivalence."}
+  ],
+  "oracle": "For every world compare the bit at each mentioned feature to the requested polarity and require that every test succeeds. The oracle consumes intended IR and world only, never surface, parser, or codec.",
+  "fidelity": "Full syntax consumption when applicable, bounded AST without truncation, qualified restoration of the exact subject and signs and agreement in all 256 worlds for each meaning, with distinct messages within each candidate.",
+  "framing": "One standalone ASCII message with externally supplied end and known candidate/register. No per-message side data or learning, no transmitted mode or request ID. Count written spaces in the message; report one-byte framing surcharge separately. No acoustic duration model.",
+  "objective": "Within each registered class require full fidelity, then minimize exact total syllables. Retain every equal total. Also report maxima, exact totals, means, histograms, ASCII bytes and characters. Setup resources are separate; no combined optimization.",
+  "classes": {
+    "payload-composition": ["tavi-literal-payload", "lojban-ge-payload", "lojban-short-payload"],
+    "utterance-composition": ["tavi-literal-utterance", "lojban-ge-utterance", "lojban-short-utterance"],
+    "payload-code-16-monosyllables": ["tavi-fixed", "tavi-compact", "lojban-fixed", "lojban-compact"]
+  },
+  "alphabets": {
+    "tavi_16_cv": ["ka", "ki", "ta", "ti", "pa", "pi", "ma", "mi", "na", "ni", "sa", "si", "ra", "ri", "fa", "fi"],
+    "lojban_16_monosyllables": ["no", "pa", "re", "ci", "vo", "mu", "xa", "ze", "bi", "so", "dau", "fei", "gai", "jau", "rei", "vai"]
+  },
+  "registration": {
+    "lojban_ge": "Right-nested ge A gi B on isolated bridi; a negative leaf is na plus its predicate. The subject is absent for payload and a shared ti precedes the entire phrase in utterance.",
+    "lojban_short": "When at least one positive leaf occurs, move positives before negatives, preserving registered feature order within each group. Join with gi'e for positive and gi'enai for negative right operands. Use isolated na/ge for the all-negative case. Compare this fixed template against ge only; no claim of grammar-wide optimality.",
+    "tavi": "Use the #72 canonical literal and compact registers, and four digits of the same base-16 rank for fixed width. The full literal assertion uses da duku before the predicate.",
+    "code": "Existing ternary meaning rank from #72, fixed width or length-first bijective base 16. Each Lojban digit is a PA token in the registered order. This is a pre-shared code for experiment messages."
+  },
+  "parser": {
+    "artifact_commit": "ec895fe922126b76b3e3b97a61b745e8d07c321a",
+    "html_url": "https://raw.githubusercontent.com/xmeta/lojban-playground/ec895fe922126b76b3e3b97a61b745e8d07c321a/docs/web/playground.html",
+    "html_sha256": "9db7d5f528ed2119121530d59fa86ff17beeaf592509b5d924d9f529b86849f7",
+    "wasm_sha256": "443d3f47799fc1047ec068cee64ffb14a2fa07cf76567614ff43c7c50937c275",
+    "wasm_bytes": 826186,
+    "start_rule": 0,
+    "runtime": "Node 22.x in CI, Python 3.11+. The public built artifact is the source of parser evidence."
+  },
+  "limits": "Unknown grammar, unbound reference, unsupported roles, resource limit, ambiguous decoding, and external artifact failure are explicit. Candidate-independent setup, distribution and learning costs receive no combined score. Scope excludes general Lojban lexical equivalence, ambiguity in open settings, new feature formation, quantification, human/AI speech or performance, certification and CLQI-3."
+}
