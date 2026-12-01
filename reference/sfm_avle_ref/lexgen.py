@@ -244,10 +244,13 @@ def productive_yield(rows, applicable, baseline_gold_complete):
     unit = "meaning-class"
     if not applicable:
         return measurement("count", unit, "NOT_APPLICABLE")
-    targets = [row for row in rows if row["novel_meaning_target"]]
+    novelty_rows = [row for row in rows if row["stratum"] in NOVEL_STRATA]
+    if novelty_rows and (
+        not baseline_gold_complete or any(row["outcome"] == "GOLD_MISSING" for row in novelty_rows)
+    ):
+        return measurement("count", unit, "GOLD_MISSING")
+    targets = [row for row in novelty_rows if row["novel_meaning_target"]]
     _, state = cell_states(targets)
-    if targets and not baseline_gold_complete:
-        state = "GOLD_MISSING"
     distinct = {row["meaning_class"] for row in targets}
     recovered = {row["meaning_class"] for row in targets if row["outcome"] == "SUCCESS"}
     return measurement("count", unit, state, len(recovered), len(distinct))
@@ -307,7 +310,7 @@ def summarize(rows, mechanism, novel_applicable, baseline_gold_complete):
 def pareto(cells, mechanism):
     axes = ["coverage", "mean_utf8_bytes", "max_utf8_bytes"]
     use_yield = mechanism == "compositional" and any(
-        cell["productive_yield"]["denominator"] not in (0, None) for cell in cells.values())
+        cell["productive_yield"]["state"] not in ("NOT_APPLICABLE", "EMPTY_DOMAIN") for cell in cells.values())
     if use_yield:
         axes.insert(1, "productive_yield")
     vectors, excluded = {}, {}

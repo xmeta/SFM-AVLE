@@ -72,14 +72,25 @@ class LexgenTests(unittest.TestCase):
         self.assertEqual(result["cells"]["novel-combination"]["coverage"]["denominator"], 6)
         self.assertEqual(result["cells"]["novel-combination"]["productive_yield"]["value"], 5)
 
-    def test_known_concept_reexpression_is_not_novel_yield(self):
-        def restage_known(benchmark):
-            benchmark["items"]["n1"] = {**benchmark["items"]["k1"], "stratum": "novel-combination"}
+    def reexpress_known(self, pairs, missing_gold=None):
+        def restage(benchmark):
+            for novel, known in pairs.items():
+                benchmark["items"][novel] = {**benchmark["items"][known], "stratum": "novel-combination"}
 
-        design = self.rebuild_design(benchmark=restage_known,
-                                     gold=lambda gold: gold["items"].update(n1=gold["items"]["k1"]))
+        def revise_gold(gold):
+            for novel, known in pairs.items():
+                gold["items"][novel] = gold["items"][known]
+            if missing_gold is not None:
+                del gold["items"][missing_gold]
+
+        design = self.rebuild_design(benchmark=restage, gold=revise_gold)
         for observation in self.observations["candidates"].values():
-            observation["attempts"]["n1"] = deepcopy(observation["attempts"]["k1"])
+            for novel, known in pairs.items():
+                observation["attempts"][novel] = deepcopy(observation["attempts"][known])
+        return design
+
+    def test_known_concept_reexpression_is_not_novel_yield(self):
+        design = self.reexpress_known({"n1": "k1"})
         trial = self.trials["n1"]
         first, second = trial["message"][3:].split(" gi ")
         trial["message"] = f"ge {second} gi {first}"
@@ -95,23 +106,41 @@ class LexgenTests(unittest.TestCase):
         self.assert_measure(cell["productive_yield"], "count", "meaning-class", "OK", 4, 4, 4)
 
     def test_all_reexpressed_known_concepts_leave_novel_domain_empty(self):
-        def restage_known(benchmark):
-            for novel, known in benchmark["matched_known"].items():
-                benchmark["items"][novel] = {**benchmark["items"][known], "stratum": "novel-combination"}
-
-        def reuse_known_gold(gold):
-            for novel, known in self.design["benchmark"]["matched_known"].items():
-                gold["items"][novel] = gold["items"][known]
-
-        design = self.rebuild_design(benchmark=restage_known, gold=reuse_known_gold)
-        for observation in self.observations["candidates"].values():
-            for novel, known in design["benchmark"]["matched_known"].items():
-                observation["attempts"][novel] = deepcopy(observation["attempts"][known])
+        design = self.reexpress_known(self.design["benchmark"]["matched_known"])
         result = evaluate(design, self.observations)
         cell = result["candidates"]["lojban-phrase"]["cells"]["novel-combination"]
         self.assertEqual(cell["coverage"]["value"], 1)
         self.assert_measure(cell["productive_yield"], "count", "meaning-class", "EMPTY_DOMAIN", None, 0, None)
         self.assertNotIn("productive_yield", result["pareto"]["all"]["compositional"]["axes"])
+
+    def assert_unverified_novelty(self, result):
+        for group in ("all", "novel-combination"):
+            cell = result["candidates"]["lojban-phrase"]["cells"][group]
+            self.assert_measure(cell["productive_yield"], "count", "meaning-class",
+                                "GOLD_MISSING", None, None, None)
+            comparison = result["pareto"][group]["compositional"]
+            self.assertIn("productive_yield", comparison["axes"])
+            self.assertEqual(comparison["front"], [])
+            self.assertEqual(comparison["excluded"]["lojban-phrase"], "GOLD_MISSING")
+
+    def test_partial_known_overlap_requires_gold_for_the_reexpression(self):
+        design = self.reexpress_known({"n1": "k1"}, missing_gold="n1")
+        self.assert_unverified_novelty(evaluate(design, self.observations))
+
+    def test_all_known_overlap_requires_gold_for_the_reexpression(self):
+        design = self.reexpress_known(self.design["benchmark"]["matched_known"], missing_gold="n1")
+        self.assert_unverified_novelty(evaluate(design, self.observations))
+
+    def test_all_known_overlap_requires_complete_baseline_gold(self):
+        design = self.reexpress_known(self.design["benchmark"]["matched_known"], missing_gold="k1")
+        result = evaluate(design, self.observations)
+        self.assert_unverified_novelty(result)
+        cells = result["candidates"]["lojban-phrase"]["cells"]
+        self.assertEqual(cells["novel-combination"]["coverage"]["value"], 1)
+        self.assertEqual(cells["novel-combination"]["utf8_bytes"]["mean"]["state"], "OK")
+        self.assert_measure(cells["novel-structure"]["productive_yield"],
+                            "count", "meaning-class", "EMPTY_DOMAIN", None, 0, None)
+        self.assertNotIn("productive_yield", result["pareto"]["novel-structure"]["compositional"]["axes"])
 
     def test_homonym_within_and_across_contexts(self):
         self.trials["k2"]["message"] = self.trials["k1"]["message"]
@@ -205,7 +234,7 @@ class LexgenTests(unittest.TestCase):
         self.assertEqual(cell["coverage"]["state"], "GOLD_MISSING")
         self.assertEqual(cell["coverage"]["denominator"], 10)
         self.assertIsNone(cell["coverage"]["value"])
-        self.assert_measure(cell["productive_yield"], "count", "meaning-class", "GOLD_MISSING", None, 5, None)
+        self.assert_measure(cell["productive_yield"], "count", "meaning-class", "GOLD_MISSING", None, None, None)
 
     def test_measurement_types_and_acquisition_state(self):
         results = evaluate(self.design, self.observations)

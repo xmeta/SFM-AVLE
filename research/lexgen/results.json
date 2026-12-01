@@ -5120,7 +5120,7 @@
   "shared_sha256": "fcd07ecbbb0147d3f63913aee737832671e76a2fd67550fd8eb1ab6fcbf1ce20",
   "source_sha256": {
     "reference/sfm_avle_ref/identifiability.py": "b2a8af41405dd8f5555fcc0a19539cd0547d375dd0a7ce8867be7d49fc32afcc",
-    "reference/sfm_avle_ref/lexgen.py": "4cfed2228ffbab71f2b48c85017e49e22c364b0ed1d9a6bef371ed9d73ed360a",
+    "reference/sfm_avle_ref/lexgen.py": "0ee896f0671dc89a6bb528fa48cb72f3a1bcb70f0ebd7af9013e2f3cc63e2512",
     "research/lexgen/run.py": "5de3d18a45b8d26545d2f8c5464ba1bc59b0ad90cc05eb83bf8c512a92721486",
     "research/lexgen/verify_lojban.mjs": "86c5d2c0c74631ed258004b21f7f2b1611639e1643d1a257133201964a0ab906",
     "research/tavi/compact.py": "0ea7122598ba8157da25072275cdf87d67b6ef1bc60b9490d51efde213058141",
