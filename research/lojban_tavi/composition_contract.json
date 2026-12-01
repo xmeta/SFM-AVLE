@@ -12,7 +12,11 @@
     "research/lexgen/contract.json": "4216ff4e5dfe0ceb201a68cd23004ac26baf9431",
     "research/lexgen/benchmark.json": "8856d975c659308df5c5f77fc3c032bea247e71b",
     "research/lexgen/gold.json": "9590b86490a198be24a27a7580afe2c1e763c3a2",
-    "research/lexgen/shared.json": "ae668c7be15e3f1d738e12d939538bd00ccc314b"
+    "research/lexgen/shared.json": "ae668c7be15e3f1d738e12d939538bd00ccc314b",
+    "reference/sfm_avle_ref/paired_scope.py": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027",
+    "research/lexgen/run.py": "d4471d2dfc92e57cacd3199f4e385b3527b5fbf3",
+    "research/lexgen/results.json": "b6647ba9891b341368a478bd7226f77815801a6d",
+    "research/lojban_tavi/results.json": "5b2f7ed46ad22b2fcb2ee381b3ba3599390215b3"
   },
   "classes": {
     "tavi": "Exactly one registered signed literal CV per mentioned feature, each once, canonical order. No other tokens, shared code, alias, or omission. Utterance adds da duku (3 syllables).",
@@ -45,7 +49,7 @@
       "research/lojban_tavi/compare.py"
     ],
     "external": "Pinned public HTML and embedded Wasm from parent; report sizes/digests separately, do not sum nested Wasm twice; Python/Node runtime and system libraries identified but not priced.",
-    "accounting": "For each candidate list unique file paths, exact byte counts and SHA-256; total unique local file bytes (shared and candidate resources separately), not minimal decoder size or learning cost. The parent includes both candidates' mappings and modes: count as common, not claim optimal resource attribution. No weighted sum or resource Pareto claim without equivalent resource boundaries.",
+    "accounting": "For each candidate list unique file paths, exact byte counts and SHA-256; total unique local file bytes (shared and candidate resources separately), not minimal decoder size or learning cost. The parent includes both candidates' mappings and modes: count as common, not claim optimal resource attribution. No weighted sum or resource Pareto claim without equivalent resource boundaries. compare.py contains receiver helpers as well as the evaluator; list it as an overlapping dependency and count once in the physical closure. Both Python modules are imported by the common harness for all candidates; distinguish logical dependency from actual imported closure. Report code/artifact and human-readable spec separately. No claim that the closure equals an isolated production decoder.",
     "learning": "Measure participant training seconds/trials to preregistered criterion, separately introduction bytes/time for dictionary/definition delivery, repair and reuse. All NOT-MEASURED in deterministic replay, no proxy substitution."
   },
   "tavi_controls": {
@@ -63,8 +67,8 @@
     "valid_nonclass": "da duku no ka is valid but excluded from literal class."
   },
   "extensions": {
-    "scope": "Reuse PAIR-SCOPE/0.1.0 meaning/oracle; no native quantified Tavi 0.1 implementation, no equivalence claim or cost rank on unsupported tasks. Report full common denominator and UNSUPPORTED/NOT-RUN separately.",
-    "lexgen": "Reuse frozen #74 benchmark and diagnostic, not a new holdout. Add negative perturbations to bounded native Tavi assertions. New primitive/multiargument/binding remains unsupported or unverified; do not invent meanings for Lojban or Tavi.",
+    "scope": "Reuse PAIR-SCOPE/0.1.0 meaning/oracle; no native quantified Tavi 0.1 implementation, no equivalence claim or cost rank on unsupported tasks. Report full common denominator and UNSUPPORTED/NOT-RUN separately. Re-run the #65 16-structure x 16-world census and report both native candidates as not assessed (Tavi UNSUPPORTED, Lojban NOT-RUN).",
+    "lexgen": "Reuse frozen #74 benchmark and diagnostic, not a new holdout. Add negative perturbations to bounded native Tavi assertions. New primitive/multiargument/binding remains unsupported or unverified; do not invent meanings for Lojban or Tavi. Re-run frozen LEXGEN via its existing --check command; report each original denominator and do not merge costs with the explicit-target census.",
     "lvl": "Connect only independently matched supported positive Horn fragment; no current verification claim.",
     "participants": "NOT-MEASURED; no human/AI/audio ranking."
   }
