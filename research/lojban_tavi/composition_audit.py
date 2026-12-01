@@ -1,4 +1,5 @@
 """Issue #77: restricted composition bound, actual Tavi runtime and resource audit."""
+import argparse
 from hashlib import sha1, sha256
 from itertools import product
 import json
@@ -7,6 +8,7 @@ from pathlib import Path
 from research.lojban_tavi import compare
 from research.tavi import language
 from sfm_avle_ref import paired_scope
+from research.lexgen import run as lexgen_run
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -152,10 +154,16 @@ def scope_extension():
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("playground", type=Path)
+    args = cli.parse_args()
     contract, digest = load()
     inventory = {p: resource(p, pin) for p, pin in contract["resource_git_blob_pins"].items()}
     parent = compare.load_contract()
     prior = json.loads((HERE / "results.json").read_bytes())
+    html = args.playground.read_bytes()
+    require(sha256(html).hexdigest() == parent["parser"]["html_sha256"], "parser HTML digest mismatch")
+    external = dict(parent["parser"], html_bytes=len(html))
     families = contract["resources"]
     resources = {}
     for group, members in parent["classes"].items():
@@ -164,8 +172,7 @@ def main():
             family = ("lojban" if name.startswith("lojban") else "tavi") + ("_code" if code else "_literal")
             common = set(families["common"])
             logical = set(families[family])
-            if name.startswith("lojban") or code:
-                logical.add("research/lojban_tavi/compare.py")
+            logical.add("research/lojban_tavi/compare.py")
             executed = common | logical | set(families["evaluator"]) | {
                 "research/tavi/compact.py", "research/tavi/language.py"}
             # Specifications are distributed resources, not imported executable code.
@@ -175,15 +182,20 @@ def main():
                 "executed_harness_and_distribution": sorted(executed),
                 "unique_local_bytes": sum(inventory[p]["bytes"] for p in executed),
                 "spec_bytes": sum(inventory[p]["bytes"] for p in specs),
-                "external_parser": parent["parser"] if name.startswith("lojban") else None,
+                "external_parser": external if name.startswith("lojban") else None,
                 "learning": "NOT-MEASURED", "introduction": "NOT-MEASURED"}
-    lexgen = json.loads((ROOT / "research/lexgen/benchmark.json").read_bytes())
-    require(len(lexgen["items"]) == 10, "LEXGEN denominator mismatch")
+    lexgen = lexgen_run.load()
+    require(len(lexgen["benchmark"]["items"]) == 10, "LEXGEN denominator mismatch")
+    replay = lexgen_run.replay(lexgen, lexgen_run.observe(lexgen))
+    expected = (ROOT / "research/lexgen/results.json").read_bytes()
+    require(lexgen_run.encoded_json(replay) == expected, "LEXGEN replay mismatch")
     out = {"contract_sha256": digest, "resource_inventory": inventory,
            "candidate_resources": resources, "composition_bounds": bounds(parent, prior),
            "tavi_runtime": actual_tavi(parent), "scope_extension": scope_extension(),
-           "lexgen": {"denominator": 10, "status": "PARENT-REPLAY-REQUIRED",
-                      "note": "Run research.lexgen.run --check separately; no new blind items."},
+           "lexgen": {"denominator": 10, "status": "PARENT-REPLAY-MATCH",
+                      "candidates": sorted(lexgen_run.ADAPTERS),
+                      "results_sha256": sha256(expected).hexdigest(),
+                      "note": "No new blind items; no pooled cost rank."},
            "participants": {"human": "NOT-MEASURED", "ai": "NOT-MEASURED",
                             "audio": "NOT-MEASURED"},
            "certification_effect": "NONE"}
