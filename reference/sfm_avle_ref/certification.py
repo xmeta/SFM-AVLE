@@ -7,6 +7,11 @@ import unicodedata
 from pathlib import Path
 
 
+# Exact released identifiers; admitting a new release requires an explicit review.
+ISSUABLE_SPEC_VERSIONS = ("3.8.0",)
+VERIFIABLE_SPEC_VERSIONS = ("3.7.0", *ISSUABLE_SPEC_VERSIONS)
+
+
 def _nfc(value: object) -> object:
     if isinstance(value, str):
         return unicodedata.normalize("NFC", value)
@@ -154,8 +159,8 @@ def validate_final_certificate(certificate: object, repo: str | Path | None = No
     identity = certificate.get("identity")
     if not isinstance(identity, dict):
         return errors + ["identity must be an object"]
-    if identity.get("spec_version") in ("3.9.0", "3.9.0-rc.1"):
-        errors.append("3.9.0 draft certification is not supported")
+    if identity.get("spec_version") not in VERIFIABLE_SPEC_VERSIONS:
+        return errors + ["unsupported spec_version for certificate verification"]
     required = [
         "spec_version", "profile_id", "calibration_id", "calibration_equivalence_id",
         "calibration_manifest_sha256", "budget_registry_id", "budget_registry_sha256",
@@ -283,6 +288,8 @@ def validate_ai_governance_report(certificate: dict, report: dict, repo: str | P
     from . import SPEC_VERSION
 
     identity = certificate.get("identity", {}) if isinstance(certificate, dict) else {}
+    if identity.get("spec_version") not in VERIFIABLE_SPEC_VERSIONS:
+        return ["unsupported spec_version for certificate verification"]
     if identity.get("spec_version") != SPEC_VERSION:
         return []
     coverage = identity.get("coverage", {}) if isinstance(identity, dict) else {}
@@ -354,6 +361,8 @@ def finalize_certificate(draft: dict, repo: str | Path | None = None) -> dict:
     cert = copy.deepcopy(draft)
     if not isinstance(cert.get("identity"), dict):
         raise ValueError("identity must be present before finalization")
+    if cert["identity"].get("spec_version") not in ISSUABLE_SPEC_VERSIONS:
+        raise ValueError("unsupported spec_version for certificate issuance")
     if not isinstance(cert.get("gate_results"), dict):
         raise ValueError("gate_results must be present before finalization")
     cert["identity"]["gate_results_sha256"] = sha256_object(cert["gate_results"])
