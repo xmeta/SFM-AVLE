@@ -40,6 +40,10 @@ class LexgenTests(unittest.TestCase):
         self.observations["contract_sha256"] = digest
         return load_design(contract, *reviewed_assets, digest)
 
+    def assert_measure(self, measure, kind, unit, state, numerator, denominator, value):
+        self.assertEqual(measure, {"kind": kind, "unit": unit, "state": state, "numerator": numerator,
+                                   "denominator": denominator, "value": value})
+
     def test_frozen_pilot(self):
         results = replay(self.design, self.observations)
         self.assertEqual(encoded_json(results), (HERE / "results.json").read_bytes())
@@ -68,6 +72,47 @@ class LexgenTests(unittest.TestCase):
         self.assertEqual(result["cells"]["novel-combination"]["coverage"]["denominator"], 6)
         self.assertEqual(result["cells"]["novel-combination"]["productive_yield"]["value"], 5)
 
+    def test_known_concept_reexpression_is_not_novel_yield(self):
+        def restage_known(benchmark):
+            benchmark["items"]["n1"] = {**benchmark["items"]["k1"], "stratum": "novel-combination"}
+
+        design = self.rebuild_design(benchmark=restage_known,
+                                     gold=lambda gold: gold["items"].update(n1=gold["items"]["k1"]))
+        for observation in self.observations["candidates"].values():
+            observation["attempts"]["n1"] = deepcopy(observation["attempts"]["k1"])
+        trial = self.trials["n1"]
+        first, second = trial["message"][3:].split(" gi ")
+        trial["message"] = f"ge {second} gi {first}"
+        trial["decoded"] = recover_lojban_phrase(trial["message"], design["shared"])
+        result = evaluate(design, self.observations)
+        candidate = result["candidates"]["lojban-phrase"]
+        self.assertEqual(candidate["rows"]["n1"]["outcome"], "SUCCESS")
+        self.assertFalse(candidate["rows"]["n1"]["novel_meaning_target"])
+        self.assertEqual(result["concept_novelty"]["known_overlap_items"], ["n1"])
+        cell = candidate["cells"]["novel-combination"]
+        self.assertEqual(cell["coverage"]["denominator"], 5)
+        self.assertEqual(cell["coverage"]["numerator"], 5)
+        self.assert_measure(cell["productive_yield"], "count", "meaning-class", "OK", 4, 4, 4)
+
+    def test_all_reexpressed_known_concepts_leave_novel_domain_empty(self):
+        def restage_known(benchmark):
+            for novel, known in benchmark["matched_known"].items():
+                benchmark["items"][novel] = {**benchmark["items"][known], "stratum": "novel-combination"}
+
+        def reuse_known_gold(gold):
+            for novel, known in self.design["benchmark"]["matched_known"].items():
+                gold["items"][novel] = gold["items"][known]
+
+        design = self.rebuild_design(benchmark=restage_known, gold=reuse_known_gold)
+        for observation in self.observations["candidates"].values():
+            for novel, known in design["benchmark"]["matched_known"].items():
+                observation["attempts"][novel] = deepcopy(observation["attempts"][known])
+        result = evaluate(design, self.observations)
+        cell = result["candidates"]["lojban-phrase"]["cells"]["novel-combination"]
+        self.assertEqual(cell["coverage"]["value"], 1)
+        self.assert_measure(cell["productive_yield"], "count", "meaning-class", "EMPTY_DOMAIN", None, 0, None)
+        self.assertNotIn("productive_yield", result["pareto"]["all"]["compositional"]["axes"])
+
     def test_homonym_within_and_across_contexts(self):
         self.trials["k2"]["message"] = self.trials["k1"]["message"]
         result = self.score()
@@ -92,11 +137,14 @@ class LexgenTests(unittest.TestCase):
         self.trials["n1"] = attempt("AMBIGUOUS", "ti cukla")
         result = self.score()
         cell = result["cells"]["all"]
-        self.assertEqual(cell["coverage"], {"state": "OK", "numerator": 5, "denominator": 10, "value": 0.5})
+        self.assertEqual(cell["coverage"], {"kind": "rate", "unit": "1", "state": "OK",
+                                           "numerator": 5, "denominator": 10, "value": 0.5})
         self.assertEqual(cell["generation"]["numerator"], 7)
         self.assertEqual(cell["recoverability_given_generation"]["denominator"], 7)
-        self.assertEqual(cell["utf8_bytes"]["state"], "PARTIAL_FIDELITY")
-        self.assertIsNone(cell["utf8_bytes"]["mean"])
+        self.assert_measure(cell["utf8_bytes"]["mean"], "mean", "utf8-byte", "PARTIAL_FIDELITY", None, 10, None)
+        self.assert_measure(cell["utf8_bytes"]["max"], "maximum", "utf8-byte", "PARTIAL_FIDELITY", None, 10, None)
+        self.assertEqual(cell["utf8_bytes"]["attempted_total"]["denominator"], 8)
+        self.assertEqual(cell["utf8_bytes"]["attempted_total"]["state"], "OK")
         self.assertEqual(result["rows"]["k2"]["outcome"], "DECODE_FAILURE")
         self.assertEqual(result["rows"]["n1"]["outcome"], "AMBIGUOUS")
 
@@ -128,24 +176,53 @@ class LexgenTests(unittest.TestCase):
         self.assertEqual(cell["composition_structure"]["numerator"], 3)
 
     def test_empty_missing_untested_and_observed_zero(self):
-        self.assertEqual(self.score()["cells"]["novel-structure"]["coverage"]["state"], "EMPTY_DOMAIN")
+        empty = self.score()["cells"]["novel-structure"]
+        self.assertEqual(empty["coverage"]["state"], "EMPTY_DOMAIN")
+        self.assert_measure(empty["productive_yield"], "count", "meaning-class", "EMPTY_DOMAIN", None, 0, None)
+        self.assert_measure(empty["utf8_bytes"]["attempted_total"], "total", "utf8-byte", "EMPTY_DOMAIN", None, 0, None)
         for key in self.trials:
             self.trials[key] = attempt("NOT_RUN")
-        self.assertEqual(self.score()["cells"]["all"]["coverage"]["state"], "NOT_RUN")
-        self.trials["k1"] = attempt("NO_OUTPUT")
-        self.assertEqual(self.score()["cells"]["all"]["coverage"]["state"], "INCOMPLETE")
+        untested = self.score()["cells"]["all"]
+        self.assertEqual(untested["coverage"]["state"], "NOT_RUN")
+        self.assert_measure(untested["productive_yield"], "count", "meaning-class", "NOT_RUN", None, 5, None)
+        self.assert_measure(untested["utf8_bytes"]["mean"], "mean", "utf8-byte", "NOT_RUN", None, 10, None)
+        self.assert_measure(untested["utf8_bytes"]["attempted_total"], "total", "utf8-byte", "NOT_RUN", None, None, None)
+        self.trials["n1"] = attempt("NO_OUTPUT")
+        partial = self.score()["cells"]["all"]
+        self.assertEqual(partial["coverage"]["state"], "INCOMPLETE")
+        self.assert_measure(partial["productive_yield"], "count", "meaning-class", "INCOMPLETE", None, 5, None)
         for key in self.trials:
             self.trials[key] = attempt("NO_OUTPUT")
         cell = self.score()["cells"]["all"]
         self.assertEqual(cell["coverage"]["value"], 0)
-        self.assertEqual(cell["recoverability_given_generation"]["state"], "ZERO_DENOMINATOR")
-        self.assertIsNone(cell["recoverability_given_generation"]["value"])
+        self.assert_measure(cell["recoverability_given_generation"], "rate", "1", "ZERO_DENOMINATOR", None, 0, None)
+        self.assert_measure(cell["productive_yield"], "count", "meaning-class", "OK", 0, 5, 0)
+        self.assert_measure(cell["utf8_bytes"]["attempted_total"], "total", "utf8-byte", "OK", 0, 0, 0)
+        self.assert_measure(cell["utf8_bytes"]["attempted_max"], "maximum", "utf8-byte", "ZERO_DENOMINATOR", None, 0, None)
 
         design = self.rebuild_design(gold=lambda gold: gold["items"].pop("k1"))
         cell = self.score(design)["cells"]["all"]
         self.assertEqual(cell["coverage"]["state"], "GOLD_MISSING")
         self.assertEqual(cell["coverage"]["denominator"], 10)
         self.assertIsNone(cell["coverage"]["value"])
+        self.assert_measure(cell["productive_yield"], "count", "meaning-class", "GOLD_MISSING", None, 5, None)
+
+    def test_measurement_types_and_acquisition_state(self):
+        results = evaluate(self.design, self.observations)
+        cells = results["candidates"]["lojban-phrase"]["cells"]
+        full = cells["all"]
+        self.assert_measure(full["productive_yield"], "count", "meaning-class", "OK", 5, 5, 5)
+        self.assert_measure(cells["known"]["productive_yield"],
+                            "count", "meaning-class", "NOT_APPLICABLE", None, None, None)
+        cost = full["utf8_bytes"]
+        self.assert_measure(cost["attempted_total"], "total", "utf8-byte", "OK", 272, 10, 272)
+        self.assert_measure(cost["attempted_max"], "maximum", "utf8-byte", "OK", 29, 10, 29)
+        self.assert_measure(cost["mean"], "mean", "utf8-byte", "OK", 272, 10, 27.2)
+        self.assert_measure(cost["max"], "maximum", "utf8-byte", "OK", 29, 10, 29)
+        for phase, unit in {"learning_time": "second", "learning_trials": "trial", "definition_cost": "utf8-byte",
+                            "repair_cost": "utf8-byte", "reuse_cost": "utf8-byte"}.items():
+            self.assert_measure(results["acquisition_and_reuse"][phase],
+                                "total", unit, "NOT_RUN", None, None, None)
 
     def test_code_control_is_ineligible_for_composition(self):
         results = evaluate(self.design, self.observations)
@@ -154,6 +231,8 @@ class LexgenTests(unittest.TestCase):
         for key in ("composition_structure", "composition_extension", "productive_yield"):
             self.assertEqual(cell[key]["state"], "NOT_APPLICABLE")
             self.assertIsNone(cell[key]["value"])
+        self.assert_measure(cell["productive_yield"],
+                            "count", "meaning-class", "NOT_APPLICABLE", None, None, None)
         groups = results["pareto"]["all"]
         self.assertNotIn("tavi-code", groups["compositional"]["eligible"])
         self.assertNotIn("productive_yield", groups["code-control"]["axes"])

@@ -14,6 +14,7 @@ RECEIVER_INPUTS = ["message", "context"]
 UNSENT = {"NO_OUTPUT", "NOT_RUN", "UNSUPPORTED"}
 SENT = {"DECODED", "INVALID_FORM", "DECODE_FAILURE", "AMBIGUOUS"}
 NOVEL_STRATA = {"novel-combination", "novel-structure", "grounded-new-primitive", "definition-reuse"}
+BASELINE_STRATA = {"known", "conventional"}
 MECHANISMS = {"compositional", "code-control"}
 
 
@@ -92,6 +93,11 @@ def load_design(contract_bytes, benchmark_bytes, gold_bytes, shared_bytes, expec
                 or meaning_classes.setdefault(key, meaning_class) != meaning_class):
             raise ValueError("gold extension/arguments disagree with registered meaning classes")
 
+    baseline = {key for key, item in items.items() if item["stratum"] in BASELINE_STRATA}
+    known_classes = {items[key]["meaning_class"] for key in baseline}
+    novel_items = {key for key, item in items.items() if item["stratum"] in NOVEL_STRATA}
+    known_overlaps = {key for key in novel_items if items[key]["meaning_class"] in known_classes}
+
     matched = object_value(benchmark.get("matched_known"), "matched-known mapping")
     require(all(n in items and items[n]["stratum"] in NOVEL_STRATA
                       and isinstance(k, str) and k in items and items[k]["stratum"] == "known"
@@ -109,7 +115,9 @@ def load_design(contract_bytes, benchmark_bytes, gold_bytes, shared_bytes, expec
         "eligibility": "FULL-COVERAGE-WITHIN-MECHANISM",
     }, "unsupported comparison policy")
     return {"id": design_id, "sha256": expected_contract_sha256, "contract": contract, "budget": budget,
-            "benchmark": benchmark, "gold": gold, "shared": shared}
+            "benchmark": benchmark, "gold": gold, "shared": shared, "known_classes": known_classes,
+            "known_overlaps": known_overlaps, "novel_targets": novel_items - known_overlaps,
+            "baseline_gold_complete": baseline <= expected.keys()}
 
 
 def check_meaning(meaning, n, field, *, gold=False):
@@ -162,7 +170,7 @@ def audit_candidate(design, candidate_id, observation):
         rows[item_id] = {
             **attempt, "stratum": item["stratum"], "meaning_class": item["meaning_class"],
             "context": item["context"], "utf8_bytes": cost, "generated_in_budget": generated,
-            "over_budget": over_budget,
+            "over_budget": over_budget, "novel_meaning_target": item_id in design["novel_targets"],
         }
 
     collisions = []
@@ -208,13 +216,20 @@ def audit_candidate(design, candidate_id, observation):
     return rows, sorted(collisions, key=lambda group: group["item_ids"])
 
 
-def rate(numerator, denominator, state="OK"):
-    if state == "NOT_APPLICABLE":
-        numerator = denominator = None
-    if state == "OK" and not denominator:
+def measurement(kind, unit, state, numerator=None, denominator=None):
+    if state == "OK" and kind in ("rate", "mean") and denominator == 0:
         state = "ZERO_DENOMINATOR"
-    return {"state": state, "numerator": numerator, "denominator": denominator,
-            "value": numerator / denominator if state == "OK" else None}
+    if state != "OK":
+        numerator = None
+    value = numerator
+    if state == "OK" and kind in ("rate", "mean"):
+        value = numerator / denominator
+    return {"kind": kind, "unit": unit, "state": state, "numerator": numerator,
+            "denominator": None if state == "NOT_APPLICABLE" else denominator, "value": value}
+
+
+def rate(numerator, denominator, state="OK"):
+    return measurement("rate", "1", state, numerator, denominator)
 
 
 def cell_states(rows):
@@ -225,68 +240,96 @@ def cell_states(rows):
     return run, "GOLD_MISSING" if any(r["outcome"] == "GOLD_MISSING" for r in rows) else run
 
 
-def summarize(rows, mechanism, novel_applicable):
+def productive_yield(rows, applicable, baseline_gold_complete):
+    unit = "meaning-class"
+    if not applicable:
+        return measurement("count", unit, "NOT_APPLICABLE")
+    targets = [row for row in rows if row["novel_meaning_target"]]
+    _, state = cell_states(targets)
+    if targets and not baseline_gold_complete:
+        state = "GOLD_MISSING"
+    distinct = {row["meaning_class"] for row in targets}
+    recovered = {row["meaning_class"] for row in targets if row["outcome"] == "SUCCESS"}
+    return measurement("count", unit, state, len(recovered), len(distinct))
+
+
+def communication_cost(rows, run_state, gold_state, success):
+    unit = "utf8-byte"
+    attempted = [row["utf8_bytes"] for row in rows if row["utf8_bytes"] is not None]
+    observed_state = run_state if run_state in ("EMPTY_DOMAIN", "NOT_RUN") else "OK"
+    observed_count = None if observed_state == "NOT_RUN" else len(attempted)
+    max_state = "ZERO_DENOMINATOR" if observed_state == "OK" and not attempted else observed_state
+    comparable_state = gold_state
+    if gold_state == "OK" and success != len(rows):
+        comparable_state = "PARTIAL_FIDELITY"
+    total, maximum = sum(attempted), max(attempted, default=None)
+    return {
+        "attempted_total": measurement("total", unit, observed_state, total, observed_count),
+        "attempted_max": measurement("maximum", unit, max_state, maximum, observed_count),
+        "mean": measurement("mean", unit, comparable_state, total, len(rows)),
+        "max": measurement("maximum", unit, comparable_state, maximum, len(rows)),
+    }
+
+
+def summarize(rows, mechanism, novel_applicable, baseline_gold_complete):
     run_state, gold_state = cell_states(rows)
     counts = Counter(row["outcome"] for row in rows)
     generated = sum(row["generated_in_budget"] for row in rows)
-    success_rows = [row for row in rows if row["outcome"] == "SUCCESS"]
-    success = len(success_rows)
-    novel = {r["meaning_class"] for r in success_rows if r["stratum"] in NOVEL_STRATA}
-    yield_state = gold_state if mechanism == "compositional" and novel_applicable else "NOT_APPLICABLE"
-    composition_state = gold_state if mechanism == "compositional" else "NOT_APPLICABLE"
+    success = counts["SUCCESS"]
+    generated_denominator = generated if run_state in ("OK", "EMPTY_DOMAIN") else None
+    compositional = mechanism == "compositional"
+    composition_state = gold_state if compositional else "NOT_APPLICABLE"
     slot_count = sum(row["argument_slots"] for row in rows)
     argument_state = "NOT_APPLICABLE" if gold_state == "OK" and not slot_count else gold_state
-    attempted_costs = [row["utf8_bytes"] for row in rows if row["utf8_bytes"] is not None]
-    comparable = gold_state == "OK" and success == len(rows)
     return {
         "targets": len(rows), "outcome_counts": dict(sorted(counts.items())),
         "segmentation_counts": dict(sorted(Counter(row["segmentation"] for row in rows).items())),
         "generation": rate(generated, len(rows), run_state),
         "coverage": rate(success, len(rows), gold_state),
-        "recoverability_given_generation": rate(success, generated, gold_state),
+        "recoverability_given_generation": rate(success, generated_denominator, gold_state),
         "composition_structure": rate(sum(row["generated_in_budget"] and not row["context_collision"]
                                            and row["structure_match"] is True for row in rows),
                                       len(rows), composition_state),
         "composition_extension": rate(sum(row["generated_in_budget"] and not row["context_collision"]
                                           and row["extension_match"] is True for row in rows),
                                       len(rows), composition_state),
-        "argument_slots": rate(sum(r["correct_argument_slots"] for r in rows), slot_count, argument_state),
+        "argument_slots": rate(sum(r["correct_argument_slots"] for r in rows),
+                               None if gold_state == "GOLD_MISSING" else slot_count, argument_state),
         "argument_exact": rate(sum(r["argument_exact"] is True for r in rows),
+                               None if gold_state == "GOLD_MISSING" else
                                sum(r["argument_exact"] is not None for r in rows), argument_state),
-        "productive_yield": {"state": yield_state, "value": len(novel) if yield_state == "OK" else None},
-        "context_collision_items": rate(sum(r["context_collision"] for r in rows), generated, gold_state),
-        "utf8_bytes": {
-            "attempted_messages": len(attempted_costs),
-            "attempted_total": sum(attempted_costs),
-            "attempted_max": max(attempted_costs, default=None),
-            "state": ("OK" if comparable else gold_state if gold_state != "OK" else "PARTIAL_FIDELITY"),
-            "mean": sum(attempted_costs) / len(rows) if comparable else None,
-            "max": max(attempted_costs) if comparable else None,
-        },
+        "productive_yield": productive_yield(rows, compositional and novel_applicable, baseline_gold_complete),
+        "context_collision_items": rate(sum(r["context_collision"] for r in rows), generated_denominator, gold_state),
+        "utf8_bytes": communication_cost(rows, run_state, gold_state, success),
     }
 
 
 def pareto(cells, mechanism):
     axes = ["coverage", "mean_utf8_bytes", "max_utf8_bytes"]
     use_yield = mechanism == "compositional" and any(
-        cell["productive_yield"]["state"] == "OK" for cell in cells.values())
+        cell["productive_yield"]["denominator"] not in (0, None) for cell in cells.values())
     if use_yield:
         axes.insert(1, "productive_yield")
-    vectors = {}
+    vectors, excluded = {}, {}
     for candidate_id, cell in cells.items():
         cost = cell["utf8_bytes"]
-        if cost["state"] == "OK":
+        yield_measure = cell["productive_yield"]
+        if cost["mean"]["state"] != "OK":
+            excluded[candidate_id] = cost["mean"]["state"]
+        elif use_yield and yield_measure["state"] != "OK":
+            excluded[candidate_id] = yield_measure["state"]
+        else:
             # Identical full denominators allow comparison of exact byte sums instead of float means.
-            yield_axis = (cell["productive_yield"]["value"],) if use_yield else ()
+            yield_axis = (yield_measure["value"],) if use_yield else ()
             vectors[candidate_id] = (cell["coverage"]["numerator"], *yield_axis,
-                                     -cost["attempted_total"], -cost["max"])
+                                     -cost["mean"]["numerator"], -cost["max"]["value"])
     front = []
     for candidate_id, vector in vectors.items():
         if not any(other != vector and all(a >= b for a, b in zip(other, vector, strict=True))
                    for other in vectors.values()):
             front.append(candidate_id)
     return {"axes": axes, "eligible": sorted(vectors), "front": sorted(front),
-            "excluded": {key: cell["utf8_bytes"]["state"] for key, cell in cells.items() if key not in vectors}}
+            "excluded": excluded}
 
 
 def evaluate(design, observations):
@@ -301,7 +344,19 @@ def evaluate(design, observations):
         "gold_version": gold["version"], "gold_sha256": contract["gold_sha256"],
         "shared_sha256": contract["shared_sha256"], "condition_count": gold["condition_count"],
         "budget_utf8_bytes": design["budget"], "evidence": contract["evidence"], "channel": contract["channel"],
-        "acquisition_and_reuse": {"state": contract["acquisition_state"], "value": None},
+        "acquisition_and_reuse": {
+            "learning_time": measurement("total", "second", contract["acquisition_state"]),
+            "learning_trials": measurement("total", "trial", contract["acquisition_state"]),
+            "definition_cost": measurement("total", "utf8-byte", contract["acquisition_state"]),
+            "repair_cost": measurement("total", "utf8-byte", contract["acquisition_state"]),
+            "reuse_cost": measurement("total", "utf8-byte", contract["acquisition_state"]),
+        },
+        "concept_novelty": {
+            "known_classes": sorted(design["known_classes"]),
+            "known_overlap_items": sorted(design["known_overlaps"]),
+            "target_novel_classes": sorted({benchmark["items"][key]["meaning_class"]
+                                           for key in design["novel_targets"]}),
+        },
         "matched_known": benchmark["matched_known"], "candidates": {},
     }
     groups = {"all": list(benchmark["items"])}
@@ -314,7 +369,8 @@ def evaluate(design, observations):
             **registration, "rows": rows, "collision_groups": collisions,
             "cells": {group: summarize(
                 [rows[key] for key in keys], mechanism,
-                group in NOVEL_STRATA or group == "all" and bool(NOVEL_STRATA.intersection(benchmark["strata"])))
+                group in NOVEL_STRATA or group == "all" and bool(NOVEL_STRATA.intersection(benchmark["strata"])),
+                design["baseline_gold_complete"])
                 for group, keys in groups.items()},
         }
     result["pareto"] = {group: {
