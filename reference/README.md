@@ -106,6 +106,8 @@ See [DECODER-TRIAL.md](DECODER-TRIAL.md) for an optional external decoder adapte
 
 [PAIRED-STUDY.md](PAIRED-STUDY.md) は初版コーパスの固定、全armの計画束縛・実行・対応比較を記述する。
 
+量化順・述語・動作主の違いが有限世界での真偽に現れる条件と、16式を用いた再計算手順は [PAIRED-SCOPE-CHOICE.md](PAIRED-SCOPE-CHOICE.md) に記載する。
+
 ## OpenRouter無料モデルによる公開開発用評価
 
 [OPENROUTER-STUDY.md](OPENROUTER-STUDY.md) は固定無料モデルと日次制限に対応する試験経路を記述する。

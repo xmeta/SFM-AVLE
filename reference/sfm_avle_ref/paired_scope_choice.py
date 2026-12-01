@@ -1,16 +1,22 @@
 """PAIR-SCOPE closed-choice offline core. No network execution or formal scoring."""
 from __future__ import annotations
 
+import argparse
+import itertools
+import json
 import math
 
 from . import paired_scope as scope, paired_choice as choice
+from . import paired_scope_worlds as panel
 from . import decoder_trial as trial, local_decoder as local
 
 PROTOCOL="PAIR-SCOPE-CHOICE/0.1.0"
 CENSUS_PIN="4ee6df120f5a77474d8d5b993240c6b6468887f045ed76b6a201e69513da1043"
 STRUCTURE="STRUCTURE"
 TRUTH="WORLD-TRUTH"
-MODES=(STRUCTURE,TRUTH)
+CONTRAST="WORLD-CONTRAST"
+CONTRAST_PROTOCOL="PAIR-SCOPE-CHOICE/0.2.0"
+MODES=(STRUCTURE,TRUTH,CONTRAST)
 VARIANTS=("base","alpha")
 # Two scope-discriminating worlds and two non-discriminating controls,
 # chosen from the mathematical oracle before any model runs.
@@ -49,12 +55,13 @@ def world_text(mask):
             "Columns: B0 B1.\n"+"\n".join(rows))
 
 
-def case_for(mode,lang,item_id,variant,surface,mask=None):
+def case_for(mode,lang,item_id,variant,surface,mask=None,*,world_id=None):
     fields=contract(mode)
     require(lang in scope.LANGS and variant in VARIANTS and
             isinstance(item_id,str) and item_id in tuple(f"scope-{i:02d}" for i in range(16)) and
             isinstance(surface,str) and bool(surface),"invalid scope case")
-    require((mode==STRUCTURE and mask is None) or
+    require((mode == CONTRAST) == (world_id is not None), "invalid contrast world for mode")
+    require((mode in (STRUCTURE, CONTRAST) and mask is None) or
             (mode==TRUTH and type(mask) is int and mask in MASKS),"invalid mode/world combination")
     questions,mapping={},{}
     for q,(instruction,values) in fields.items():
@@ -65,16 +72,27 @@ def case_for(mode,lang,item_id,variant,surface,mask=None):
     if mode==TRUTH:
         state+="\n"+world_text(mask)
     case_id=f"{lang}:{item_id}:{variant}"+("" if mask is None else f":w{mask:02d}")
-    return {"protocol_id":PROTOCOL,"mode":mode,"case_id":case_id,"language":lang,
-            "item_id":item_id,"variant":variant,"world_mask":mask,"option_mapping":mapping,
+    coordinate = {"world_mask": mask}
+    protocol = PROTOCOL
+    if mode == CONTRAST:
+        state += "\n" + panel.world_text(world_id)
+        case_id += ":contrast-" + world_id
+        coordinate = {"world_id": world_id}
+        protocol = CONTRAST_PROTOCOL
+    return {"protocol_id":protocol,"mode":mode,"case_id":case_id,"language":lang,
+            "item_id":item_id,"variant":variant,**coordinate,"option_mapping":mapping,
             "payload":{"model":choice.MODEL,"state":state,"questions":questions,
                        "provider":{"only":["perplexity"],"allow_fallbacks":False,
                                    "max_price":{"prompt":0,"completion":0,"request":0}}}}
 
 
-def gold_for(mode,value,mask=None):
+def gold_for(mode,value,mask=None,*,world_id=None):
     p,d,s,n=scope.axes(value)
     contract(mode)
+    require((mode == CONTRAST) == (world_id is not None), "invalid contrast world for mode")
+    if mode == CONTRAST:
+        require(mask is None, "contrast world must use a world ID")
+        return {"truth": "true" if panel.evaluate(value, world_id) else "false"}
     if mode==STRUCTURE:
         require(mask is None,"structure gold has no world")
         return {"predicate":p,"direction":d,"scope":s,"negation":"negative" if n else "positive"}
@@ -87,14 +105,18 @@ def frozen(mode):
     census=scope.build()
     require(trial.digest(local.json_bytes(census))==CENSUS_PIN,"scope census digest mismatch")
     cases=[]
+    if mode == CONTRAST:
+        coordinates = [{"world_id": name} for name in panel.WORLDS]
+    else:
+        coordinates = [{"mask": mask} for mask in ((None,) if mode == STRUCTURE else MASKS)]
     for item in census["items"]:
         for lang in scope.LANGS:
             for variant in VARIANTS:
-                for mask in ((None,) if mode==STRUCTURE else MASKS):
-                    c=case_for(mode,lang,item["id"],variant,item["surfaces"][lang][variant],mask)
-                    g=gold_for(mode,item["ast"],mask)
+                for coordinate in coordinates:
+                    c=case_for(mode,lang,item["id"],variant,item["surfaces"][lang][variant],**coordinate)
+                    g=gold_for(mode,item["ast"],**coordinate)
                     cases.append((c,g))
-    require(len(cases)==(96 if mode==STRUCTURE else 384),"case census mismatch")
+    require(len(cases)==96*len(coordinates),"case census mismatch")
     require(len({c["case_id"] for c,_ in cases})==len(cases),"duplicate case ID")
     return census,cases
 
@@ -115,8 +137,9 @@ def score_response(raw,case,expected):
         selected={q:a["selected"] for q,a in answers.items()}
         reconstructed=scope.ast(selected["predicate"],selected["direction"],selected["scope"],
                                 selected["negation"]=="negative")
+    coordinate = "world_id" if case["mode"] == CONTRAST else "world_mask"
     return {"case_id":case["case_id"],"mode":case["mode"],"language":case["language"],
-            "item_id":case["item_id"],"variant":case["variant"],"world_mask":case["world_mask"],
+            "item_id":case["item_id"],"variant":case["variant"],coordinate:case[coordinate],
             "response_sha256":trial.digest(raw),"fields":scored,"n_correct":n,
             "n_questions":len(fields),"exact":n==len(fields),"reconstructed_ast":reconstructed,
             "mean_question_brier":math.fsum(f["brier"] for f in scored.values())/len(fields),
@@ -175,29 +198,84 @@ def summarize(mode,responses):
     arms={}
     for lang in scope.LANGS:
         selected=[r for r in rows if r["language"]==lang]
-        lookup={(r["item_id"],r["variant"],r["world_mask"]):r for r in selected}
-        def pairs(kind,masks):
-            return [(lookup[(a,v,m)],lookup[(b,v,m)]) for a,b in census[kind]
-                    for v in VARIANTS for m in masks]
-        def alpha(masks):
+        coordinate = "world_id" if mode == CONTRAST else "world_mask"
+        lookup={(r["item_id"],r["variant"],r[coordinate]):r for r in selected}
+        def pairs(item_pairs, worlds):
+            return [(lookup[(a,v,w)],lookup[(b,v,w)]) for a,b in item_pairs
+                    for v in VARIANTS for w in worlds]
+        def alpha(worlds):
             return [(lookup[(i["id"],"base",m)],lookup[(i["id"],"alpha",m)])
-                    for i in census["items"] for m in masks]
+                    for i in census["items"] for m in worlds]
+        scope_pairs = census["scope_pairs"]
+        negation_pairs = census["negation_pairs"]
         if mode==STRUCTURE:
-            diagnostics={"scope_change":count_pairs(pairs("scope_pairs",(None,)),{"scope"}),
-                         "negation_change":count_pairs(pairs("negation_pairs",(None,)),{"negation"}),
+            diagnostics={"scope_change":count_pairs(pairs(scope_pairs,(None,)),{"scope"}),
+                         "negation_change":count_pairs(pairs(negation_pairs,(None,)),{"negation"}),
                          "alpha_invariance":count_pairs(alpha((None,)),set())}
             strata={v:group([r for r in selected if r["variant"]==v]) for v in VARIANTS}
-        else:
+        elif mode==TRUTH:
             nondisc=tuple(m for m in MASKS if m not in DISCRIMINATING)
-            diagnostics={"scope_discriminating_flip":count_pairs(pairs("scope_pairs",DISCRIMINATING),{"truth"}),
-                         "scope_nondiscriminating_invariance":count_pairs(pairs("scope_pairs",nondisc),set()),
-                         "negation_flip":count_pairs(pairs("negation_pairs",MASKS),{"truth"}),
+            diagnostics={"scope_discriminating_flip":count_pairs(pairs(scope_pairs,DISCRIMINATING),{"truth"}),
+                         "scope_nondiscriminating_invariance":count_pairs(pairs(scope_pairs,nondisc),set()),
+                         "negation_flip":count_pairs(pairs(negation_pairs,MASKS),{"truth"}),
                          "alpha_invariance":count_pairs(alpha(MASKS),set())}
             strata={"scope_discriminating":group([r for r in selected if r["world_mask"] in DISCRIMINATING]),
                     "scope_nondiscriminating":group([r for r in selected if r["world_mask"] in nondisc])}
+        else:
+            diagnostics = {
+                "negation_flip": count_pairs(pairs(negation_pairs, panel.WORLDS), {"truth"}),
+                "alpha_invariance": count_pairs(alpha(panel.WORLDS), set()),
+            }
+            for axis in ("predicate", "direction", "scope"):
+                changed = [w for w, world in panel.WORLDS.items() if world.contrast == axis]
+                invariant = [w for w in panel.WORLDS if w not in changed]
+                item_pairs = panel.minimal_pairs(census["items"], axis)
+                diagnostics[axis + "_flip"] = count_pairs(pairs(item_pairs, changed), {"truth"})
+                diagnostics[axis + "_invariance"] = count_pairs(pairs(item_pairs, invariant), set())
+            strata = {
+                axis: group([r for r in selected if panel.WORLDS[r["world_id"]].contrast == axis])
+                for axis in ("control", "scope", "predicate", "direction")
+            }
         arms[lang]={"overall":group(selected),"strata":strata,"pair_diagnostics":diagnostics}
-    return {"protocol_id":PROTOCOL,"mode":mode,"corpus_sha256":CENSUS_PIN,
+    return {"protocol_id":cases[0][0]["protocol_id"],"mode":mode,"corpus_sha256":CENSUS_PIN,
             "n_cases":len(rows),"arms":arms,"rows":rows,
             "evidence_role":"PUBLIC-DEVELOPMENT","certification_effect":"NONE",
             "scope":"Complete finite development census, descriptive paired diagnostics only; "
                     "not independent observations, model execution evidence or formal certification."}
+
+
+def world_design():
+    """Enumerate distinct truth signatures and single-axis effects before any trials."""
+    report = {}
+    for mode in (TRUTH, CONTRAST):
+        census, cases = frozen(mode)
+        signatures = {item["id"]: [] for item in census["items"]}
+        for case, gold in cases:
+            if case["language"] == scope.LANGS[0] and case["variant"] == "base":
+                signatures[case["item_id"]].append(gold["truth"])
+
+        def distance(a, b):
+            return sum(x != y for x, y in zip(signatures[a], signatures[b], strict=True))
+
+        worlds = len(next(iter(signatures.values())))
+        flips = {}
+        for axis in ("predicate", "direction", "scope", "negation"):
+            item_pairs = panel.minimal_pairs(census["items"], axis)
+            flips[axis] = {
+                "changed": sum(distance(a, b) for a, b in item_pairs),
+                "total": len(item_pairs) * worlds,
+            }
+        report[mode] = {
+            "protocol_id": cases[0][0]["protocol_id"], "n_worlds": worlds, "n_forms": len(signatures),
+            "distinct_truth_signatures": len({tuple(s) for s in signatures.values()}),
+            "minimum_hamming_distance": min(distance(a, b) for a, b in itertools.combinations(signatures, 2)),
+            "minimal_pair_truth_changes": flips,
+        }
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["world-design"])
+    parser.parse_args()
+    print(json.dumps(world_design(), indent=2))

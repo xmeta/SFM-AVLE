@@ -23,7 +23,7 @@ def raw(case,gold,ties=()):
 
 class ScopeChoiceTests(TestCase):
     def test_frozen_cases_and_wire_independence(self):
-        for mode,n in ((c.STRUCTURE,96),(c.TRUTH,384)):
+        for mode,n in ((c.STRUCTURE,96),(c.TRUTH,384),(c.CONTRAST,768)):
             corpus,cases=c.frozen(mode)
             self.assertEqual(n,len(cases))
             for case,gold in cases:
@@ -35,6 +35,10 @@ class ScopeChoiceTests(TestCase):
                 self.assertEqual(len(c.contract(mode)),len(gold))
                 if mode==c.TRUTH:
                     self.assertTrue(payload["state"].endswith(c.world_text(case["world_mask"])))
+                elif mode==c.CONTRAST:
+                    self.assertTrue(payload["state"].endswith(c.panel.world_text(case["world_id"])))
+                    self.assertNotIn(case["world_id"], json.dumps(payload))
+                    self.assertNotIn("world_mask", case)
                 else:
                     self.assertNotIn("World:",payload["state"])
             for lang in c.scope.LANGS:
@@ -60,9 +64,17 @@ class ScopeChoiceTests(TestCase):
                     self.assertEqual(32,a["pair_diagnostics"]["scope_discriminating_flip"]["n_pairs"])
                     self.assertEqual(32,a["pair_diagnostics"]["scope_nondiscriminating_invariance"]["n_pairs"])
                     self.assertEqual(64,a["pair_diagnostics"]["negation_flip"]["n_pairs"])
-                else:
+                elif mode==c.STRUCTURE:
                     self.assertEqual(32,a["overall"]["n_cases"])
                     self.assertEqual(16,a["pair_diagnostics"]["scope_change"]["n_pairs"])
+                else:
+                    self.assertEqual(c.CONTRAST_PROTOCOL, summary["protocol_id"])
+                    self.assertEqual(256,a["overall"]["n_cases"])
+                    for axis in ("control", "predicate", "direction", "scope"):
+                        self.assertEqual(64, a["strata"][axis]["n_cases"])
+                    for axis in ("predicate", "direction", "scope"):
+                        self.assertEqual(32, a["pair_diagnostics"][axis+"_flip"]["n_pairs"])
+                        self.assertEqual(96, a["pair_diagnostics"][axis+"_invariance"]["n_pairs"])
             if mode==c.STRUCTURE:
                 self.assertTrue(all(r["reconstructed_ast"] is not None for r in summary["rows"]))
 
@@ -139,3 +151,83 @@ class ScopeChoiceTests(TestCase):
             with self.assertRaises(ValueError):
                 c.world_text(bad)
         self.assertIn("both R(Ai,Bj) and R(Bj,Ai)",c.world_text(3))
+
+    def test_gold_from_directed_edges_printed_on_wire(self):
+        census, cases = c.frozen(c.CONTRAST)
+        items = {item["id"]: item["ast"] for item in census["items"]}
+        descriptions = {}
+        for case, gold in cases:
+            table = case["payload"]["state"].split("agent target sees helps\n")[1]
+            self.assertEqual(descriptions.setdefault(case["world_id"], table), table)
+            rows = [line.split() for line in table.splitlines()]
+            a, b = ("A0", "A1"), ("B0", "B1")
+            self.assertEqual({(x, y) for x in a for y in b} | {(y, x) for x in a for y in b},
+                             {(agent, target) for agent, target, _, _ in rows})
+            self.assertEqual(8, len(rows))
+            self.assertEqual(8, sum(int(sees) + int(helps) for _, _, sees, helps in rows))
+            predicate, direction, order, negative = c.scope.axes(items[case["item_id"]])
+            relation = {(agent, target) for agent, target, sees, helps in rows
+                        if (sees if predicate == "see" else helps) == "1"}
+            # Direct existential/universal interpretation over the wire's named individuals.
+            def holds(x, y):
+                return ((x, y) if direction == "xy" else (y, x)) in relation
+
+            if order == "xy":
+                truth = all(any(holds(x, y) for y in b) for x in a)
+            else:
+                truth = any(all(holds(x, y) for x in a) for y in b)
+            self.assertEqual(truth != negative, gold["truth"] == "true")
+        self.assertEqual(8, len(set(descriptions.values())))
+
+        base = [(case, gold["truth"]) for case, gold in cases
+                if case["language"] == "en" and case["variant"] == "base"]
+        for world in c.panel.WORLDS:
+            self.assertEqual(8, sum(truth == "true" for case, truth in base if case["world_id"] == world))
+        for item in census["items"]:
+            truths = [truth == "true" for case, truth in base if case["item_id"] == item["id"]]
+            self.assertEqual(5, max(sum(truths), len(truths) - sum(truths)))
+            self.assertEqual([c.gold_for(c.TRUTH, item["ast"], m)["truth"] == "true" for m in c.MASKS],
+                             truths[:4])
+
+    def test_single_axis_misreadings_and_design_bounds(self):
+        audit = c.world_design()
+        self.assertEqual(4, audit[c.TRUTH]["distinct_truth_signatures"])
+        self.assertEqual(0, audit[c.TRUTH]["minimum_hamming_distance"])
+        self.assertEqual(16, audit[c.CONTRAST]["distinct_truth_signatures"])
+        self.assertEqual(2, audit[c.CONTRAST]["minimum_hamming_distance"])
+        census, cases = c.frozen(c.CONTRAST)
+        items = {item["id"]: item["ast"] for item in census["items"]}
+        for axis in ("predicate", "direction", "scope"):
+            flips = audit[c.CONTRAST]["minimal_pair_truth_changes"][axis]
+            self.assertEqual({"changed": 16, "total": 64}, flips)
+            responses = {}
+            for case, _ in cases:
+                p, d, s, n = c.scope.axes(items[case["item_id"]])
+                if axis == "predicate":
+                    p = {"see": "help", "help": "see"}[p]
+                elif axis == "direction":
+                    d = d[::-1]
+                else:
+                    s = s[::-1]
+                other = c.scope.ast(p, d, s, n)
+                wrong = c.gold_for(c.CONTRAST, other, world_id=case["world_id"])
+                responses[case["case_id"]] = raw(case, wrong)
+            for arm in c.summarize(c.CONTRAST, responses)["arms"].values():
+                self.assertEqual(0.75, arm["overall"]["exact_rate"])
+                self.assertEqual(0, arm["strata"][axis]["exact_rate"])
+                self.assertEqual(1, arm["pair_diagnostics"][axis + "_flip"]["expected_relation_rate"])
+                self.assertEqual(0, arm["pair_diagnostics"][axis + "_flip"]["both_endpoints_correct_rate"])
+        for axis in ("predicate", "direction"):
+            self.assertEqual({"changed": 0, "total": 32}, audit[c.TRUTH]["minimal_pair_truth_changes"][axis])
+        self.assertEqual({"changed": 64, "total": 64}, audit[c.CONTRAST]["minimal_pair_truth_changes"]["negation"])
+
+    def test_mode_and_world_ids_are_not_interchangeable(self):
+        value = c.scope.ast("see", "yx", "xy", False)
+        for mode, kwargs in [(c.TRUTH, {"world_id": "w01"}), (c.STRUCTURE, {"world_id": "w01"}),
+                             (c.CONTRAST, {"mask": 3}), (c.CONTRAST, {"world_id": "w99"}),
+                             (c.CONTRAST, {"world_id": "w01", "mask": 3})]:
+            with self.subTest(mode=mode, kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    c.gold_for(mode, value, **kwargs)
+                with self.assertRaises(ValueError):
+                    c.case_for(mode, "en", "scope-00", "base", "sample", **kwargs)
