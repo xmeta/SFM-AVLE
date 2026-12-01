@@ -1,0 +1,15 @@
+{
+  "design_id": "SIGNED-CONJUNCTION-8/1.0",
+  "evidence": "public-development-exhaustive",
+  "domain": "All nonempty conjunctions of eight distinct Boolean features. Each feature occurs at most once and each sign is meaningful.",
+  "feature_order": ["red", "round", "large", "heavy", "hard", "smooth", "moving", "luminous"],
+  "worlds": "All 256 bit vectors, bit i is feature i.",
+  "population": "Uniform over 6560 meanings, one standalone message per meaning; sender and receiver share the domain and one fixed register in advance.",
+  "admissible": "All stateless injective encodings into nonempty finite strings over a fixed alphabet of 16 distinct CV syllables. A reliable external channel supplies the message end. No other side channel, empty message, adaptive alphabet, or per-message register choice.",
+  "fidelity_gate": "Each meaning must round-trip exactly and its decoded denotation must agree in every world. Reject a candidate from the ranking if any cell fails.",
+  "objective": "Minimize total transmitted syllables across the full population after passing fidelity. Equal totals share rank. Compare exact integers before any rounding.",
+  "baselines": ["One CV per signed literal in feature order", "Four CV digits of fixed-width radix 16"],
+  "accounting": "Report payload syllables, ASCII payload bytes, alphabet and framing separately; also show one constant delimiter byte per message. Report design-dependent receiver/setup source size separately. No ranking for combined acquisition and payload cost.",
+  "bounds": "Report lower bounds for total and maximum message length from alphabet capacity, and a witness or an explicit gap.",
+  "scope": "Public design, no held-out empirical observations. CLQI-3, human learning, speech robustness, and AI communication remain unmeasured. No official certification."
+}

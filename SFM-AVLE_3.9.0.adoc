@@ -1,4 +1,4 @@
-= SFM-AVLE 3.9.0-rc.1
+= SFM-AVLE 3.9.0-rc.2
 
 [#scientific-framework-for-measuring-artificial-verification-and-co]
 == Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages
@@ -6,8 +6,8 @@
 [#scientific-framework-for-measuring-artificial-verification-and-co-sub-1]
 === 科学的人工・検証・共推論言語評価標準 — 完全仕様書（改訂版）
 
-**Status:** Release Candidate 1 (Research Candidate Standard) +
-**Version:** 3.9.0-rc.1 +
+**Status:** Release Candidate 2 (Research Candidate Standard) +
+**Version:** 3.9.0-rc.2 +
 **Supersedes (upon release):** 3.8.0 +
 **Date:** 2026-12-02 +
 **Primary language:** Japanese +
@@ -15,7 +15,7 @@
 **Normative keywords:** MUST / SHALL = 必須、SHOULD = 推奨、MAY = 任意
 
 ____
-**3.9.0の位置づけ:** 本draftは3.8.0のscore formula、canonical calibration、Hard Gate、認証条件を変更せず、§22Bに独立した比較・統計診断protocolと共推論研究protocolを追加する。現段階では3.9.0の正式certificate発行を許可せず、基底評価は3.8.0として識別する。本候補版は§22Cに有限意味課題の識別可能性検査を追加する。変更点は§27Lに一覧する。
+**3.9.0の位置づけ:** 本draftは3.8.0のscore formula、canonical calibration、Hard Gate、認証条件を変更せず、§22Bに独立した比較・統計診断protocolと共推論研究protocolを追加する。現段階では3.9.0の正式certificate発行を許可せず、基底評価は3.8.0として識別する。§22Cは有限意味課題の識別可能性、§22Dは宣言した条件での最適性を検査する。変更点は§27Lに一覧する。
 ____
 
 '''
@@ -75,6 +75,8 @@ include::spec/3.9.0/23a-construct-validation.adoc[]
 include::spec/3.9.0/23b-comparison-diagnostics.adoc[]
 
 include::spec/3.9.0/23c-identifiability.adoc[]
+
+include::spec/3.9.0/23d-bounded-optimality.adoc[]
 
 include::spec/3.9.0/24-reproducibility.adoc[]
 
