@@ -41,6 +41,18 @@
             "channels": {
               "additionalProperties": {
                 "properties": {
+                  "registered_ngr_cells": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "object",
+                      "required": ["novelty_class", "complexity_stratum"],
+                      "properties": {
+                        "novelty_class": {"type": "string", "pattern": "\\S"},
+                        "complexity_stratum": {"type": "string", "pattern": "\\S"}
+                      }
+                    }
+                  },
                   "ngr_cells": {
                     "type": "array",
                     "items": {"$ref": "#/$defs/ngrCell"},

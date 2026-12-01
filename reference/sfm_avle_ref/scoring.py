@@ -121,6 +121,40 @@ def score_ngr_cells(cells: list[dict]) -> list[dict]:
     return results
 
 
+def ngr_diagnostics(channel: dict) -> dict:
+    rows = score_ngr_cells(channel.get("ngr_cells", []))
+    supplied = "ngr_cells" in channel
+    coverage = "UNKNOWN"
+    missing = None
+    if "registered_ngr_cells" in channel:
+        registry = channel["registered_ngr_cells"]
+        if not isinstance(registry, list):
+            raise ValueError("registered_ngr_cells must be an array")
+        expected = set()
+        for entry in registry:
+            if not isinstance(entry, dict):
+                raise ValueError("invalid registered NGR cell")
+            key = (entry.get("novelty_class"), entry.get("complexity_stratum"))
+            if not all(isinstance(x, str) and x.strip() for x in key) or key in expected:
+                raise ValueError("invalid or duplicate registered NGR cell")
+            expected.add(key)
+        observed = {(r["novelty_class"], r["complexity_stratum"]) for r in rows}
+        if observed - expected:
+            raise ValueError("unregistered NGR observations")
+        missing = [{"novelty_class": n, "complexity_stratum": s,
+                    "ngr_status": "NGR-UNDEFINED", "novelty_generalization_ratio": None}
+                   for n, s in sorted(expected - observed)]
+        coverage = "PARTIAL" if missing else "COMPLETE"
+    return {
+        "ngr_input_status": "OMITTED" if not supplied else ("PROVIDED" if rows else "EMPTY"),
+        "ngr_coverage": coverage,
+        "missing_ngr_cells": missing,
+        "ngr_status": "BY-CELL" if rows else "NGR-UNDEFINED",
+        "novelty_generalization_ratio": None,
+        "ngr_cells": rows,
+    }
+
+
 def q_cost(cost: float | str | None, budget: float, gamma: float = 1.0) -> float:
     if cost in (None, UNDEFINED):
         return 0.0

@@ -60,6 +60,48 @@ class EngineReportTests(unittest.TestCase):
         self.assertEqual(scored["clqi3"], legacy["clqi3"])
         self.assertEqual([], legacy["metric_details"]["C2"]["by_channel"]["HH"]["ngr_cells"])
 
+    def test_ngr_coverage_through_score_and_report_commands(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tempfile import TemporaryDirectory
+        from sfm_avle_ref.cli import main
+
+        key = {"novelty_class": "O1", "complexity_stratum": "low"}
+        other = dict(key, complexity_stratum="high")
+        unmatched = {**key, "open_fidelity": 0.9}
+        cases = [
+            ({}, "OMITTED", "UNKNOWN", None),
+            ({"ngr_cells": []}, "EMPTY", "UNKNOWN", None),
+            ({"registered_ngr_cells": [], "ngr_cells": []}, "EMPTY", "COMPLETE", []),
+            ({"registered_ngr_cells": [key]}, "OMITTED", "PARTIAL", [key]),
+            ({"registered_ngr_cells": [key, other], "ngr_cells": [unmatched]},
+             "PROVIDED", "PARTIAL", [other]),
+            ({"registered_ngr_cells": [key], "ngr_cells": [unmatched]}, "PROVIDED", "COMPLETE", []),
+        ]
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "input.json"
+            for fields, status, coverage, missing in cases:
+                source = json.loads(EXAMPLE.read_text())
+                channel = source["observations"]["C2"]["channels"]["HH"]
+                del channel["ngr_cells"]
+                channel.update(fields)
+                path.write_text(json.dumps(source))
+                for command, section in (("score", "metric_details"), ("report", "core_metrics")):
+                    with self.subTest(command=command, fields=fields), redirect_stdout(StringIO()) as output:
+                        self.assertEqual(0, main([command, str(path)]))
+                        ch = json.loads(output.getvalue())[section]["C2"]["by_channel"]["HH"]
+                        self.assertEqual(status, ch["ngr_input_status"])
+                        self.assertEqual(coverage, ch["ngr_coverage"])
+                        self.assertIsNone(ch["novelty_generalization_ratio"])
+                        self.assertEqual("BY-CELL" if ch["ngr_cells"] else "NGR-UNDEFINED", ch["ngr_status"])
+                        expected = None if missing is None else [
+                            {**k, "ngr_status": "NGR-UNDEFINED", "novelty_generalization_ratio": None}
+                            for k in missing]
+                        self.assertEqual(expected, ch["missing_ngr_cells"])
+                        for row in ch["ngr_cells"]:
+                            self.assertEqual("NGR-UNDEFINED", row["ngr_status"])
+                            self.assertIsNone(row["novelty_generalization_ratio"])
+
     def test_current_cr_s_report_binds_ai_benchmark_policy(self):
         source = json.loads(EXAMPLE.read_text())
         scored = score_evaluation(source)

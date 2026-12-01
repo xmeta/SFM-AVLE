@@ -98,6 +98,10 @@ Use a clean committed checkout for certification-oriented runs. `SFM_AVLE_REFERE
 
 `report` の `core_metrics.C2.by_channel` に元の件数・忠実度と診断値を併記する。入力例は 0.90 / 0.75 から 1.0 を返す。`ngr_cells` を省略した従来の入力は空配列となり、C2 と CLQI-3 は引き続きチャネルの expressibility と recoverability から通常どおり集約する。直接 Python 関数を呼ぶ場合も数値を得るには対応件数を渡す。
 
+チャネルごとの `ngr_input_status` は省略を `OMITTED`、明示した空配列を `EMPTY`、観測セルありを `PROVIDED` とする。観測セルがなければ `ngr_status=NGR-UNDEFINED`。観測があれば各セルを参照する `BY-CELL` とし、チャネル単位の比は常に null とする。
+
+評価前に固定した対象一覧は `registered_ngr_cells` に各セルの `novelty_class` と `complexity_stratum` を列挙する。一覧を省略すると `ngr_coverage=UNKNOWN`・`missing_ngr_cells=null`。一覧を与えると不足セルを列挙し、全対象の観測行が揃えば `COMPLETE`、不足があれば `PARTIAL` とする。明示した空の登録一覧は対象0件を意味する。観測行に対応集合がなければ、その行の比は未定義となる。登録外の観測行と重複登録はエラーとする。実行時の `matched_known_count` は整数表記（例 `5`）を要求し、小数表記（例 `5.0`）を拒否する。
+
 ## 3.9.0 draft research diagnostics
 
 See [DIAGNOSTICS.md](DIAGNOSTICS.md) for the separately versioned comparison calculator. The 3.8.0 scoring and certificate CLI remain unchanged; this extension does not issue 3.9.0 certificates.
