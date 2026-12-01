@@ -1,0 +1,98 @@
+{
+  "playground_commit": "ec895fe922126b76b3e3b97a61b745e8d07c321a",
+  "html_sha256": "9db7d5f528ed2119121530d59fa86ff17beeaf592509b5d924d9f529b86849f7",
+  "wasm_sha256": "443d3f47799fc1047ec068cee64ffb14a2fa07cf76567614ff43c7c50937c275",
+  "rule_id": 0,
+  "rows": {
+    "k1": {
+      "message": "ge ti xunre gi ti na cukla",
+      "utf8_bytes": 26,
+      "parse_end": 26,
+      "parse_error": 0,
+      "ast_end": 26,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "k2": {
+      "message": "ge ti barda gi ti na tilju",
+      "utf8_bytes": 26,
+      "parse_end": 26,
+      "parse_error": 0,
+      "ast_end": 26,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "k3": {
+      "message": "ge ti jdari gi ti na xutla",
+      "utf8_bytes": 26,
+      "parse_end": 26,
+      "parse_error": 0,
+      "ast_end": 26,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "k4": {
+      "message": "ge ti muvdu gi ti na te gusni",
+      "utf8_bytes": 29,
+      "parse_end": 29,
+      "parse_error": 0,
+      "ast_end": 29,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "k5": {
+      "message": "ge ti cukla gi ti na te gusni",
+      "utf8_bytes": 29,
+      "parse_end": 29,
+      "parse_error": 0,
+      "ast_end": 29,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "n1": {
+      "message": "ge ti na xunre gi ti cukla",
+      "utf8_bytes": 26,
+      "parse_end": 26,
+      "parse_error": 0,
+      "ast_end": 26,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "n2": {
+      "message": "ge ti na barda gi ti tilju",
+      "utf8_bytes": 26,
+      "parse_end": 26,
+      "parse_error": 0,
+      "ast_end": 26,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "n3": {
+      "message": "ge ti na jdari gi ti xutla",
+      "utf8_bytes": 26,
+      "parse_end": 26,
+      "parse_error": 0,
+      "ast_end": 26,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "n4": {
+      "message": "ge ti na muvdu gi ti te gusni",
+      "utf8_bytes": 29,
+      "parse_end": 29,
+      "parse_error": 0,
+      "ast_end": 29,
+      "ast_error": 0,
+      "ast_truncated": 0
+    },
+    "n5": {
+      "message": "ge ti na cukla gi ti te gusni",
+      "utf8_bytes": 29,
+      "parse_end": 29,
+      "parse_error": 0,
+      "ast_end": 29,
+      "ast_error": 0,
+      "ast_truncated": 0
+    }
+  }
+}

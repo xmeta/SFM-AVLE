@@ -1,0 +1,3746 @@
+{
+  "acquisition_and_reuse": {
+    "state": "NOT_RUN",
+    "value": null
+  },
+  "benchmark_sha256": "f81df9a902084d44ecaf421c1c707b1f9338152858f3efb52e24fe289daea9d6",
+  "benchmark_version": "SIGNED-FEATURE-PAIRS/1.0.0",
+  "budget_utf8_bytes": 128,
+  "candidates": {
+    "gloss-phrase": {
+      "cells": {
+        "all": {
+          "argument_exact": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 40,
+            "numerator": 40,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 10,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 10
+          },
+          "productive_yield": {
+            "state": "OK",
+            "value": 5
+          },
+          "recoverability_given_generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_RUN": 10
+          },
+          "targets": 10,
+          "utf8_bytes": {
+            "attempted_max": 23,
+            "attempted_messages": 10,
+            "attempted_total": 200,
+            "max": 23,
+            "mean": 20.0,
+            "state": "OK"
+          }
+        },
+        "conventional": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "definition-reuse": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "grounded-new-primitive": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "known": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_RUN": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 23,
+            "attempted_messages": 5,
+            "attempted_total": 100,
+            "max": 23,
+            "mean": 20.0,
+            "state": "OK"
+          }
+        },
+        "novel-combination": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "OK",
+            "value": 5
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_RUN": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 23,
+            "attempted_messages": 5,
+            "attempted_total": 100,
+            "max": 23,
+            "mean": 20.0,
+            "state": "OK"
+          }
+        },
+        "novel-structure": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        }
+      },
+      "collision_groups": [],
+      "mechanism": "compositional",
+      "mode": "phrase",
+      "rows": {
+        "k1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                1
+              ],
+              [
+                "round",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k1",
+          "message": "red AND NOT round",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 17
+        },
+        "k2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000",
+            "structure": [
+              [
+                "large",
+                1
+              ],
+              [
+                "heavy",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k2",
+          "message": "large AND NOT heavy",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 19
+        },
+        "k3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000",
+            "structure": [
+              [
+                "hard",
+                1
+              ],
+              [
+                "smooth",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k3",
+          "message": "hard AND NOT smooth",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 19
+        },
+        "k4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010",
+            "structure": [
+              [
+                "moving",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k4",
+          "message": "moving AND NOT luminous",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 23
+        },
+        "k5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010",
+            "structure": [
+              [
+                "round",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k5",
+          "message": "round AND NOT luminous",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 22
+        },
+        "n1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                -1
+              ],
+              [
+                "round",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n1",
+          "message": "NOT red AND round",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 17
+        },
+        "n2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000",
+            "structure": [
+              [
+                "large",
+                -1
+              ],
+              [
+                "heavy",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n2",
+          "message": "NOT large AND heavy",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 19
+        },
+        "n3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000",
+            "structure": [
+              [
+                "hard",
+                -1
+              ],
+              [
+                "smooth",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n3",
+          "message": "NOT hard AND smooth",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 19
+        },
+        "n4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100",
+            "structure": [
+              [
+                "moving",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n4",
+          "message": "NOT moving AND luminous",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 23
+        },
+        "n5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "round",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n5",
+          "message": "NOT round AND luminous",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 22
+        }
+      }
+    },
+    "lojban-phrase": {
+      "cells": {
+        "all": {
+          "argument_exact": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 40,
+            "numerator": 40,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 10,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 10
+          },
+          "productive_yield": {
+            "state": "OK",
+            "value": 5
+          },
+          "recoverability_given_generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_RUN": 10
+          },
+          "targets": 10,
+          "utf8_bytes": {
+            "attempted_max": 29,
+            "attempted_messages": 10,
+            "attempted_total": 272,
+            "max": 29,
+            "mean": 27.2,
+            "state": "OK"
+          }
+        },
+        "conventional": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "definition-reuse": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "grounded-new-primitive": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "known": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_RUN": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 29,
+            "attempted_messages": 5,
+            "attempted_total": 136,
+            "max": 29,
+            "mean": 27.2,
+            "state": "OK"
+          }
+        },
+        "novel-combination": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "OK",
+            "value": 5
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_RUN": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 29,
+            "attempted_messages": 5,
+            "attempted_total": 136,
+            "max": 29,
+            "mean": 27.2,
+            "state": "OK"
+          }
+        },
+        "novel-structure": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        }
+      },
+      "collision_groups": [],
+      "mechanism": "compositional",
+      "mode": "phrase",
+      "rows": {
+        "k1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                1
+              ],
+              [
+                "round",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k1",
+          "message": "ge ti xunre gi ti na cukla",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 26
+        },
+        "k2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000",
+            "structure": [
+              [
+                "large",
+                1
+              ],
+              [
+                "heavy",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k2",
+          "message": "ge ti barda gi ti na tilju",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 26
+        },
+        "k3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000",
+            "structure": [
+              [
+                "hard",
+                1
+              ],
+              [
+                "smooth",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k3",
+          "message": "ge ti jdari gi ti na xutla",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 26
+        },
+        "k4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010",
+            "structure": [
+              [
+                "moving",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k4",
+          "message": "ge ti muvdu gi ti na te gusni",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 29
+        },
+        "k5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010",
+            "structure": [
+              [
+                "round",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k5",
+          "message": "ge ti cukla gi ti na te gusni",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 29
+        },
+        "n1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                -1
+              ],
+              [
+                "round",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n1",
+          "message": "ge ti na xunre gi ti cukla",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 26
+        },
+        "n2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000",
+            "structure": [
+              [
+                "large",
+                -1
+              ],
+              [
+                "heavy",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n2",
+          "message": "ge ti na barda gi ti tilju",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 26
+        },
+        "n3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000",
+            "structure": [
+              [
+                "hard",
+                -1
+              ],
+              [
+                "smooth",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n3",
+          "message": "ge ti na jdari gi ti xutla",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 26
+        },
+        "n4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100",
+            "structure": [
+              [
+                "moving",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n4",
+          "message": "ge ti na muvdu gi ti te gusni",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 29
+        },
+        "n5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "round",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n5",
+          "message": "ge ti na cukla gi ti te gusni",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_RUN",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 29
+        }
+      }
+    },
+    "tavi-code": {
+      "cells": {
+        "all": {
+          "argument_exact": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 40,
+            "numerator": 40,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 10,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 10
+          },
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_APPLICABLE": 10
+          },
+          "targets": 10,
+          "utf8_bytes": {
+            "attempted_max": 8,
+            "attempted_messages": 10,
+            "attempted_total": 52,
+            "max": 8,
+            "mean": 5.2,
+            "state": "OK"
+          }
+        },
+        "conventional": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "definition-reuse": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "grounded-new-primitive": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "known": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_APPLICABLE": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 8,
+            "attempted_messages": 5,
+            "attempted_total": 28,
+            "max": 8,
+            "mean": 5.6,
+            "state": "OK"
+          }
+        },
+        "novel-combination": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "NOT_APPLICABLE": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 6,
+            "attempted_messages": 5,
+            "attempted_total": 24,
+            "max": 6,
+            "mean": 4.8,
+            "state": "OK"
+          }
+        },
+        "novel-structure": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": null,
+            "numerator": null,
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        }
+      },
+      "collision_groups": [],
+      "mechanism": "code-control",
+      "mode": "shared-code",
+      "rows": {
+        "k1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                1
+              ],
+              [
+                "round",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k1",
+          "message": "ma",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 2
+        },
+        "k2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000",
+            "structure": [
+              [
+                "large",
+                1
+              ],
+              [
+                "heavy",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k2",
+          "message": "tafa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "k3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000",
+            "structure": [
+              [
+                "hard",
+                1
+              ],
+              [
+                "smooth",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k3",
+          "message": "kitama",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 6
+        },
+        "k4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010",
+            "structure": [
+              [
+                "moving",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k4",
+          "message": "katarifa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 8
+        },
+        "k5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010",
+            "structure": [
+              [
+                "round",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k5",
+          "message": "kakakana",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 8
+        },
+        "n1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                -1
+              ],
+              [
+                "round",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n1",
+          "message": "pa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 2
+        },
+        "n2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000",
+            "structure": [
+              [
+                "large",
+                -1
+              ],
+              [
+                "heavy",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n2",
+          "message": "kira",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "n3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000",
+            "structure": [
+              [
+                "hard",
+                -1
+              ],
+              [
+                "smooth",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n3",
+          "message": "kanapa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 6
+        },
+        "n4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100",
+            "structure": [
+              [
+                "moving",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n4",
+          "message": "ritara",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 6
+        },
+        "n5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "round",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n5",
+          "message": "minaka",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "NOT_APPLICABLE",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 6
+        }
+      }
+    },
+    "tavi-word": {
+      "cells": {
+        "all": {
+          "argument_exact": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 40,
+            "numerator": 40,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 10,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 10
+          },
+          "productive_yield": {
+            "state": "OK",
+            "value": 5
+          },
+          "recoverability_given_generation": {
+            "denominator": 10,
+            "numerator": 10,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "PASS": 10
+          },
+          "targets": 10,
+          "utf8_bytes": {
+            "attempted_max": 4,
+            "attempted_messages": 10,
+            "attempted_total": 40,
+            "max": 4,
+            "mean": 4.0,
+            "state": "OK"
+          }
+        },
+        "conventional": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "definition-reuse": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "grounded-new-primitive": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        },
+        "known": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "PASS": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 4,
+            "attempted_messages": 5,
+            "attempted_total": 20,
+            "max": 4,
+            "mean": 4.0,
+            "state": "OK"
+          }
+        },
+        "novel-combination": {
+          "argument_exact": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "argument_slots": {
+            "denominator": 20,
+            "numerator": 20,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_extension": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "composition_structure": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "context_collision_items": {
+            "denominator": 5,
+            "numerator": 0,
+            "state": "OK",
+            "value": 0.0
+          },
+          "coverage": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "outcome_counts": {
+            "SUCCESS": 5
+          },
+          "productive_yield": {
+            "state": "OK",
+            "value": 5
+          },
+          "recoverability_given_generation": {
+            "denominator": 5,
+            "numerator": 5,
+            "state": "OK",
+            "value": 1.0
+          },
+          "segmentation_counts": {
+            "PASS": 5
+          },
+          "targets": 5,
+          "utf8_bytes": {
+            "attempted_max": 4,
+            "attempted_messages": 5,
+            "attempted_total": 20,
+            "max": 4,
+            "mean": 4.0,
+            "state": "OK"
+          }
+        },
+        "novel-structure": {
+          "argument_exact": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "argument_slots": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_extension": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "composition_structure": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "context_collision_items": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "outcome_counts": {},
+          "productive_yield": {
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "recoverability_given_generation": {
+            "denominator": 0,
+            "numerator": 0,
+            "state": "EMPTY_DOMAIN",
+            "value": null
+          },
+          "segmentation_counts": {},
+          "targets": 0,
+          "utf8_bytes": {
+            "attempted_max": null,
+            "attempted_messages": 0,
+            "attempted_total": 0,
+            "max": null,
+            "mean": null,
+            "state": "EMPTY_DOMAIN"
+          }
+        }
+      },
+      "collision_groups": [],
+      "mechanism": "compositional",
+      "mode": "compound",
+      "rows": {
+        "k1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                1
+              ],
+              [
+                "round",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k1",
+          "message": "kati",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "k2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000",
+            "structure": [
+              [
+                "large",
+                1
+              ],
+              [
+                "heavy",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k2",
+          "message": "pami",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "k3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000",
+            "structure": [
+              [
+                "hard",
+                1
+              ],
+              [
+                "smooth",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k3",
+          "message": "nasi",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "k4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010",
+            "structure": [
+              [
+                "moving",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k4",
+          "message": "rafi",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "k5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010",
+            "structure": [
+              [
+                "round",
+                1
+              ],
+              [
+                "luminous",
+                -1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "k5",
+          "message": "tafi",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "known",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "n1": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "red",
+                -1
+              ],
+              [
+                "round",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n1",
+          "message": "kita",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "n2": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000000000000000111111111111111100000000000000000000000000000000000000000000000011111111111111110000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000000000",
+            "structure": [
+              [
+                "large",
+                -1
+              ],
+              [
+                "heavy",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n2",
+          "message": "pima",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "n3": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111100000000",
+            "structure": [
+              [
+                "hard",
+                -1
+              ],
+              [
+                "smooth",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n3",
+          "message": "nisa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "n4": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100",
+            "structure": [
+              [
+                "moving",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n4",
+          "message": "rifa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 4
+        },
+        "n5": {
+          "argument_exact": true,
+          "argument_slots": 4,
+          "context": "shared-object",
+          "context_collision": false,
+          "correct_argument_slots": 4,
+          "decoded": {
+            "arguments": {
+              "arity": 1,
+              "binding": "displayed-object",
+              "role": "bearer",
+              "type": "object"
+            },
+            "signature": "0101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000001010101010101010101010101010101010101010101010101010101010101010000000000000000000000000000000000000000000000000000000000000000",
+            "structure": [
+              [
+                "round",
+                -1
+              ],
+              [
+                "luminous",
+                1
+              ]
+            ]
+          },
+          "extension_match": true,
+          "generated_in_budget": true,
+          "meaning_class": "n5",
+          "message": "tifa",
+          "outcome": "SUCCESS",
+          "over_budget": false,
+          "segmentation": "PASS",
+          "state": "DECODED",
+          "stratum": "novel-combination",
+          "structure_match": true,
+          "utf8_bytes": 4
+        }
+      }
+    }
+  },
+  "channel": "FORMAL-TEXT",
+  "condition_count": 256,
+  "contract_sha256": "c1909d61a5e07baf159c1982f3c986831c5b8b4fba5a05840181100db6f3f397",
+  "design_id": "SIGNED-FEATURE-PAIRS-LEXGEN/1.0.0",
+  "evidence": "public-development-formal-text",
+  "gold_identifiability": {
+    "cells": 2560,
+    "collision_groups": [],
+    "condition_only_correct": 1920,
+    "conditions": 256,
+    "design_id": "SIGNED-FEATURE-PAIRS-LEXGEN/1.0.0",
+    "design_sha256": "a3c8b89ac9016388a697fb49b0888d987252bc8b58176b9996509f1f7187b15d",
+    "distinct_signatures": 10,
+    "exact_identification_ceiling": 1.0,
+    "form_only_correct": 1920,
+    "forms": 10,
+    "minimum_distance": 64,
+    "protocol_id": "SFM-AVLE-IDENT/1.0.0",
+    "status": "DISTINGUISHABLE"
+  },
+  "gold_sha256": "dbc942eeaa8d1be7d04c9a6cf1c20fede59c4ae5f6afa8e93859b2faa11a0078",
+  "gold_version": "SIGNED-FEATURE-PAIRS-GOLD/1.0.0",
+  "lojban_syntax_evidence": {
+    "html_sha256": "9db7d5f528ed2119121530d59fa86ff17beeaf592509b5d924d9f529b86849f7",
+    "playground_commit": "ec895fe922126b76b3e3b97a61b745e8d07c321a",
+    "rows": {
+      "k1": {
+        "ast_end": 26,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti xunre gi ti na cukla",
+        "parse_end": 26,
+        "parse_error": 0,
+        "utf8_bytes": 26
+      },
+      "k2": {
+        "ast_end": 26,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti barda gi ti na tilju",
+        "parse_end": 26,
+        "parse_error": 0,
+        "utf8_bytes": 26
+      },
+      "k3": {
+        "ast_end": 26,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti jdari gi ti na xutla",
+        "parse_end": 26,
+        "parse_error": 0,
+        "utf8_bytes": 26
+      },
+      "k4": {
+        "ast_end": 29,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti muvdu gi ti na te gusni",
+        "parse_end": 29,
+        "parse_error": 0,
+        "utf8_bytes": 29
+      },
+      "k5": {
+        "ast_end": 29,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti cukla gi ti na te gusni",
+        "parse_end": 29,
+        "parse_error": 0,
+        "utf8_bytes": 29
+      },
+      "n1": {
+        "ast_end": 26,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti na xunre gi ti cukla",
+        "parse_end": 26,
+        "parse_error": 0,
+        "utf8_bytes": 26
+      },
+      "n2": {
+        "ast_end": 26,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti na barda gi ti tilju",
+        "parse_end": 26,
+        "parse_error": 0,
+        "utf8_bytes": 26
+      },
+      "n3": {
+        "ast_end": 26,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti na jdari gi ti xutla",
+        "parse_end": 26,
+        "parse_error": 0,
+        "utf8_bytes": 26
+      },
+      "n4": {
+        "ast_end": 29,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti na muvdu gi ti te gusni",
+        "parse_end": 29,
+        "parse_error": 0,
+        "utf8_bytes": 29
+      },
+      "n5": {
+        "ast_end": 29,
+        "ast_error": 0,
+        "ast_truncated": 0,
+        "message": "ge ti na cukla gi ti te gusni",
+        "parse_end": 29,
+        "parse_error": 0,
+        "utf8_bytes": 29
+      }
+    },
+    "rule_id": 0,
+    "wasm_sha256": "443d3f47799fc1047ec068cee64ffb14a2fa07cf76567614ff43c7c50937c275"
+  },
+  "matched_known": {
+    "n1": "k1",
+    "n2": "k2",
+    "n3": "k3",
+    "n4": "k4",
+    "n5": "k5"
+  },
+  "observations_sha256": "edf72d092a3b7960c5fba6e2a48e3a0413b58d376d6052edb676abe67c086dcd",
+  "pareto": {
+    "all": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [
+          "tavi-code"
+        ],
+        "excluded": {},
+        "front": [
+          "tavi-code"
+        ]
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "productive_yield",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [
+          "gloss-phrase",
+          "lojban-phrase",
+          "tavi-word"
+        ],
+        "excluded": {},
+        "front": [
+          "tavi-word"
+        ]
+      }
+    },
+    "conventional": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "tavi-code": "EMPTY_DOMAIN"
+        },
+        "front": []
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "gloss-phrase": "EMPTY_DOMAIN",
+          "lojban-phrase": "EMPTY_DOMAIN",
+          "tavi-word": "EMPTY_DOMAIN"
+        },
+        "front": []
+      }
+    },
+    "definition-reuse": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "tavi-code": "EMPTY_DOMAIN"
+        },
+        "front": []
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "gloss-phrase": "EMPTY_DOMAIN",
+          "lojban-phrase": "EMPTY_DOMAIN",
+          "tavi-word": "EMPTY_DOMAIN"
+        },
+        "front": []
+      }
+    },
+    "grounded-new-primitive": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "tavi-code": "EMPTY_DOMAIN"
+        },
+        "front": []
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "gloss-phrase": "EMPTY_DOMAIN",
+          "lojban-phrase": "EMPTY_DOMAIN",
+          "tavi-word": "EMPTY_DOMAIN"
+        },
+        "front": []
+      }
+    },
+    "known": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [
+          "tavi-code"
+        ],
+        "excluded": {},
+        "front": [
+          "tavi-code"
+        ]
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [
+          "gloss-phrase",
+          "lojban-phrase",
+          "tavi-word"
+        ],
+        "excluded": {},
+        "front": [
+          "tavi-word"
+        ]
+      }
+    },
+    "novel-combination": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [
+          "tavi-code"
+        ],
+        "excluded": {},
+        "front": [
+          "tavi-code"
+        ]
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "productive_yield",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [
+          "gloss-phrase",
+          "lojban-phrase",
+          "tavi-word"
+        ],
+        "excluded": {},
+        "front": [
+          "tavi-word"
+        ]
+      }
+    },
+    "novel-structure": {
+      "code-control": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "tavi-code": "EMPTY_DOMAIN"
+        },
+        "front": []
+      },
+      "compositional": {
+        "axes": [
+          "coverage",
+          "mean_utf8_bytes",
+          "max_utf8_bytes"
+        ],
+        "eligible": [],
+        "excluded": {
+          "gloss-phrase": "EMPTY_DOMAIN",
+          "lojban-phrase": "EMPTY_DOMAIN",
+          "tavi-word": "EMPTY_DOMAIN"
+        },
+        "front": []
+      }
+    }
+  },
+  "protocol_id": "SFM-AVLE-LEXGEN/1.0.0",
+  "shared_manifest_utf8_bytes": 665,
+  "shared_sha256": "fcd07ecbbb0147d3f63913aee737832671e76a2fd67550fd8eb1ab6fcbf1ce20",
+  "source_sha256": {
+    "reference/sfm_avle_ref/identifiability.py": "b2a8af41405dd8f5555fcc0a19539cd0547d375dd0a7ce8867be7d49fc32afcc",
+    "reference/sfm_avle_ref/lexgen.py": "1ccd04f18a2fe11e19c16ef3652e2a26e272303700a3201ff4d86b5789d7e872",
+    "research/lexgen/run.py": "5de3d18a45b8d26545d2f8c5464ba1bc59b0ad90cc05eb83bf8c512a92721486",
+    "research/lexgen/verify_lojban.mjs": "86c5d2c0c74631ed258004b21f7f2b1611639e1643d1a257133201964a0ab906",
+    "research/tavi/compact.py": "0ea7122598ba8157da25072275cdf87d67b6ef1bc60b9490d51efde213058141",
+    "research/tavi/language.py": "d6a907653f64aaf0db62075d895aec82c2cd53476355b1af1e02be73e67f4cc3"
+  }
+}
