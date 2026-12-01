@@ -1,0 +1,52 @@
+{
+  "contract_sha256": "a8259a9153bbe6c7217119085dc47937c9b2e9749d9e561ab90a2cf4d445f82b",
+  "exact_cells_per_codec": 1679360,
+  "maximum_length_lower_bound": 4,
+  "meanings": 6560,
+  "results": {
+    "compact": {
+      "framed_bytes": 49728,
+      "histogram": {
+        "1": 16,
+        "2": 256,
+        "3": 4096,
+        "4": 2192
+      },
+      "max_syllables": 4,
+      "payload_bytes": 43168,
+      "total_syllables": 21584
+    },
+    "fixed": {
+      "framed_bytes": 59040,
+      "histogram": {
+        "4": 6560
+      },
+      "max_syllables": 4,
+      "payload_bytes": 52480,
+      "total_syllables": 26240
+    },
+    "literal": {
+      "framed_bytes": 76544,
+      "histogram": {
+        "1": 16,
+        "2": 112,
+        "3": 448,
+        "4": 1120,
+        "5": 1792,
+        "6": 1792,
+        "7": 1024,
+        "8": 256
+      },
+      "max_syllables": 8,
+      "payload_bytes": 69984,
+      "total_syllables": 34992
+    }
+  },
+  "source_bytes": {
+    "compact.py": 1269,
+    "evaluate.py": 3372,
+    "language.py": 3540
+  },
+  "total_syllable_lower_bound": 21584,
+  "worlds": 256
+}
