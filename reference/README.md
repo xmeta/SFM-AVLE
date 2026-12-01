@@ -74,17 +74,33 @@ For these constructs, the reference implementation accepts measured observations
 
 ## Versioning and reproducibility
 
-The package version is `0.4.0`. Every generated minimum report contains:
+The package version is `0.4.1`. The benchmark generator keeps its own version (`0.4.0`) so the same inputs reproduce the same benchmark digests. Every generated minimum report contains:
 
 ```json
 "reference_implementation": {
   "name": "sfm-avle-reference",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "commit": "<40-hex Git commit>"
 }
 ```
 
 Use a clean committed checkout for certification-oriented runs. `SFM_AVLE_REFERENCE_COMMIT` may be set only when execution occurs from a source bundle without `.git`; the caller is responsible for ensuring that value identifies the exact source used.
+
+## 未知概念を復元する能力の診断（C2 / NGR）
+
+`score` と `report` は §8 C2 に従って、チャネルごとの新規性クラス・複雑度層を比較する。入力例の `observations.C2.channels.HH.ngr_cells` には O1・low の合成例がある。分子は当該層の `open_fidelity`、分母は評価前に固定した `matched_set_id` の KNOWN 項目での平均忠実度である。`matched_known_count` には対応する異なる項目数を記録する。登録の真正性と項目の対応は評価者が元記録で確認する。
+
+| セルの条件 | `ngr_status` | `novelty_generalization_ratio` |
+|---|---|---|
+| 対応集合・件数・基準値のいずれかが不明、または5件未満 | `NGR-UNDEFINED` | `null` |
+| 5件以上かつ基準値が0 | `NGR-UNDEFINED-ZERO-BASELINE` | `null` |
+| 5件以上かつ基準値が正 | `DEFINED` | OPEN / KNOWN を上限1で打ち切る |
+
+`report` の `core_metrics.C2.by_channel` に元の件数・忠実度と診断値を併記する。入力例は 0.90 / 0.75 から 1.0 を返す。`ngr_cells` を省略した従来の入力は空配列となり、C2 と CLQI-3 は引き続きチャネルの expressibility と recoverability から通常どおり集約する。直接 Python 関数を呼ぶ場合も数値を得るには対応件数を渡す。
+
+チャネルごとの `ngr_input_status` は省略を `OMITTED`、明示した空配列を `EMPTY`、観測セルありを `PROVIDED` とする。観測セルがなければ `ngr_status=NGR-UNDEFINED`。観測があれば各セルを参照する `BY-CELL` とし、チャネル単位の比は常に null とする。
+
+評価前に固定した対象一覧は `registered_ngr_cells` に各セルの `novelty_class` と `complexity_stratum` を列挙する。一覧を省略すると `ngr_coverage=UNKNOWN`・`missing_ngr_cells=null`。一覧を与えると不足セルを列挙し、全対象の観測行が揃えば `COMPLETE`、不足があれば `PARTIAL` とする。明示した空の登録一覧は対象0件を意味する。観測行に対応集合がなければ、その行の比は未定義となる。登録外の観測行と重複登録はエラーとする。実行時の `matched_known_count` は整数表記（例 `5`）を要求し、小数表記（例 `5.0`）を拒否する。
 
 ## 3.9.0 draft research diagnostics
 

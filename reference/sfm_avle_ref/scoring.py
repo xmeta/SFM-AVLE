@@ -70,12 +70,89 @@ def c2(channels: dict[str, tuple[float, float]]) -> float:
     return geometric_mean([c2_channel(*channels[k]) for k in sorted(channels)])
 
 
-def novelty_generalization_ratio(open_fidelity: float, matched_known_fidelity: float | None) -> dict[str, float | str | None]:
-    if matched_known_fidelity is None:
-        return {"status": "NGR-UNDEFINED-INSUFFICIENT-MATCH", "value": None}
+def novelty_generalization_ratio(
+    open_fidelity: float, matched_known_fidelity: float | None, matched_known_count: int | None = None,
+) -> dict[str, float | str | None]:
+    """C2 diagnostic for a single preregistered novelty class, stratum and channel."""
+    fidelities = [open_fidelity]
+    if matched_known_fidelity is not None:
+        fidelities.append(matched_known_fidelity)
+    for fidelity in fidelities:
+        if type(fidelity) not in (int, float) or not 0 <= fidelity <= 1:
+            raise ValueError("NGR fidelity must be a finite number in [0, 1]")
+    if matched_known_count is not None and (type(matched_known_count) is not int or matched_known_count < 0):
+        raise ValueError("matched_known_count must be a non-negative integer")
+    if matched_known_fidelity is None or matched_known_count is None or matched_known_count < 5:
+        return {"status": "NGR-UNDEFINED", "value": None}
     if matched_known_fidelity == 0:
         return {"status": "NGR-UNDEFINED-ZERO-BASELINE", "value": None}
-    return {"status": "DEFINED", "value": open_fidelity / matched_known_fidelity}
+    return {"status": "DEFINED", "value": min(1.0, open_fidelity / matched_known_fidelity)}
+
+
+def score_ngr_cells(cells: list[dict]) -> list[dict]:
+    if not isinstance(cells, list):
+        raise ValueError("ngr_cells must be an array")
+    results = []
+    seen = set()
+    for cell in cells:
+        if not isinstance(cell, dict):
+            raise ValueError("each NGR cell must be an object")
+        key = (cell.get("novelty_class"), cell.get("complexity_stratum"))
+        if not all(isinstance(part, str) and part.strip() for part in key) or key in seen:
+            raise ValueError("NGR cells require a unique, named novelty class and complexity stratum per channel")
+        seen.add(key)
+        matched_set = cell.get("matched_set_id")
+        count = cell.get("matched_known_count")
+        known = cell.get("matched_known_fidelity")
+        if matched_set is None:
+            if known is not None or count not in (None, 0):
+                raise ValueError("NGR matched observations require matched_set_id")
+        elif not isinstance(matched_set, str) or not matched_set.strip():
+            raise ValueError("matched_set_id must name the preregistered set")
+        if count == 0 and known is not None:
+            raise ValueError("an empty matched set cannot have a mean fidelity")
+        open_fidelity = cell.get("open_fidelity")
+        diagnostic = novelty_generalization_ratio(open_fidelity, known, count)
+        results.append({
+            "novelty_class": key[0], "complexity_stratum": key[1], "matched_set_id": matched_set,
+            "open_fidelity": open_fidelity, "matched_known_count": count, "matched_known_fidelity": known,
+            "novelty_generalization_ratio": diagnostic["value"], "ngr_status": diagnostic["status"],
+        })
+    return results
+
+
+def ngr_diagnostics(channel: dict) -> dict:
+    rows = score_ngr_cells(channel.get("ngr_cells", []))
+    supplied = "ngr_cells" in channel
+    coverage = "UNKNOWN"
+    missing = None
+    if "registered_ngr_cells" in channel:
+        registry = channel["registered_ngr_cells"]
+        if not isinstance(registry, list):
+            raise ValueError("registered_ngr_cells must be an array")
+        expected = set()
+        for entry in registry:
+            if not isinstance(entry, dict):
+                raise ValueError("invalid registered NGR cell")
+            key = (entry.get("novelty_class"), entry.get("complexity_stratum"))
+            if not all(isinstance(x, str) and x.strip() for x in key) or key in expected:
+                raise ValueError("invalid or duplicate registered NGR cell")
+            expected.add(key)
+        observed = {(r["novelty_class"], r["complexity_stratum"]) for r in rows}
+        if observed - expected:
+            raise ValueError("unregistered NGR observations")
+        missing = [{"novelty_class": n, "complexity_stratum": s,
+                    "ngr_status": "NGR-UNDEFINED", "novelty_generalization_ratio": None}
+                   for n, s in sorted(expected - observed)]
+        coverage = "PARTIAL" if missing else "COMPLETE"
+    return {
+        "ngr_input_status": "OMITTED" if not supplied else ("PROVIDED" if rows else "EMPTY"),
+        "ngr_coverage": coverage,
+        "missing_ngr_cells": missing,
+        "ngr_status": "BY-CELL" if rows else "NGR-UNDEFINED",
+        "novelty_generalization_ratio": None,
+        "ngr_cells": rows,
+    }
 
 
 def q_cost(cost: float | str | None, budget: float, gamma: float = 1.0) -> float:
