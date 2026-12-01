@@ -79,7 +79,12 @@ def valid_probability(x):
 
 
 def validate_response(raw,case):
-    """Observed Decider wire contract. A failure is not a wrong language answer."""
+    """Observed PAIR-COMP Decider wire contract; keep the original question set."""
+    return validate_choice_response(raw,case["option_mapping"],QUESTIONS)
+
+
+def validate_choice_response(raw,mappings,questions):
+    """Shared strict response envelope for a fixed, explicitly supplied question set."""
     envelope=trial.parse_json(raw)
     require(isinstance(envelope,dict) and "error" not in envelope,"invalid API envelope")
     require(envelope.get("model")==MODEL_ECHO and envelope.get("provider")==PROVIDER,
@@ -90,11 +95,11 @@ def validate_response(raw,case):
             and all(type(usage.get(k)) is int and usage[k]>=0 for k in ("input_tokens","output_tokens")),
             "zero-cost usage contract mismatch")
     answers=envelope.get("answers")
-    require(isinstance(answers,dict) and set(answers)==set(QUESTIONS),"answer coverage mismatch")
+    require(isinstance(answers,dict) and set(answers)==set(questions),"answer coverage mismatch")
     result={}
-    for q in QUESTIONS:
+    for q in questions:
         a=answers[q]
-        mapping=case["option_mapping"][q]
+        mapping=mappings[q]
         require(isinstance(a,dict) and a.get("type")=="choice","unsupported or refused answer")
         probs=a.get("probabilities")
         require(isinstance(probs,dict) and set(probs)==set(mapping) and
