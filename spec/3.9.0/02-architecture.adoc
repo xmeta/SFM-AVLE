@@ -98,3 +98,5 @@ Measurement Layerが参照するCMR goldは外部oracleとして無条件に正�
 §22Bは基底scoreとは独立したdiagnostic artifactを定義する。診断の欠落は既存GateやCLQI-3を変更せず、診断対象の追加claimだけを制限する。基底canonical manifest、budget registry、certificate schemaは3.8.0のimmutable artifactを継続利用する。
 
 §22Cの有限設計監査は、正答表が区別できる範囲を報告する。結果は比較診断層に置く。
+
+§22Dは有限領域における最適性の診断を比較診断層に置く。独立した正答との全域一致を適格条件とし、候補間の最小費用とクラス全体の下界達成を区別する。

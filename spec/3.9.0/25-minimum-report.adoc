@@ -505,3 +505,5 @@ reproducibility: "R0"
 `framework_construct_validation`はlanguage scoreの一部ではない。CVLをCLQI-3へ算入してはならず、framework validation claimを行わない通常評価でも`overall_level`と`status`は明示する。synthetic reference suiteのみを根拠とする場合、`empirical_scope_note`にhuman/AI empirical validityを含まないことを明記する。
 
 §22Cの識別可能性を引用する場合、評価レポートから独立した診断JSONを参照し、設計ID・設計SHA-256・条件数・仮説数・衝突群・最小距離・識別上限・二つの最頻値対照と分母を追跡可能にする。未実施の場合は診断に基づく識別可能性を主張しない。
+
+§22Dに基づく最適性の主張は、固定した比較契約、各候補の適格性、通信・配布の費用、同率候補、主張の証拠と適用範囲を示す独立の付属記録を参照する。
