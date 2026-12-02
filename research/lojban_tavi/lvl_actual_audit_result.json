@@ -1,0 +1,41 @@
+{
+  "cell_file_hashes": 1536,
+  "certification_effect": "NONE",
+  "closure_cells": 256,
+  "closure_id_and_header_matches": 256,
+  "cross_mode_matches": 256,
+  "files": 1545,
+  "local_proof_replay": "NOT-RUN",
+  "protocol": "SFM-AVLE-REAL-LVL-ZIP-AUDIT/0.1.0",
+  "recorded_ci_replay_cells": 256,
+  "reference_cells": 256,
+  "source_files": 20,
+  "truth_strata": [
+    {
+      "false": 28,
+      "negated": false,
+      "scope": "xy",
+      "true": 36
+    },
+    {
+      "false": 36,
+      "negated": true,
+      "scope": "xy",
+      "true": 28
+    },
+    {
+      "false": 36,
+      "negated": false,
+      "scope": "yx",
+      "true": 28
+    },
+    {
+      "false": 28,
+      "negated": true,
+      "scope": "yx",
+      "true": 36
+    }
+  ],
+  "zip_bytes": 897512,
+  "zip_sha256": "b64b6d0e438c94b323d8ca3d35b38f2a02765373543200cf155f714fd729d160"
+}
