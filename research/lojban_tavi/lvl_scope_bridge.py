@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 from itertools import product
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -264,7 +265,14 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, ev
         require(observed_context == context_sha256, "evidence context changed")
         report["evidence_protocol"] = evidence_contract["id"]
         report["evidence_context_sha256"] = context_sha256
-        save_json(evidence_dir/"manifest.json", report)
+        # Independent re-lowering and byte checks of every stored cell before publication.
+        from research.lojban_tavi import lvl_bundle_verify
+        lvl_bundle_verify.validate_payload(evidence_dir,report,playground,published=False)
+        pending = evidence_dir/"manifest.pending"
+        save_json(pending,report)
+        require(lvl_bundle_verify.strict_json(pending.read_bytes()) == report,
+                "manifest write mismatch")
+        os.replace(pending,evidence_dir/"manifest.json")
     return report
 
 
