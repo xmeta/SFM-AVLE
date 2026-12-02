@@ -1,0 +1,26 @@
+{
+  "id": "TAVI-FINITE-DEFINITION-PARITY/0.1.0",
+  "evidence": "PUBLIC-DEVELOPMENT; deterministic channel experiment, not acoustic or participant evidence",
+  "parents": {
+    "research/tavi/novel_contract.json": "ee907be129869ac7fa2709605ccda4ef4b0911ec",
+    "research/tavi/novel.py": "de976ee49c0ffc9895e2e66c27c42f148446c100",
+    "research/tavi/novel_fault_contract.json": "de0f0ac87237e6c60ef9907670d378a3abe6c157"
+  },
+  "grammar": "Protected declaration: do NAME BIT BIT BIT BIT CHECK, where CHECK is va for odd count of true data bits, vi for even. Query unchanged. Strict ASCII token spacing. The receiver replies ya (committed) or yi (rejected); rejected frames never change dictionary. Sender transmits a declaration before first use, on yi retries once with original correct frame; on a second yi aborts. Query frames and feedback not corrupted in this experiment.",
+  "population": {
+    "sessions": 256,
+    "queries_per_session": 32,
+    "clean_cells_per_mode": 8192,
+    "matched_single_data_fault_events": 2048,
+    "matched_cells_per_mode": 65536,
+    "check_only_fault_events": 512,
+    "two_bit_fault_events": 5120
+  },
+  "modes": {
+    "bare": "Original #81 definition reuse, no feedback, no retry.",
+    "protected": "One parity bit, explicit ACK/NACK for each declaration, at most one retransmission. Query grammar/meaning unchanged."
+  },
+  "fault_model": "For matched comparison flip one of four data bits of one first-use declaration only. Protected parity check token is calculated from original data; retry, other declarations, queries and feedback remain correct. Separately flip check bit only; separately flip two distinct positions among four data bits and check bit to expose even-parity limitation. Fresh receiver per session/event.",
+  "outcomes": "Verify IR and truth against independent intended gold; also verify semantics of any accepted altered definition. Track rejection, retransmission, terminal abort, exact cells and truth changes. Count every actually sent frame including failed declaration, feedback, retry, queries. Separate one LF byte per frame. Clean/fault costs reported separately, matched only on same single data fault. No probability weighting or claim of channel-optimality.",
+  "limits": "Parity detects odd bit flips, not even flips or malicious tampering. No corruption of name, marker, queries, frame boundaries, feedback, or retry in census; no general reliability or correction claim. Retransmission relies on intact feedback and correct second transmission. Not native Lojban, LVL, learning, audio or certification."
+}
