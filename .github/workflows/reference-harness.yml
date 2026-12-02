@@ -4,12 +4,43 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 18 * * 0'
 
 permissions:
   contents: read
 
+# Only obsolete runs of the SAME PR may be cancelled. Distinct main pushes
+# must retain their own before/after coverage, including pending runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      reference: ${{ steps.route.outputs.reference }}
+      specification: ${{ steps.route.outputs.specification }}
+      comparison: ${{ steps.route.outputs.comparison }}
+      archive: ${{ steps.route.outputs.archive }}
+      parity: ${{ steps.route.outputs.parity }}
+      target_use: ${{ steps.route.outputs.target_use }}
+      reason: ${{ steps.route.outputs.reason }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test conservative CI selector
+        run: python -B -m unittest discover -s .github/scripts -p test_ci_select.py -v
+      - name: Select validation suites
+        id: route
+        run: python -B .github/scripts/ci_select.py
   reference-harness:
+    needs: changes
+    if: needs.changes.outputs.reference == 'true'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -127,13 +158,11 @@ jobs:
         env:
           SFM_DIAGNOSTIC_TEST_REFERENCE: ${{ github.workspace }}/diagnostic-original-reference
         run: python -B -m unittest discover -s validation/empirical -p test_comp_diagnostics.py -v
-      - name: Test target-use sensitivity research prototype
-        run: |
-          python -B -m unittest research.target_use.test_target_use -v
-          python -B -m research.target_use.target_use research/target_use/example.json > /tmp/target-use-scenario.json
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
+    needs: changes
+    if: needs.changes.outputs.specification == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -145,6 +174,8 @@ jobs:
           asciidoctor --failure-level WARN -o /tmp/sfm-390.html SFM-AVLE_3.9.0.adoc
           python reference/check_draft_spec.py --html /tmp/sfm-390.html
   lojban-tavi-comparison:
+    needs: changes
+    if: needs.changes.outputs.comparison == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -230,3 +261,72 @@ jobs:
           name: lvl-scope-bridge
           path: /tmp/lvl-scope-bridge.json
           if-no-files-found: error
+
+  target-use:
+    needs: changes
+    if: needs.changes.outputs.target_use == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test target-use (Python 3.11)
+        run: |
+          python -B -m unittest research.target_use.test_target_use -v
+          python -B -m research.target_use.target_use research/target_use/example.json > /tmp/target-use-scenario-py311.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test target-use (Python 3.12)
+        run: |
+          python -B -m unittest research.target_use.test_target_use -v
+          python -B -m research.target_use.target_use research/target_use/example.json > /tmp/target-use-scenario-py312.json
+          cmp /tmp/target-use-scenario-py311.json /tmp/target-use-scenario-py312.json
+  archive:
+    needs: changes
+    if: needs.changes.outputs.archive == 'true'
+    uses: ./.github/workflows/empirical-archive-audit.yml
+  parity:
+    needs: changes
+    if: needs.changes.outputs.parity == 'true'
+    uses: ./.github/workflows/novel-parity.yml
+  validation-result:
+    needs: [changes, reference-harness, specification-draft, lojban-tavi-comparison, target-use, archive, parity]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      ROUTING_RESULT: ${{ needs.changes.result }}
+      ROUTING_REASON: ${{ needs.changes.outputs.reason }}
+      REFERENCE_SELECTED: ${{ needs.changes.outputs.reference }}
+      REFERENCE_RESULT: ${{ needs.reference-harness.result }}
+      SPECIFICATION_SELECTED: ${{ needs.changes.outputs.specification }}
+      SPECIFICATION_RESULT: ${{ needs.specification-draft.result }}
+      COMPARISON_SELECTED: ${{ needs.changes.outputs.comparison }}
+      COMPARISON_RESULT: ${{ needs.lojban-tavi-comparison.result }}
+      ARCHIVE_SELECTED: ${{ needs.changes.outputs.archive }}
+      ARCHIVE_RESULT: ${{ needs.archive.result }}
+      PARITY_SELECTED: ${{ needs.changes.outputs.parity }}
+      PARITY_RESULT: ${{ needs.parity.result }}
+      TARGET_USE_SELECTED: ${{ needs.changes.outputs.target_use }}
+      TARGET_USE_RESULT: ${{ needs.target-use.result }}
+    steps:
+      - name: Verify selected jobs succeeded and report skipped jobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$ROUTING_RESULT" = success
+          echo "Routing: $ROUTING_REASON" >> "$GITHUB_STEP_SUMMARY"
+          echo '| Suite | Selected | Result |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| --- | --- | --- |' >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          for suite in REFERENCE SPECIFICATION COMPARISON ARCHIVE PARITY TARGET_USE; do
+            sel="${suite}_SELECTED"
+            res="${suite}_RESULT"
+            printf '| %s | %s | %s |\n' "$suite" "${!sel}" "${!res}" >> "$GITHUB_STEP_SUMMARY"
+            case "${!sel}:${!res}" in
+              true:success|false:skipped) ;;
+              *) failed=1 ;;
+            esac
+          done
+          exit "$failed"
