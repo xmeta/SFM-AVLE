@@ -1,0 +1,70 @@
+{
+  "protocol": "SFM-AVLE-TARGET-USE/0.1.0",
+  "scope": {
+    "intended_use": "Synthetic candidate selection for finite text semantic recovery",
+    "population": "synthetic decoder candidates A and B",
+    "environment": "synthetic conformance only",
+    "channel": "FORMAL-TEXT",
+    "task_domain": "simple description, quantifier scope, discourse repair",
+    "sampling_frame": "synthetic planned task counts; not an actual target sample",
+    "stratification_rule": "mutually exclusive task type declared before measurement",
+    "criticality_rule": "repair classified as critical for this example",
+    "preregistration_id": "synthetic-example-not-real-registration",
+    "benchmark_id": "TARGET-USE-SYNTHETIC/0.1.0",
+    "measurement_id": "EXACT-RECOVERY-BINARY"
+  },
+  "candidates": [
+    "A",
+    "B"
+  ],
+  "strata": [
+    {
+      "id": "simple",
+      "description": "simple description",
+      "criticality": "ordinary",
+      "benchmark_n": 90,
+      "successes": {
+        "A": 90,
+        "B": 81
+      }
+    },
+    {
+      "id": "scope",
+      "description": "quantifier scope",
+      "criticality": "ordinary",
+      "benchmark_n": 10,
+      "successes": {
+        "A": 2,
+        "B": 9
+      }
+    },
+    {
+      "id": "repair",
+      "description": "discourse repair",
+      "criticality": "critical",
+      "benchmark_n": 0,
+      "successes": {
+        "A": null,
+        "B": null
+      }
+    }
+  ],
+  "target_weights": {
+    "simple": 200000,
+    "scope": 800000,
+    "repair": 0
+  },
+  "weight_basis": "hypothetical sensitivity scenarios only",
+  "alternatives": {
+    "with_repair": {
+      "simple": 200000,
+      "scope": 500000,
+      "repair": 300000
+    },
+    "benchmark_mix": {
+      "simple": 900000,
+      "scope": 100000,
+      "repair": 0
+    }
+  }
+}
