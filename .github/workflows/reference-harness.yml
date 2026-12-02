@@ -138,3 +138,15 @@ jobs:
           python -B -m research.lojban_tavi.compare /tmp/lojban-playground.html --check
           python -B research/tavi/evaluate.py > /tmp/tavi-original.json
           cmp research/tavi/results.json /tmp/tavi-original.json
+      - name: Replay frozen LEXGEN extension and restricted composition audit
+        env:
+          PYTHONPATH: reference:.
+        run: |
+          python -B -m unittest research.lojban_tavi.test_composition_audit -v
+          python -B -m research.lojban_tavi.composition_audit /tmp/lojban-playground.html > /tmp/composition-audit.json
+      - name: Upload composition audit evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: composition-audit
+          path: /tmp/composition-audit.json
+          if-no-files-found: error

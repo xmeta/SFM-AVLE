@@ -1,0 +1,75 @@
+{
+  "id": "SIGNED-CONJUNCTION-8-COMPOSITION/1.1.0",
+  "evidence": "public-development-exhaustive; retrospective class design, not blind",
+  "parent": "research/lojban_tavi/contract.json",
+  "resource_git_blob_pins": {
+    "research/lojban_tavi/compare.py": "0928ef230d49abf61a2102fb545f9b4ba88adf3b",
+    "research/lojban_tavi/parse.mjs": "d3488601221e0e9576f6775302e8d9a650b20e24",
+    "research/lojban_tavi/contract.json": "88585860ebfebd7f5a717ba9672a6b375e19dbb7",
+    "research/tavi/language.py": "261795f50ead94903b37b1450ff525dc395c0df3",
+    "research/tavi/compact.py": "449a58abd5a3e9c28e21571d79f5a09d411d6120",
+    "research/tavi/LANGUAGE.md": "496beaca89c7e633cc1297528e94412fe831e04c",
+    "research/lexgen/contract.json": "4216ff4e5dfe0ceb201a68cd23004ac26baf9431",
+    "research/lexgen/benchmark.json": "8856d975c659308df5c5f77fc3c032bea247e71b",
+    "research/lexgen/gold.json": "9590b86490a198be24a27a7580afe2c1e763c3a2",
+    "research/lexgen/shared.json": "ae668c7be15e3f1d738e12d939538bd00ccc314b",
+    "reference/sfm_avle_ref/paired_scope.py": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027",
+    "research/lexgen/run.py": "d4471d2dfc92e57cacd3199f4e385b3527b5fbf3",
+    "research/lexgen/results.json": "b6647ba9891b341368a478bd7226f77815801a6d",
+    "research/lojban_tavi/results.json": "5b2f7ed46ad22b2fcb2ee381b3ba3599390215b3"
+  },
+  "classes": {
+    "tavi": "Exactly one registered signed literal CV per mentioned feature, each once, canonical order. No other tokens, shared code, alias, or omission. Utterance adds da duku (3 syllables).",
+    "lojban": "Each mentioned feature exactly once in registered lexical realization, arbitrary permutation. Either full binary ge/gi tree with na per negative leaf, or shared bridi chain beginning positive and followed by gi'e (positive) or gi'enai (negative). No mixtures, alternate lexemes, ellipsis beyond registered target, or shared code. Utterance adds ti (1 syllable).",
+    "code": "Separate prior 16-symbol class; no compositional claim."
+  },
+  "cost": "Sum syllables on all 6560 equally weighted nonempty signed conjunctions. Exact structure, target, assertion and 256-world fidelity; no failed-item deletion. Report UTF-8 bytes separately; external frame and mode shared. Bounds are for these explicitly restricted classes only.",
+  "resources": {
+    "common": [
+      "research/lojban_tavi/contract.json"
+    ],
+    "tavi_literal": [
+      "research/tavi/language.py",
+      "research/tavi/LANGUAGE.md"
+    ],
+    "tavi_code": [
+      "research/tavi/compact.py",
+      "research/tavi/language.py",
+      "research/tavi/LANGUAGE.md"
+    ],
+    "lojban_literal": [
+      "research/lojban_tavi/parse.mjs"
+    ],
+    "lojban_code": [
+      "research/lojban_tavi/parse.mjs",
+      "research/tavi/compact.py",
+      "research/tavi/language.py"
+    ],
+    "evaluator": [
+      "research/lojban_tavi/compare.py"
+    ],
+    "external": "Pinned public HTML and embedded Wasm from parent; report sizes/digests separately, do not sum nested Wasm twice; Python/Node runtime and system libraries identified but not priced.",
+    "accounting": "For each candidate list unique file paths, exact byte counts and SHA-256; total unique local file bytes (shared and candidate resources separately), not minimal decoder size or learning cost. The parent includes both candidates' mappings and modes: count as common, not claim optimal resource attribution. No weighted sum or resource Pareto claim without equivalent resource boundaries. compare.py contains receiver helpers as well as the evaluator; list it as an overlapping dependency and count once in the physical closure. Both Python modules are imported by the common harness for all candidates; distinguish logical dependency from actual imported closure. Report code/artifact and human-readable spec separately. No claim that the closure equals an isolated production decoder.",
+    "learning": "Measure participant training seconds/trials to preregistered criterion, separately introduction bytes/time for dictionary/definition delivery, repair and reuse. All NOT-MEASURED in deterministic replay, no proxy substitution."
+  },
+  "tavi_controls": {
+    "positive": "All 6560 assertions x 256 worlds using actual language.interpret, check assertion act and independent direct gold. Recover exact signed structure via language.decode separately.",
+    "target": "Bind duku and dutu to opposite worlds; replace duku with dutu in da duku ka; verify truth difference and classify target mismatch, missing binding rejected.",
+    "act": "ke duku ka returns ask, not assertion.",
+    "invalid": [
+      "da duku",
+      "da duku zz",
+      "da duku kaka",
+      "da duku ka ta",
+      "da duku  ka",
+      "da duku me ka"
+    ],
+    "valid_nonclass": "da duku no ka is valid but excluded from literal class."
+  },
+  "extensions": {
+    "scope": "Reuse PAIR-SCOPE/0.1.0 meaning/oracle; no native quantified Tavi 0.1 implementation, no equivalence claim or cost rank on unsupported tasks. Report full common denominator and UNSUPPORTED/NOT-RUN separately. Re-run the #65 16-structure x 16-world census and report both native candidates as not assessed (Tavi UNSUPPORTED, Lojban NOT-RUN).",
+    "lexgen": "Reuse frozen #74 benchmark and diagnostic, not a new holdout. Add negative perturbations to bounded native Tavi assertions. New primitive/multiargument/binding remains unsupported or unverified; do not invent meanings for Lojban or Tavi. Re-run frozen LEXGEN via its existing --check command; report each original denominator and do not merge costs with the explicit-target census.",
+    "lvl": "Connect only independently matched supported positive Horn fragment; no current verification claim.",
+    "participants": "NOT-MEASURED; no human/AI/audio ranking."
+  }
+}
