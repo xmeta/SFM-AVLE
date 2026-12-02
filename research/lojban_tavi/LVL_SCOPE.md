@@ -32,3 +32,17 @@ LVLの `program`・`facts`・`query` の各IDは64桁の小文字16進文字列�
 保存した閉包証明は、承認済みLVLを用いて各 `cell-NNN/input.json` と `cell-NNN/proof.bin` に対し `lvl verify <input.json> --proof <proof.bin> --kind closure --id <manifest.json に記録された closure_id>` を実行することで再検証できる。なお、保存機能の単体テストは模擬応答を用いたものであり、実LVLによる証明検証の実績を示すものではない。
 
 一般量化のネイティブLVLフロントエンド、任意の領域、現実世界の真偽、B3機械証明、認証、現行性や認可は対象外。新規CIや実LVLの実行成功は、実際に確認するまで主張しない。
+
+## 独立証拠バンドル検証器
+
+追加契約 [lvl_bundle_contract.json](lvl_bundle_contract.json) は先行コミット `43e834c`、blob `885237fefac1e196102f172e07fdc82b40c73da8` で固定する。保存側とは別の検証経路で、登録された256セルを再列挙し、固定WasmとTavi復号、共通意味構造、Horn入力の再生成、金標準との照合を行う。保存された応答の型・ID・ステータス、ファイルのSHA-256、ディレクトリの正確な一覧、重複セル・欠落・余剰ファイルの拒否も検査する。JSONの重複キー・非有限値を拒否し、集計値の整数と浮動小数点数、真偽値を区別する。
+
+書き込み側は全件保存後、公開前のマニフェスト候補とディスク上の証拠を照合し、`manifest.pending` へ排他的に書き込んだ後、同じディレクトリで `os.replace` により公開する。中断したディレクトリは完成扱いしない。電源断に対する耐久性や、悪意ある並行書き換えへの防御は保証しない。
+
+```sh
+PYTHONPATH=reference:. python -B -m research.lojban_tavi.lvl_bundle_verify /path/to/evidence /tmp/lojban-playground.html
+# 閉包証明を実際に再検査する場合は記録と同一の承認済みLVLを指定
+PYTHONPATH=reference:. python -B -m research.lojban_tavi.lvl_bundle_verify /path/to/evidence /tmp/lojban-playground.html --lvl /path/to/lvl --lvl-sha256 <approved-hash>
+```
+
+前者は保存内容の整合性の検査であり、実LVLの再検証は `NOT-RUN` とする。後者は保存された全256閉包証明を実LVLで再検査する。記録された `VERIFIED-COMPLETE` と今回の再検査ステータスは別項目で出力する。ハッシュだけで証拠の出所は認証できない。通常CIの閉包バンドル回帰は模擬実行であり、実LVL/Nemoの証明検査ではない。

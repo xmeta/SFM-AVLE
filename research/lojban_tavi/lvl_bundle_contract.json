@@ -1,0 +1,16 @@
+{
+  "id": "SFM-AVLE-LVL-BUNDLE-VERIFY/0.1.0",
+  "parent": {
+    "path": "research/lojban_tavi/lvl_evidence_contract.json",
+    "blob": "a1ff28231e4df0008904b4c385e11ccb2955a983"
+  },
+  "population": "16 canonical assertion structures by 16 registered worlds; all 256 exactly once, canonical order and directory names cell-000 through cell-255",
+  "checks": [
+    "Strict JSON: duplicate keys and nonfinite constants rejected; exact manifest/context/record fields and types; expected contract hashes and execution-mode boundary",
+    "Enumerate canonical source surfaces and independently recover both axes with registered real decoders; reconstruct input JSON via lowerer and compare exact bytes; compare parent gold, local Horn oracle, Tavi interpreter",
+    "Require exact expected regular non-symlink file inventory; check file hashes and parsed response status, program/facts/query IDs, closure ID, truth",
+    "When approved LVL binary is supplied and bundle is VERIFIED-COMPLETE, run actual lvl verify for all 256 cells with recorded expected IDs, recheck hashes; otherwise report NOT-RUN for independent proof replay. Recorded status does not constitute independent verification."
+  ],
+  "publication": "Writer validates complete on-disk payload against expected in-memory manifest before atomically publishing final manifest via exclusive temporary file and same-directory os.replace. This is not a power-loss durability guarantee; verifier checks contents, not presence alone.",
+  "limits": "No signatures, provenance attestation, malicious concurrent writer protection, real-world authorization or certification. Manifest hashes alone do not authenticate source. Mock tests never establish real LVL proof validity."
+}

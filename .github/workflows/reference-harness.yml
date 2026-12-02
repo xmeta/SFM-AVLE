@@ -196,7 +196,7 @@ jobs:
         env:
           PYTHONPATH: reference:.
         run: |
-          python -B -m unittest research.lojban_tavi.test_lvl_scope_bridge -v
+          python -B -m unittest research.lojban_tavi.test_lvl_scope_bridge research.lojban_tavi.test_lvl_bundle_verify -v
           python -B -m research.lojban_tavi.lvl_scope_bridge /tmp/lojban-playground.html > /tmp/lvl-scope-bridge.json
       - name: Upload finite scope bridge evidence
         uses: actions/upload-artifact@v4
