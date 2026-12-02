@@ -153,7 +153,9 @@ jobs:
       - name: Audit Tavi typed scope research extension
         env:
           PYTHONPATH: reference:.
-        run: python -B -m research.tavi.scope_audit > /tmp/tavi-scope-audit.json
+        run: |
+          python -B -m unittest research.tavi.test_scope_audit -v
+          python -B -m research.tavi.scope_audit > /tmp/tavi-scope-audit.json
       - name: Upload Tavi typed scope evidence
         uses: actions/upload-artifact@v4
         with:
