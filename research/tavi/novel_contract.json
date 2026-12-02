@@ -1,0 +1,66 @@
+{
+  "id": "TAVI-GROUNDED-PRIMITIVES/0.1.0",
+  "evidence": "PUBLIC-DEVELOPMENT; synthetic closed-domain explicit definition, not acquisition or general grounding",
+  "parents": {
+    "research/lexgen/contract.json": "4216ff4e5dfe0ceb201a68cd23004ac26baf9431",
+    "research/lexgen/benchmark.json": "8856d975c659308df5c5f77fc3c032bea247e71b",
+    "research/tavi/language.py": "261795f50ead94903b37b1450ff525dc395c0df3"
+  },
+  "context": {
+    "objects": [
+      "duku",
+      "dutu",
+      "dutuku",
+      "dututu"
+    ],
+    "original_observations": "All four objects have identical eight original Boolean observations (all false); no new feature value is derivable from these alone.",
+    "names": [
+      "ze",
+      "zu"
+    ],
+    "truth": {
+      "va": true,
+      "vi": false
+    },
+    "acts": {
+      "da": "assert",
+      "ke": "ask"
+    },
+    "polarity": {
+      "pa": true,
+      "pi": false
+    }
+  },
+  "syntax": {
+    "definition": "do NAME BIT BIT BIT BIT; ordered complete extension on registered objects; once per name per fresh session",
+    "query": "ACT OBJECT NAME POLARITY",
+    "inline": "ACT OBJECT NAME POLARITY BIT BIT BIT BIT; same complete extension every message, no persistent dictionary",
+    "framing": "one ASCII space; external message boundary and register shared; one ASCII LF surcharge per message reported separately"
+  },
+  "semantics": "Definition is authoritative finite extensional binding, not a claim about unseen objects. Receiver initially has no name bindings or gold masks. Query returns act, object, name, polarity, complete extension and truth at object. Inline control returns same IR without stored definition. Names with equal extensions retain distinct identity. No redefinition, unknown object, unknown name, missing/extra tokens, incomplete definition or use-before-definition accepted.",
+  "census": {
+    "masks_per_name": 16,
+    "sessions": 256,
+    "definitions_per_session": 2,
+    "queries_per_session": 32,
+    "total_query_pairs": 8192,
+    "matched_candidates": [
+      "tavi-definition-reuse",
+      "tavi-inline-extension"
+    ],
+    "cost_reuse_prefixes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "prefix_policy": "For each session, deterministic query order interleaves name on innermost axis; transmit definition just before first use, then reuse. Count every transmitted definition and query; inline candidate transmits no setup messages. Receiver state starts empty for each prefix. No human or AI training cost."
+  },
+  "controls": {
+    "invalid": "Test malformed definitions and queries, repeated definition (same or different extension), before definition, invalid whitespace, unknown name and object, no side effect on failed definition.",
+    "perturbation": "For every canonical query in every session replace one token with another token in union of registered query-position vocabulary; classify rejected, accepted exact, accepted different IR (including changed truth separately), compare against independent oracle. Only reuse queries; not a matched robustness ranking or acoustic error model."
+  },
+  "limits": "No native Lojban representation evaluated in this extension; inline is a Tavi protocol control, not a natural language. No unknown-domain generalization, learning, arbitrary intension, acoustic robustness, LVL or certification claim."
+}
