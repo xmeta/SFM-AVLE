@@ -22,7 +22,14 @@ class ScopeComparisonTest(unittest.TestCase):
         messages = [audit.surface(self.contract,p,d,s,n,("da","de"))
                     for p in ("see","help") for d in ("xy","yx")
                     for s in ("xy","yx") for n in (False,True)]
-        self.assertEqual(audit.cost(messages)["syllables_total"],480)
+        self.assertEqual(audit.cost(messages), {
+            "denominator":16,"syllables_total":480,"ascii_bytes_total":1328})
+        tc = json.loads((audit.ROOT / self.contract["tavi"]["path"]).read_bytes())
+        tavi_messages = [audit.scope_audit.registered_surface(tc,"assert",p,d,s,n,("pu","tu"))
+                         for p in ("see","help") for d in ("xy","yx")
+                         for s in ("xy","yx") for n in (False,True)]
+        self.assertEqual(audit.cost(tavi_messages), {
+            "denominator":16,"syllables_total":168,"ascii_bytes_total":488})
 
     def test_all_registered_name_pairs(self):
         messages = [audit.surface(self.contract,"see","xy","xy",False,pair)
