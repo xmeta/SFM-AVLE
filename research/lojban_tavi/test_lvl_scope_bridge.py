@@ -207,5 +207,56 @@ class FiniteScopeBridgeTest(unittest.TestCase):
             self.assertFalse((folder/"verify.json").exists())
 
 
+    def test_bundle_completion_and_interruption(self):
+        # Mock the external parser and LVL only; exercise the real 256-cell
+        # bridge and file writes. These are not real external proof results.
+        decoded = []
+        for row in bridge.paired_scope.build()["items"]:
+            p,d,s,n = bridge.paired_scope.axes(row["ast"])
+            decoded.append(dict(status="OK",act="assert",predicate=p,direction=d,scope=s,negated=n))
+        parser = mock.Mock(stdout=json.dumps(decoded))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            binary = root/"lvl"
+            binary.write_bytes(b"mock LVL")
+            digest = sha256(binary.read_bytes()).hexdigest()
+            playground = root/"playground.html"
+            playground.write_bytes(b"mock parser")
+            def fake_exec(argv):
+                doc = json.loads(Path(argv[2]).read_bytes())
+                return {"format_version":1,"status":"unverified_result",
+                        "answer":{"kind":"exists","value":bridge.local_fixed_point(doc)},
+                        "ids":{"program":"a"*64,"facts":"b"*64,"query":"c"*64},
+                        "freshness":"not_checked","authorization":"not_checked"}
+            target = root/"complete"
+            with mock.patch.object(bridge.subprocess,"run",return_value=parser), \
+                 mock.patch.object(bridge,"execute",side_effect=fake_exec):
+                report = bridge.run(playground,binary,digest,evidence_dir=target)
+                self.assertEqual(report["lvl_status"],"REFERENCE-UNVERIFIED")
+                self.assertEqual(report["lvl_cells"],256)
+                self.assertEqual(json.loads((target/"manifest.json").read_bytes()),report)
+                self.assertEqual(report["evidence_context_sha256"],
+                                 sha256((target/"context.json").read_bytes()).hexdigest())
+                self.assertEqual(len({r["directory"] for r in report["lvl_records"]}),256)
+                for rec in report["lvl_records"]:
+                    folder = target/rec["directory"]
+                    self.assertIn("tavi_surface",rec["cell"])
+                    self.assertIn("lojban_surface",rec["cell"])
+                    self.assertEqual(rec["input_sha256"],sha256((folder/"input.json").read_bytes()).hexdigest())
+                    self.assertEqual(rec["run_response_sha256"],sha256((folder/"run.json").read_bytes()).hexdigest())
+                    self.assertFalse((folder/"proof.bin").exists())
+                with self.assertRaises(FileExistsError):
+                    bridge.run(playground,binary,digest,evidence_dir=target)
+                with self.assertRaisesRegex(ValueError,"requires new evidence directory"):
+                    bridge.run(playground,binary,digest)
+            interrupted = root/"interrupted"
+            with mock.patch.object(bridge.subprocess,"run",return_value=parser), \
+                 mock.patch.object(bridge,"execute",side_effect=ValueError("mock interruption")):
+                with self.assertRaisesRegex(ValueError,"mock interruption"):
+                    bridge.run(playground,binary,digest,evidence_dir=interrupted)
+            self.assertTrue((interrupted/"context.json").exists())
+            self.assertFalse((interrupted/"manifest.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
