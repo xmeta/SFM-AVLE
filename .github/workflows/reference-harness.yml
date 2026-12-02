@@ -150,3 +150,13 @@ jobs:
           name: composition-audit
           path: /tmp/composition-audit.json
           if-no-files-found: error
+      - name: Audit Tavi typed scope research extension
+        env:
+          PYTHONPATH: reference:.
+        run: python -B -m research.tavi.scope_audit > /tmp/tavi-scope-audit.json
+      - name: Upload Tavi typed scope evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: tavi-scope-audit
+          path: /tmp/tavi-scope-audit.json
+          if-no-files-found: error
