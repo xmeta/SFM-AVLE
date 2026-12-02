@@ -93,6 +93,9 @@ def run(playground):
         "wrong predicate": good.replace("viska", "prami"),
         "extra token": good + " da",
         "invalid whitespace": good.replace("ro da", "ro  da"),
+        "joined universal binder": good.replace("ro da", "roda", 1),
+        "joined existential binder": good.replace("su\'o de", "su\'ode", 1),
+        "joined outer negation": ("na ku " + good).replace("na ku", "naku", 1),
         "unsupported question": "xu " + good,
     }
     messages = [x[0] for x in cases] + list(invalid.values())
@@ -129,6 +132,7 @@ def run(playground):
                 f"unexpected control result: {name}: {ir}")
         controls[name] = ir["status"]
     contrast_cells = dict.fromkeys(("predicate","direction","scope","negation"),0)
+    contrast_changes = dict.fromkeys(contrast_cells, 0)
     for row in rows:
         p,d,s,n = paired_scope.axes(row["ast"])
         flips = {"predicate":("help" if p=="see" else "see",d,s,n),
@@ -140,16 +144,18 @@ def run(playground):
             for mask in range(16):
                 w = scope_audit.world(p,d,mask)
                 alt = mask if (p,d)==(p2,d2) else mask ^ 15
-                require(evaluate(ir,scope_audit.DOMAINS,w)==scope_audit.oracle(s2,n2,alt),
-                        "contrast mismatch")
+                observed = evaluate(ir,scope_audit.DOMAINS,w)
+                require(observed == scope_audit.oracle(s2,n2,alt), "contrast mismatch")
                 contrast_cells[kind] += 1
+                contrast_changes[kind] += int(observed != row["world_truth"][mask])
     require((cells,matched_cells,len(matched_l),len(matched_t))==(1536,256,16,16),
             "denominator mismatch")
     return {"contract_sha256":sha256(raw).hexdigest(),"protocol":c["id"],
             "lojban_surfaces":96,"lojban_matching_cells":cells,
             "matched_assertion_cells_per_candidate":matched_cells,
             "cost":{"lojban":cost(matched_l),"tavi":cost(matched_t)},
-            "contrast_cells":contrast_cells,"out_of_register_controls":controls,
+            "contrast_cells":contrast_cells,"contrast_truth_changes":contrast_changes,
+            "out_of_register_controls":controls,
             "questions":"NOT-RUN","participants":"NOT-MEASURED",
             "learning":"NOT-MEASURED","lvl":"NOT-RUN","certification_effect":"NONE"}
 
