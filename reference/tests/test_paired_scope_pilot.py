@@ -25,11 +25,12 @@ class ScopePilotTest(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.root=Path(self.tmp.name)
+        self.root=Path(self.tmp.name).resolve()
         self.identity=patch.object(p.pilot,"identity",return_value=SOURCE)
         self.identity.start()
         self.addCleanup(self.identity.stop)
-        self.value=p.prepare("scope-pilot-test","registration-test")
+        self.output=self.root/"out"
+        self.value=p.prepare("scope-pilot-test","registration-test",self.output)
         self.path=self.root/"plan.json"
         self.path.write_bytes(p.plan.encoded(self.value))
         self.pin=p.plan.digest(self.path.read_bytes())
@@ -62,7 +63,7 @@ class ScopePilotTest(unittest.TestCase):
             self.assertEqual(wire,rows[i]["payload_utf8"].encode("utf-8"))
             sent.append(wire)
             return (429,b'{}') if i==fail_at else (200,raw(rows[i]))
-        out=self.root/"out"
+        out=self.output
         with patch.object(p.pilot,"now",side_effect=lambda:next(ticks)), \
              patch.object(p.time,"sleep"), \
              patch.object(p.remote,"api_key",return_value="test-key-not-in-body"), \
@@ -72,8 +73,31 @@ class ScopePilotTest(unittest.TestCase):
                 p.run(self.path,self.pin,out)
             self.assertFalse(out.exists())
             result=p.run(self.path,self.pin,out,ack_public_cloud=True)
+            n=len(sent)
+            with self.assertRaisesRegex(ValueError,"already consumed"):
+                p.run(self.path,self.pin,out,ack_public_cloud=True)
+            with self.assertRaisesRegex(ValueError,"registered location"):
+                p.run(self.path,self.pin,self.root/"other",ack_public_cloud=True)
+            self.assertEqual(len(sent),n)
+            self.assertFalse((self.root/"other").exists())
+            p.remote.fetch_free_quota.assert_called_once()
         self.assertEqual(p.audit(self.path,self.pin,out),result)
         return result,sent,out
+
+    def test_preflight_reserves_registered_location(self):
+        with patch.object(p.remote,"api_key",return_value="test-key"), \
+             patch.object(p.remote,"fetch_free_quota",return_value={"used":60,"limit":100,"remaining":40}) as quota, \
+             patch.object(p.pilot,"exchange") as exchange:
+            with self.assertRaisesRegex(ValueError,"insufficient or stale quota"):
+                p.run(self.path,self.pin,self.output,ack_public_cloud=True)
+            self.assertEqual(json.loads((self.output/"preflight-failure.json").read_bytes()),
+                             {"plan_sha256":self.pin,"status":"NOT-STARTED",
+                              "reason":"INSUFFICIENT-OR-STALE-QUOTA"})
+            for out in (self.output,self.root/"other"):
+                with self.assertRaises(ValueError):
+                    p.run(self.path,self.pin,out,ack_public_cloud=True)
+            quota.assert_called_once()
+            exchange.assert_not_called()
 
     def test_full_mocked_run(self):
         result,sent,out=self.execute()
