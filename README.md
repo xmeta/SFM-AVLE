@@ -39,3 +39,5 @@ This repository uses **GitHub Flow**.
 - Direct changes to `main` are avoided after repository bootstrap.
 
 See `AGENTS.md` and `CONTRIBUTING.md` for repository rules.
+
+<!-- Temporary CI routing acceptance probe for #102; do not merge. -->
