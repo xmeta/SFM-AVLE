@@ -204,3 +204,13 @@ jobs:
           name: lvl-scope-bridge
           path: /tmp/lvl-scope-bridge.json
           if-no-files-found: error
+      - name: Verify portable LVL census against actual decoded inputs
+        env:
+          PYTHONPATH: reference:.
+        run: python -B -m research.lojban_tavi.lvl_portable_census /tmp/lojban-playground.html > /tmp/lvl-portable-census.json
+      - name: Upload portable LVL census alignment evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: lvl-portable-census
+          path: /tmp/lvl-portable-census.json
+          if-no-files-found: error
