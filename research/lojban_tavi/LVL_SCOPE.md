@@ -46,3 +46,7 @@ PYTHONPATH=reference:. python -B -m research.lojban_tavi.lvl_bundle_verify /path
 ```
 
 前者は保存内容の整合性の検査であり、実LVLの再検証は `NOT-RUN` とする。後者は保存された全256閉包証明を実LVLで再検査する。記録された `VERIFIED-COMPLETE` と今回の再検査ステータスは別項目で出力する。ハッシュだけで証拠の出所は認証できない。通常CIの閉包バンドル回帰は模擬実行であり、実LVL/Nemoの証明検査ではない。
+
+## 実バイナリでの評価記録（2026-12-02）
+
+通常CIの `NOT-RUN` は変更しない。別リポジトリの固定版CIで実LVL参照推論・Nemo閉包生成とLVL検査・独立再検証を各256セルで成功させた。実行証拠と取得済みZIPの独立オフライン監査、適用範囲は [LVL_ACTUAL.md](LVL_ACTUAL.md) に記録する。
