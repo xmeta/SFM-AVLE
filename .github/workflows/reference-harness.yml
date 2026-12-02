@@ -162,3 +162,15 @@ jobs:
           name: tavi-scope-audit
           path: /tmp/tavi-scope-audit.json
           if-no-files-found: error
+      - name: Compare matched typed scope assertions
+        env:
+          PYTHONPATH: reference:.
+        run: |
+          python -B -m unittest research.lojban_tavi.test_scope_compare -v
+          python -B -m research.lojban_tavi.scope_compare /tmp/lojban-playground.html > /tmp/lojban-tavi-scope.json
+      - name: Upload matched scope evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: lojban-tavi-scope
+          path: /tmp/lojban-tavi-scope.json
+          if-no-files-found: error
