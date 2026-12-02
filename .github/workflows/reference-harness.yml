@@ -184,3 +184,11 @@ jobs:
           name: tavi-novel-audit
           path: /tmp/tavi-novel-audit.json
           if-no-files-found: error
+      - name: Audit stratified novelty and single-bit definition fault propagation
+        run: python -B -m research.tavi.novel_fault_audit /tmp/tavi-novel-audit.json > /tmp/tavi-novel-fault-audit.json
+      - name: Upload novel primitive fault evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: tavi-novel-fault-audit
+          path: /tmp/tavi-novel-fault-audit.json
+          if-no-files-found: error
