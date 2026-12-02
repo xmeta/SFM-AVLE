@@ -11,7 +11,7 @@ from sfm_avle_ref import paired_scope
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PIN = "46e5b327dfa024fb090fbc4396f58d2f682ce29e"
+PIN = "065bc334293ed6a7f0120b06b612720203a0dd72"
 
 
 def require(ok, detail):
@@ -59,7 +59,9 @@ def evaluate(ir, domains, relations):
 
 def cost(messages):
     return {"denominator": len(messages),
-            "syllables_total": sum(sum(c in "aeiou" for c in m) for m in messages),
+            "syllables_total": sum(sum(ch in "aeiou" for ch in m) -
+                                   sum(w.count(d) for w in m.split() for d in ("ai","au","ei","oi"))
+                                   for m in messages),
             "ascii_bytes_total": sum(len(m.encode("ascii")) for m in messages)}
 
 
