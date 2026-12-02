@@ -71,5 +71,28 @@ class TargetUseTest(unittest.TestCase):
                 t.calculate(raw)
 
 
+    def test_three_candidates_and_reversed_order(self):
+        data = copy.deepcopy(self.example)
+        data["candidates"] = ["tavi", "lojban", "baseline"]
+        data["strata"][0]["successes"] = {"tavi": 81, "lojban": 90, "baseline": 72}
+        data["strata"][1]["successes"] = {"tavi": 9, "lojban": 2, "baseline": 5}
+        data["strata"][2]["successes"] = {"tavi": None, "lojban": None, "baseline": None}
+        result = self.calc(data)
+        contrasts = {(c["a"], c["b"]): c for c in result["target"]["contrasts"]}
+        self.assertEqual(len(contrasts), 3)
+        self.assertEqual(contrasts[("tavi", "lojban")]["conditional_direction"], "A")
+        self.assertEqual(contrasts[("tavi", "lojban")]["higher_candidate"], "tavi")
+        self.assertEqual(contrasts[("tavi", "lojban")]["a_minus_b"], ["27/50", "27/50"])
+        self.assertEqual(contrasts[("lojban", "baseline")]["conditional_direction"], "B")
+        self.assertEqual(contrasts[("lojban", "baseline")]["higher_candidate"], "baseline")
+        # Reversed candidate order flips slot direction A/B while preserving higher_candidate.
+        rev = copy.deepcopy(data)
+        rev["candidates"] = ["baseline", "lojban", "tavi"]
+        rev_contrasts = {(c["a"], c["b"]): c for c in self.calc(rev)["target"]["contrasts"]}
+        self.assertEqual(rev_contrasts[("lojban", "tavi")]["conditional_direction"], "B")
+        self.assertEqual(rev_contrasts[("lojban", "tavi")]["higher_candidate"], "tavi")
+        self.assertEqual(rev_contrasts[("lojban", "tavi")]["a_minus_b"], ["-27/50", "-27/50"])
+
+
 if __name__=="__main__":
     unittest.main()

@@ -110,7 +110,8 @@ def calculate(raw):
         for a,b in combinations(candidates,2):
             lo,hi = bounds[a][0]-bounds[b][1],bounds[a][1]-bounds[b][0]
             contrasts.append({"a":a,"b":b,"a_minus_b":[ratio(lo),ratio(hi)],
-                              "conditional_direction":"A" if lo>0 else "B" if hi<0 else "UNRESOLVED"})
+                              "conditional_direction":"A" if lo>0 else "B" if hi<0 else "UNRESOLVED",
+                              "higher_candidate":a if lo>0 else b if hi<0 else None})
         tv = sum((abs(w[h]-Fraction(rows[h]["benchmark_n"],total)) for h in rows),Fraction(0))/2 if total else None
         return {"weights":{h:ratio(v) for h,v in w.items()},"design_frequency_tv":ratio(tv),
                 "candidates":results,"contrasts":contrasts}

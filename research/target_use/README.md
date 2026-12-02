@@ -11,28 +11,28 @@
 
 ## 2. 最小manifest（SFM-AVLE-TARGET-USE/0.1.0）
 
-実装例 `target_use.py` と `example.json` を参照。入力は厳密JSON。候補IDは2以上、層IDは一意。scope に intended_use、population、environment、channel、task_domain、sampling_frame、stratification_rule、criticality_rule、preregistration_id、benchmark_id、measurement_id を持つ。IDは文字列。各層は id、description、criticality、benchmark_n（共通の計画試行数）、候補別 successes（全試行の二値正解数、未測定はnull）を持つ。棄権・失敗を含む分母を変更しない。n=0 は全候補null。全層でnの合計が0ならベンチマーク平均はnull。
+実装例 `target_use.py` と `example.json` を参照。入力は厳密JSON。候補IDは2以上、層IDは一意。scope に intended_use、population、environment、channel、task_domain、sampling_frame、stratification_rule、criticality_rule、preregistration_id、benchmark_id、measurement_id を持つ。IDは文字列。各層は id、description、criticality、benchmark_n（共通の計画試行数）、候補別 successes（全試行の二値正解数、未測定はnull）を持つ。棄権や失敗を含めた分母は変更しない。`benchmark_n=0` の層では全候補を `null` とし、全層の試行数の合計が 0 の場合はベンチマーク平均も `null` とする。
 
-target_weights は同じ層集合の整数百万分率（0..1000000、合計1000000）、または全体がnull（分布不明）。丸め方法と分布の根拠は別途登録し、数値の正確さを証拠の正確さと混同しない。weight_basis は根拠・出所を表す文字列。alternatives は事前登録した別の分布（同じ単位・層集合）、base がnullでも探索的scenarioとして計算可能。候補別に対象分布を変えない。代替分布は都合のよい順位を選ぶ目的に使わない。
+target_weights は同じ層集合の整数百万分率（0..1000000、合計1000000）、または全体がnull（分布不明）。丸め方法と分布の根拠は別途登録し、数値の正確さを証拠の正確さと混同しない。weight_basis は根拠・出所を表す文字列。`alternatives` は事前登録した代替分布（同一の単位・層集合）であり、`target_weights` が `null` の場合でも探索的シナリオとして計算できる。候補別に対象分布を変えない。代替分布は都合のよい順位を選ぶ目的に使わない。
 
 ## 3. 記述量と仮定付きscenario
 
-層 h の試行数 n_h、成功数 s_kh、観測比率 r_kh=s_kh/n_h（n_h>0 かつ観測あり）。未測定はnull。共通分母 N=sum n_h。全試行の観測が揃う候補に限り benchmark mean = sum s_kh / N とする。未測定層を0点にしたり、観測済み層だけで再正規化しない。
+層 h の試行数 n_h、成功数 s_kh、観測比率 r_kh=s_kh/n_h（n_h>0 かつ観測あり）。未測定はnull。共通分母 N=sum n_h。全試行の観測が揃う候補に限り benchmark mean = sum s_kh / N とする。未測定層を0点として扱ったり、観測済みの層だけで再正規化したりはしない。
 
 対象分布 w_h について、候補ごとの観測済み重み C_k=sum_{h: observed} w_h、未測定重み U_k=1-C_k を報告する。層の未観測はターゲットの課題領域を評価していないことを意味し、0点ではない。観測済みの層では、対象領域の真の成功率を観測比率に等しいと置く仮想scenarioを考える。未観測層の成功率を[0,1]とすれば、scenario平均の範囲は
 
     L_k = sum_{h: observed} w_h r_kh
     H_k = L_k + U_k
 
-となる。両端は未観測層の全失敗・全成功に対応し、この仮定の下で鋭い。これは標本誤差を含む信頼区間でも、実運用性能の上下界でもない。観測層の移送仮定が成立しない場合に実性能を制約しない。観測比率が全層で揃っても移送は保証しない。候補A-Bのscenario差は [L_A-H_B, H_A-L_B]（未知成績に追加の結合制約なし）。範囲が0を含む場合に優位性を判定しない。厳密な正の差は仮想条件下の記述に限る。
+となる。両端は未観測層での全失敗・全成功に対応し、この仮定の下で厳密な上下限（sharp bounds）を与える。ただし、これは標本誤差を含む信頼区間でも、実運用性能の上下界でもない。観測層における移送仮定が成立しない場合、実性能を制約するものではなく、観測比率が全層で揃っていても移送妥当性は保証されない。候補A-Bのscenario差は [L_A-H_B, H_A-L_B]（未知成績に追加の結合制約なし）。範囲が0を含む場合に優位性を判定しない。厳密な正の差は仮想条件下の記述に限る。
 
 benchmarkの試行比率 q_h=n_h/N を用いて TV=(1/2)sum |w_h-q_h| を報告する。これは設計上の層頻度の相違であり、分布の代表性、層内の分布差や信頼性を測るものではない。共通の有意・重大閾値を設定しない。許容差やcriticality別coverageは利用目的に応じ事前固定する。重要層が未測定の場合は重みが0でも明示する。
 
 ## 4. 実利用claimの境界
 
-対象分布不明、標本枠不明、未測定層、層内分布差、対象population/model/channel不一致、設計用データの再使用は外挿を制限する。実利用に対するclaimには対象領域の独立標本、共通意味gold、層内の同等性（または事前登録した妥当な移送モデル）、依存構造と推定誤差、欠測・失敗処理、重要層の最低限の証拠、適用範囲・未評価領域が必要。単なるmanifestの自己申告や形式テストでは足りない。
+対象分布不明、標本枠不明、未測定層、層内分布差、対象population/model/channel不一致、設計用データの再使用は外挿を制限する。実利用に対するclaimには対象領域の独立標本、共通意味gold、層内の同等性（または事前登録した妥当な移送モデル）、依存構造と推定誤差、欠測・失敗処理、重要層の最低限の証拠、適用範囲・未評価領域が必要。単なるマニフェストの自己申告や形式テストだけでは不十分である。
 
-この試作では全出力の applied_use_claim を NOT-ASSESSED とし、推論や認証を行わない。対象分布不明は UNKNOWN-TARGET-DISTRIBUTION、既知の分布に未測定重みがあれば INCOMPLETE-COVERAGE、全測定でも DESCRIPTIVE-ONLY。数値のない不明状態を0と混同しない。
+この試作では全出力の applied_use_claim を NOT-ASSESSED とし、推論や認証を行わない。対象分布不明は UNKNOWN-TARGET-DISTRIBUTION、既知の分布に未測定重みがあれば INCOMPLETE-COVERAGE、全測定でも DESCRIPTIVE-ONLY。数値が存在しない不明状態を 0 と混同してはならない。
 
 ## 5. 同じ測定値で結論が変わる例（合成データ）
 
@@ -42,7 +42,7 @@ benchmarkの試行比率 q_h=n_h/N を用いて TV=(1/2)sum |w_h-q_h| を報告�
 | 作用域 | 10 | 2 | 9 |
 | 談話修復 | 0 | 未測定 | 未測定 |
 
-benchmark平均は A=0.92, B=0.90。対象重みを(0.2,0.8,0)とするとscenarioはA=0.36、B=0.90で順位が逆転する。重みを(0.2,0.5,0.3)とするとA=[0.30,0.60]、B=[0.63,0.93]。これは仮定付きscenarioの差であり、Bの実利用優位を保証しない。対象分布を変えても元の測定値・CLQIは変更しない。
+ベンチマーク平均は A=0.92、B=0.90 であるが、対象重みを (0.2, 0.8, 0) に変えるとシナリオ平均は A=0.36、B=0.90 となり順位が逆転する。重みを (0.2, 0.5, 0.3) とした場合は A=[0.30, 0.60]、B=[0.63, 0.93] となる。これは仮定付きscenarioの差であり、Bの実利用優位を保証しない。対象分布を変えても元の測定値・CLQIは変更しない。
 
 ## 6. 次の受入判断
 
