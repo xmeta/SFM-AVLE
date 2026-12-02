@@ -1,4 +1,9 @@
+import os
+from pathlib import Path
+import stat
+import tempfile
 import unittest
+from unittest import mock
 from collections import Counter
 from itertools import product
 
@@ -59,6 +64,24 @@ class ScopeTransferTest(unittest.TestCase):
         for mask in (-1,512,True,1.5):
             with self.assertRaises(ValueError):
                 t.matrix(mask)
+
+
+    def test_cli_sample_output_is_exclusive_and_private(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            seed_path = root / "seed.bin"
+            out_path = root / "selected.json"
+            seed_path.write_bytes(bytes([7]) * 32)
+            argv = ["paired_scope_transfer", "sample",
+                    "--seed-file", str(seed_path), "--output", str(out_path)]
+            with mock.patch("sys.argv", argv), mock.patch("builtins.print"):
+                t.main()
+            self.assertTrue(out_path.is_file())
+            if os.name == "posix":
+                self.assertEqual(stat.S_IMODE(out_path.stat().st_mode), 0o600)
+            with mock.patch("sys.argv", argv):
+                with self.assertRaises(FileExistsError):
+                    t.main()
 
 
 if __name__=="__main__":

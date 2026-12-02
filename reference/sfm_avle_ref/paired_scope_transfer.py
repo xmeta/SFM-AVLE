@@ -8,6 +8,7 @@ from collections import Counter
 from hashlib import sha256
 from itertools import permutations, product
 import json
+import os
 from pathlib import Path
 
 PROTOCOL = "PAIR-SCOPE-WORLD-TRANSFER/0.1.0"
@@ -123,7 +124,9 @@ def main():
         require(a.seed_file is not None and a.output is not None,"sample requires seed and new evaluator-only output")
         value=sample(a.seed_file.read_bytes())
         raw=(json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
-        with a.output.open("xb") as out:
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+        fd = os.open(a.output, flags, 0o600)
+        with os.fdopen(fd, "wb") as out:
             out.write(raw)
         print(sha256(raw).hexdigest())
 
