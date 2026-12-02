@@ -61,6 +61,15 @@ When proposing or implementing changes, preserve these principles unless the Pul
 10. **Cross-modal interoperability is semantic, not literal.**
     Text↔speech success is based on modality-neutral structure and/or CMR equivalence. Exact restoration of whitespace, punctuation, Unicode representation, orthographic variation, or the original literal string is not generally required unless a separate canonical-surface-preservation claim is explicitly being tested.
 
+## Research scope and independence
+
+- SFM-AVLE is a language-neutral evaluation standard, not a language implementation, logical compiler, or external proof infrastructure. Tavi and Lojban are evaluation candidates; neither defines the standard or its required capabilities.
+- The normative specification, scoring, certification and routine evaluation must not require a particular external language or logic implementation. A candidate-specific decoder may be necessary to evaluate that candidate, but must not become a universal requirement. Optional external verification can corroborate a declared experiment; it cannot replace the independent semantic gold, control cases, or required empirical evidence.
+- Keep evaluation-contract design independent of candidate optimization. Freeze task populations, gold semantics, resources, budgets and scoring before comparative measurement. Public development results are not independent confirmation; candidate changes informed by those results require new held-out evidence for generalization claims. Never alter criteria to increase a favored candidate's score.
+- Prioritize construct validity, discrimination, external validity, empirical human/AI/speech evidence, and language-design improvements supported by those findings. Use the existing research issues and their acceptance criteria. A new integration, additional audit layer, or cross-repository replay requires a concrete unresolved measurement defect or a demonstrated incremental scientific benefit; stop when existing evidence suffices for the stated claim.
+- Preserve historical experiments and their frozen contracts. Do not treat optional external integrations as unfinished acceptance requirements or maintain them as a separate product. Changes to another repository require separately justified scope; this repository's research tasks do not by themselves authorize continuing another project's development.
+- Formal, human and AI evidence remain separate. A bounded optimum is not a globally optimal language. Missing evidence must remain unmeasured and may not be filled with simulated or external proof results.
+
 ## Cross-modal editing rules
 
 For the Modality Interoperability Module:
