@@ -11,6 +11,9 @@ class ParityTest(unittest.TestCase):
         before = r.snapshot()
         self.assertEqual(r.define("do ze va vi vi vi vi"),"yi")
         self.assertEqual(r.snapshot(),before)
+        with self.assertRaises(ValueError):
+            r.query("da duku ze pa")
+        self.assertEqual(r.snapshot(),before)
         self.assertEqual(r.define("do ze va vi vi vi va"),"ya")
         self.assertTrue(r.query("da duku ze pa").truth)
 
@@ -43,6 +46,14 @@ class ParityTest(unittest.TestCase):
         before = r.snapshot()
         self.assertEqual(r.define("do ze vi vi vi vi vi"),"yi")
         self.assertEqual(r.snapshot(),before)
+
+    def test_transmit_rejects_invalid_feedback(self):
+        class _BadFeedbackReceiver:
+            def define(self, _message):
+                return "yo"
+
+        with self.assertRaisesRegex(ValueError, "invalid feedback"):
+            parity.transmit(_BadFeedbackReceiver(), "do ze va vi vi vi va", "do ze va vi vi vi va")
 
 
 if __name__ == "__main__":
