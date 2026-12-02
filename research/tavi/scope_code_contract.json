@@ -1,0 +1,129 @@
+{
+  "protocol": "TAVI-SCOPE-FIXED-CODE/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/sfm_avle_ref/paired_scope.py": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027",
+    "reference/sfm_avle_ref/paired_scope_worlds.py": "ab5408c89b0e8452a32de650fefe12acc47a8a7d",
+    "research/tavi/scope.py": "ef510b55686f3479f20def003ac164d379f3d323",
+    "research/tavi/compact.py": "449a58abd5a3e9c28e21571d79f5a09d411d6120"
+  },
+  "meanings": {
+    "acts": [
+      "assert",
+      "ask"
+    ],
+    "predicates": [
+      "see",
+      "help"
+    ],
+    "direction": [
+      "xy",
+      "yx"
+    ],
+    "scope": [
+      "xy",
+      "yx"
+    ],
+    "negated": [
+      false,
+      true
+    ],
+    "count": 32,
+    "weighting": "UNIFORM-FINITE-CENSUS",
+    "canonical_variables": [
+      "pu",
+      "tu"
+    ]
+  },
+  "channel": {
+    "alphabet": [
+      "ka",
+      "ki",
+      "ta",
+      "ti",
+      "pa",
+      "pi",
+      "ma",
+      "mi",
+      "na",
+      "ni",
+      "sa",
+      "si",
+      "ra",
+      "ri",
+      "fa",
+      "fi"
+    ],
+    "unit": "REGISTERED-CV-SYMBOL",
+    "framing": "EXTERNALLY-SUPPLIED-MESSAGE-BOUNDARY-AND-REGISTER",
+    "fault": "EXACTLY-ONE-SYMBOL-SUBSTITUTION-TO-ANY-OF-OTHER-15",
+    "faults_weighting": "ENUMERATE-EVERY-ORIGIN-POSITION-REPLACEMENT",
+    "retries": false,
+    "insertions_deletions": "NOT-MEASURED",
+    "audio": "NOT-MEASURED"
+  },
+  "fixed_class": {
+    "min_messages": 32,
+    "alphabet_size": 16,
+    "block_length": "FIXED-PER-REGISTER",
+    "code": "INJECTIVE",
+    "objectives": [
+      "MINIMIZE-SYMBOLS",
+      "MAXIMIZE-MINIMUM-HAMMING-DISTANCE"
+    ],
+    "distance_targets": [
+      1,
+      2,
+      3
+    ],
+    "bounds": "PUNCTURING-SINGLETON",
+    "claim": "ONLY-FIXED-LENGTH-AT-REGISTERED-DISTANCE-TARGET"
+  },
+  "candidates": [
+    {
+      "id": "scope-2",
+      "length": 2,
+      "minimum_distance": 1,
+      "decoder": "EXACT-OR-REJECT"
+    },
+    {
+      "id": "scope-3",
+      "length": 3,
+      "minimum_distance": 2,
+      "decoder": "EXACT-OR-REJECT"
+    },
+    {
+      "id": "scope-4",
+      "length": 4,
+      "minimum_distance": 3,
+      "decoder": "UNIQUE-NEAREST-WITHIN-ONE-OR-REJECT"
+    }
+  ],
+  "mapping": "x=8*p+4*d+2*s+n; y=act; codewords (x,y), (x,y,x XOR y), (x,y,x XOR y,x XOR (2*y in GF(16) modulo X^4+X+1)). Map integers to fixed alphabet index.",
+  "gold": "All 16 parent ASTs, each with assert and ask; all eight complete parent contrast worlds. Match canonical Tavi scope decode and interpret; truth from pinned parent oracle, act from contract.",
+  "clean_comparison": "Existing explicit Tavi scope with canonical names on the same 32 meanings, symbol/ASCII bytes only. No fault comparison across different alphabets/registers. No Lojban ask comparison because not registered.",
+  "fault_outcomes": [
+    "EXACT-RECOVERY",
+    "REJECTED",
+    "SILENT-SEMANTIC-CHANGE"
+  ],
+  "report": [
+    "clean structure and truth match counts",
+    "total symbols and ASCII bytes",
+    "minimum pair distance",
+    "all single substitutions and outcomes",
+    "one extra byte per message framing sensitivity",
+    "decoder source bytes, shared dependencies and learning NOT-MEASURED"
+  ],
+  "exclusions": [
+    "variable-length codes",
+    "arbitrary phoneme substitutions or speech",
+    "mixed register inference",
+    "arbitrary variable names and quantifier/domain combinations",
+    "multi-symbol errors",
+    "language-wide optimality",
+    "learning or human/AI understanding",
+    "runtime resource closure and formal CLQI"
+  ]
+}
