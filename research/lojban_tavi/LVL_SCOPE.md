@@ -1,6 +1,8 @@
 # 有限量化作用域と LVL の意味保存接続
 
-#77 第4基準の部分実装。先行契約 [lvl_scope_contract.json](lvl_scope_contract.json) はコミット `732ee21`、blob `9f3e4bb611f3fc3bc913eb1f57aa7ab08ebf64f0`。LVL B2 受入版 `c0f203d9297bf78b69a57ab125476ec5fca5b640` の JSON v1 形式と CLI 契約を対象とする。既存候補は変更しない。
+2026-12-02以降は非規範的な比較実験・補助証拠として保存する。特定処理系の利用はIssue #77の受入条件ではなく、SFM-AVLEの評価・認証・通常CIはLVL/Nemoの実行を要求しない。既存の局所意味保存検査は回帰試験として維持する。
+
+旧#77 第4基準の部分実装。先行契約 [lvl_scope_contract.json](lvl_scope_contract.json) はコミット `732ee21`、blob `9f3e4bb611f3fc3bc913eb1f57aa7ab08ebf64f0`。LVL B2 受入版 `c0f203d9297bf78b69a57ab125476ec5fca5b640` の JSON v1 形式と CLI 契約を対象とする。既存候補は変更しない。
 
 ## 変換の意味
 
