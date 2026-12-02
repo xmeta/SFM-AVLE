@@ -192,3 +192,15 @@ jobs:
           name: tavi-novel-fault-audit
           path: /tmp/tavi-novel-fault-audit.json
           if-no-files-found: error
+      - name: Validate finite scope to LVL Horn lowering (local oracle only)
+        env:
+          PYTHONPATH: reference:.
+        run: |
+          python -B -m unittest research.lojban_tavi.test_lvl_scope_bridge -v
+          python -B -m research.lojban_tavi.lvl_scope_bridge /tmp/lojban-playground.html > /tmp/lvl-scope-bridge.json
+      - name: Upload finite scope bridge evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: lvl-scope-bridge
+          path: /tmp/lvl-scope-bridge.json
+          if-no-files-found: error
