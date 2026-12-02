@@ -1,0 +1,92 @@
+{
+  "protocol": "SFM-AVLE-TARGET-USE/0.1.0",
+  "scope": {
+    "intended_use": "公開開発用STRUCTURE実測をもとに、AIテキスト意味理解の評価課題を改善する。実利用性能や候補選定の保証ではない。",
+    "population": "観測は提供者報告のperplexity/pplx-decider-v1.3-20261112（Perplexity）1構成のみ。対象利用者・モデル母集団は未定義。",
+    "environment": "固定OpenRouter Decisions API、公開制御文法を各要求に提示、固定四択質問ではなく4つの二択質問、単一ターン。実運用環境は未定義。",
+    "channel": "AIテキスト、研究用構造復元。正式channel/profileへの適合は未評価。",
+    "task_domain": "明示的意味表現の理解・推論・構成的汎化・談話処理を対象とする暫定研究領域。全自然言語利用の代表とはみなさない。",
+    "sampling_frame": "PAIR-SCOPE-STRUCTURE-PILOT/0.1.0の全16構造base、各言語16要求。抽出された利用領域の確率標本ではない。",
+    "stratification_rule": "課題の主要求を、文脈横断→新規概念→世界推論→構造復元の順で排他的に分類。構造復元は登録済みbase16構造かそれ以外。いずれにも該当しない/分類不能はother。分類は本報告で提案したもので元実験の事前登録とは異なる。",
+    "criticality_rule": "利用目的に応じた重要度は未確定。全層UNKNOWN。",
+    "preregistration_id": "issue-65-decider-scope-structure-001",
+    "benchmark_id": "PAIR-SCOPE-STRUCTURE-PILOT/0.1.0",
+    "measurement_id": "or-decider-scope-structure-001; provisional runtime summary; issuecomment-7343017721"
+  },
+  "candidates": [
+    "ja",
+    "en",
+    "mini"
+  ],
+  "strata": [
+    {
+      "id": "structure-base",
+      "description": "登録済み2量化子・2述語・2方向・外側否定のbase16構造の完全復元",
+      "criticality": "UNKNOWN",
+      "benchmark_n": 16,
+      "successes": {
+        "ja": 16,
+        "en": 16,
+        "mini": 16
+      }
+    },
+    {
+      "id": "structure-other",
+      "description": "α改名、異なる構造、多重量化・部分否定などの未評価構造復元",
+      "criticality": "UNKNOWN",
+      "benchmark_n": 0,
+      "successes": {
+        "ja": null,
+        "en": null,
+        "mini": null
+      }
+    },
+    {
+      "id": "world-reasoning",
+      "description": "明示世界における推論・真理値判断",
+      "criticality": "UNKNOWN",
+      "benchmark_n": 0,
+      "successes": {
+        "ja": null,
+        "en": null,
+        "mini": null
+      }
+    },
+    {
+      "id": "novel-concepts",
+      "description": "未知概念・語彙の導入と構成的汎化",
+      "criticality": "UNKNOWN",
+      "benchmark_n": 0,
+      "successes": {
+        "ja": null,
+        "en": null,
+        "mini": null
+      }
+    },
+    {
+      "id": "discourse",
+      "description": "複数ターンの参照・修復・知識更新・共同推論",
+      "criticality": "UNKNOWN",
+      "benchmark_n": 0,
+      "successes": {
+        "ja": null,
+        "en": null,
+        "mini": null
+      }
+    },
+    {
+      "id": "other",
+      "description": "上記に属さない課題または分類不能",
+      "criticality": "UNKNOWN",
+      "benchmark_n": 0,
+      "successes": {
+        "ja": null,
+        "en": null,
+        "mini": null
+      }
+    }
+  ],
+  "target_weights": null,
+  "weight_basis": "対象領域の実測分布・重要度・標本枠は未確定。等重みを仮定しない。元実験の計画には対象分布や代替重みを事前登録していない。",
+  "alternatives": {}
+}
