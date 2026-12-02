@@ -25,6 +25,28 @@ jobs:
         env:
           PYTHONPATH: reference
         run: python -m unittest discover -s reference/tests -v
+      - name: Generate and verify complete scope evaluation plans
+        env:
+          PYTHONPATH: reference
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d "$RUNNER_TEMP/scope-plans.XXXXXX")"
+          for mode in STRUCTURE WORLD-TRUTH WORLD-CONTRAST; do
+            file="$dir/$mode.json"
+            hash="$(python -B -m sfm_avle_ref.paired_scope_plan generate "$mode" --file "$file")"
+            python -B -m sfm_avle_ref.paired_scope_plan verify "$mode" --file "$file" --sha256 "$hash"
+            printf '%s  %s\n' "$hash" "$mode.json" >> "$dir/SHA256SUMS"
+          done
+          (cd "$dir" && sha256sum -c SHA256SUMS)
+          git rev-parse HEAD > "$dir/source-commit.txt"
+          echo "SCOPE_PLAN_ARTIFACT_DIR=$dir" >> "$GITHUB_ENV"
+      - name: Upload public development scope plans
+        uses: actions/upload-artifact@v4
+        with:
+          name: scope-plans-py${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          path: ${{ env.SCOPE_PLAN_ARTIFACT_DIR }}/
+          if-no-files-found: error
+          retention-days: 90
       - name: Deterministic generator smoke test
         env:
           PYTHONPATH: reference
