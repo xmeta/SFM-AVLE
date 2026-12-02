@@ -1,5 +1,6 @@
 """Unit controls for the finite scope lowering; actual LVL execution is separate."""
 from hashlib import sha256
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -56,7 +57,8 @@ class FiniteScopeBridgeTest(unittest.TestCase):
     def test_unverified_status_is_not_verified(self):
         result = {"format_version":1,"status":"unverified_result",
                   "answer":{"kind":"exists","value":False},
-                  "freshness":"not_checked","authorization":"not_checked"}
+                  "freshness":"not_checked","authorization":"not_checked",
+                  "ids":{"program":"a"*64,"facts":"b"*64,"query":"c"*64}}
         bridge.check_result(result,False,"unverified_result")
         with self.assertRaisesRegex(ValueError,"LVL result mismatch"):
             bridge.check_result(result,False,"verified_complete")
@@ -77,7 +79,7 @@ class FiniteScopeBridgeTest(unittest.TestCase):
         doc = bridge.lower(("assert","see","xy","xy",False),bridge.DOMAINS,w)
         cell = {"predicate":"see","direction":"xy","scope":"xy","negated":False,"mask":9}
         cid = "a" * 64
-        ids = {"schema":"s1","rules":"r1"}
+        ids = {"program":"a"*64,"facts":"b"*64,"query":"c"*64}
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             fake_bin = folder / "fake-lvl"
@@ -132,10 +134,128 @@ class FiniteScopeBridgeTest(unittest.TestCase):
                 if argv[1] == "run":
                     (folder / "proof.bin").write_bytes(b"proof-bytes")
                     return no_proof_resp
-                return dict(no_proof_resp, ids={"schema":"other"})
+                return dict(no_proof_resp, ids=dict(ids, facts="d"*64))
             with mock.patch.object(bridge, "execute", side_effect=fake_exec_mismatch):
                 with self.assertRaisesRegex(ValueError,"proof context mismatch"):
                     bridge.run_lvl(str(fake_bin), "/nemo", "b"*64, doc, True, folder, cell)
+
+
+    def test_strict_ids_and_version(self):
+        result = {"format_version":1,"status":"unverified_result",
+                  "answer":{"kind":"exists","value":False},
+                  "freshness":"not_checked","authorization":"not_checked",
+                  "ids":{"program":"a"*64,"facts":"b"*64,"query":"c"*64}}
+        bridge.check_result(result,False,"unverified_result")
+        for version in (True,1.0,"1",None):
+            with self.assertRaisesRegex(ValueError,"LVL result mismatch"):
+                bridge.check_result(dict(result,format_version=version),False,"unverified_result")
+        for ids in (None,[],{"program":"a"*64},dict(result["ids"],facts="A"*64),
+                    dict(result["ids"],query="c"*63),dict(result["ids"],extra="d"*64),
+                    dict(result["ids"],program=1)):
+            with self.assertRaisesRegex(ValueError,"bad LVL IDs"):
+                bridge.check_result(dict(result,ids=ids),False,"unverified_result")
+
+    def test_retained_evidence_and_call_order(self):
+        doc = bridge.lower(("assert","see","xy","xy",False),bridge.DOMAINS,
+                           bridge.world("see","xy",9))
+        response = {"format_version":1,"status":"verified_complete",
+                    "answer":{"kind":"exists","value":True},
+                    "freshness":"not_checked","authorization":"not_checked",
+                    "ids":{"program":"a"*64,"facts":"b"*64,"query":"c"*64},
+                    "closure_id":"d"*64}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            calls = []
+            def fake_exec(argv):
+                calls.append(argv)
+                if argv[1] == "run":
+                    (folder/"proof.bin").write_bytes(b"mock proof, not LVL evidence")
+                return response
+            with mock.patch.object(bridge,"execute",side_effect=fake_exec):
+                record = bridge.run_lvl("/lvl","/nemo","e"*64,doc,True,folder,
+                                        {"mask":9},retain=True)
+            self.assertEqual(calls,[
+                ["/lvl","run",str(folder/"input.json"),"--nemo","/nemo",
+                 "--nemo-sha256","e"*64,"--out",str(folder/"proof.bin")],
+                ["/lvl","verify",str(folder/"input.json"),"--proof",str(folder/"proof.bin"),
+                 "--id","d"*64,"--kind","closure"]])
+            for filename,key in (("input.json","input_sha256"),("proof.bin","proof_sha256"),
+                                 ("run.json","run_response_sha256"),("verify.json","verify_response_sha256")):
+                self.assertEqual(record[key],sha256((folder/filename).read_bytes()).hexdigest())
+            self.assertEqual(json.loads((folder/"run.json").read_bytes()),response)
+            self.assertEqual(json.loads((folder/"verify.json").read_bytes()),response)
+            self.assertEqual((folder/"input.json").read_bytes(),bridge.encoded(doc))
+            with self.assertRaises(FileExistsError):
+                bridge.run_lvl("/lvl","/nemo","e"*64,doc,True,folder,retain=True)
+
+    def test_reject_changed_proof(self):
+        doc = bridge.lower(("assert","see","xy","xy",False),bridge.DOMAINS,
+                           bridge.world("see","xy",9))
+        response = {"format_version":1,"status":"verified_complete",
+                    "answer":{"kind":"exists","value":True},
+                    "freshness":"not_checked","authorization":"not_checked",
+                    "ids":{"program":"a"*64,"facts":"b"*64,"query":"c"*64},
+                    "closure_id":"d"*64}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            def fake_exec(argv):
+                (folder/"proof.bin").write_bytes(argv[1].encode())
+                return response
+            with mock.patch.object(bridge,"execute",side_effect=fake_exec):
+                with self.assertRaisesRegex(ValueError,"LVL verify changed input or proof"):
+                    bridge.run_lvl("/lvl","/nemo","e"*64,doc,True,folder,retain=True)
+            self.assertFalse((folder/"verify.json").exists())
+
+
+    def test_bundle_completion_and_interruption(self):
+        # Mock the external parser and LVL only; exercise the real 256-cell
+        # bridge and file writes. These are not real external proof results.
+        decoded = []
+        for row in bridge.paired_scope.build()["items"]:
+            p,d,s,n = bridge.paired_scope.axes(row["ast"])
+            decoded.append(dict(status="OK",act="assert",predicate=p,direction=d,scope=s,negated=n))
+        parser = mock.Mock(stdout=json.dumps(decoded))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            binary = root/"lvl"
+            binary.write_bytes(b"mock LVL")
+            digest = sha256(binary.read_bytes()).hexdigest()
+            playground = root/"playground.html"
+            playground.write_bytes(b"mock parser")
+            def fake_exec(argv):
+                doc = json.loads(Path(argv[2]).read_bytes())
+                return {"format_version":1,"status":"unverified_result",
+                        "answer":{"kind":"exists","value":bridge.local_fixed_point(doc)},
+                        "ids":{"program":"a"*64,"facts":"b"*64,"query":"c"*64},
+                        "freshness":"not_checked","authorization":"not_checked"}
+            target = root/"complete"
+            with mock.patch.object(bridge.subprocess,"run",return_value=parser), \
+                 mock.patch.object(bridge,"execute",side_effect=fake_exec):
+                report = bridge.run(playground,binary,digest,evidence_dir=target)
+                self.assertEqual(report["lvl_status"],"REFERENCE-UNVERIFIED")
+                self.assertEqual(report["lvl_cells"],256)
+                self.assertEqual(json.loads((target/"manifest.json").read_bytes()),report)
+                self.assertEqual(report["evidence_context_sha256"],
+                                 sha256((target/"context.json").read_bytes()).hexdigest())
+                self.assertEqual(len({r["directory"] for r in report["lvl_records"]}),256)
+                for rec in report["lvl_records"]:
+                    folder = target/rec["directory"]
+                    self.assertIn("tavi_surface",rec["cell"])
+                    self.assertIn("lojban_surface",rec["cell"])
+                    self.assertEqual(rec["input_sha256"],sha256((folder/"input.json").read_bytes()).hexdigest())
+                    self.assertEqual(rec["run_response_sha256"],sha256((folder/"run.json").read_bytes()).hexdigest())
+                    self.assertFalse((folder/"proof.bin").exists())
+                with self.assertRaises(FileExistsError):
+                    bridge.run(playground,binary,digest,evidence_dir=target)
+                with self.assertRaisesRegex(ValueError,"requires new evidence directory"):
+                    bridge.run(playground,binary,digest)
+            interrupted = root/"interrupted"
+            with mock.patch.object(bridge.subprocess,"run",return_value=parser), \
+                 mock.patch.object(bridge,"execute",side_effect=ValueError("mock interruption")):
+                with self.assertRaisesRegex(ValueError,"mock interruption"):
+                    bridge.run(playground,binary,digest,evidence_dir=interrupted)
+            self.assertTrue((interrupted/"context.json").exists())
+            self.assertFalse((interrupted/"manifest.json").exists())
 
 
 if __name__ == "__main__":

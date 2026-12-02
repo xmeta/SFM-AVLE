@@ -5,7 +5,6 @@ from itertools import product
 import json
 from pathlib import Path
 import subprocess
-import tempfile
 
 from research.lojban_tavi import scope_compare
 from research.tavi import scope, scope_audit
@@ -14,6 +13,7 @@ from sfm_avle_ref import paired_scope
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PIN = "9f3e4bb611f3fc3bc913eb1f57aa7ab08ebf64f0"
+EVIDENCE_PIN = "a1ff28231e4df0008904b4c385e11ccb2955a983"
 DOMAINS = {"x": ("a0", "a1"), "y": ("b0", "b1")}
 PREDS = ("see", "help")
 DIRECTIONS = ("xy", "yx")
@@ -111,55 +111,87 @@ def execute(argv):
     return json.loads(subprocess.run(argv,check=True,capture_output=True,text=True,timeout=60).stdout)
 
 
+def hex_id(value):
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
+
+
 def check_result(result, expected, status):
     require(isinstance(result, dict), "LVL result mismatch")
     answer = result.get("answer")
     require(isinstance(answer, dict) and type(answer.get("value")) is bool,
             "LVL result mismatch")
-    require(result.get("format_version") == 1 and result.get("status") == status
+    require(type(result.get("format_version")) is int and result["format_version"] == 1
+            and result.get("status") == status
             and answer == {"kind": "exists", "value": expected}
             and result.get("freshness") == "not_checked"
             and result.get("authorization") == "not_checked",
             "LVL result mismatch")
+    ids = result.get("ids")
+    require(isinstance(ids, dict) and set(ids) == {"program", "facts", "query"}
+            and all(hex_id(value) for value in ids.values()), "bad LVL IDs")
 
 
-def run_lvl(binary, nemo, nemo_hash, doc, gold, folder, cell=None):
+def save_json(path, value):
+    raw = encoded(value)
+    with path.open("xb") as output:
+        output.write(raw)
+    return sha256(raw).hexdigest()
+
+
+def run_lvl(binary, nemo, nemo_hash, doc, gold, folder, cell=None, retain=False):
     source = folder / "input.json"
     proof = folder / "proof.bin"
     raw_input = encoded(doc)
-    source.write_bytes(raw_input)
+    if retain:
+        with source.open("xb") as output:
+            output.write(raw_input)
+    else:
+        source.write_bytes(raw_input)
     args = [binary,"run",str(source)]
     if nemo:
         args += ["--nemo",nemo,"--nemo-sha256",nemo_hash,"--out",str(proof)]
     result = execute(args)
     check_result(result,gold,"verified_complete" if nemo else "unverified_result")
+    require(source.read_bytes() == raw_input, "LVL changed input")
     record = {"input_sha256":sha256(raw_input).hexdigest(),"ids":result["ids"],
               "answer":gold,"status":result["status"]}
     if cell is not None:
         record["cell"] = cell
+    if retain:
+        record["run_response_sha256"] = save_json(folder / "run.json", result)
     if nemo:
         cid = result.get("closure_id")
-        require(isinstance(cid, str) and len(cid) == 64
-                and all(c in "0123456789abcdef" for c in cid), "bad closure ID")
+        require(hex_id(cid), "bad closure ID")
         require(proof.is_file(), "missing closure proof")
+        proof_raw = proof.read_bytes()
         checked = execute([binary,"verify",str(source),"--proof",str(proof),
                            "--id",cid,"--kind","closure"])
         check_result(checked,gold,"verified_complete")
         require(checked.get("ids")==result["ids"] and checked.get("closure_id")==cid,
                 "proof context mismatch")
-        record.update({"closure_id":cid,"proof_sha256":sha256(proof.read_bytes()).hexdigest()})
-        proof.unlink()
+        require(source.read_bytes() == raw_input and proof.read_bytes() == proof_raw,
+                "LVL verify changed input or proof")
+        record.update({"closure_id":cid,"proof_sha256":sha256(proof_raw).hexdigest()})
+        if retain:
+            record["verify_response_sha256"] = save_json(folder / "verify.json", checked)
+        else:
+            proof.unlink()
     return record
 
 
-def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None):
+def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, evidence_dir=None):
     raw = (HERE/"lvl_scope_contract.json").read_bytes()
     require(scope_compare.blob(raw)==PIN,"bridge contract changed")
     c = json.loads(raw)
+    evidence_raw = (HERE/"lvl_evidence_contract.json").read_bytes()
+    require(scope_compare.blob(evidence_raw) == EVIDENCE_PIN, "evidence contract changed")
+    evidence_contract = json.loads(evidence_raw)
+    require(evidence_contract["parent"]["blob"] == PIN, "evidence parent mismatch")
     for path,pin in c["parents"].items():
         require(scope_compare.blob((ROOT/path).read_bytes())==pin,"parent changed: "+path)
     require(bool(binary)==bool(binary_hash) and bool(nemo)==bool(nemo_hash) and (not nemo or binary),
             "binary and approved digest must be paired")
+    require(bool(binary) == (evidence_dir is not None), "LVL execution requires new evidence directory")
     if binary:
         binary = checked_binary(binary,binary_hash)
     if nemo:
@@ -181,36 +213,59 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None):
     require(len(decoded)==16,"parser response count")
     records = []
     cells = 0
-    with tempfile.TemporaryDirectory(prefix="sfm-lvl-") as temp:
-        folder = Path(temp)
-        for row,expected,ir,tmsg in zip(rows,axes_list,decoded,tmsgs,strict=True):
-            require(ir["status"]=="OK","Lojban surface rejected")
-            la = tuple(ir[k] for k in ("act","predicate","direction","scope","negated"))
-            ta = scope.decode(tmsg)
-            require(la==ta==expected,"decoder axes mismatch")
-            _,p,d,s,n = expected
-            for mask,gold in enumerate(row["world_truth"]):
-                require(gold==scope_audit.oracle(s,n,mask),"parent oracle mismatch")
-                w = world(p,d,mask)
-                left,right = lower(la,DOMAINS,w),lower(ta,DOMAINS,w)
-                require(encoded(left)==encoded(right),"target mismatch")
-                require(local_fixed_point(left)==gold,"finite Horn semantics mismatch")
-                # Actual Tavi interpreter independently evaluates the same 2x2 world.
-                native = {(q,a,b):value for (q,e,a,b),value in w.items()}
-                require(scope.interpret(tmsg,{"A":DOMAINS["x"],"B":DOMAINS["y"]},native)
-                        ==("assert",gold),"Tavi runtime mismatch")
-                cells += 1
-                if binary:
-                    cell = {"predicate":p,"direction":d,"scope":s,"negated":n,"mask":mask}
-                    records.append(run_lvl(binary,nemo,nemo_hash,left,gold,folder,cell))
+    context_sha256 = None
+    if evidence_dir is not None:
+        evidence_dir = Path(evidence_dir).resolve()
+        evidence_dir.mkdir(exist_ok=False)
+        context_sha256 = save_json(evidence_dir / "context.json", {
+            "protocol": evidence_contract["id"], "contract_sha256": sha256(evidence_raw).hexdigest(),
+            "parent_contract_sha256": sha256(raw).hexdigest(),
+            "lvl_expected_source_commit": evidence_contract["lvl"]["commit"],
+            "lvl_executable_sha256": binary_hash, "nemo_executable_sha256": nemo_hash,
+            "playground_sha256": sha256(Path(playground).read_bytes()).hexdigest(),
+            "source_to_binary_provenance": "NOT-ATTESTED", "expected_cells": 256})
+    for row,expected,ir,tmsg,lmsg in zip(rows,axes_list,decoded,tmsgs,lmsgs,strict=True):
+        require(ir["status"]=="OK","Lojban surface rejected")
+        la = tuple(ir[k] for k in ("act","predicate","direction","scope","negated"))
+        ta = scope.decode(tmsg)
+        require(la==ta==expected,"decoder axes mismatch")
+        _,p,d,s,n = expected
+        for mask,gold in enumerate(row["world_truth"]):
+            require(gold==scope_audit.oracle(s,n,mask),"parent oracle mismatch")
+            w = world(p,d,mask)
+            left,right = lower(la,DOMAINS,w),lower(ta,DOMAINS,w)
+            require(encoded(left)==encoded(right),"target mismatch")
+            require(local_fixed_point(left)==gold,"finite Horn semantics mismatch")
+            # Actual Tavi interpreter independently evaluates the same 2x2 world.
+            native = {(q,a,b):value for (q,e,a,b),value in w.items()}
+            require(scope.interpret(tmsg,{"A":DOMAINS["x"],"B":DOMAINS["y"]},native)
+                    ==("assert",gold),"Tavi runtime mismatch")
+            cells += 1
+            if binary:
+                cell = {"predicate":p,"direction":d,"scope":s,"negated":n,"mask":mask}
+                name = f"cell-{cells-1:03d}"
+                cell_folder = evidence_dir / name
+                cell_folder.mkdir()
+                cell.update({"tavi_surface":tmsg,"lojban_surface":lmsg})
+                record = run_lvl(binary,nemo,nemo_hash,left,gold,cell_folder,cell,retain=True)
+                record["directory"] = name
+                records.append(record)
     require(cells==256 and len(records)==(256 if binary else 0),"denominator mismatch")
-    return {"protocol":c["id"],"contract_sha256":sha256(raw).hexdigest(),
+    report = {"protocol":c["id"],"contract_sha256":sha256(raw).hexdigest(),
             "matched_target_cells":cells,"source_surfaces_per_candidate":16,
             "local_ground_horn_matches":cells,"lvl_status":
             ("VERIFIED-COMPLETE" if nemo else "REFERENCE-UNVERIFIED" if binary else "NOT-RUN"),
             "lvl_executable_sha256":binary_hash,"nemo_executable_sha256":nemo_hash,
             "lvl_cells":len(records),"lvl_records":records,
             "currentness":"NOT-CHECKED","authorization":"NOT-CHECKED","certification_effect":"NONE"}
+    if evidence_dir is not None:
+        require(len(records) == 256, "incomplete evidence")
+        observed_context = sha256((evidence_dir/"context.json").read_bytes()).hexdigest()
+        require(observed_context == context_sha256, "evidence context changed")
+        report["evidence_protocol"] = evidence_contract["id"]
+        report["evidence_context_sha256"] = context_sha256
+        save_json(evidence_dir/"manifest.json", report)
+    return report
 
 
 if __name__ == "__main__":
@@ -220,6 +275,7 @@ if __name__ == "__main__":
     cli.add_argument("--lvl-sha256")
     cli.add_argument("--nemo")
     cli.add_argument("--nemo-sha256")
+    cli.add_argument("--evidence-dir",type=Path)
     args = cli.parse_args()
-    print(json.dumps(run(args.playground,args.lvl,args.lvl_sha256,args.nemo,args.nemo_sha256),
+    print(json.dumps(run(args.playground,args.lvl,args.lvl_sha256,args.nemo,args.nemo_sha256,args.evidence_dir),
                      sort_keys=True,indent=2))

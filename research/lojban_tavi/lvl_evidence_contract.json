@@ -1,0 +1,21 @@
+{
+  "id": "SFM-AVLE-LVL-EVIDENCE/0.1.0",
+  "parent": {
+    "path": "research/lojban_tavi/lvl_scope_contract.json",
+    "blob": "9f3e4bb611f3fc3bc913eb1f57aa7ab08ebf64f0"
+  },
+  "lvl": {
+    "commit": "c0f203d9297bf78b69a57ab125476ec5fca5b640",
+    "inspect_blob": "84b4c601f51b81a644137ca0a783e34ce839d0b9",
+    "cli_blob": "92fda43dd4f71512cbd05e4bbb91ac58d28a65fe",
+    "ids": [
+      "program",
+      "facts",
+      "query"
+    ],
+    "id_format": "64 lowercase hexadecimal ASCII digits",
+    "format_version": 1
+  },
+  "policy": "Optional actual LVL execution requires a new evidence directory. Every successful cell retains exact input JSON, source surfaces and axes, parsed run response, optional closure proof and parsed verify response; manifest binds file bytes by SHA256. Report completed only after all 256 cells; interrupted directory is incomplete, must not be reused. Verify proof ID against run ID and compare program/facts/query IDs; no source or runtime authenticity claim.",
+  "limits": "No private repository credentials or binaries added to CI. Mock tests demonstrate persistence and rejection, not real proof validity. Replay requires approved LVL binary; no currentness, authorization or certification."
+}
