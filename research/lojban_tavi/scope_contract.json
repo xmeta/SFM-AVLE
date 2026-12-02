@@ -75,6 +75,7 @@
   },
   "fidelity": "Pinned parser must fully consume ASCII surface, untruncated AST; all non-space bytes covered by AST leaves; strict registered grammar over AST-witnessed terminal tokens; independently compare exact normalized axes and finite-world truth. Reject unsupported surface rather than claim invalid Lojban globally.",
   "controls": "All four structural axis flips are legal, independently checked against intended axes and world gold; reject repeated/unbound binders, invalid domain/quantifier correspondence, missing restriction, extra tokens, and out-of-register input. Preserve denominators for all candidates; abort rather than omit failures.",
-  "cost": "Canonical assertion only: count vowels and subtract ai, au, ei, oi diphthongs (none in registered tokens); apostrophe separates syllables. ASCII bytes including spaces. Shared setup not measured; no class-optimal claim, no participant/audio/general-language claims.",
-  "limits": "No native Lojban question comparison; no LVL link yet; no novel lexical primitives, no generalized quantification or arbitrary grammar, no acoustic/learning measurement."
+  "cost": "Canonical assertion only: count vowels and subtract ai, au, ei, oi diphthongs within a token; poi contains oi and is one syllable; apostrophe separates syllables. ASCII bytes including spaces. Shared setup not measured; no class-optimal claim, no participant/audio/general-language claims.",
+  "limits": "No native Lojban question comparison; no LVL link yet; no novel lexical primitives, no generalized quantification or arbitrary grammar, no acoustic/learning measurement.",
+  "pre_execution_erratum": "Corrected the initial registration's erroneous parenthetical that no diphthongs occur: poi contains oi. No results had been obtained; the intended Lojban syllable rule is unchanged."
 }
