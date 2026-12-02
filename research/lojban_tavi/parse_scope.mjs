@@ -67,7 +67,7 @@ function readTree(message, bytes) {
 }
 
 // Restricted terminal grammar; all terminal bytes are witnessed by the actual AST.
-function lower(tree) {
+function lower(tree, message) {
   requireFragment(tree.rule === "text", "Expected text AST");
   const leaves = [];
   function visit(node) {
@@ -77,6 +77,8 @@ function lower(tree) {
   visit(tree);
   const words = leaves.flatMap(leaf => leaf.text.trim().split(/ +/));
   requireFragment(words.every(Boolean), "Empty terminal");
+  // AST segmentation may hide omitted spaces between adjacent cmavo.
+  requireFragment(words.join(" ") === message, "Noncanonical terminal spacing");
   const lex = contract.lexicon;
   let pos = 0;
   const take = () => words[pos++];
@@ -122,7 +124,7 @@ function parse(message) {
   if (astError) return { status: "RESOURCE_LIMIT", astError };
   if (astConsumed !== bytes.length) return { status: "PARTIAL_CONSUMPTION", astConsumed };
   try {
-    return { status: "OK", ...lower(readTree(message, bytes.length)) };
+    return { status: "OK", ...lower(readTree(message, bytes.length), message) };
   } catch (error) {
     if (error instanceof Rejected) return { status: error.status, detail: error.message };
     throw error;
