@@ -105,6 +105,10 @@ jobs:
         env:
           SFM_DIAGNOSTIC_TEST_REFERENCE: ${{ github.workspace }}/diagnostic-original-reference
         run: python -B -m unittest discover -s validation/empirical -p test_comp_diagnostics.py -v
+      - name: Test target-use sensitivity research prototype
+        run: |
+          python -B -m unittest research.target_use.test_target_use -v
+          python -B -m research.target_use.target_use research/target_use/example.json > /tmp/target-use-scenario.json
       - name: Run construct-validation reference suite
         run: python validation/run_validation.py
   specification-draft:
