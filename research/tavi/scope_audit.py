@@ -45,6 +45,40 @@ def reject(call, name):
     raise ValueError("accepted invalid control: " + name)
 
 
+def registered_names(contract):
+    """Derive the census population from the pinned specification, not the candidate."""
+    registered = tuple(contract["lexicon"]["variables"])
+    require(len(registered) == len(set(registered)) == 4, "invalid registered variables")
+    require(len(scope.NAMES) == len(registered) and set(scope.NAMES) == set(registered),
+            "candidate variable inventory differs from contract")
+    return list(permutations(registered, 2))
+
+
+def registered_surface(contract, act, predicate, direction, order, negated, names):
+    """Independent surface witness for the exact registered spelling and binding."""
+    lex = contract["lexicon"]
+    def token(category, meaning):
+        return next(k for k, v in lex[category].items() if v == meaning)
+    var = dict(zip("xy", names, strict=True))
+    words = [token("acts", act)]
+    if negated:
+        words.append(lex["negation"])
+    for v in order:
+        quant, domain = ("forall", "A") if v == "x" else ("exists", "B")
+        words.extend((token("quantifiers", quant), var[v], token("domains", domain)))
+    words.extend((token("predicates", predicate), var[direction[0]], var[direction[1]]))
+    return " ".join(words)
+
+
+def invalid_domain_cases():
+    # Complete relation maps *for these inputs* isolate each invalid-domain condition.
+    return {
+        "overlapping domains": ({"A": ("a",), "B": ("a",)},
+                                {("see", "a", "a"): True, ("help", "a", "a"): True}),
+        "empty domain": ({"A": (), "B": ("b",)}, {}),
+    }
+
+
 def run():
     raw = (HERE / "scope_contract.json").read_bytes()
     require(blob(raw) == PIN, "contract changed")
@@ -53,7 +87,7 @@ def run():
     require(blob((ROOT / parent["path"]).read_bytes()) == parent["git_blob"], "parent changed")
     census = paired_scope.build()
     require(census["protocol_id"] == parent["protocol"], "parent protocol changed")
-    names = list(permutations(scope.NAMES, 2))
+    names = registered_names(contract)
     surfaces = set()
     assertions = set()
     cells = 0
@@ -64,9 +98,10 @@ def run():
         p, d, s, n = paired_scope.axes(row["ast"])
         gold = row["world_truth"]
         require(gold == [oracle(s, n, m) for m in range(16)], "independent oracle disagreement")
-        for act in ("assert", "ask"):
+        for act in contract["census"]["acts"]:
             for pair in names:
-                msg = scope.encode(act, p, d, s, n, pair)
+                msg = registered_surface(contract, act, p, d, s, n, pair)
+                require(scope.encode(act, p, d, s, n, pair) == msg, "registered surface mismatch")
                 require(msg not in surfaces, "surface collision")
                 surfaces.add(msg)
                 require(scope.decode(msg) == (act, p, d, s, n), "structural mismatch")
@@ -110,9 +145,15 @@ def run():
         "extra token": good + " pu",
         "invalid whitespace": good.replace(" ve ", "  ve "),
         "unknown act": "za" + good[2:],
+        "unregistered first binder": "da ve zu de se tu di re zu tu",
+        "unregistered second binder": "da ve pu de se zu di re pu zu",
     }
+    require("zu" not in contract["lexicon"]["variables"], "invalid control is registered")
     for name, msg in invalid.items():
         reject(lambda: scope.decode(msg), name)
+    for pair in (("zu", "tu"), ("pu", "zu")):
+        reject(lambda: scope.encode("assert", "see", "xy", "xy", False, pair),
+               "encode unregistered binder")
     complete = world("see", "xy", 9)
     incomplete = dict(complete)
     incomplete.pop(next(iter(incomplete)))
@@ -121,8 +162,7 @@ def run():
     for name, domains, relations in (
         ("incomplete world", DOMAINS, incomplete),
         ("nonboolean relation value", DOMAINS, nonbool),
-        ("overlapping domains", {"A": ("a",), "B": ("a",)}, complete),
-        ("empty domain", {"A": (), "B": ("b",)}, complete),
+        *((name, domains, relations) for name, (domains, relations) in invalid_domain_cases().items()),
     ):
         reject(lambda: scope.interpret(good, domains, relations), name)
     # Unequal cardinalities: the interpreter is not a census-only decoder.
@@ -135,11 +175,13 @@ def run():
     require(scope.interpret(good, unequal, rel) == ("assert", False), "unequal domain witness failure")
     return {"contract_sha256": sha256(raw).hexdigest(),
             "protocol": contract["id"], "evidence": contract["role"],
-            "structures": 16, "alpha_name_pairs": len(names), "assertion_surfaces": len(assertions),
+            "structures": 16, "registered_variables": contract["lexicon"]["variables"],
+            "alpha_name_pairs": len(names), "assertion_surfaces": len(assertions),
             "surfaces": len(surfaces), "matching_cells": cells, "worlds_per_surface": 16,
             "contrast_checks": contrast_checks, "contrast_truth_changes": contrasts,
             "invalid_rejected": sorted([*invalid, "incomplete world", "nonboolean relation value",
                                         "overlapping domains", "empty domain"]),
+            "unregistered_encoder_rejections": 2,
             "unequal_domain_controls": 2,
             "canonical_assertion_cost": {"denominator": len(costs),
                                          "syllables_total": sum(a for a,b in costs),
