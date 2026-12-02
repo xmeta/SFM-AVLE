@@ -93,6 +93,30 @@ class TargetUseTest(unittest.TestCase):
         self.assertEqual(rev_contrasts[("lojban", "tavi")]["higher_candidate"], "tavi")
         self.assertEqual(rev_contrasts[("lojban", "tavi")]["a_minus_b"], ["-27/50", "-27/50"])
 
+    def test_observed_scope_structure_coverage(self):
+        raw=(Path(__file__).parent/"scope_structure_observed.json").read_bytes()
+        result=t.calculate(raw)
+        self.assertEqual(result["benchmark_n"],16)
+        self.assertEqual(result["benchmark_mean"],{"ja":"1","en":"1","mini":"1"})
+        self.assertEqual(result["target_status"],"UNKNOWN-TARGET-DISTRIBUTION")
+        self.assertIsNone(result["target"])
+        self.assertEqual(result["alternatives"],{})
+        self.assertEqual(result["applied_use_claim"],"NOT-ASSESSED")
+        self.assertEqual(result["certification_effect"],"NONE")
+        missing=[r for r in result["strata"] if r["benchmark_n"]==0]
+        self.assertEqual(len(missing),5)
+        self.assertTrue(all(all(v is None for v in r["rates"].values()) for r in missing))
+        # Arithmetic illustration only: not a registered or estimated target distribution.
+        data=json.loads(raw)
+        data["target_weights"]={r["id"]:0 for r in data["strata"]}
+        data["target_weights"].update({"structure-base":100000,"world-reasoning":900000})
+        alt=self.calc(data)["target"]
+        self.assertEqual(alt["design_frequency_tv"],"9/10")
+        for v in alt["candidates"].values():
+            self.assertEqual(v["conditional_range"],["1/10","1"])
+            self.assertEqual(v["status"],"INCOMPLETE-COVERAGE")
+        self.assertTrue(all(v["a_minus_b"]==["-9/10","9/10"] for v in alt["contrasts"]))
+
 
 if __name__=="__main__":
     unittest.main()
