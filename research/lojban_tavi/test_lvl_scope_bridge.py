@@ -258,5 +258,17 @@ class FiniteScopeBridgeTest(unittest.TestCase):
             self.assertFalse((interrupted/"manifest.json").exists())
 
 
+    def test_external_json_boundaries(self):
+        for raw in ('{"x":1,"x":2}','{"x":1e999}','{"x":-1e999}'):
+            with mock.patch.object(bridge.subprocess,"run",return_value=mock.Mock(stdout=raw)):
+                with self.assertRaises(ValueError):
+                    bridge.execute(["/mock-lvl","run","input.json"])
+                with self.assertRaises(ValueError):
+                    bridge.run(Path("/mock-playground.html"))
+        with mock.patch.object(bridge.subprocess,"run",
+                               return_value=mock.Mock(stdout='{"x":1e3}')):
+            self.assertEqual(bridge.execute(["/mock-lvl","run","input.json"]),{"x":1000.0})
+
+
 if __name__ == "__main__":
     unittest.main()
