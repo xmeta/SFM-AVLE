@@ -11,11 +11,17 @@ from research.lojban_tavi import lvl_scope_bridge as bridge, lvl_bundle_verify a
 
 class BundleTest(unittest.TestCase):
     def test_strict_json(self):
-        for raw in (b'{"x":1,"x":2}',b'{"x":NaN}',b'{"x":Infinity}'):
+        for raw in (b'{"x":1,"x":2}',b'{"x":NaN}',b'{"x":Infinity}',
+                    b'{"x":-Infinity}',b'{"x":1e999}',b'{"x":-1e999}',
+                    b'{"nested":[{"x":1e999}]}'):
             with self.assertRaises(ValueError):
                 verifier.strict_json(raw)
+        self.assertEqual(verifier.strict_json(b'{"x":1e3,"y":-1e3}'),{"x":1000.0,"y":-1000.0})
         with self.assertRaises(ValueError):
             verifier.exact({"x":True},{"x":1},"type mismatch")
+        for value in (float("inf"),float("-inf"),float("nan")):
+            with self.assertRaises(ValueError):
+                bridge.encoded({"x":value})
 
     def test_full_closure_bundle_and_tampering(self):
         decoded = []
@@ -82,6 +88,23 @@ class BundleTest(unittest.TestCase):
                     verifier.verify(bundle,playground)
                 source.write_bytes(original_input)
                 manifest.write_bytes(original)
+                # Rehash the tampered response so the JSON guard, not the digest
+                # check, must reject positive and negative exponent overflow.
+                for filename,key in (("run.json","run_response_sha256"),
+                                     ("verify.json","verify_response_sha256")):
+                    response_path = bundle/"cell-000"/filename
+                    response_raw = response_path.read_bytes()
+                    for token in (b"1e999",b"-1e999"):
+                        tampered = response_raw.rstrip()[:-1] + b',"model_atoms":' + token + b'}'
+                        response_path.write_bytes(tampered)
+                        bad = json.loads(original)
+                        bad["lvl_records"][0][key] = sha256(tampered).hexdigest()
+                        manifest.write_bytes(bridge.encoded(bad))
+                        with self.assertRaisesRegex(ValueError,"nonfinite JSON number"):
+                            verifier.verify(bundle,playground)
+                    response_path.write_bytes(response_raw)
+                    manifest.write_bytes(original)
+                self.assertEqual(verifier.verify(bundle,playground)["bundle_cells"],256)
                 extra = bundle/"extra"
                 extra.write_bytes(b"unexpected")
                 with self.assertRaisesRegex(ValueError,"inventory"):
