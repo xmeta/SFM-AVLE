@@ -1,7 +1,6 @@
 name: Novel primitive parity audit
 on:
-  push:
-  pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
