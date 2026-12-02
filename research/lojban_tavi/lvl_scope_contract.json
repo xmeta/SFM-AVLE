@@ -1,0 +1,47 @@
+{
+  "id": "SFM-AVLE-LVL-FINITE-SCOPE/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT; finite semantics bridge, not native LVL quantifier frontend or certification",
+  "parents": {
+    "research/lojban_tavi/scope_contract.json": "065bc334293ed6a7f0120b06b612720203a0dd72",
+    "research/lojban_tavi/parse_scope.mjs": "4c40034d622bc6ee8b44341600282a44def0883a",
+    "research/tavi/scope.py": "ef510b55686f3479f20def003ac164d379f3d323",
+    "research/tavi/scope_contract.json": "c72f017471e2d0cf55b489b8687b5803303921ec",
+    "reference/sfm_avle_ref/paired_scope.py": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027"
+  },
+  "lvl": {
+    "repository": "xmeta/lojban-verified-logic",
+    "accepted_b2_commit": "c0f203d9297bf78b69a57ab125476ec5fca5b640",
+    "spec_frontends_blob": "8b667d6ac68212ff3acd8a5783c4738ec6ff6a99",
+    "cli_blob": "92fda43dd4f71512cbd05e4bbb91ac58d28a65fe",
+    "profile": "json/v1",
+    "note": "Private repository. Explicit approved executable and SHA256 required; source-to-binary provenance external."
+  },
+  "domain": {
+    "A": [
+      "a0",
+      "a1"
+    ],
+    "B": [
+      "b0",
+      "b1"
+    ],
+    "flag": [
+      "ok"
+    ]
+  },
+  "world": "Complete Boolean truth values for both predicates and directions, as #79. Each tuple encoded exactly once on true or false rail. Reject missing values.",
+  "lowering": "Normalize actual candidate decoder output. Outer negation dualizes both quantifiers and chooses false rail. Inner forall becomes one ground Horn rule with all instances, exists one single-body rule per instance. Outer forall combines all inner results; exists one rule per witness. Query sat(ok). Fixed nonempty 2x2 only.",
+  "census": {
+    "structures": 16,
+    "worlds": 16,
+    "matched_cells": 256,
+    "candidates": [
+      "tavi",
+      "lojban"
+    ],
+    "surface_per_candidate": 16
+  },
+  "validation": "Independent parent truth vector and row/column oracle; decode both surfaces and compare axes, compile each independently, compare target JSON, evaluate ground Horn fixed point. Actual LVL CLI optional; verify complete closure using approved Nemo and explicit verify if supplied. Without private executable report NOT-RUN.",
+  "controls": "Reject nonassertion, malformed axes, missing or extra relation keys, non-Boolean values, unsupported domain sizes. Test scope witness and negation.",
+  "limits": "No general first-order logic, native LVL Lojban quantifier parsing, external currentness, authorization, B3 machine proof, or source-to-binary attestation."
+}
