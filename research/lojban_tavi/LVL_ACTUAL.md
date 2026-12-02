@@ -1,12 +1,12 @@
-# 実LVLによる有限量化断片の受入証拠
+# 有限量化断片に対する外部検証器の実験記録
 
-Issue #77 第4基準の受入候補。既存の量化・証拠・バンドル契約は変更しない。
+Issue #77 の非規範的な補助証拠。2026-12-02の方針修正により特定処理系との接続は受入条件ではない。既存の量化・証拠・バンドル契約は歴史的実験の再現用に保持する。SFM-AVLEの評価・認証にLVLは必須でない。
 
 ## 実行の固定情報
 
 - SFM-AVLE: `fc40b7315b78d2684c4c4b3873587dd0ed107e9b`（#87マージ）
 - LVL: `c0f203d9297bf78b69a57ab125476ec5fca5b640`（B2受入版）
-- LVL研究PR: [xmeta/lojban-verified-logic#70](https://github.com/xmeta/lojban-verified-logic/pull/70)、HEAD `e4d290d8f92cbb6b0763e499c1871f72246d4e85`。CI checkoutはPR merge ref `9401c93b00b03ff74fd11d1c6d36dcfb494556e4`（ログとbuild-context一致）。研究PR自体の査読・恒久保持は別判断。
+- LVL研究PR: [xmeta/lojban-verified-logic#70](https://github.com/xmeta/lojban-verified-logic/pull/70)、HEAD `e4d290d8f92cbb6b0763e499c1871f72246d4e85`。CI checkoutはPR merge ref `9401c93b00b03ff74fd11d1c6d36dcfb494556e4`（ログとbuild-context一致）。研究PRは方針修正により未マージで終了。実行履歴・コミットは保持する。
 - [実行run 46813455241](https://github.com/xmeta/lojban-verified-logic/actions/runs/46813455241)、job `143229152772`。2026-12-02、全ステップ成功。ログの実出力 `Actual LVL reference 256/256; closure 256/256; independent replay 256/256`。
 - LVL executable SHA-256: `9d6db6ab6a12edf6d506a83854c4819209ae9e81d95a3b5aac896ce0ef6b72ae`。Rust/Cargo 1.97.1、Python 3.12.16、Node 22.23.5、Nemo CLI 0.10.1。Nemo archive SHA-256 `2f659c3803fa7b9a4ce1c9449803038e04562d74d83e5cd325cca43b4fcdd6f9`、実行ファイルSHA-256 `c40cf3c07d52d4e78d8562353beeed53d0db1ec96d9364b04e1a063c4fb37308`。
 - [artifact 15572406501](https://github.com/xmeta/lojban-verified-logic/actions/runs/46813455241/artifacts/15572406501)、897512 bytes、SHA-256 `b64b6d0e438c94b323d8ca3d35b38f2a02765373543200cf155f714fd729d160`。有効期限は2027-03-02T04:56:28Z。成果物本体はこのPRへ複製しない。期限切れ前の別途保存または固定版での再生成が必要。
@@ -22,8 +22,8 @@ python -B -m research.lojban_tavi.audit_lvl_actual /path/to/github-actions-artif
 cmp /tmp/actual-audit.json research/lojban_tavi/lvl_actual_audit_result.json
 ```
 
-この監査は固定されたZIPに限定し、ハッシュ一致を出所認証と解釈しない。手元でLVLを再ビルドして証明本体を再検証したわけではない（local_proof_replay=NOT-RUN）。実際の証明検査は上記CI内で実行済み。第三者はLVL研究PRの固定ドライバで再生成可能であるが、研究PRの承認・再生成は未確認。
+この監査は固定されたZIPに限定し、ハッシュ一致を出所認証と解釈しない。手元でLVLを再ビルドして証明本体を再検証したわけではない（local_proof_replay=NOT-RUN）。実際の証明検査は上記CI内で実行済み。固定ドライバは研究PRの履歴に残る。再生成は未確認であり、恒常的な連携・再生成の保守は本研究の要求としない。
 
-## 受入判断
+## 証拠の利用範囲
 
-第4基準の対応断片に対して、量化・束縛・二項関係（多項関係の限定断片）、新規原子、単一データビット故障の条件付き検出・再送、および実LVL接続の証拠が揃った。第4基準のチェックはこの記録の査読・受入後に判断し、現時点では変更しない。第5基準（人間・AI・音声の実証）は未完了。一般の一階述語論理、任意の多項関係、現実世界の真偽、現行性・認可、B3機械証明、言語全体の優位性、認証効果は主張しない。
+本記録が追加する証拠は固定有限量化断片の外部検証に限る。第4基準は、処理系から独立した金標準による量化・束縛・二項関係、新規原子、誤り耐性の既存結果を個別に査読して判断する。本記録だけで第4基準の完了を宣言しない。第5基準（人間・AI・音声の実証）は未完了。一般の一階述語論理、任意の多項関係、現実世界の真偽、現行性・認可、B3機械証明、言語全体の優位性、認証効果は主張しない。
