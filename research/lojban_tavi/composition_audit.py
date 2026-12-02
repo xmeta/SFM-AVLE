@@ -153,6 +153,39 @@ def scope_extension():
             "comparison": "NOT-ASSESSABLE", "lvl": "NOT-RUN"}
 
 
+def attributed_resources(contract, parent, inventory, external):
+    """Registered file attribution, not the dependency closure of a command."""
+    families = contract["resources"]
+    common = set(families["common"]) | set(families["evaluator"])
+    def size(paths):
+        return sum(inventory[p]["bytes"] for p in paths)
+    shared_bytes = size(common)
+    resources = {}
+    for group, members in parent["classes"].items():
+        for name in members:
+            code = group == "payload-code-16-monosyllables"
+            family = ("lojban" if name.startswith("lojban") else "tavi") + ("_code" if code else "_literal")
+            specific = set(families[family]) - common
+            attributed = common | specific
+            specs = {p for p in attributed if p.endswith(".md")}
+            resources[name] = {
+                "candidate_specific_paths": sorted(specific),
+                "shared_local_bytes": shared_bytes,
+                "candidate_specific_local_bytes": size(specific),
+                "attributed_local_total_bytes": size(attributed),
+                "attributed_code_and_data_bytes": size(attributed - specs),
+                "attributed_spec_bytes": size(specs),
+                "external_parser": external if name.startswith("lojban") else None,
+                "learning": "NOT-MEASURED", "introduction": "NOT-MEASURED"}
+    return {
+        "resource_accounting_schema": "ATTRIBUTED-LOCAL-FILES/1.0.0",
+        "resource_accounting_scope": "Registered file attribution; not a minimal decoder or executable dependency closure.",
+        "shared_resources": {"paths": sorted(common), "local_bytes": shared_bytes},
+        "runtime_dependency_closure": {"state": "NOT-MEASURED", "bytes": None},
+        "candidate_resources": resources,
+    }
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("playground", type=Path)
@@ -164,33 +197,14 @@ def main():
     html = args.playground.read_bytes()
     require(sha256(html).hexdigest() == parent["parser"]["html_sha256"], "parser HTML digest mismatch")
     external = dict(parent["parser"], html_bytes=len(html))
-    families = contract["resources"]
-    resources = {}
-    for group, members in parent["classes"].items():
-        for name in members:
-            code = group == "payload-code-16-monosyllables"
-            family = ("lojban" if name.startswith("lojban") else "tavi") + ("_code" if code else "_literal")
-            common = set(families["common"])
-            logical = set(families[family])
-            logical.add("research/lojban_tavi/compare.py")
-            executed = common | logical | set(families["evaluator"]) | {
-                "research/tavi/compact.py", "research/tavi/language.py"}
-            # Specifications are distributed resources, not imported executable code.
-            specs = {p for p in executed if p.endswith(".md")}
-            resources[name] = {
-                "common": sorted(common), "logical": sorted(logical),
-                "executed_harness_and_distribution": sorted(executed),
-                "unique_local_bytes": sum(inventory[p]["bytes"] for p in executed),
-                "spec_bytes": sum(inventory[p]["bytes"] for p in specs),
-                "external_parser": external if name.startswith("lojban") else None,
-                "learning": "NOT-MEASURED", "introduction": "NOT-MEASURED"}
+    accounting = attributed_resources(contract, parent, inventory, external)
     lexgen = lexgen_run.load()
     require(len(lexgen["benchmark"]["items"]) == 10, "LEXGEN denominator mismatch")
     replay = lexgen_run.replay(lexgen, lexgen_run.observe(lexgen))
     expected = (ROOT / "research/lexgen/results.json").read_bytes()
     require(lexgen_run.encoded_json(replay) == expected, "LEXGEN replay mismatch")
     out = {"contract_sha256": digest, "resource_inventory": inventory,
-           "candidate_resources": resources, "composition_bounds": bounds(parent, prior),
+           **accounting, "composition_bounds": bounds(parent, prior),
            "tavi_runtime": actual_tavi(parent), "scope_extension": scope_extension(),
            "lexgen": {"denominator": 10, "status": "PARENT-REPLAY-MATCH",
                       "candidates": sorted(lexgen_run.ADAPTERS),
