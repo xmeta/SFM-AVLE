@@ -5,7 +5,6 @@ from itertools import product
 import json
 from pathlib import Path
 import subprocess
-import tempfile
 
 from research.lojban_tavi import scope_compare
 from research.tavi import scope, scope_audit
@@ -214,44 +213,43 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, ev
     require(len(decoded)==16,"parser response count")
     records = []
     cells = 0
+    context_sha256 = None
     if evidence_dir is not None:
         evidence_dir = Path(evidence_dir).resolve()
         evidence_dir.mkdir(exist_ok=False)
-        save_json(evidence_dir / "context.json", {
+        context_sha256 = save_json(evidence_dir / "context.json", {
             "protocol": evidence_contract["id"], "contract_sha256": sha256(evidence_raw).hexdigest(),
             "parent_contract_sha256": sha256(raw).hexdigest(),
             "lvl_expected_source_commit": evidence_contract["lvl"]["commit"],
             "lvl_executable_sha256": binary_hash, "nemo_executable_sha256": nemo_hash,
             "playground_sha256": sha256(Path(playground).read_bytes()).hexdigest(),
             "source_to_binary_provenance": "NOT-ATTESTED", "expected_cells": 256})
-    with tempfile.TemporaryDirectory(prefix="sfm-lvl-") as temp:
-        folder = Path(temp)
-        for row,expected,ir,tmsg,lmsg in zip(rows,axes_list,decoded,tmsgs,lmsgs,strict=True):
-            require(ir["status"]=="OK","Lojban surface rejected")
-            la = tuple(ir[k] for k in ("act","predicate","direction","scope","negated"))
-            ta = scope.decode(tmsg)
-            require(la==ta==expected,"decoder axes mismatch")
-            _,p,d,s,n = expected
-            for mask,gold in enumerate(row["world_truth"]):
-                require(gold==scope_audit.oracle(s,n,mask),"parent oracle mismatch")
-                w = world(p,d,mask)
-                left,right = lower(la,DOMAINS,w),lower(ta,DOMAINS,w)
-                require(encoded(left)==encoded(right),"target mismatch")
-                require(local_fixed_point(left)==gold,"finite Horn semantics mismatch")
-                # Actual Tavi interpreter independently evaluates the same 2x2 world.
-                native = {(q,a,b):value for (q,e,a,b),value in w.items()}
-                require(scope.interpret(tmsg,{"A":DOMAINS["x"],"B":DOMAINS["y"]},native)
-                        ==("assert",gold),"Tavi runtime mismatch")
-                cells += 1
-                if binary:
-                    cell = {"predicate":p,"direction":d,"scope":s,"negated":n,"mask":mask}
-                    name = f"cell-{cells-1:03d}"
-                    cell_folder = evidence_dir / name
-                    cell_folder.mkdir()
-                    cell.update({"tavi_surface":tmsg,"lojban_surface":lmsg})
-                    record = run_lvl(binary,nemo,nemo_hash,left,gold,cell_folder,cell,retain=True)
-                    record["directory"] = name
-                    records.append(record)
+    for row,expected,ir,tmsg,lmsg in zip(rows,axes_list,decoded,tmsgs,lmsgs,strict=True):
+        require(ir["status"]=="OK","Lojban surface rejected")
+        la = tuple(ir[k] for k in ("act","predicate","direction","scope","negated"))
+        ta = scope.decode(tmsg)
+        require(la==ta==expected,"decoder axes mismatch")
+        _,p,d,s,n = expected
+        for mask,gold in enumerate(row["world_truth"]):
+            require(gold==scope_audit.oracle(s,n,mask),"parent oracle mismatch")
+            w = world(p,d,mask)
+            left,right = lower(la,DOMAINS,w),lower(ta,DOMAINS,w)
+            require(encoded(left)==encoded(right),"target mismatch")
+            require(local_fixed_point(left)==gold,"finite Horn semantics mismatch")
+            # Actual Tavi interpreter independently evaluates the same 2x2 world.
+            native = {(q,a,b):value for (q,e,a,b),value in w.items()}
+            require(scope.interpret(tmsg,{"A":DOMAINS["x"],"B":DOMAINS["y"]},native)
+                    ==("assert",gold),"Tavi runtime mismatch")
+            cells += 1
+            if binary:
+                cell = {"predicate":p,"direction":d,"scope":s,"negated":n,"mask":mask}
+                name = f"cell-{cells-1:03d}"
+                cell_folder = evidence_dir / name
+                cell_folder.mkdir()
+                cell.update({"tavi_surface":tmsg,"lojban_surface":lmsg})
+                record = run_lvl(binary,nemo,nemo_hash,left,gold,cell_folder,cell,retain=True)
+                record["directory"] = name
+                records.append(record)
     require(cells==256 and len(records)==(256 if binary else 0),"denominator mismatch")
     report = {"protocol":c["id"],"contract_sha256":sha256(raw).hexdigest(),
             "matched_target_cells":cells,"source_surfaces_per_candidate":16,
@@ -262,8 +260,10 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, ev
             "currentness":"NOT-CHECKED","authorization":"NOT-CHECKED","certification_effect":"NONE"}
     if evidence_dir is not None:
         require(len(records) == 256, "incomplete evidence")
+        observed_context = sha256((evidence_dir/"context.json").read_bytes()).hexdigest()
+        require(observed_context == context_sha256, "evidence context changed")
         report["evidence_protocol"] = evidence_contract["id"]
-        report["evidence_context_sha256"] = sha256((evidence_dir/"context.json").read_bytes()).hexdigest()
+        report["evidence_context_sha256"] = context_sha256
         save_json(evidence_dir/"manifest.json", report)
     return report
 

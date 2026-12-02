@@ -23,8 +23,12 @@ LVLは非公開リポジトリのため、通常CIに別リポジトリの権限
 PYTHONPATH=reference:. python -B -m research.lojban_tavi.lvl_scope_bridge /tmp/lojban-playground.html --lvl /path/to/lvl --lvl-sha256 <approved-hash> --evidence-dir /path/to/new-evidence
 ```
 
-参照推論器のみを実行した場合のステータスは `REFERENCE-UNVERIFIED` となる。さらに承認済みNemoのパスとSHA256を `--nemo` / `--nemo-sha256` で渡すと、各セルについて閉包候補の生成・LVLによる独立検査・別コマンドでの `verify` 呼出しを要求する。生成時のclosure IDを再検査時の期待IDに用いる。追加契約 [lvl_evidence_contract.json](lvl_evidence_contract.json)（先行登録 `ee241ac`、blob `a1ff28231e4df0008904b4c385e11ccb2955a983`）に従い、実LVL実行時には新規の `--evidence-dir` を必須とする。各セルの入力JSON・応答JSON・閉包証明本体・再検証応答を保存し、元の両表層・構造軸・世界maskと各ファイルのSHA-256を記録する。参照経路では証明は生成しない。`context.json` に承認済み実行ファイルのハッシュ・期待ソースコミット・パーサーのハッシュを記録する。256セルすべてに成功した場合に限って `manifest.json` を書き出す。中断ディレクトリは不完全な証拠であり、再利用・上書きしない。LVLの `program`・`facts`・`query` IDは64桁小文字hex、format_versionは厳密整数として検査する。生成時と再検証時のIDの一致と、入力・証明本体が変更されていないことを要求する。保存されたハッシュは同一性の記録であって証拠の真正性や由来の認証ではない。実行ファイルのハッシュは照合するが、ソースコミットからのビルド由来を証明するものではない。外部実行環境の信頼は利用者の責務とする。独立した変換検証・実LVL参照結果・LVL閉包検証は混同しない。
+参照推論器のみを実行した場合のステータスは `REFERENCE-UNVERIFIED` となる。さらに承認済みNemoのパスとSHA256を `--nemo` / `--nemo-sha256` で渡すと、各セルについて閉包候補の生成・LVLによる独立検査・別コマンドでの `verify` 呼出しを要求し、生成時のclosure IDを再検査時の期待IDに用いる。
 
-保存した閉包証明は、承認済みLVLを用いて各 `cell-NNN/input.json` と `cell-NNN/proof.bin` に対し `lvl verify ... --kind closure --id <manifestに記録されたclosure_id>` を実行することで再検証できる。保存機能の単体テストは模擬応答によるもので、実LVL証明検証の実績ではない。
+追加契約 [lvl_evidence_contract.json](lvl_evidence_contract.json)（先行登録 `ee241ac`、blob `a1ff28231e4df0008904b4c385e11ccb2955a983`）に従い、実LVL実行時には新規の `--evidence-dir` を必須とする。各セルの入力JSON・応答JSON・閉包証明本体・再検証応答を保存し、元の両候補の表層文・構造軸・世界のマスク値と各ファイルのSHA-256を記録する（参照推論器のみの経路では証明ファイルを生成しない）。また、`context.json` に承認済み実行ファイルのハッシュ・期待ソースコミット・パーサーのハッシュを記録し、256セルすべてに成功した場合に限って `manifest.json` を書き出す。途中で中断したディレクトリは不完全な証拠とみなし、再利用や上書きは許可しない。
+
+LVLの `program`・`facts`・`query` の各IDは64桁の小文字16進文字列、`format_version` は厳密な整数 `1` として検査する。さらに、生成時と再検証時の各IDが一致すること、および入力ファイル・証明本体が実行前後で変更されていないことを検証する。記録されたハッシュはファイル内容の同一性を示すものであり、証拠の真正性やソースコミットからのビルド由来を認証・証明するものではない。外部実行環境の信頼は利用者の責務とし、独立した変換検証・実LVL参照結果・LVL閉包検証は混同しない。
+
+保存した閉包証明は、承認済みLVLを用いて各 `cell-NNN/input.json` と `cell-NNN/proof.bin` に対し `lvl verify <input.json> --proof <proof.bin> --kind closure --id <manifest.json に記録された closure_id>` を実行することで再検証できる。なお、保存機能の単体テストは模擬応答を用いたものであり、実LVLによる証明検証の実績を示すものではない。
 
 一般量化のネイティブLVLフロントエンド、任意の領域、現実世界の真偽、B3機械証明、認証、現行性や認可は対象外。新規CIや実LVLの実行成功は、実際に確認するまで主張しない。
