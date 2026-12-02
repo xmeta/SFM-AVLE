@@ -77,7 +77,9 @@ def run():
             name = f[2]
             message = " ".join(f)
             if name not in seen:
+                before = receiver.snapshot()
                 reject(lambda: receiver.query(message), "before definition")
+                require(receiver.snapshot() == before, "rejected query changed state")
                 declaration = "do " + name + " " + suffix[name]
                 receiver.define(declaration)
                 reuse.append(declaration)
@@ -107,7 +109,9 @@ def run():
                     message = " ".join(mutated)
                     mutations["attempted"] += 1
                     if token not in allowed[pos]:
+                        before = receiver.snapshot()
                         reject(lambda: receiver.query(message), "out-of-position token")
+                        require(receiver.snapshot() == before, "rejected mutation changed state")
                         mutations["rejected"] += 1
                     else:
                         intended = expected(mutated,values[mutated[2]],ctx)
@@ -134,6 +138,7 @@ def run():
         require(receiver.snapshot()=={}, "failed definition modified state")
         controls[label] = "REJECTED"
     reject(lambda: receiver.query("da duku ze pa"), "before definition")
+    require(receiver.snapshot() == {}, "rejected query changed empty state")
     controls["before definition"] = "REJECTED"
     receiver.define(valid)
     for label,msg in {"same redefinition":valid,"different redefinition":"do ze vi va vi va"}.items():
@@ -144,7 +149,9 @@ def run():
                       "undefined other name":"da duku zu pa","short query":"da duku ze",
                       "long query":"da duku ze pa va","bad polarity":"da duku ze va",
                       "trailing space":"da duku ze pa "}.items():
+        before = receiver.snapshot()
         reject(lambda: receiver.query(msg),label)
+        require(receiver.snapshot() == before, "rejected query changed state")
         controls[label] = "REJECTED"
     for label,msg in {"inline incomplete":"da duku ze pa va vi va",
                       "inline wrong bit":"da duku ze pa va vi va za",
