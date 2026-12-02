@@ -10,3 +10,12 @@
     PYTHONPATH=reference python -B -m sfm_avle_ref.paired_scope verify --file /path/to/new-census.json
 
 生成censusは合成conformance用・公開開発用。実モデルの評価課題/holdoutではない。次段階で独立した言語表現の意味点検、固定候補の構造復元4質問、世界条件付き真理値判断、同義・反実仮想対の比較を別々に設計する。構造復元と推論を合成しない。世界表示・質問長・候補順・モデル/バッチ条件・難度調整用と独立評価用の分離を事前固定。天井/床効果の解消は未確認。モデル呼出・正式C1/C3/CVL/認証なし。
+
+## 実測前の計画固定（PAIR-SCOPE-EXECUTION-PLAN/0.1.0）
+
+既存の選択型課題を対象とする公開開発用の事前登録候補。STRUCTURE=96、WORLD-TRUTH=384、WORLD-CONTRAST=768ケースを混合せず、モード別の全数計画とする。実際の送信予定JSONのUTF-8バイト列、各bodyのSHA-256、質問と選択肢の順、意味ラベル対応、gold、提示順、世界表、依存clusterを固定する。bodyは評価計画から切り出した文字列のUTF-8 bytesをそのまま使うことを想定し、計画全体やgoldをモデルに送らない。固定原本にはgoldが含まれるため、独立holdoutとして扱わない。
+
+    PYTHONPATH=reference python -B -m sfm_avle_ref.paired_scope_plan generate WORLD-CONTRAST --file /tmp/new-scope-plan.json
+    PYTHONPATH=reference python -B -m sfm_avle_ref.paired_scope_plan verify WORLD-CONTRAST --file /tmp/new-scope-plan.json --sha256 <externally-registered-sha256>
+
+生成時に表示されたdigestを結果取得前の別記録（査読済みcommit/Issue等）へ登録する。検査側が自分で再計算したdigestを承認済みdigestとみなさない。verifyは外部固定digestと現在の設計から再生成した全bytesとの一致を要求する。既存実験の世界・gold・モデル名・候補配置は変更しない。新計画への変更は実行前に新規登録する。実行時のモデル実リビジョン、API契約、費用・同意、送信順と応答原本の照合、停止・欠測処理は別途固定が必要で、本実装は送信機能を持たない。独立holdout設計、言語学的監査、AI実測、識別力の実証は未完了。正式指標・認証・CLQIを変更しない。
