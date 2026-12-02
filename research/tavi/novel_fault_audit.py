@@ -3,6 +3,7 @@ from dataclasses import asdict
 from itertools import product
 import json
 from hashlib import sha256
+from pathlib import Path
 
 from research.tavi import novel, novel_audit as base
 
@@ -33,7 +34,8 @@ def verify_parent(report):
     base.require(report["prefix_cost_totals"] == expected, "parent prefix totals")
 
 
-def run():
+def run(parent_report):
+    verify_parent(parent_report)
     raw = (HERE / "novel_fault_contract.json").read_bytes()
     base.require(base.blob(raw) == PIN, "fault contract changed")
     c = json.loads(raw)
@@ -127,7 +129,6 @@ def run():
 if __name__ == "__main__":
     import argparse
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("parent_report",type=__import__("pathlib").Path)
+    cli.add_argument("parent_report",type=Path)
     args = cli.parse_args()
-    verify_parent(json.loads(args.parent_report.read_bytes()))
-    print(json.dumps(run(),sort_keys=True,indent=2))
+    print(json.dumps(run(json.loads(args.parent_report.read_bytes())),sort_keys=True,indent=2))
