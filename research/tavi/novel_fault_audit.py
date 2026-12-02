@@ -23,9 +23,24 @@ PREFIX = {
 }
 MUTATIONS = {"attempted":294912,"rejected":245760,"accepted_exact":0,
              "accepted_different":49152,"truth_changed":24576}
+INVALID_CONTROLS = {label: "REJECTED" for label in (
+    "bad bit", "bad marker", "bad polarity", "before definition",
+    "different redefinition", "double space", "inline incomplete",
+    "inline unknown object", "inline wrong bit", "leading space",
+    "long definition", "long query", "same redefinition", "short definition",
+    "short query", "trailing space", "undefined other name", "unknown name",
+    "unknown object", "unknown query name",
+)}
+PARENT_LIMITS = {
+    "certification_effect": "NONE",
+    "lojban": "NOT-RUN",
+    "learning": "NOT-MEASURED",
+    "audio": "NOT-MEASURED",
+}
 
 
 def verify_parent(report, parent_contract=None, parent_contract_raw=None):
+    base.require(isinstance(report, dict), "parent report must be JSON object")
     if parent_contract_raw is None:
         parent_contract_raw = (HERE / "novel_contract.json").read_bytes()
     if parent_contract is None:
@@ -33,11 +48,13 @@ def verify_parent(report, parent_contract=None, parent_contract_raw=None):
     base.require(report.get("protocol") == parent_contract["id"], "parent protocol")
     base.require(report.get("contract_sha256") == sha256(parent_contract_raw).hexdigest(),
                  "parent contract sha256")
-    base.require(report.get("certification_effect") == "NONE", "parent certification effect")
+    for key, expected_val in PARENT_LIMITS.items():
+        base.require(report.get(key) == expected_val, f"parent {key}")
     base.require((report.get("sessions"), report.get("query_pairs"),
                   report.get("matched_per_candidate"),
                   report.get("definition_messages_full_sessions")) == (256,8192,8192,512),
                  "parent census")
+    base.require(report.get("invalid_controls") == INVALID_CONTROLS, "parent invalid controls")
     base.require(report.get("reuse_query_perturbations") == MUTATIONS, "parent mutation totals")
     expected = {str(k): {mode:{key:v*256 for key,v in zip(KEYS,values,strict=True)}
                         for mode,values in zip(("reuse","inline"),pair,strict=True)}
@@ -45,7 +62,10 @@ def verify_parent(report, parent_contract=None, parent_contract_raw=None):
     base.require(report.get("prefix_cost_totals") == expected, "parent prefix totals")
 
 
-def run(parent_report, parent_report_sha256=None):
+def run(parent_bytes):
+    base.require(isinstance(parent_bytes, bytes), "parent report must be raw bytes")
+    parent_report = json.loads(parent_bytes)
+    parent_report_sha256 = sha256(parent_bytes).hexdigest()
     raw = (HERE / "novel_fault_contract.json").read_bytes()
     base.require(base.blob(raw) == PIN, "fault contract changed")
     c = json.loads(raw)
@@ -54,10 +74,6 @@ def run(parent_report, parent_report_sha256=None):
     parent_raw = (ROOT / c["parent"]["contract"]["path"]).read_bytes()
     parent = json.loads(parent_raw)
     verify_parent(parent_report, parent, parent_raw)
-    if parent_report_sha256 is None:
-        parent_report_sha256 = sha256(
-            json.dumps(parent_report, sort_keys=True).encode("utf-8")
-        ).hexdigest()
     ctx = parent["context"]
     names = ctx["names"]
     # Independent population, never inferred from the candidate implementation.
@@ -148,6 +164,4 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("parent_report",type=Path)
     args = cli.parse_args()
-    parent_bytes = args.parent_report.read_bytes()
-    print(json.dumps(run(json.loads(parent_bytes), sha256(parent_bytes).hexdigest()),
-                     sort_keys=True,indent=2))
+    print(json.dumps(run(args.parent_report.read_bytes()),sort_keys=True,indent=2))
