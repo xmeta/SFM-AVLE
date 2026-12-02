@@ -1,0 +1,25 @@
+{
+  "id": "TAVI-FINITE-DEFINITION-FAULT/0.1.0",
+  "evidence": "PUBLIC-DEVELOPMENT; post-#81 review extension, not blind",
+  "parent": {
+    "contract": {
+      "path": "research/tavi/novel_contract.json",
+      "blob": "ee907be129869ac7fa2709605ccda4ef4b0911ec"
+    },
+    "runtime": {
+      "path": "research/tavi/novel.py",
+      "blob": "de976ee49c0ffc9895e2e66c27c42f148446c100"
+    }
+  },
+  "novelty": "With identical original Boolean vectors, a function on those vectors has a constant value across all four objects. Masks 0 and 15 are expressible constants; the other fourteen are not expressible as such a function. Keep all sessions; report both-nonconstant 196, exactly-one-nonconstant 56, neither 4. Unknown assigned definition is not evidence of conceptual learning.",
+  "fault": "For every session (16x16 masks), every registered name and each of its four bits, flip exactly one valid va/vi token. Reuse: corrupt that name's first and only declaration, then transmit all 32 original queries. Inline: corrupt the corresponding bit in only the first use of that name; all other queries carry correct complete extension. Fresh receiver for every event. Same single token substitution in the different message designs; no stochastic channel or equal per-token error-probability claim.",
+  "denominator": {
+    "sessions": 256,
+    "events": 2048,
+    "queries_per_event": 32,
+    "cells_per_mode": 65536
+  },
+  "outcomes": "Compare exact IR including identity and complete extension, separately truth, against intended gold. Also check observed IR against mutated-message semantics; distinguish intended fidelity loss from parser rejection. Count affected subsequent queries and unaffected other-name queries; accepted valid bit flips are not necessarily detectable. Do not score error correction.",
+  "controls": "Malformed declaration token at each of the four bit positions is rejected; snapshot unchanged immediately; valid corrected declaration then succeeds. Pin parent result counts and all prefix cost totals by independent arithmetic, without dropping any constant cases.",
+  "limits": "No native Lojban, general error model, acoustic robustness, correction, LVL, participant study or certification. This is error propagation of one valid bit substitution in two Tavi protocols; not a generalized ranking."
+}
