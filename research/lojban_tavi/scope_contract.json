@@ -1,0 +1,80 @@
+{
+  "id": "LOJBAN-TAVI-TYPED-SCOPE/0.1.0",
+  "evidence": "PUBLIC-DEVELOPMENT; known parent census; no certification",
+  "parent": {
+    "path": "reference/sfm_avle_ref/paired_scope.py",
+    "blob": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027"
+  },
+  "tavi": {
+    "path": "research/tavi/scope_contract.json",
+    "blob": "c72f017471e2d0cf55b489b8687b5803303921ec"
+  },
+  "parser": {
+    "artifact_commit": "ec895fe922126b76b3e3b97a61b745e8d07c321a",
+    "html_url": "https://raw.githubusercontent.com/xmeta/lojban-playground/ec895fe922126b76b3e3b97a61b745e8d07c321a/docs/web/playground.html",
+    "html_sha256": "9db7d5f528ed2119121530d59fa86ff17beeaf592509b5d924d9f529b86849f7",
+    "wasm_sha256": "443d3f47799fc1047ec068cee64ffb14a2fa07cf76567614ff43c7c50937c275",
+    "wasm_bytes": 826186,
+    "start_rule": 0,
+    "runtime": "Node 22.x in CI, Python 3.11+. The public built artifact is the source of parser evidence."
+  },
+  "lexicon": {
+    "variables": [
+      "da",
+      "de",
+      "di"
+    ],
+    "domains": {
+      "ko'a": "A",
+      "ko'e": "B"
+    },
+    "quantifiers": {
+      "ro": "forall",
+      "su'o": "exists"
+    },
+    "predicates": {
+      "viska": "see",
+      "sidju": "help"
+    },
+    "restriction": [
+      "poi",
+      "ke'a",
+      "cmima"
+    ],
+    "restriction_end": "ku'o",
+    "prenex_end": "zo'u",
+    "negation": [
+      "na",
+      "ku"
+    ]
+  },
+  "grammar": "[na ku] Q VAR poi ke'a cmima SET ku'o Q VAR poi ke'a cmima SET ku'o zo'u VAR PRED VAR; one ASCII space; ro restricted to A and su'o restricted to B; each binder once, both variables distinct and used exactly once in body; outer negation at left of prenex",
+  "context": "ko'a and ko'e are preassigned set referents, corresponding exactly to shared domains A and B; viska/sidju use x1,x2, other places fixed by operational world interpretation. Same finite complete worlds as Tavi #79. No full lexical equivalence claim.",
+  "references": [
+    "https://lojban.org/publications/cll.before-20160606/cll_v1.1_xhtml-section-chunks/section-negation-boundaries.html",
+    "https://lojban.org/publications/cll.before-20160614/cll_v1.1_xhtml-section-chunks/section-prenex-elision.html",
+    "https://mw.lojban.org/papri/Simple_gismu"
+  ],
+  "census": {
+    "structures": 16,
+    "lojban_name_pairs": 6,
+    "lojban_surfaces": 96,
+    "lojban_world_cells": 1536,
+    "tavi_matched_canonical_surfaces": 16,
+    "matched_cells_per_candidate": 256,
+    "worlds_per_surface": 16,
+    "canonical_lojban": [
+      "da",
+      "de"
+    ],
+    "canonical_tavi": [
+      "pu",
+      "tu"
+    ],
+    "act": "assert only; questions NOT-RUN for Lojban"
+  },
+  "fidelity": "Pinned parser must fully consume ASCII surface, untruncated AST; all non-space bytes covered by AST leaves; strict registered grammar over AST-witnessed terminal tokens; independently compare exact normalized axes and finite-world truth. Reject unsupported surface rather than claim invalid Lojban globally.",
+  "controls": "All four structural axis flips are legal, independently checked against intended axes and world gold; reject repeated/unbound binders, invalid domain/quantifier correspondence, missing restriction, extra tokens, and out-of-register input. Preserve denominators for all candidates; abort rather than omit failures.",
+  "cost": "Canonical assertion only: count vowels and subtract ai, au, ei, oi diphthongs (none in registered tokens); apostrophe separates syllables. ASCII bytes including spaces. Shared setup not measured; no class-optimal claim, no participant/audio/general-language claims.",
+  "limits": "No native Lojban question comparison; no LVL link yet; no novel lexical primitives, no generalized quantification or arbitrary grammar, no acoustic/learning measurement."
+}
