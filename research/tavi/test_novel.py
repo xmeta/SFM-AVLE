@@ -1,7 +1,8 @@
 """Independent hand-computed controls for finite primitive introduction."""
+import copy
 import unittest
 
-from research.tavi import novel, novel_audit
+from research.tavi import novel, novel_audit, novel_fault_audit
 
 
 class NovelPrimitiveTest(unittest.TestCase):
@@ -48,6 +49,30 @@ class NovelPrimitiveTest(unittest.TestCase):
             "messages":3,"syllables":16,"ascii_bytes":43,"framing_bytes":3})
         self.assertEqual(novel_audit.measure([inline,inline]), {
             "messages":2,"syllables":18,"ascii_bytes":50,"framing_bytes":2})
+
+
+    def test_fault_audit_rejects_tampered_parent_report(self):
+        valid = novel_audit.run()
+        novel_fault_audit.verify_parent(valid)
+        for field, bad_value in (
+            ("protocol", "OTHER/0.1.0"),
+            ("contract_sha256", "0" * 64),
+            ("certification_effect", "CERTIFIED"),
+            ("matched_per_candidate", 8191),
+            ("definition_messages_full_sessions", 511),
+        ):
+            tampered = copy.deepcopy(valid)
+            tampered[field] = bad_value
+            with self.assertRaises(ValueError):
+                novel_fault_audit.verify_parent(tampered)
+        tampered_mut = copy.deepcopy(valid)
+        tampered_mut["reuse_query_perturbations"]["rejected"] -= 1
+        with self.assertRaises(ValueError):
+            novel_fault_audit.verify_parent(tampered_mut)
+        tampered_cost = copy.deepcopy(valid)
+        tampered_cost["prefix_cost_totals"]["32"]["reuse"]["ascii_bytes"] += 1
+        with self.assertRaises(ValueError):
+            novel_fault_audit.verify_parent(tampered_cost)
 
 
 if __name__ == "__main__":
