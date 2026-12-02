@@ -1,0 +1,69 @@
+{
+  "id": "TAVI-TYPED-SCOPE/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT; not blind; research extension, not Tavi 0.1 replacement or certification",
+  "parent": {
+    "protocol": "PAIR-SCOPE/0.1.0",
+    "path": "reference/sfm_avle_ref/paired_scope.py",
+    "git_blob": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027"
+  },
+  "syntax": "ACT [no] QUANT VAR DOMAIN QUANT VAR DOMAIN PRED VAR VAR; exactly one ASCII space between tokens; fixed arity 2; complete consumption",
+  "lexicon": {
+    "acts": {
+      "da": "assert",
+      "ke": "ask"
+    },
+    "quantifiers": {
+      "ve": "forall",
+      "se": "exists"
+    },
+    "domains": {
+      "de": "A",
+      "di": "B"
+    },
+    "variables": [
+      "pu",
+      "tu",
+      "mu",
+      "nu"
+    ],
+    "predicates": {
+      "re": "see",
+      "ru": "help"
+    },
+    "negation": "no"
+  },
+  "binding": "Exactly one ve over de and one se over di, either scope order; variables distinct, body uses each exactly once in either order. Any ordered distinct pair of registered names. Alpha-normalize by domain, not by spelling.",
+  "world": "Finite nonempty disjoint A/B domains; both predicates and both cross-domain directions represented by total Boolean maps. Census domains A0,A1 and B0,B1. For target predicate/direction set mask bit 2*i+j to value and other three predicate/direction tables to its bitwise complement. This disambiguates predicate and direction perturbations structurally and by world truth where applicable.",
+  "census": {
+    "structures": 16,
+    "names": 12,
+    "acts": [
+      "assert",
+      "ask"
+    ],
+    "worlds": 16,
+    "expected_unique_assertion_surfaces": 192,
+    "expected_unique_surfaces": 384,
+    "expected_cells": 6144,
+    "oracle": "PAIR-SCOPE gold for original intended AST plus independent row/column Boolean oracle; verify decoded structure separately. Both acts evaluated."
+  },
+  "controls": {
+    "valid": "Every scope, direction, predicate and negation flip changes decoded AST; assert/ask changes act only. All sixteen masks per flip, report changed truth counts, not assume every perturbation changes every truth. Alpha names preserve meaning.",
+    "invalid": [
+      "duplicate binder",
+      "wrong quantifier/domain",
+      "duplicate domain",
+      "unbound argument",
+      "repeated argument",
+      "unknown predicate",
+      "missing/extra token",
+      "invalid whitespace",
+      "unknown act",
+      "incomplete world",
+      "overlapping/empty domains",
+      "nonboolean relation value"
+    ]
+  },
+  "cost": "Count CV tokens and ASCII bytes including spaces, assertion canonical pair pu/tu, 16 equal structures. Act and typed domains included, no cross-candidate ranking before matched native Lojban. Learning/setup/audio NOT-MEASURED.",
+  "limits": "Only two typed binders and binary relations, fixed predicate lexicon; no arbitrary quantifier nesting, same-domain relation, new predicate introduction, error correction or Lojban/LVL evidence. No change to frozen earlier Tavi language.py or #78 contract."
+}
