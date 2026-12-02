@@ -1,5 +1,9 @@
 """Unit controls for the finite scope lowering; actual LVL execution is separate."""
+from hashlib import sha256
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 
 from research.lojban_tavi import lvl_scope_bridge as bridge
 
@@ -58,6 +62,80 @@ class FiniteScopeBridgeTest(unittest.TestCase):
             bridge.check_result(result,False,"verified_complete")
         with self.assertRaisesRegex(ValueError,"LVL result mismatch"):
             bridge.check_result(result,True,"unverified_result")
+        for bad in (
+            None,
+            [],
+            dict(result, answer={"kind":"exists","value":0}),
+            dict(result, answer={"kind":"exists","value":1}),
+            dict(result, answer="False"),
+        ):
+            with self.assertRaisesRegex(ValueError,"LVL result mismatch"):
+                bridge.check_result(bad,False,"unverified_result")
+
+    def test_checked_binary_and_run_lvl_controls(self):
+        w = bridge.world("see","xy",9)
+        doc = bridge.lower(("assert","see","xy","xy",False),bridge.DOMAINS,w)
+        cell = {"predicate":"see","direction":"xy","scope":"xy","negated":False,"mask":9}
+        cid = "a" * 64
+        ids = {"schema":"s1","rules":"r1"}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            fake_bin = folder / "fake-lvl"
+            fake_bin.write_bytes(b"stub-binary")
+            good_hash = sha256(b"stub-binary").hexdigest()
+            self.assertEqual(bridge.checked_binary(fake_bin, good_hash), str(fake_bin.resolve()))
+            with self.assertRaisesRegex(ValueError,"unapproved executable digest"):
+                bridge.checked_binary(fake_bin, "0" * 64)
+            with self.assertRaisesRegex(ValueError,"unapproved executable digest"):
+                bridge.checked_binary(fake_bin, good_hash[:16])
+
+            # Reference-only path records cell metadata and input digest.
+            ref_resp = {"format_version":1,"status":"unverified_result",
+                        "answer":{"kind":"exists","value":True},"ids":ids,
+                        "freshness":"not_checked","authorization":"not_checked"}
+            with mock.patch.object(bridge, "execute", return_value=ref_resp):
+                rec = bridge.run_lvl(str(fake_bin), None, None, doc, True, folder, cell)
+            self.assertEqual(rec["cell"], cell)
+            self.assertEqual(rec["status"], "unverified_result")
+            self.assertEqual(rec["input_sha256"], sha256(bridge.encoded(doc)).hexdigest())
+            self.assertNotIn("closure_id", rec)
+
+            # Verified path requires valid closure_id, proof file, and matching verify response.
+            def fake_exec_ok(argv):
+                if argv[1] == "run":
+                    (folder / "proof.bin").write_bytes(b"proof-bytes")
+                return {"format_version":1,"status":"verified_complete",
+                        "answer":{"kind":"exists","value":True},"ids":ids,
+                        "closure_id":cid,"freshness":"not_checked","authorization":"not_checked"}
+            with mock.patch.object(bridge, "execute", side_effect=fake_exec_ok):
+                rec_v = bridge.run_lvl(str(fake_bin), "/nemo", "b"*64, doc, True, folder, cell)
+            self.assertEqual(rec_v["closure_id"], cid)
+            self.assertEqual(rec_v["proof_sha256"], sha256(b"proof-bytes").hexdigest())
+            self.assertFalse((folder / "proof.bin").exists())
+
+            # Reject non-string closure_id.
+            bad_cid_resp = {"format_version":1,"status":"verified_complete",
+                            "answer":{"kind":"exists","value":True},"ids":ids,
+                            "closure_id":None,"freshness":"not_checked","authorization":"not_checked"}
+            with mock.patch.object(bridge, "execute", return_value=bad_cid_resp):
+                with self.assertRaisesRegex(ValueError,"bad closure ID"):
+                    bridge.run_lvl(str(fake_bin), "/nemo", "b"*64, doc, True, folder, cell)
+
+            # Reject missing proof file.
+            no_proof_resp = dict(bad_cid_resp, closure_id=cid)
+            with mock.patch.object(bridge, "execute", return_value=no_proof_resp):
+                with self.assertRaisesRegex(ValueError,"missing closure proof"):
+                    bridge.run_lvl(str(fake_bin), "/nemo", "b"*64, doc, True, folder, cell)
+
+            # Reject proof context mismatch on verify.
+            def fake_exec_mismatch(argv):
+                if argv[1] == "run":
+                    (folder / "proof.bin").write_bytes(b"proof-bytes")
+                    return no_proof_resp
+                return dict(no_proof_resp, ids={"schema":"other"})
+            with mock.patch.object(bridge, "execute", side_effect=fake_exec_mismatch):
+                with self.assertRaisesRegex(ValueError,"proof context mismatch"):
+                    bridge.run_lvl(str(fake_bin), "/nemo", "b"*64, doc, True, folder, cell)
 
 
 if __name__ == "__main__":

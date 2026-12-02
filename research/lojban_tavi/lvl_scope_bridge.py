@@ -112,30 +112,41 @@ def execute(argv):
 
 
 def check_result(result, expected, status):
-    require(result["format_version"]==1 and result["status"]==status
-            and result["answer"]=={"kind":"exists","value":expected}
-            and result["freshness"]=="not_checked" and result["authorization"]=="not_checked",
+    require(isinstance(result, dict), "LVL result mismatch")
+    answer = result.get("answer")
+    require(isinstance(answer, dict) and type(answer.get("value")) is bool,
+            "LVL result mismatch")
+    require(result.get("format_version") == 1 and result.get("status") == status
+            and answer == {"kind": "exists", "value": expected}
+            and result.get("freshness") == "not_checked"
+            and result.get("authorization") == "not_checked",
             "LVL result mismatch")
 
 
-def run_lvl(binary, nemo, nemo_hash, doc, gold, folder):
+def run_lvl(binary, nemo, nemo_hash, doc, gold, folder, cell=None):
     source = folder / "input.json"
     proof = folder / "proof.bin"
-    source.write_bytes(encoded(doc))
+    raw_input = encoded(doc)
+    source.write_bytes(raw_input)
     args = [binary,"run",str(source)]
     if nemo:
         args += ["--nemo",nemo,"--nemo-sha256",nemo_hash,"--out",str(proof)]
     result = execute(args)
     check_result(result,gold,"verified_complete" if nemo else "unverified_result")
-    record = {"input_sha256":sha256(source.read_bytes()).hexdigest(),"ids":result["ids"],
+    record = {"input_sha256":sha256(raw_input).hexdigest(),"ids":result["ids"],
               "answer":gold,"status":result["status"]}
+    if cell is not None:
+        record["cell"] = cell
     if nemo:
-        cid = result["closure_id"]
-        require(len(cid)==64 and all(c in "0123456789abcdef" for c in cid),"bad closure ID")
+        cid = result.get("closure_id")
+        require(isinstance(cid, str) and len(cid) == 64
+                and all(c in "0123456789abcdef" for c in cid), "bad closure ID")
+        require(proof.is_file(), "missing closure proof")
         checked = execute([binary,"verify",str(source),"--proof",str(proof),
                            "--id",cid,"--kind","closure"])
         check_result(checked,gold,"verified_complete")
-        require(checked["ids"]==result["ids"] and checked["closure_id"]==cid,"proof context mismatch")
+        require(checked.get("ids")==result["ids"] and checked.get("closure_id")==cid,
+                "proof context mismatch")
         record.update({"closure_id":cid,"proof_sha256":sha256(proof.read_bytes()).hexdigest()})
         proof.unlink()
     return record
@@ -190,7 +201,8 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None):
                         ==("assert",gold),"Tavi runtime mismatch")
                 cells += 1
                 if binary:
-                    records.append(run_lvl(binary,nemo,nemo_hash,left,gold,folder))
+                    cell = {"predicate":p,"direction":d,"scope":s,"negated":n,"mask":mask}
+                    records.append(run_lvl(binary,nemo,nemo_hash,left,gold,folder,cell))
     require(cells==256 and len(records)==(256 if binary else 0),"denominator mismatch")
     return {"protocol":c["id"],"contract_sha256":sha256(raw).hexdigest(),
             "matched_target_cells":cells,"source_surfaces_per_candidate":16,
