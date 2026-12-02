@@ -128,5 +128,23 @@ class ScopePilotTest(unittest.TestCase):
             p.audit(self.path,self.pin,out)
 
 
+    def test_secret_echo_is_withheld_and_stops_run(self):
+        secret = "test-secret-key-echo"
+        base = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        ticks = iter(base + timedelta(seconds=11 * i) for i in range(100))
+        with patch.object(p.pilot, "now", side_effect=lambda: next(ticks)),              patch.object(p.time, "sleep"),              patch.object(p.remote, "api_key", return_value=secret),              patch.object(p.remote, "fetch_free_quota", return_value={"used": 0, "limit": 100, "remaining": 100}),              patch.object(p.pilot, "exchange", return_value=(200, f'{{"echo":"{secret}"}}'.encode())):
+            result = p.run(self.path, self.pin, self.output, ack_public_cloud=True)
+        self.assertEqual(result["status"], "NOT-ASSESSABLE")
+        self.assertEqual(result["attempted"], 1)
+        self.assertEqual(result["scored"], 0)
+        self.assertEqual(result["stop"], {"sequence": 0, "reason": "SECRET-WITHHELD"})
+        obs_path = self.output / "000-observation.json"
+        obs = json.loads(obs_path.read_bytes())
+        self.assertIsNone(obs["response_hex"])
+        self.assertIsNone(obs["response_sha256"])
+        self.assertNotIn(secret, obs_path.read_text())
+        self.assertEqual(p.audit(self.path, self.pin, self.output), result)
+
+
 if __name__=="__main__":
     unittest.main()
