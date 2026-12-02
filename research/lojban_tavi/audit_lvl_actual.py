@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from hashlib import sha256
+import io
 from itertools import product
 import json
 from pathlib import Path
@@ -35,7 +36,7 @@ def gold(scope, negated, mask):
 def audit(path):
     raw = Path(path).read_bytes()
     require(digest(raw) == ZIP_SHA256, 'registered ZIP digest mismatch')
-    with zipfile.ZipFile(path) as z:
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
         names = z.namelist()
         require(len(names) == len(set(names)) == 1545 and z.testzip() is None, 'ZIP inventory or CRC')
         expected = {'build-context.txt','source-manifest.json','reference-report.json','closure-report.json','replay-report.json'}
