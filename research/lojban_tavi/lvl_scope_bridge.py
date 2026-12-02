@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 from itertools import product
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -97,8 +98,27 @@ def local_fixed_point(doc):
         known = next_set
 
 
+def strict_json(raw):
+    """Reject duplicate keys and nonfinite values, including exponent overflow."""
+    def pairs(items):
+        obj = {}
+        for key,value in items:
+            require(key not in obj, "duplicate JSON key")
+            obj[key] = value
+        return obj
+    def nonfinite(token):
+        raise ValueError("nonfinite JSON number: " + token)
+    def finite_float(token):
+        value = float(token)
+        if not math.isfinite(value):
+            nonfinite(token)
+        return value
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=nonfinite,
+                      parse_float=finite_float)
+
+
 def encoded(doc):
-    return (json.dumps(doc,sort_keys=True,separators=(",",":"))+"\n").encode()
+    return (json.dumps(doc,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
 
 
 def checked_binary(path, digest):
@@ -109,7 +129,7 @@ def checked_binary(path, digest):
 
 
 def execute(argv):
-    return json.loads(subprocess.run(argv,check=True,capture_output=True,text=True,timeout=60).stdout)
+    return strict_json(subprocess.run(argv,check=True,capture_output=True,text=True,timeout=60).stdout)
 
 
 def hex_id(value):
@@ -183,10 +203,10 @@ def run_lvl(binary, nemo, nemo_hash, doc, gold, folder, cell=None, retain=False)
 def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, evidence_dir=None):
     raw = (HERE/"lvl_scope_contract.json").read_bytes()
     require(scope_compare.blob(raw)==PIN,"bridge contract changed")
-    c = json.loads(raw)
+    c = strict_json(raw)
     evidence_raw = (HERE/"lvl_evidence_contract.json").read_bytes()
     require(scope_compare.blob(evidence_raw) == EVIDENCE_PIN, "evidence contract changed")
-    evidence_contract = json.loads(evidence_raw)
+    evidence_contract = strict_json(evidence_raw)
     require(evidence_contract["parent"]["blob"] == PIN, "evidence parent mismatch")
     for path,pin in c["parents"].items():
         require(scope_compare.blob((ROOT/path).read_bytes())==pin,"parent changed: "+path)
@@ -197,8 +217,8 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, ev
         binary = checked_binary(binary,binary_hash)
     if nemo:
         nemo = checked_binary(nemo,nemo_hash)
-    lc = json.loads((HERE/"scope_contract.json").read_bytes())
-    tc = json.loads((ROOT/"research/tavi/scope_contract.json").read_bytes())
+    lc = strict_json((HERE/"scope_contract.json").read_bytes())
+    tc = strict_json((ROOT/"research/tavi/scope_contract.json").read_bytes())
     rows = paired_scope.build()["items"]
     lmsgs,tmsgs,axes_list = [],[],[]
     for row in rows:
@@ -210,7 +230,7 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, ev
     require(len(rows)==len(set(lmsgs))==len(set(tmsgs))==16,"surface denominator")
     proc = subprocess.run(["node",str(HERE/"parse_scope.mjs"),str(HERE/"scope_contract.json"),str(playground)],
                           input=json.dumps(lmsgs),text=True,capture_output=True,check=True,timeout=120)
-    decoded = json.loads(proc.stdout)
+    decoded = strict_json(proc.stdout)
     require(len(decoded)==16,"parser response count")
     records = []
     cells = 0
@@ -270,8 +290,7 @@ def run(playground, binary=None, binary_hash=None, nemo=None, nemo_hash=None, ev
         lvl_bundle_verify.validate_payload(evidence_dir,report,playground,published=False)
         pending = evidence_dir/"manifest.pending"
         save_json(pending,report)
-        require(lvl_bundle_verify.strict_json(pending.read_bytes()) == report,
-                "manifest write mismatch")
+        require(pending.read_bytes() == encoded(report), "manifest write mismatch")
         os.replace(pending,evidence_dir/"manifest.json")
     return report
 
