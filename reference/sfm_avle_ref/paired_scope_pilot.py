@@ -2,7 +2,6 @@
 import argparse
 from datetime import timedelta
 import http.client
-import math
 from pathlib import Path
 import time
 
@@ -18,9 +17,19 @@ POLICY = dict(pilot.POLICY, max_requests=N, questions_per_request=4,
 require = plan.require
 
 
-def prepare(study_id, registration_id):
+def registered_output(output):
+    require(isinstance(output, (str, Path)) and bool(str(output)), "output path required")
+    p = Path(output)
+    require(p.is_absolute() and p == p.resolve(), "canonical absolute output required")
+    require(not p.is_relative_to(Path(__file__).resolve().parents[2]),
+            "output must be outside checkout")
+    return p
+
+
+def prepare(study_id, registration_id, output):
     trial.identifier(study_id,"study_id")
     trial.identifier(registration_id,"registration_id")
+    output = registered_output(output)
     full = plan.build(scope.STRUCTURE)
     by_id = {r["case_id"]:r for r in full["cases"] if r["variant"]=="base"}
     rows = []
@@ -30,7 +39,7 @@ def prepare(study_id, registration_id):
             rows.append({"sequence":len(rows), **by_id[key]})
     require(len(rows)==len(by_id)==N, "pilot coverage")
     return {"protocol":PROTOCOL, "study_id":study_id,"registration_id":registration_id,
-            "source":pilot.identity(),"parent_plan_sha256":plan.digest(plan.encoded(full)),
+            "registered_output":str(output),"source":pilot.identity(),"parent_plan_sha256":plan.digest(plan.encoded(full)),
             "model":old.MODEL,"model_echo":old.MODEL_ECHO,"provider":old.PROVIDER,
             "policy":POLICY,"rows":rows,"evidence_role":"PUBLIC-DEVELOPMENT",
             "certification_effect":"NONE"}
@@ -41,9 +50,14 @@ def verify(path,pin):
     raw=path.read_bytes()
     require(type(pin) is str and len(pin)==64 and plan.digest(raw)==pin,"external plan pin mismatch")
     value=trial.parse_json(raw)
-    require(raw==plan.encoded(prepare(value["study_id"],value["registration_id"])),
+    require(raw==plan.encoded(prepare(value["study_id"],value["registration_id"],value["registered_output"])),
             "plan reconstruction mismatch")
     return value,raw
+
+
+def require_output(value, output):
+    require(registered_output(output)==Path(value["registered_output"]),
+            "output differs from registered location")
 
 
 def classify(code,body,row,absence):
@@ -142,6 +156,7 @@ def replay(value,pin,files):
 
 def audit(path,pin,output):
     value,raw=verify(path,pin)
+    require_output(value,output)
     files=pilot.capture(output)
     summary,_=replay(value,pin,files)
     require(pilot.capture(output)==files and path.read_bytes()==raw and
@@ -152,16 +167,24 @@ def audit(path,pin,output):
 def run(path,pin,output,*,ack_public_cloud=False):
     remote.require_consent(ack_public_cloud)
     value,raw=verify(path,pin)
-    require(not output.exists() and not output.is_symlink(),"fresh output required")
-    require(not output.resolve().is_relative_to(Path(__file__).resolve().parents[2]),
-            "output must be outside checkout")
+    require_output(value,output)
+    require(not output.exists() and not output.is_symlink(),"registered output already consumed")
     key=remote.api_key()
+    # Exclusive reservation before quota/network activity. Never remove on failure.
     output.mkdir(mode=0o700)
     qr=pilot.now()
-    q=remote.fetch_free_quota(pilot.TIMEOUT)
+    try:
+        q=remote.quota_fields(remote.fetch_free_quota(pilot.TIMEOUT))
+    except (ValueError,TypeError,KeyError,OSError,RecursionError,OverflowError,
+            http.client.HTTPException,local.AdapterFailure):
+        trial.publish_report(output/"preflight-failure.json",{"plan_sha256":pin,
+            "status":"NOT-STARTED","reason":"QUOTA-CHECK-FAILED"})
+        raise
     st=pilot.now()
-    require(q["remaining"]>=N and qr<=st<=qr+timedelta(seconds=60) and qr.date()==st.date(),
-            "insufficient or stale quota")
+    if not (q["remaining"]>=N and qr<=st<=qr+timedelta(seconds=60) and qr.date()==st.date()):
+        trial.publish_report(output/"preflight-failure.json",{"plan_sha256":pin,
+            "status":"NOT-STARTED","reason":"INSUFFICIENT-OR-STALE-QUOTA"})
+        raise ValueError("insufficient or stale quota")
     trial.publish_report(output/"start.json",{"plan_sha256":pin,"ack_public_cloud":True,
         "quota":q,"quota_requested_at":qr.isoformat(),"started_at":st.isoformat()})
     previous=None
@@ -213,6 +236,7 @@ def main():
     prep.add_argument("--study-id",required=True)
     prep.add_argument("--registration-id",required=True)
     prep.add_argument("--plan",type=Path,required=True)
+    prep.add_argument("--output",type=Path,required=True)
     for cmd in ("verify","run","audit"):
         a=s.add_parser(cmd)
         a.add_argument("--plan",type=Path,required=True)
@@ -224,7 +248,7 @@ def main():
     a=p.parse_args()
     try:
         if a.command=="prepare":
-            raw=plan.encoded(prepare(a.study_id,a.registration_id))
+            raw=plan.encoded(prepare(a.study_id,a.registration_id,a.output))
             with a.plan.open("xb") as f:
                 f.write(raw)
             print(plan.digest(raw))
