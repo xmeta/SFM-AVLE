@@ -23,16 +23,7 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
-def strict_json(raw):
-    def pairs(items):
-        obj = {}
-        for k,v in items:
-            require(k not in obj, "duplicate JSON key")
-            obj[k] = v
-        return obj
-    def nonfinite(token):
-        raise ValueError("nonfinite JSON constant: " + token)
-    return json.loads(raw,object_pairs_hook=pairs,parse_constant=nonfinite)
+strict_json = bridge.strict_json
 
 
 def exact(value, expected, detail):
