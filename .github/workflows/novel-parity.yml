@@ -1,0 +1,23 @@
+name: Novel primitive parity audit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  novel-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test protected declaration protocol
+        run: python -B -m unittest research.tavi.test_novel_parity -v
+      - name: Replay registered parity and retry census
+        run: python -B -m research.tavi.novel_parity_audit > /tmp/tavi-novel-parity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tavi-novel-parity
+          path: /tmp/tavi-novel-parity.json
+          if-no-files-found: error
