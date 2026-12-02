@@ -13,9 +13,9 @@
 
 ## 実測前の計画固定（PAIR-SCOPE-EXECUTION-PLAN/0.1.0）
 
-既存の選択型課題を対象とする公開開発用の事前登録候補。STRUCTURE=96、WORLD-TRUTH=384、WORLD-CONTRAST=768ケースを混合せず、モード別の全数計画とする。実際の送信予定JSONのUTF-8バイト列、各bodyのSHA-256、質問と選択肢の順、意味ラベル対応、gold、提示順、世界表、依存clusterを固定する。bodyは評価計画から切り出した文字列のUTF-8 bytesをそのまま使うことを想定し、計画全体やgoldをモデルに送らない。固定原本にはgoldが含まれるため、独立holdoutとして扱わない。
+既存の選択型課題を対象とする、公開開発用の事前登録候補である。STRUCTURE=96、WORLD-TRUTH=384、WORLD-CONTRAST=768 の各ケースを混合せず、モード別の全数計画として固定する。実際の送信予定 JSON の UTF-8 バイト列、各 body の SHA-256、質問と選択肢の順序、意味ラベル対応、gold、提示順、世界表、および依存 cluster を含める。送信時には、評価計画から切り出した `payload_utf8` の UTF-8 バイト列をそのまま送ることを想定し、計画全体や `gold` はモデルへ送信しない。固定原本には `gold` が含まれるため、独立 holdout としては扱わない。
 
     PYTHONPATH=reference python -B -m sfm_avle_ref.paired_scope_plan generate WORLD-CONTRAST --file /tmp/new-scope-plan.json
     PYTHONPATH=reference python -B -m sfm_avle_ref.paired_scope_plan verify WORLD-CONTRAST --file /tmp/new-scope-plan.json --sha256 <externally-registered-sha256>
 
-生成時に表示されたdigestを結果取得前の別記録（査読済みcommit/Issue等）へ登録する。検査側が自分で再計算したdigestを承認済みdigestとみなさない。verifyは外部固定digestと現在の設計から再生成した全bytesとの一致を要求する。既存実験の世界・gold・モデル名・候補配置は変更しない。新計画への変更は実行前に新規登録する。実行時のモデル実リビジョン、API契約、費用・同意、送信順と応答原本の照合、停止・欠測処理は別途固定が必要で、本実装は送信機能を持たない。独立holdout設計、言語学的監査、AI実測、識別力の実証は未完了。正式指標・認証・CLQIを変更しない。
+生成時に表示された digest は、結果取得前に別の記録（査読済み commit や Issue 等）へ登録する。検査側が自ら再計算した digest を承認済み digest とみなしてはならない。`verify` は、外部で固定した digest との一致に加え、現在の設計から再生成した全バイト列との完全一致を要求する。既存実験の世界・gold・モデル名・候補配置は変更しない。計画を変更する場合は、実行前に新しい計画として再登録する。実行時のモデル実リビジョン、API 契約、費用・同意、送信順と応答原本の照合、停止・欠測処理は別途固定が必要であり、本実装は送信機能を持たない。独立 holdout 設計、言語学的監査、AI 実測、識別力の実証は未完了であり、正式指標・認証・CLQI は変更しない。

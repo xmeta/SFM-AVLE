@@ -72,15 +72,17 @@ def build(mode):
 
 
 def verify(raw, expected_digest, mode):
+    require(isinstance(raw, bytes), "plan must be raw bytes")
     require(type(expected_digest) is str and len(expected_digest)==64
             and all(c in "0123456789abcdef" for c in expected_digest),
             "external SHA-256 required")
     require(digest(raw)==expected_digest, "registered plan digest mismatch")
     # Exact byte comparison with current deterministic construction rejects
     # even rehashed changes to gold, wire bytes, order, or world definitions.
-    require(raw==encoded(build(mode)), "plan differs from current frozen design")
+    expected = build(mode)
+    require(raw==encoded(expected), "plan differs from current frozen design")
     return {"mode":mode,"plan_sha256":expected_digest,
-            "n_cases":len(build(mode)["cases"]),
+            "n_cases":len(expected["cases"]),
             "execution_status":"NOT-RUN","certification_effect":"NONE"}
 
 

@@ -64,6 +64,8 @@ class ScopePlanTest(unittest.TestCase):
                 plan.verify(good,bad,choice.STRUCTURE)
         with self.assertRaises(ValueError):
             plan.verify(good,plan.digest(good),choice.TRUTH)
+        with self.assertRaisesRegex(ValueError,"raw bytes"):
+            plan.verify(good.decode("utf-8"),plan.digest(good),choice.STRUCTURE)
 
 
 if __name__=="__main__":
