@@ -162,6 +162,8 @@ def run():
     p, e = c["population"], c["expected"]
     require((c["protocol"], c["role"], c["certification_effect"]) ==
             ("TAVI-LEXICAL-SCOPE/0.1.0", "PUBLIC-DEVELOPMENT-FORMAL-TEXT", "NONE"), "contract identity")
+    require(MODES == ("named", "absolute", "relative") and all(m in c["grammar"] for m in MODES),
+            "registered modes")
     rows = list(product(p["quantifiers"], p["quantifiers"], p["shapes"],
                         map(tuple, p["argument_pairs"]), p["connectives"], p["negations"]))
     require(len(rows) == len(set(rows)) == p["structures"] == e["structures"], "population")
