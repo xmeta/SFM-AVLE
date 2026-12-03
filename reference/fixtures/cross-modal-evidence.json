@@ -1,0 +1,51 @@
+{
+  "protocol": "CROSS-MODAL-EVIDENCE/0.1.0",
+  "role": "SYNTHETIC-DIAGNOSTIC-ONLY",
+  "certification_effect": "NONE",
+  "parents": {
+    "spec/3.9.0/12-modality-interoperability.adoc": "fde35e4f7a516d923971710cda1239316c9a76d8",
+    "spec/3.9.0/05-channels.adoc": "85b3303f34f38faa9e56b5b89c970d729d9efa57",
+    "spec/3.9.0/22-ai-study.adoc": "67bd08070373dbc9069dee899522fa973284cafa",
+    "spec/3.9.0/11-speech-accessibility.adoc": "ed10fada1bcee6d7619a20b72f2665037e0a8545"
+  },
+  "population": {
+    "items": [
+      "scope-00",
+      "scope-01",
+      "scope-02",
+      "scope-03",
+      "scope-04",
+      "scope-05",
+      "scope-06",
+      "scope-07",
+      "scope-08",
+      "scope-09",
+      "scope-10",
+      "scope-11",
+      "scope-12",
+      "scope-13",
+      "scope-14",
+      "scope-15"
+    ],
+    "directions": [
+      "T->A",
+      "A->T"
+    ],
+    "channel": "S-AA",
+    "semantic": "Binary exact semantic recovery of synthetic item; no real audio or formal CMR supplied. Each direction has 16 fixed slots. Observed failure 0, missing unknown. Literal diagnostic only for A->T; independent of semantic correctness."
+  },
+  "formal": "Synthetic X1 neutral agreement and semantic correctness; X2 T/PHI roundtrip counts separately, each denominator16. Display geometric component combination separately from X3. Never infer empirical performance or claim normative scores.",
+  "snapshots": "Synthetic only. Identity fields language version, benchmark/gold ID, channel, acoustic condition, speaker/listener model family/provider/exact model/version/settings ID, evaluation date. Same language/benchmark/gold/channel/condition and same model families/providers required for version drift comparison; different model/version/settings/date retained, no causal claim. Compare only within same fixed scope. No pooling directions or model families.",
+  "analysis": "Direction count bounds [correct/16,(correct+missing)/16]; X3 geometric mean only if both directions complete. For drift, paired per-item difference bounds (after lower minus before upper, after upper minus before lower); direction-specific counts of improved/worsened/unchanged on jointly observed items; all 16 slots denominator, no imputation; point delta only complete. For complete snapshots report descriptive two-snapshot population variance of X3, not confidence interval or stability guarantee. P3/X3 shared outcome and overlap cost not scored.",
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_audio_trials": 0,
+    "provider": null,
+    "budget": null
+  },
+  "limits": [
+    "synthetic interpretation fixtures, no candidate actual X1/X2/X3 or audio measurement",
+    "one synthetic S-AA cell, no human speaker/listener or required coverage",
+    "no real model identity or empirical drift; no normative scoring, certification or CLQI"
+  ]
+}
