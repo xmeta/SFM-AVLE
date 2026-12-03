@@ -1,0 +1,18 @@
+{
+  "schema": "X-ECOSYSTEM-DRIFT/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-DESCRIPTIVE-DIAGNOSTIC",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/sfm_avle_ref/x_evidence_annex.py": "39e200d9621a24707e094c64f446e2a4e5636430",
+    "reference/fixtures/x-evidence-annex-contract.json": "e130886adfb6796bc87bdf88593fc995909a2394",
+    "reference/X_EVIDENCE_ANNEX.md": "064dc42738d5995ee6711c91ad9bcaacf22bd58f"
+  },
+  "scope": "At least two declared synthetic or unverified snapshots, each exact base/source/annex bytes revalidated by #132. One required empirical slot per channel. No item-level comparison, no new scores.",
+  "manifest": "Explicit type, measurement_protocol_sha256 (declared invariant item mapping, sampling, weights, fidelity, resources and repair rules), ordered dates and per-snapshot expected complete slot role identities. Require exact match to declared role maps. Hash declaration; do not attest preregistration or resolve protocol bytes.",
+  "comparison": "All snapshots must have identical source profile, base calibration, calibration check states, source and base LEU (source required), formal evidence, channel and direction keys, acoustic condition, per-direction benchmark/gold/procedure/uncertainty/denominator. Human roles including settings fixed across time. Within each snapshot require same human population or same AI provider/model/family/version across both directions; direction-specific settings allowed. UNKNOWN AI version prevents drift calculation. Compare every unordered date pair: family/provider changes in any role define composition-change, otherwise within-family. All pairs must agree with declared type; do not pool mixed types or infer transitivity. Require at least one AI role. Invariant mismatches or UNKNOWN give NOT-COMPARABLE, missing observations give INCOMPLETE if otherwise comparable; retain snapshot diagnostics and null variance/delta. Malformed inputs rejected.",
+  "calculation": "Complete comparable snapshots only: use already validated base q, direction fidelity and per-cell geometric mean. Equal-time descriptive population variance, last minus first delta, direction/cell series. No sampling or causal claim. No family independence inference; distinguish declared correspondence from actual provenance. Status DESCRIPTIVE-ONLY.",
+  "limits": [
+    "No full population-cell schema, item-level pairing, actual artifact/protocol resolution or certification eligibility.",
+    "No actual human, AI, speech or API trials. Synthetic regression only. No normative release or changes to prior contracts."
+  ]
+}
