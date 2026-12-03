@@ -1,0 +1,109 @@
+{
+  "protocol": "TAVI-SINGLE-SYMBOL-CHECK/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": "e955ce246863db81183c7abb8a5ee5f16ef40b82",
+  "parent_blobs": {
+    "research/tavi/defined_concept.py": "17e238a8dd4b8ccc30e1bae5f5c88e7804a8f316",
+    "research/tavi/defined_concept_contract.json": "a78ae72633bba5bed0ef654475400401c2c835cd"
+  },
+  "population": {
+    "concepts": 32,
+    "quantifiers": [
+      "all",
+      "any"
+    ],
+    "connectives": [
+      "and",
+      "or"
+    ],
+    "orientations": [
+      "xy",
+      "yx"
+    ],
+    "negations": [
+      "none",
+      "whole",
+      "p",
+      "r"
+    ],
+    "worlds": 256,
+    "contexts": 4,
+    "context_order": "all/and, all/or, any/and, any/or",
+    "world": "P bits 0..1, S bits 2..3, R bits 4..7; two individuals; as parent.",
+    "alphabet": [
+      "da",
+      "di",
+      "nu",
+      "no",
+      "ba",
+      "bi",
+      "ke",
+      "ko",
+      "po",
+      "so",
+      "ro",
+      "pu",
+      "tu"
+    ]
+  },
+  "modes": {
+    "inline": "Four inline requests, fresh empty state.",
+    "reuse": "One definition followed by four reuse requests, fresh empty state.",
+    "raw": "Parent message unchanged.",
+    "checked": "Append one alphabet symbol whose index is minus sum of data symbol indices modulo 13. Verify zero sum and strip check symbol before parser. Reject frame if check fails. Shared frame boundaries, alphabet and checksum rule known."
+  },
+  "fault": "For each concept session and mode, exhaustively substitute exactly one transmitted symbol (including checksum) with each of the other 12 alphabet symbols; all other frames unchanged. Every event includes all four request slots. Rejected definition leaves state uninstalled, so all four calls fail; no repair or retransmission. Valid accepted structure is compared to intended; truth differences counted only on accepted wrong requests, rejected slots separate. Same substitution rule, different exposure denominators due to lengths. No event probability distribution assumed.",
+  "gold": "Independent registered message lookup for valid plain frames, structural identity by concept/context; for raw substitutions independently predict valid changes (outer/inner Q or OP only) and counts. Independently packed world truth vectors for accepted wrong ASTs. Checksum proof: distinct symbol indices modulo 13 have nonzero difference, hence every single substitution fails check. No insertion/deletion, multiple errors, adversarial substitution or missing frame.",
+  "expected": {
+    "inline_raw": {
+      "messages": 128,
+      "tokens": 1632,
+      "ascii_bytes": 4768,
+      "events": 19584,
+      "request_slots": 78336,
+      "correct": 58752,
+      "wrong": 512,
+      "rejected": 19072,
+      "truth_mismatch_cells": 40704
+    },
+    "reuse_raw": {
+      "messages": 160,
+      "tokens": 1208,
+      "ascii_bytes": 3464,
+      "events": 14496,
+      "request_slots": 57984,
+      "correct": 32256,
+      "wrong": 512,
+      "rejected": 25216,
+      "truth_mismatch_cells": 40704
+    },
+    "inline_checked": {
+      "messages": 128,
+      "tokens": 1760,
+      "ascii_bytes": 5152,
+      "events": 21120,
+      "request_slots": 84480,
+      "correct": 63360,
+      "wrong": 0,
+      "rejected": 21120,
+      "truth_mismatch_cells": 0
+    },
+    "reuse_checked": {
+      "messages": 160,
+      "tokens": 1368,
+      "ascii_bytes": 3944,
+      "events": 16416,
+      "request_slots": 65664,
+      "correct": 36864,
+      "wrong": 0,
+      "rejected": 28800,
+      "truth_mismatch_cells": 0
+    }
+  },
+  "limits": [
+    "single substitution only, known framing and symbol alphabet",
+    "detected rejection is not repair, semantic fidelity or successful communication",
+    "no empirical error probabilities, learning, human/AI, speech, independent holdout, general optimality or normative change"
+  ]
+}
