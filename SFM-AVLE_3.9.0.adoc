@@ -1,4 +1,4 @@
-= SFM-AVLE 3.9.0-rc.4
+= SFM-AVLE 3.9.0-rc.5
 
 [#scientific-framework-for-measuring-artificial-verification-and-co]
 == Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages
@@ -6,16 +6,16 @@
 [#scientific-framework-for-measuring-artificial-verification-and-co-sub-1]
 === 科学的人工・検証・共推論言語評価標準 — 完全仕様書（改訂版）
 
-**Status:** Release Candidate 4 (Research Candidate Standard) +
-**Version:** 3.9.0-rc.4 +
+**Status:** Release Candidate 5 (Research Candidate Standard) +
+**Version:** 3.9.0-rc.5 +
 **Supersedes (upon release):** 3.8.0 +
-**Date:** 2026-12-03 +
+**Date:** 2026-12-04 +
 **Primary language:** Japanese +
 **Primary outputs:** 多次元品質プロファイル、Pareto比較、条件付きCLQI-3、認証状態、Construct Validation Evidence Level +
 **Normative keywords:** MUST / SHALL = 必須、SHOULD = 推奨、MAY = 任意
 
 ____
-**3.9.0の位置づけ:** 本draftは3.8.0のscore formula、canonical calibration、Hard Gate、認証条件を変更せず、§22Bに独立した比較・統計診断protocolと共推論研究protocolを追加する。現段階では3.9.0の正式certificate発行を許可せず、基底評価は3.8.0として識別する。§22Cは有限意味課題の識別可能性、§22Dは宣言した条件での最適性を検査する。§22Eは語彙生成と意味合成の生産性を任意診断として測る。§11BはX Moduleの形式証拠とエコシステム依存の実測証拠を分離する報告・解釈要件を追加する。変更点は§27Lに一覧する。
+**3.9.0の位置づけ:** 本draftは3.8.0のscore formula、canonical calibration、Hard Gate、認証条件を変更せず、§22Bに独立した比較・統計診断protocolと共推論研究protocolを追加する。現段階では3.9.0の正式certificate発行を許可せず、基底評価は3.8.0として識別する。§22Cは有限意味課題の識別可能性、§22Dは宣言した条件での最適性を検査する。§22Eは語彙生成と意味合成の生産性を任意診断として測る。§11BはX Moduleの形式証拠とエコシステム依存の実測証拠を分離する報告・解釈要件を追加する。§22B.4の外的妥当性契約は、適用先への外挿claimを基底得点から分離する。変更点は§27Lに一覧する。
 ____
 
 '''
@@ -85,6 +85,8 @@ include::spec/3.9.0/23e-lexical-generativity.adoc[]
 include::spec/3.9.0/24-reproducibility.adoc[]
 
 include::spec/3.9.0/25-minimum-report.adoc[]
+
+include::spec/3.9.0/25a-target-use-report.adoc[]
 
 include::spec/3.9.0/26-open-world-procedure.adoc[]
 

@@ -1,0 +1,133 @@
+[#sec-24-target-use]
+=== 24.2 Target-use付属契約と報告（3.9.0-rc.5）
+
+xref:sec-22b-4-target-use[§22B.4.1]適用時、事前契約と評価後報告を別artifactとして保持する。いずれも基底scoreを変更しない。
+
+[#sec-24-target-use-contract]
+==== 24.2.1 事前登録契約（CONTRACT/1.0.0）
+
+次のYAMLは最小データ構造の空templateである。nullや空配列のplaceholderを埋めずに事前登録済みと主張してはならない。JSON互換のYAMLまたはJSONとして保存し、重複keyを拒否する。文字列と参照は非空、IDはartifact内で一意、SHA-256は64桁の小文字16進。以下のフィールドはすべて必須であり、明示した場合だけnullまたは空配列を許す。参照は固定版のartifactを一意に識別し、そのexact bytesのSHA-256と組で保存する。
+
+[source,yaml]
+----
+schema: "SFM-AVLE-TARGET-USE-CONTRACT/1.0.0"
+contract_instance_id: null
+intended_use: null
+target_population: null
+target_environment: null
+channels_modalities: []
+task_scope: null
+target_sampling_frame: null
+benchmark_sampling_frame: null
+stratification_rule_ref: null
+criticality_rule_ref: null
+exclusions: []
+measurement_unit_and_success_rule: null
+missingness_rule_ref: null
+candidates: []
+strata: []
+target_distribution:
+  mode: "TO-BE-ESTIMATED"
+  source_ref: null
+  estimation_method_ref: null
+  uncertainty_method_ref: null
+  fixed_weights: null
+alternatives: []
+tolerances: []
+transport_plan:
+  independent_sample_plan_ref: null
+  scale_gold_equivalence_rule_ref: null
+  within_stratum_or_transport_model_rule_ref: null
+  estimand: null
+  independent_unit: null
+  dependence_ref: null
+  estimator_and_uncertainty_ref: null
+  minimum_evidence_rule_ref: null
+----
+
+[cols="2,5",options="header"]
+|===
+|フィールド |固定する内容・型・制約
+|contract_instance_id, intended_use, target_population, target_environment, task_scope
+|非空文字列。用途の意思決定、対象集団・環境、課題・意味特徴・複雑度・対話範囲を明記する。
+|channels_modalities, exclusions
+|一意の非空文字列の配列。channels_modalitiesは非空、exclusionsのみ該当なしの空配列可。
+|target_sampling_frame, benchmark_sampling_frame
+|非空文字列。対象・benchmarkそれぞれの抽出単位、母集団境界、選択方法を特定する。未確定の場合は対象枠の確定手順と欠如の扱いを固定する。
+|stratification_rule_ref, criticality_rule_ref, missingness_rule_ref
+|各々 {ref, sha256}。排反・全域の層割当て、重要度判定、観測失敗・欠測の区別と処理を固定する。
+|measurement_unit_and_success_rule
+|非空文字列。単位、goldとの一致/成功・観測失敗の判定を定義する。詳細規則は固定参照を含めてよい。
+|candidates
+|非空配列。各recordは一意のcandidate_id、固定LEU ref、benchmark/profile/calibration identity、resource_contract_ref（固定資源・予算・役割条件）を持つ。LEU/resource参照は上記{ref, sha256}形式。identityは非空文字列で表す。
+|strata
+|非空配列。各recordは一意のstratum_id、非空definition、critical（boolean）、planned_n（全候補IDをkeyとする非負整数map）、minimum_evidence_rule_ref（固定参照）を持つ。未知/分類不能層を含める。予定0を観測成功とみなさない。共通比較を行う場合は候補別予定分母の一致または事前固定された共通部分を宣言する。各候補の総予定分母は層別予定分母の和とする。
+|target_distribution
+|modeは FIXED / TO-BE-ESTIMATED。両modeでsource_ref、estimation_method_ref、uncertainty_method_refを固定参照とし、FIXEDではfixed_weightsを全層IDに対する非負有限実数map（数学的合計1）、TO-BE-ESTIMATEDではnullとする。後者は推定前のデータ源・推定手順・不確実性を固定し、推定不能時は報告でUNKNOWNとする。結果の重みを契約へ書き戻さない。
+|alternatives
+|空配列可。各recordは一意のscenario_id、全層IDの重みmap（非負・有限、合計1）、仮定を表す非空文字列。全登録scenarioを報告する。
+|tolerances
+|非空配列。各recordは一意のaxis_id、必須軸を示すrequired boolean、指標・単位・閾値・適否判定・不足時処理を定義するrule_ref（固定参照）。頻度差、層内差、標本枠、population、channel/環境のうちclaimに必要な全軸を含める。対象外の軸は理由をruleに固定し、必須軸は少なくとも1つとする。
+|transport_plan
+|全refは固定参照。独立標本計画・尺度/gold同等性・層内整合/移送モデル・依存構造・推定法/不確実性・最低証拠の規則を固定する。estimandとindependent_unitは非空文字列。対象の重要層ごとの証拠要件をstrataと整合させ、独立性未確認時に支持と判定しない。
+|===
+
+参照未解決、未確定の計画、候補・層・分母・重みの不整合、契約との照合不能は適用claimを支持しない。評価前の外部登録記録はこの契約instance ID・schema・参照・exact bytes SHA-256を拘束し、報告にはその登録参照を記録する。scope、候補、許容差、判定方法の事後変更は新instanceと新しい事前登録を要し、元契約の外挿claimを成立させない。調査結果の分布推定値や独立移送評価は報告にのみ追加する。
+
+[#sec-24-target-use-report]
+==== 24.2.2 評価後報告（REPORT/1.0.0）
+
+以下は空templateであり、実利用claimの根拠ではない。基底reportのexact bytesと参照を結び、候補比較では各候補の対応を記録する。
+
+[source,yaml]
+----
+target_use:
+  schema: "SFM-AVLE-TARGET-USE-REPORT/1.0.0"
+  contract_id: "SFM-AVLE-TARGET-USE-CONTRACT/1.0.0"
+  contract_instance_id: null
+  contract_ref: null
+  contract_sha256: null
+  preregistration_ref: null
+  base_reports: []
+  intended_use: null
+  target_population: null
+  target_environment: null
+  channels_modalities: []
+  task_scope: null
+  candidate_resource_contract_ref: null
+  measurement_unit_and_success_rule: null
+  target_sampling_frame: null
+  benchmark_sampling_frame: null
+  stratification_rule_ref: null
+  criticality_rule_ref: null
+  target_distribution_ref: null
+  distribution_uncertainty_ref: null
+  tolerance_and_minimum_evidence_ref: null
+  missingness_rule_ref: null
+  exclusions: []
+  strata: []
+  alternatives: []
+  tolerance_results: []
+  verification:
+    contract_digest: "NOT-ASSESSED"
+    contract_correspondence: "NOT-ASSESSED"
+    references: "NOT-ASSESSED"
+    preregistration_authenticity: "NOT-ASSESSED"
+    evidence_authenticity: "NOT-ASSESSED"
+  distribution_status: "UNKNOWN-TARGET-DISTRIBUTION"
+  coverage_status: "NOT-ASSESSABLE"
+  mismatch_status: "NOT-ASSESSABLE"
+  transport_evidence_status: "NOT-ASSESSED"
+  applied_use_claim: "NOT-ASSESSED"
+  transport_validation_ref: null
+  dependence_uncertainty_ref: null
+  evidence_limitations: []
+  claim_scope: null
+  certification_effect: "NONE"
+----
+
+base_reportsの各recordは候補ID、LEU、benchmark/profile/calibration identity、report refとSHA-256を保持する。strataの各recordは固定層ID、定義、重要度、対象重み（不明ならnull）、benchmark頻度と候補別の予定/観測/欠測/失敗分母・raw値・不確実性・証拠参照・不足理由を含む。alternativesは事前登録済み対象分布、適用した仮定、全候補結果、順位変動を保持する。重みの感度は元のscoreを変更しない。原本digest照合、参照解決、事前登録/真正性の検証は別々に記録する。
+
+事後報告の候補ID・層ID・代替scenario ID・許容差軸IDの集合は事前契約と一致させる。base_reportsのLEU/benchmark/profile/calibrationは事前宣言と照合し、予定分母はplanned_nに一致させる。観測数＋欠測数＝予定数、失敗数は観測数以下とし、全件を保持する。固定重みは契約と同一とし、推定重みは登録した方法・資料・不確実性を伴う場合にのみ報告する。比較共通分母が成立しない場合は非対応と明記する。各候補・層の最低証拠の判定（MET / UNMET / NOT-ASSESSABLE）、軸別tolerance_results（axis_id、候補または共通比較ID、観測値またはnull、証拠参照、WITHIN / MISMATCH / NOT-ASSESSABLE、理由）を記録する。verificationの各状態は VERIFIED / FAILED / NOT-ASSESSED とし、相互代用しない。契約・参照・事前登録・証拠の真正性が確認できない場合はBOUNDED-SUPPORTED不可。証拠の不存在を0点で補完しない。
+
+合成の正負対照（数値は架空）：共通層 s1/s2、候補A/B、各予定90/10、FIXED重み0.2/0.8、全候補全100件観測、全必要軸適合、重要層最低証拠MET、独立移送検証支持、全verification VERIFIEDと仮定した場合にのみ、宣言scopeについてBOUNDED-SUPPORTEDを許容し得る。例えばBのs2が予定10・観測8・欠測2（成功6）なら、完全観測層ではなく残余層となる。登録した最低証拠が全10観測を要求する場合はINCOMPLETE-COVERAGE、同じ契約のclaimはWITHHELD。必要軸の観測不一致があればMATERIAL-MISMATCH、参照未解決ならNOT-ASSESSEDをVERIFIEDに補完しない。例の合成仮定は実利用の独立証拠ではない。

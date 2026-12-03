@@ -145,3 +145,25 @@ No general speech or certification claim
 |===
 
 AのX1/X2各成分は16/16、X3各方向は旧4/16、新8/16。BはX1/X2各成分8/16、X3各方向は旧12/16、新16/16。各例内で固定条件下のシステム更新のみを仮定する。両例の旧→新差は+0.25、二時点の時点等重み母分散は1/64。Bは同一の欠陥あるformal operatorだけで全件を復元できると主張するものではない。合成値は候補言語・音響・モデル性能の実績、因果効果、認証値ではない。
+
+[#appendix-b-target-use]
+=== 3.9.0-rc.5 Target-use表示例
+
+同じ架空benchmark（単純記述90件、作用域10件）でAが90/90, 2/10、Bが81/90, 9/10のとき、benchmark平均はA=0.92、B=0.90である。別の対象分布 (0.2, 0.8) で観測層の比率をそのまま移送すると仮定したscenarioではA=0.36、B=0.90となる。対象標本の独立証拠がないため、どちらも実用優位の根拠ではない。基底得点・CLQI-3は不変。
+
+[source,text]
+----
+SYNTHETIC / NOT CERTIFIED
+Benchmark: 100 planned/observed binary trials per candidate
+Benchmark A 0.92 / B 0.90
+Hypothetical alternative task weights: description 0.2 / scope 0.8
+Scenario A 0.36 / B 0.90; not a confidence interval
+Actual target distribution: UNKNOWN-TARGET-DISTRIBUTION
+Target coverage: NOT-ASSESSABLE
+Mismatch: NOT-ASSESSABLE
+Transport: DESCRIPTIVE-ONLY
+Applied-use claim: WITHHELD
+Certification effect: NONE
+----
+
+実利用claimを表示する場合は、対象用途・population・環境・channel、分布と層別coverage・不一致・未評価、移送証拠と不確実性、§24.2の契約/報告参照を同じ表示または直接参照可能な付属記録に含める。
