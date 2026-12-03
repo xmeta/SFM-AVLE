@@ -187,6 +187,88 @@ class LocalSpeechPilotTest(unittest.TestCase):
             self.assertTrue(all(x["status"]=="NOT-STARTED" for x in summary["trial_status"][1:]))
             self.assertEqual(summary["paired_diagnostic"]["totals"]["selective"]["missing"],32)
 
+    def test_static_preflight_drift_before_any_command(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            exe=root/"espeak-ng"
+            exe.write_bytes(b"synthetic executable, never launched")
+            data=root/"espeak-ng-data"
+            data.mkdir()
+            (data/"voice").write_bytes(b"voice")
+            model=root/p.REVISION
+            model.mkdir()
+            vocab={"<pad>":0,**{a:i for i,a in enumerate(p.A,1)}}
+            p.write_new(model/"vocab.json",vocab)
+            p.write_new(model/"config.json",{"pad_token_id":0,"vocab_size":len(vocab)})
+            p.write_new(model/"preprocessor_config.json",{"sampling_rate":16000})
+            (model/"model.safetensors").write_bytes(b"synthetic weights")
+            with patch.object(p,"version",return_value="2.6.0"), \
+                 patch.object(p.platform,"platform",return_value="synthetic"), \
+                 patch.object(p.platform,"processor",return_value="synthetic"), \
+                 patch.object(p.platform,"machine",return_value="synthetic"), \
+                 patch.object(p.platform,"python_version",return_value="3.11.0"), \
+                 patch.object(p.subprocess,"run",return_value=subprocess.CompletedProcess(
+                     [],0,b"eSpeak NG synthetic\n",b"")) as command:
+                static=p.preflight_static(exe,data,model)
+                command.assert_not_called()
+                approved=p.preflight(exe,data,model)
+                command.assert_called_once_with([str(exe.resolve()),"--version"],
+                                                capture_output=True,check=True,timeout=10)
+                self.assertEqual({k:v for k,v in approved.items() if k!="espeak_version"},static)
+                command.reset_mock()
+                self.assertEqual(p.preflight(exe,data,model,approved=approved),approved)
+                command.assert_called_once()
+                command.reset_mock()
+                for key,value in (("exe_sha256","0"*64),("runner_sha256","0"*64),
+                                  ("cpu_threads",True),("model_file_hashes",{}),
+                                  ("espeak_data_hashes",{})):
+                    changed={**approved,key:value}
+                    with self.subTest(key=key),self.assertRaisesRegex(ValueError,"static preflight drift"):
+                        p.preflight(exe,data,model,approved=changed)
+                    command.assert_not_called()
+                # Change the actual local asset, rather than only the manifest.
+                (model/"model.safetensors").write_bytes(b"changed weights")
+                with self.assertRaisesRegex(ValueError,"static preflight drift"):
+                    p.preflight(exe,data,model,approved=approved)
+                command.assert_not_called()
+                (model/"model.safetensors").write_bytes(b"synthetic weights")
+                exe.write_bytes(b"changed executable")
+                with self.assertRaisesRegex(ValueError,"static preflight drift"):
+                    p.preflight(exe,data,model,approved=approved)
+                command.assert_not_called()
+                exe.write_bytes(b"synthetic executable, never launched")
+                (data/"voice").write_bytes(b"changed voice")
+                with self.assertRaisesRegex(ValueError,"static preflight drift"):
+                    p.preflight(exe,data,model,approved=approved)
+                command.assert_not_called()
+                (data/"voice").write_bytes(b"voice")
+                with self.assertRaisesRegex(ValueError,"version drift"):
+                    p.preflight(exe,data,model,approved={**approved,"espeak_version":"different"})
+                command.assert_called_once()
+
+    def test_execute_static_drift_preserves_failure_and_blocks_model(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            out=root/"run"
+            manifest=root/"approved.json"
+            static={"paths":{"exe":"x","data":"y","model":"z"},"runner_sha256":"actual"}
+            approved={**static,"runner_sha256":"stale","espeak_version":"synthetic"}
+            raw=p.encoded(approved)
+            manifest.write_bytes(raw)
+            with patch.object(p,"preflight_static",return_value=static), \
+                 patch.object(p.subprocess,"run",side_effect=AssertionError("no command")) as command, \
+                 patch.object(p,"load_listener",side_effect=AssertionError("no model")) as load:
+                with self.assertRaisesRegex(ValueError,"static preflight drift"):
+                    p.execute(out,manifest,p.digest(raw))
+                command.assert_not_called()
+                load.assert_not_called()
+            self.assertEqual((out/"preflight.json").read_bytes(),raw)
+            self.assertFalse((out/"preflight.recomputed.json").exists())
+            summary=json.loads((out/"summary.json").read_bytes())
+            self.assertEqual((summary["run_status"],summary["run_stage"]),("FAILED","preflight"))
+            self.assertTrue(all(x["status"]=="NOT-STARTED" for x in summary["trial_status"]))
+            self.assertEqual(summary["paired_diagnostic"]["totals"]["selective"]["missing"],32)
+
     def test_contract_change(self):
         raw=p.PATH.read_bytes()
         with TemporaryDirectory() as tmp:
