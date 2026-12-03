@@ -5,7 +5,7 @@ from hashlib import sha1, sha256
 from pathlib import Path
 import json
 
-from . import paired_scope as scope, acquisition_fixture as fixture
+from . import paired_scope as scope
 from research.tavi import scope as tavi, scope_code as code
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -101,6 +101,53 @@ def valid(value):
             and type(value["negated"]) is bool)
 
 
+def fraction_record(value):
+    return {"numerator":value.numerator,"denominator":value.denominator}
+
+
+def threshold_report(curve,levels):
+    """First crossing on the registered grid; no interpolation or imputation."""
+    require(bool(curve) and all(type(b) is int and b>=0 and isinstance(v,Fraction)
+                               and 0<=v<=1 for b,v in curve),"invalid curve")
+    require(all(a[0]<b[0] for a,b in zip(curve,curve[1:])),"invalid budget order")
+    require(bool(levels) and all(type(x) is int and 0<x<=100 for x in levels)
+            and len(set(levels))==len(levels),"invalid threshold levels")
+    result={}
+    for level in levels:
+        budget=next((b for b,v in curve if v>=Fraction(level,100)),None)
+        result[f"B{level}"]={"budget":budget,
+                             "status":"REACHED-ON-GRID" if budget is not None else "NOT-REACHED-ON-GRID"}
+    return result
+
+
+def schedule_diagnostics(rows,pop):
+    """Describe actual example selection and order, not a pure order effect."""
+    schedules={}
+    for r in rows:
+        key=(r["fold"],r["budget"],r["order"])
+        examples=json.loads(r["wire_utf8"])["examples"]
+        value=(tuple(r["demo_ids"]),tuple(e["meaning"]["predicate"] for e in examples))
+        require(schedules.setdefault(key,value)==value,"unmatched example schedule")
+    result=[]
+    for fold in pop["folds"]:
+        for budget in pop["budgets"]:
+            if not budget:
+                continue
+            asc,ap=schedules[fold,budget,"ascending"]
+            desc,dp=schedules[fold,budget,"descending"]
+            intersection=len(set(asc)&set(desc))
+            same_set=set(asc)==set(desc)
+            result.append({"fold":fold,"budget":budget,
+                           "ascending_demo_ids":list(asc),"descending_demo_ids":list(desc),
+                           "intersection_count":intersection,
+                           "ascending_predicate_counts":{p:ap.count(p) for p in ("see","help")},
+                           "descending_predicate_counts":{p:dp.count(p) for p in ("see","help")},
+                           "same_set":same_set,"exact_reverse":asc==desc[::-1],
+                           "contrast":"SAME-SET-REVERSE-ORDER" if same_set and asc==desc[::-1]
+                                      else "JOINT-SELECTION-AND-ORDER"})
+    return result
+
+
 def summarize(responses):
     """Normalized synthetic/offline answers only. No raw-response or execution claim."""
     plan=build()
@@ -129,19 +176,20 @@ def summarize(responses):
     for g in groups.values():
         require(g["n"]==16,"group denominator")
         # Invalid returned answers are failures, absent observations are unknown.
-        g["exact_lower"]=fixture.fraction_record(Fraction(g["exact"],g["n"]))
-        g["exact_upper"]=fixture.fraction_record(Fraction(g["exact"]+g["missing"],g["n"]))
+        g["exact_lower"]=fraction_record(Fraction(g["exact"],g["n"]))
+        g["exact_upper"]=fraction_record(Fraction(g["exact"]+g["missing"],g["n"]))
         g["status"]="INCOMPLETE" if g["missing"] else "COMPLETE"
         g["cost_totals"]=dict(g["cost_totals"])
+    levels=c["report"]["thresholds"]
     curves=[]
     for arm in pop["arms"]:
         for ins in pop["instructions"]:
             for order in pop["orders"]:
                 curve=[(b,groups[arm,ins,order if b else "shared",b]) for b in pop["budgets"]]
-                thresholds=(fixture.thresholds([(b,Fraction(g["exact"],g["n"])) for b,g in curve])
+                thresholds=(threshold_report([(b,Fraction(g["exact"],g["n"])) for b,g in curve],levels)
                             if all(not g["missing"] for b,g in curve) else
                             {f"B{x}":{"budget":None,"status":"INCOMPLETE-CURVE"}
-                             for x in c["report"]["thresholds"]})
+                             for x in levels})
                 curves.append({"arm":arm,"instruction":ins,"order":order,
                                "group_keys":[[arm,ins,order if b else "shared",b] for b,g in curve],
                                "thresholds":thresholds})
@@ -149,6 +197,9 @@ def summarize(responses):
             "evidence_role":"NORMALIZED-ANSWERS-DIAGNOSTIC-NOT-EXECUTION",
             "certification_effect":"NONE","n_requests":len(rows),"n_supplied":len(responses),
             "groups":[{"key":list(k),**v} for k,v in groups.items()],"curves":curves,
+            "schedule_diagnostics":schedule_diagnostics(rows,pop),
+            "schedule_interpretation":"JOINT-SELECTION-AND-ORDER; SAME-SET-REVERSE-ONLY-AT-BUDGET-8",
+            "threshold_levels":levels,
             "token_cost":"NOT-MEASURED","uncertainty":"FINITE-MISSINGNESS-BOUNDS-NOT-CONFIDENCE-INTERVAL"}
 
 
