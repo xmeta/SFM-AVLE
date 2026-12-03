@@ -106,3 +106,42 @@ CVL-1 synthetic evidence as empirical human/AI construct validation.
 ----
 
 `PASS`/`FAIL`だけを切り出した表示は正式certificate表示ではない。少なくとも`certification_id`、spec/profile/calibration、benchmark set、implementation、gate policy、reproducibility levelを同一表示または直接参照可能なcertificate artifactで提示する。CUSTOM certificateは`CUSTOM`を省略してcanonical certificationのように表示してはならない。
+
+[#appendix-b-x-evidence]
+=== 3.9.0-rc.4 X Module表示拡張
+
+上記は従来3.8.0の表示例であり、§11B適合の完全例ではない。xref:sec-11b[§11B]適用時はX Module detailを次のように分離し、全Required cellについて同じ項目を示すか直接参照できる条件表を併記する。以下は架空の単一cellの表示抜粋であり、CR-S/IL-Aの認証例でも実測値でもない。
+
+[source,text]
+----
+SYNTHETIC EXAMPLE / NOT CERTIFIED / no empirical measurement
+LEU: SYNTHETIC-L1-v1
+Profile/calibration: synthetic comparison only; no canonical score
+Intrinsic cross-modal suitability (formal)
+  X1 components 1.00 / 1.00; q 1.00
+  X2 directions 1.00 / 1.00; q 1.00
+  Declared 16 items; formal protocol/gold in example
+Current ecosystem interoperability (illustrative empirical construct)
+  Cell: SYNTHETIC-S-AA-clean; 2000-01-01
+  T->A 0.25; A->T 0.25; cell q 0.25 (synthetic)
+  Speaker: SYNTHETIC-provider / SYNTHETIC-tts / v1 / family-T
+  Listener: SYNTHETIC-provider / SYNTHETIC-asr / v1 / family-L
+  LIMITED-MODEL-COVERAGE; no actual acoustic observations
+  Temporal Stability: NOT-ASSESSED (single snapshot)
+Overlap and sensitivity: NOT-MEASURED
+No general speech or certification claim
+----
+
+[#appendix-b-x-interpretation]
+==== 対照的な解釈例
+
+同一の架空LEU内で各成分/各方向の予定分母を16とし、binary exact semantic fidelityを仮定した合成例である。
+
+[cols="2,1,1,2,2",options="header"]
+|===
+|例 |X1 |X2 |X3旧→新 |解釈
+|形式良好・音声支援不足 |1 |1 |0.25→0.50 |形式的互換性だけでは実用的な音声性能を保証しない
+|形式不十分・音声支援良好 |0.5 |0.5 |0.75→1 |別の補助変換/文脈/後処理の成功だけでは形式的可逆性を保証しない
+|===
+
+AのX1/X2各成分は16/16、X3各方向は旧4/16、新8/16。BはX1/X2各成分8/16、X3各方向は旧12/16、新16/16。各例内で固定条件下のシステム更新のみを仮定する。両例の旧→新差は+0.25、二時点の時点等重み母分散は1/64。Bは同一の欠陥あるformal operatorだけで全件を復元できると主張するものではない。合成値は候補言語・音響・モデル性能の実績、因果効果、認証値ではない。

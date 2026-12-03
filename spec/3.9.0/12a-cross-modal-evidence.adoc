@@ -1,0 +1,81 @@
+[#sec-11b]
+== 11B. X Module — 証拠区分・エコシステム条件付き報告（3.9.0-rc.4新規）
+
+本節は3.9.0 candidateにおけるX Moduleの報告・解釈規約である。xref:sec-11a[§11A]のX1–X4の定義・式、xref:sec-15-2[§15.2]等のRequired条件、3.8.0の校正・認証を変更しない。3.9.0の正式certificateは発行しない。過去の3.8.0 report/certificateを改変せず、追加の報告面は別artifactとする。
+
+[#sec-11b-1]
+=== 11B.1 証拠の区分
+
+X Module適用時、次の二種類の証拠を区別して報告・表示しなければならない（MUST）。
+
+* *Intrinsic cross-modal suitability (formal evidence)*: 宣言したLEU、canonical T/Φ、neutral structure、意味写像、formal parser/generator/conversion operator、benchmark/coverage subspace、gold CMRのもとで得られたX1/X2の形式的互換性。有限試験の結果を全言語の数学的証明とは呼ばない。
+* *Current ecosystem interoperability (empirical evidence)*: 宣言したLEUと変換手順、実音響A、speaker/listener population、channel、acoustic condition、評価日時、利用したシステム・資源のもとで得られたX3の経験的互換性。
+
+X1/X2の成功から実音響での成功を推定してはならない（MUST NOT）。X3の成功から形式的可逆性を推定したり、形式的曖昧性・G7の不足を免除したりしてはならない。X3を言語仕様に固定された不変量として引用してはならない。文字・音素・単語の一致、離散誤り訂正やTTSのIPA出力は補助診断であり、実音響による意味忠実度の代替ではない。
+
+[#sec-11b-2]
+=== 11B.2 経験的cellの同定と表示
+
+X3が適用される場合、評価前にRequired/Optional cell、対象population、方向ごとの課題と分母を固定する。S-TTはempirical cellとしない。§11A.3.2の双方向・Required非空・等重み幾何平均を維持する。Optional結果はRequired集約と混ぜず、未測定RequiredをN/Aまたは0に置換しない。
+
+各cellの両方向について、次を記録する（MUST）。
+
+* LEU、benchmark ID/version、gold digest、fidelity/scoring policy、測定手順、事前登録されたsampling/weighting/failed-trial policy、刺激・音声源、利用資源・後処理/repair。
+* cell ID、channel、direction（T->A / A->T）、speaker/listener population、音響条件、評価日または開始/終了日。
+* Human role: population protocol ID、収録/提示・訓練条件。公開時に個人識別情報を必要としない。AI role: provider、exact model ID、version/snapshot、family、設定ID/digest、voiceまたはdecoding/transcription設定（該当時）。local/self-hostedでは配布元と実行主体を区別する。
+* 予定分母、観測済み分母、欠測数と理由、観測済みfailureと理由、方向別fidelity・不確実性、cell q、原本/採点記録の参照、§21のmodel-family coverageと制約。
+
+両方向は同一の事前登録cell定義（role population・system構成・音響条件）へ対応させる。方向固有の手順・設定は宣言して区別してよい。異なるpopulation/familyを事後に一つのcellへ対応付けて双方向qを得てはならない。複数familyを含むcellでは構成と集約法を事前に宣言し、各実行roleのidentityを保持する。
+
+AI versionを取得できないときはUNKNOWN、理由、alias/provider、評価日時、判明している設定を記録し、再現性・比較の制約を表示する。これは§21の要件の免除ではない。human roleにAI identityを捏造しない。観測済みparser-invalid等は§11A.3.2の既存failure規則、未取得の観測は既存欠測規約に従う。後者を失敗と混同しない。
+
+公開表示（認証の付属表示を含む）でX3を引用するとき、LEU、profile/calibration、評価日、channel/cell/condition、direction coverage、AI role別model/provider/version/family、人間roleのpopulation protocol ID、model-family coverage、測定状態を同一表示に含めるか、同一表示から直接参照可能な明示的な条件表に含めなければならない（MUST）。数値のみを言語固有性能として抜粋してはならない。詳細な設定・原本は直接参照できる付属記録に置いてよい。§15.5のclaim boundaryを維持する。
+
+[#sec-11b-3]
+=== 11B.3 X3 Temporal Stability
+
+xref:sec-21[§21]のTemporal Stabilityを、X3のエコシステム変動に適用することをSHOULDとする。単一snapshotは安定性を測らない。比較を行う場合、評価前にLEU、benchmark/version、gold、item対応、fidelity/scoring policy、sampling/weighting、資源・repair、対象population、channel/direction、音響条件、対応スロット、集約estimand、欠測規約と許容する構成置換を固定する（MUST）。
+
+比較スロットは測定条件の対応単位であり、実行cell IDはさらに実際のrole/model/provider/family/version/settingsと評価日時を含む。各時点の全実行cellと対応スロットの関係、変更要因、集約方法、重複や欠落の扱いを事前に宣言し、全時点で対応を確認する。family/providerが変わる構成置換は比較スロットの固定と区別する。基底X3のcell間等重み幾何平均は変更しない。方向内item weightingや別estimandの重み付けは別に記録する。
+
+比較種別を明示する。
+
+[cols="1,3",options="header"]
+|===
+|種別 |意味
+|WITHIN-FAMILY-DRIFT |固定条件・対応するAI roleのfamily/providerが同一。version/model/settings等の変更を記録
+|ECOSYSTEM-COMPOSITION-CHANGE |固定条件・許容されたfamily/provider構成の変更。置換対応・構成・coverageを記録
+|NOT-COMPARABLE |非許容のLEU/gold/測定条件変更、対応不足、または比較に必要なidentity不足
+|===
+
+複数時点の単一種別による比較には、全時点の共通条件と同一種別を確認する。隣接比較だけから全体の比較可能性を推定してはならない。混合trajectoryは別の事前登録estimandで扱ってよい。UNKNOWN versionを含む場合、既知version間の変動として同定してはならない。複数要因の変更を単一model更新の因果効果と呼ばない。
+
+完全かつ比較可能なK個（K>=2）のsnapshotの基底X3値を latexmath:[q_t] とした場合、時点等重みの記述診断を用いてよい（MAY）。
+
+[latexmath]
+++++
+\bar q=\frac{1}{K}\sum_{t=1}^K q_t,\qquad
+V_{\mathrm{time}}=\frac{1}{K}\sum_{t=1}^K(q_t-\bar q)^2
+++++
+
+単位は品質値の二乗。方向別値・cell値・時点・分母を保持し、差を報告する場合は向きを明記する。観測された時点の母分散であり、時間積分、定常性の証明、標本分散や推論区間ではない。K<2、比較不能、不完全なら本診断はnullとして理由を示す。異なるestimandを用いる場合は定義と適用範囲を事前に宣言する。§22/§22Bの不確実性・共同resampling規約を維持する。
+
+欠測の補助診断として、事前固定した非負item重み latexmath:[w_i]、総和 latexmath:[W>0]、観測和 latexmath:[S_{obs}=\sum_{i\in obs}w_if_i]（latexmath:[0\le f_i\le1]）、欠測重み和 latexmath:[W_{miss}] について、方向平均の有限母集団可能範囲を報告してよい。
+
+[latexmath]
+++++
+\left[\frac{S_{obs}}{W},\frac{S_{obs}+W_{miss}}{W}\right]
+++++
+
+W=0の場合はUNDEFINED。等重みなら予定分母をN、欠測件数をm、観測和をsとして[s/N,(s+m)/N]。共通重みの対比較でも追加の共同制約なしに区間が狭くなるとは限らない。これは基底scoreへの補完規則、非線形X3の推論区間、統計的信頼区間ではない。
+
+[#sec-11b-4]
+=== 11B.4 報告境界と重複防止
+
+xref:sec-24[§24]の付属報告ではintrinsic_formalとecosystemを分離し、既存X1/X2/X3 raw fieldsとqを唯一の基底評価結果として参照する。未測定、事前非適用、欠測、比較不能、合成診断、実測を区別し、元のreportのexact bytes SHA-256と参照先を記録する。score値の複製がある場合は正本との一致を検査し、未照合identity・参照・真正性を検証済みと表示しない。
+
+P3/X3の共有率、metric correlation、X3除外sensitivityに関する§11A.3.4/§22の要件を維持する。相関の未定義は理由とnullで保持する。X4のoverhead vectorとC3/H2/M1の費用重複について§11A.4.3を維持する。追加報告面、Temporal Stability、有限欠測診断をCLQI-3や認証へ加点しない。CR-S/IL-A等のRequired X3を外さない。
+
+実装は特定の候補言語、音声モデル、既存の開発用diagnostic adapterに依存しない。本節の適合は実験結果・独立性・再現性の主張を自動的に認証するものではない。
+
+'''

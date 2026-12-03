@@ -509,3 +509,54 @@ reproducibility: "R0"
 §22Dに基づく最適性の主張は、固定した比較契約、各候補の適格性、通信・配布の費用、同率候補、主張の証拠と適用範囲を示す独立の付属記録を参照する。
 
 xref:sec-22e[§22E] の任意診断を引用する場合、契約・ベンチマーク・オラクル・共有資源の版とハッシュ、試行別の表現・状態・費用、層別分母、Pareto比較、再現手順を持つ独立の診断artifactを参照する。
+
+[#sec-24-x-evidence]
+=== 24.1 X Moduleの証拠区分を保持する付属報告（3.9.0-rc.4）
+
+xref:sec-11b[§11B]適用時は基底reportを変更せず、独立したversioned付属artifactに下記の報告面を設ける（MUST）。以下は空の報告templateであり、適合した実測結果の例ではない。
+
+[source,yaml]
+----
+cross_modal_evidence:
+  schema: "X-EVIDENCE-REPORT/0.1.0"
+  base_report_sha256: null
+  base_report_ref: null
+  evidence_kind: null
+  intrinsic_formal:
+    applicability: null
+    status: "NOT-ASSESSED"
+    leu_ref: null
+    benchmark_gold_ref: null
+    formal_protocol_ref: null
+    coverage_ref: null
+    metric_refs:
+      X1: "/modality_interoperability/X1"
+      X2: "/modality_interoperability/X2"
+  ecosystem:
+    applicability: null
+    status: "NOT-ASSESSED"
+    metric_ref: "/modality_interoperability/X3"
+    planned_cells: []
+    cells: []
+    model_family_coverage: null
+    limitations: []
+  temporal_stability:
+    status: "NOT-ASSESSED"
+    comparisons: []
+  overlap:
+    p3_x3_ref: "/diagnostics/p3_x3_trial_share_and_correlation"
+    x3_exclusion_sensitivity_ref: null
+    x4_policy_ref: "/modality_interoperability/X4/overlap_exclusion_policy"
+  validation:
+    identity_consistency: "NOT-ASSESSED"
+    reference_resolution: "NOT-ASSESSED"
+    provenance: "NOT-ASSESSED"
+----
+
+各blockのapplicabilityはprofile上のRequired、Optional、N/Aを区別し、N/Aは事前宣言の非適用に限る。X1/X2の適用性が異なる場合もmetric別に記録する。evidence_kindはFORMAL、EMPIRICAL、SYNTHETIC等の証拠種別をblock/record別に明示できること。合成診断は実測の代替としない。statusは観測・適用性と整合させる。NOT-ASSESSEDは未評価、INCOMPLETEは予定観測・必要な方向/cellの不足、COMPLETEは予定観測の完全性であって真正性や認証の合格ではない。N/Aのblockは数値を持たない。比較不能はtemporal_stabilityの比較recordにNOT-COMPARABLEと理由を記録する。状態に対応しない集約値は捏造しない。
+
+planned_cellsには固定cell ID、適用性と予定条件、cellsには同一IDで§11B.2の各方向record（role population・system identity、日時、条件、手順、予定/観測/欠測/failureの分母と理由、fidelity・不確実性、原本参照）を記録する。cell qと方向別成分は基底のraw fieldsまたは原本の対応recordを参照する。必要な数値やidentityが基底に保存されない場合は元の評価入力・観測記録に明示的に結び付け、復元できない値は未確認とする。参照先の曖昧な同名cellを選択しない。
+
+comparisonsには比較種別、事前計画と実際のsnapshot identity/原本digest、対応スロットと実行cell対応、変更要因、日時・分母・方向/cell値、推定法、診断値、状態と制約を含める。数値の一致検査、参照の解決、原本の真正性は別の検証状態とする。原本への参照・hashは真正性や事前登録の証明ではない。
+
+新しいfieldは採点入力、certificate identity、正式3.8.0 reportの互換性を変更しない。参照実装の限定開発用adapterを唯一の適合形式としない。
