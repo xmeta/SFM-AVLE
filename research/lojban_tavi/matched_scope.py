@@ -135,6 +135,7 @@ def run(playground):
     return {"protocol":c["protocol"],"contract_sha256":pin,
             "evidence_role":c["evidence_role"],"certification_effect":"NONE",
             "candidates":report,
+            "pinned_source_bytes":{path:len((ROOT/path).read_bytes()) for path in c["parents"]},
             "qualified_length_order":[{"utf8_bytes":k,"candidates":sorted(groups[k])}
                                       for k in sorted(groups)],
             "questions":"NOT-COMPARABLE-NOT-REGISTERED-FOR-ALL",
