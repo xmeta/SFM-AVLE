@@ -1,0 +1,98 @@
+{
+  "protocol": "TAVI-SINGLE-SYMBOL-CORRECTION/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": "bd2860c6310f2b596be04ae54ee25d668dbf7e47",
+  "parent_blobs": {
+    "research/tavi/single_symbol_check.py": "8771b1740c89d44df356be7b5b494f91ca81a482",
+    "research/tavi/single_symbol_check_contract.json": "1d7c46bf5db90f2e254f6bf4c9e1e8546f643b49",
+    "research/tavi/defined_concept.py": "17e238a8dd4b8ccc30e1bae5f5c88e7804a8f316",
+    "research/tavi/defined_concept_contract.json": "a78ae72633bba5bed0ef654475400401c2c835cd"
+  },
+  "population": {
+    "concepts": 32,
+    "contexts": 4,
+    "worlds": 256,
+    "alphabet": [
+      "da",
+      "di",
+      "nu",
+      "no",
+      "ba",
+      "bi",
+      "ke",
+      "ko",
+      "po",
+      "so",
+      "ro",
+      "pu",
+      "tu"
+    ],
+    "data_lengths": [
+      7,
+      9,
+      10,
+      12,
+      13
+    ],
+    "quantifiers": [
+      "all",
+      "any"
+    ],
+    "connectives": [
+      "and",
+      "or"
+    ],
+    "orientations": [
+      "xy",
+      "yx"
+    ],
+    "negations": [
+      "none",
+      "whole",
+      "p",
+      "r"
+    ]
+  },
+  "code": {
+    "field": 13,
+    "short": "For data length k in 7,9,10,12, data columns (1,i+1), i=0..k-1, followed by identity columns (1,0),(0,1). Two parity symbols.",
+    "long": "For k=13, data columns (1,i,1), i=0..12, followed by 3x3 identity columns. Three parity symbols.",
+    "encoding": "Append negative data syndrome components. Entire frame syndrome zero.",
+    "decoding": "Given known frame boundary/length, select unique corresponding k. Zero syndrome: accept as clean. Nonzero: locate unique column times nonzero error magnitude, subtract it, verify zero syndrome, strip parity. Unrecognized syndrome rejects. No guarantee for multiple substitutions.",
+    "proof": "All columns nonzero, no two proportional over F13, so every one-symbol error has a distinct nonzero syndrome at each fixed length. Short lengths use two check symbols. For arbitrary 13^13 data words with two added symbols, disjoint radius-one balls would require 1+15*12<=13^2, false; this does not exclude a shorter code specialized to the registered semantic subset."
+  },
+  "fault": "Same registered single-substitution intervention as #118, including parity symbols, all other frames intact. All four requests per event. No feedback/retransmission, known boundaries, at most one substitution per session. Count corrected frame, correct/wrong/rejected requests and accepted wrong truth cells. Exposure differs by encoded length. No empirical distribution.",
+  "gold": "Reuse pinned #118 independent registered surface, AST and coordinate oracle; intended plaintext is known to evaluator only, not decoder. Exhaustively compare corrected received frame and all decoded requests against original intended values; independently assert distinct nonzero syndrome census by enumeration for all allowed lengths. Verify each of 128 independent AST truth vectors on 256 worlds.",
+  "expected": {
+    "inline": {
+      "messages": 128,
+      "tokens": 1984,
+      "ascii_bytes": 5824,
+      "events": 23808,
+      "request_slots": 95232,
+      "correct": 95232,
+      "wrong": 0,
+      "rejected": 0,
+      "truth_mismatch_cells": 0,
+      "corrected_frames": 23808
+    },
+    "reuse": {
+      "messages": 160,
+      "tokens": 1528,
+      "ascii_bytes": 4424,
+      "events": 18336,
+      "request_slots": 73344,
+      "correct": 73344,
+      "wrong": 0,
+      "rejected": 0,
+      "truth_mismatch_cells": 0,
+      "corrected_frames": 18336
+    }
+  },
+  "limits": [
+    "unrestricted fixed-length code proof only for specified lengths and alphabet, not global linguistic optimality",
+    "known boundaries; no insertion/deletion, multiple substitutions, loss or state replay protection",
+    "no empirical error probabilities, human/AI, speech, acquisition, independent holdout or normative change"
+  ]
+}
