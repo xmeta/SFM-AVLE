@@ -1,0 +1,46 @@
+{
+  "protocol": "TAVI-UNIFIED-SCOPE/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "lexical_scope_contract.json": "c541191bb4ae099512ddfb34cd7f6eb08a876f2c",
+    "lexical_scope.py": "fd3b228fae7d78fe77261d27c177280cc34da83c",
+    "defined_concept_contract.json": "a78ae72633bba5bed0ef654475400401c2c835cd",
+    "defined_concept.py": "17e238a8dd4b8ccc30e1bae5f5c88e7804a8f316"
+  },
+  "grammar": "da EXPR; di nu EXPR (implicit parameter); EXPR ::= ba EXPR | bi EXPR | ke EXPR EXPR | ko EXPR EXPR | no EXPR | po REF | so REF | ro REF REF | nu REF. REF pu innermost, tu next outer; two active surface binders including implicit parameter, max 64 tokens, canonical ASCII single spaces. One immutable definition per session; no calls in definition, no forward/recursive calls. Expansion uses caller absolute binder slot for parameter and fresh absolute slots for definition locals. Expanded depth may reach three; no surface third reference. No new vocabulary.",
+  "population": "Separate exact parent #115 320 structures×64 worlds, #116 32 concepts×256×2 open assignments and 128 requests×256 worlds in each inline/reuse. Parent fixed vocab and independent direct coordinate gold unchanged. Relative #115 surface unchanged; #116 definition/inline swap pu/tu in body only, call surface unchanged. Additional fixed capture probes D(x)=exists y R(x,y), Qx Qz D(x) and D(z), both Q forall/exists combinations, both argument positions, 8×256 worlds, independent coordinate formulas. No pooling across different worlds/populations.",
+  "expected": {
+    "scope": {
+      "structures": 320,
+      "world_cells": 20480,
+      "tokens": 3136,
+      "ascii_bytes": 9088
+    },
+    "concept": {
+      "concepts": 32,
+      "open_cells": 16384,
+      "requests": 128,
+      "world_cells_per_mode": 32768,
+      "inline": {
+        "messages": 128,
+        "tokens": 1632,
+        "ascii_bytes": 4768
+      },
+      "reuse": {
+        "messages": 160,
+        "tokens": 1208,
+        "ascii_bytes": 3464
+      }
+    },
+    "capture": {
+      "structures": 8,
+      "world_cells": 2048
+    }
+  },
+  "limits": [
+    "Public development and parent populations reused; not holdout or general language coverage.",
+    "Only text semantic structure and cost, no learning/speech/faults/inference time or CLQI.",
+    "One definition, no recursive definition, no general macro composition, no compatibility claim for old absolute definition syntax."
+  ]
+}
