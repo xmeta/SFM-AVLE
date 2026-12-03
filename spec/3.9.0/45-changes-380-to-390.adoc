@@ -16,4 +16,4 @@
 
 * 3.9.0-rc.4 はxref:sec-11b[§11B]、§24、Appendix A/Bに、X1/X2とX3の証拠区分、実測cellの役割・日時・model/provider/version・条件付き表示、Temporal Stability、別報告面、対照例を追加した。既存§11A、§21、Required条件、採点・校正・Gate・CLQI-3・certificate identityを変更せず、基底reportに対する独立artifactとする。旧reportの再採点・既発行certificateの書換えは不要。一般的な適合実装と独立実証は未完了。
 
-* 3.9.0-rc.5 は§22B.4.1、§24.2、Appendix A/Bに用途・対象分布・coverage・外挿の独立証拠契約を追加する。対象分布不明や不一致を基底得点へ補完しない。研究用算術は限定診断であり、一般適合実装・実利用妥当性の実証は未完了。基底3.8.0の得点・認証・CVL・Gate・校正・既発行証明は変更しない。
+* 3.9.0-rc.5 は§22B.4.1、§24.2、Appendix A/Bに用途・対象分布・coverage・外挿の独立証拠契約を追加する。事前契約CONTRACT/1.0.0の機械可読最小構造と評価後REPORT/1.0.0の対応、事前登録digest拘束、候補別coverage・軸別判定・未確認時のclaim保留を規定する。対象分布不明や不一致を基底得点へ補完しない。研究用算術は限定診断であり、一般適合実装・実利用妥当性の実証は未完了。基底3.8.0の得点・認証・CVL・Gate・校正・既発行証明は変更しない。
