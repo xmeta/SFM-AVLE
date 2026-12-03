@@ -1,0 +1,23 @@
+{
+  "schema": "X-EVIDENCE-ANNEX/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-REPORT-PROTOTYPE",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/X3_REPORTING_PROPOSAL.md": "4fe6a5c5e63c6e9e4b2b665ba0fe5b752aed9eff",
+    "reference/sfm_avle_ref/engine.py": "85a9610ed0790f7972f7f220fd443a5205c1827d",
+    "reference/sfm_avle_ref/report.py": "bf904c5b515840e5b1d6b15a8945d46df9261367"
+  },
+  "scope": "3.8.0 base report + source evaluation input, one required empirical cell per channel, both directions represented, complete formal X1/X2. No changes to scorer or existing report.",
+  "rules": [
+    "Exact SHA256 of both raw inputs; strict JSON, duplicate keys and nonfinite values rejected. Match base profile/calibration/date/required channels to input. Require explicit LEU name/version in base report, never infer from candidate.",
+    "Resolve X1/X2 and complete X3 components from source input and q from base report; verify arithmetic. If base contains raw components, require agreement. No duplicate numeric scores in annex metadata.",
+    "One slot per required channel, direction-specific role identities according to channel, each direction planned>0, observed+missing=planned, failures<=observed, records digest and uncertainty method. Complete iff both directions have full observations for all required channels; otherwise base X3 q must be null and no numeric aggregate. Incomplete directional observed mean is not full-denominator fidelity.",
+    "Unknown AI version explicitly reasoned and visibly limited. No human AI dummy fields. Coverage counts distinct claimed AI families by role; fewer than 3 in any applicable role means LIMITED-MODEL-COVERAGE; three claimed names not proof of independence.",
+    "Return separate intrinsic and ecosystem views, condition/date/role identity per direction, base overlap and sensitivity status, no new score or certification. No temporal drift calculation in this prototype."
+  ],
+  "limits": [
+    "Channel-only slot key matches current reference engine, not general population-cell implementation.",
+    "Structural/arithmetical consistency only; raw record hashes are declared references, provenance, independence, sampling and actual fidelity not verified.",
+    "No existing report fields changed, no normative release or real experiments. All tests synthetic. Missing formal evidence and nonapplicable X3 are outside this initial adapter."
+  ]
+}
