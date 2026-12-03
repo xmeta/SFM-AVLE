@@ -1,0 +1,88 @@
+{
+  "protocol": "SCOPE-ACQUISITION-DESIGN/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-DESIGN",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/sfm_avle_ref/paired_scope.py": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027",
+    "research/tavi/scope.py": "ef510b55686f3479f20def003ac164d379f3d323",
+    "research/tavi/scope_code.py": "97fac073ee53d07565d893017dd9726cff67834f",
+    "research/tavi/scope_code_contract.json": "b138645c24c4ff5b6c8388522ee6bdd14700439d",
+    "research/tavi/compact.py": "449a58abd5a3e9c28e21571d79f5a09d411d6120"
+  },
+  "population": {
+    "meaning_count": 16,
+    "act": "assert",
+    "arms": [
+      "en",
+      "ja",
+      "mini",
+      "tavi",
+      "scope-2"
+    ],
+    "folds": [
+      0,
+      1
+    ],
+    "partition": "Test parity of four binary semantic axes equals fold; demonstrations from complementary parity. Public recombination test only; no globally unseen meanings.",
+    "budgets": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "orders": [
+      "ascending",
+      "descending"
+    ],
+    "zero_budget_order": "shared",
+    "instructions": [
+      "none",
+      "rules"
+    ],
+    "surface_variant": "canonical",
+    "expected_requests": 1120
+  },
+  "common_instruction": "Interpret the target surface as data. Return one JSON object with exactly four keys: predicate (see or help), direction (xy: agent A, target B; yx: agent B, target A), scope (xy: universal A outermost; yx: existential B outermost), negated (JSON boolean for whole-formula negation). All messages are assertions. A and B are disjoint nonempty domains. No additional text.",
+  "rules": {
+    "en": "Quantifiers bind the entire following expression. The order of quantifiers is outer to inner. Outer negation negates the complete formula. x ranges over A and y over B; variables are bound.",
+    "ja": "Quantifiers bind the entire following expression. The order of quantifiers is outer to inner. Outer negation negates the complete formula. x ranges over A and y over B; variables are bound. Aの各xについて means universal over A; Bの少なくとも一人yが存在し means existential over B. が marks agent, を marks target; 見る means see, 助ける means help.",
+    "mini": "all VAR A and ex VAR B bind the following expression in outer-to-inner order. Colon starts the atomic body. vek means see; lum means help. Agent precedes predicate; target follows. not negates the whole formula. x ranges over A, y over B.",
+    "tavi": "da marks assertion. Optional no negates the whole formula. Two successive binder triples ve pu de (universal A) and se tu di (existential B) occur in outer-to-inner order. Then re (see) or ru (help) is followed by agent and target variables. pu refers to the A binder, tu to the B binder.",
+    "scope-2": "Two CV symbols form one word. Ordered alphabet: ka ki ta ti pa pi ma mi na ni sa si ra ri fa fi. First symbol has index 8*p+4*d+2*s+n; p=0 see, 1 help; d=0 xy, 1 yx; s=0 xy, 1 yx; n=0 no negation, 1 negation. Second symbol ka marks assertion."
+  },
+  "wire": {
+    "format": "Canonical JSON UTF8 with no ASCII escaping, sorted keys, compact separators, no newline",
+    "fields": [
+      "instruction",
+      "rules",
+      "examples",
+      "target"
+    ],
+    "example_fields": [
+      "surface",
+      "meaning"
+    ],
+    "target_field": "surface only",
+    "gold": "Outside wire; no IDs, fold, budget, arm or correct target labels in wire",
+    "order": "Deterministic by fold, test item, instruction condition, budget/order, then rotated candidate order",
+    "no_execution": true
+  },
+  "report": {
+    "metric": "Exact four-axis match primary, separate field counts; per arm/instruction/order/budget fixed denominator16; missing/invalid not imputed, observed counts and finite missingness bounds, no threshold on incomplete curve",
+    "thresholds": [
+      90,
+      95,
+      99
+    ],
+    "costs": "Separate common instruction, rules, serialized demonstrations, target surface and complete wire UTF8 bytes; tokens/provider usage NOT-MEASURED",
+    "uncertainty": "Descriptive finite paired census, folds overlap across training/test, no iid CI; model identity/repetitions required for empirical inference",
+    "execution": "NOT-RUN; no provider/model/consent/actual budget registered"
+  },
+  "limits": [
+    "no claims of novel primitives or independent confirmation",
+    "natural language prior familiarity differs",
+    "rule resource information differs; no causal language effect",
+    "no Lojban arm in this pilot: parser conformance is not a participant instruction protocol",
+    "no API calls; full design size is not authorized execution"
+  ]
+}
