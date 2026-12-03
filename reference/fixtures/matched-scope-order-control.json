@@ -1,5 +1,5 @@
 {
-  "protocol": "MATCHED-SCOPE-ORDER-CONTROL/0.1.0",
+  "protocol": "MATCHED-SCOPE-ORDER-CONTROL/0.1.1",
   "evidence_role": "PUBLIC-DEVELOPMENT-DESIGN",
   "certification_effect": "NONE",
   "parents": {
@@ -32,8 +32,8 @@
       8
     ],
     "target_rank": "Within each fold, ascending numerical target ID, rank 0..7.",
-    "block_order": "Loop fold, target rank, instruction index, budget index. For budget 0 emit shared block; otherwise emit forward/reverse blocks adjacent, with reverse first iff (rank+fold+instruction_index+budget_index) mod 2 = 1.",
-    "arm_rotation": "Both blocks of each pair use identical cyclic rotation of arms by (rank+fold+instruction_index+budget_index) mod 8; positions 0..7. Each fold/instruction/budget/order/arm has each position once; each fold/instruction/nonzero budget has four targets with forward first and four reverse first. Sequential proposed order only, no execution.",
+    "block_order": "Loop fold, target rank, instruction index, budget index. For budget 0 emit shared block; otherwise emit forward/reverse blocks adjacent, with reverse first iff (rank+instruction_index+budget_index) mod 2 = 1.",
+    "arm_rotation": "Both blocks of each pair use identical cyclic rotation of arms by (rank+fold+instruction_index+budget_index) mod 8; positions 0..7. Each fold/instruction/budget/order/arm has each position once; each fold/instruction/nonzero budget has four targets with forward first and four reverse first. Sequential proposed order only, no execution. Across both folds, for each instruction/nonzero budget/order/arm/position, that order appears first once and second once.",
     "rows": 1792,
     "blocks": 224,
     "paired_blocks": 96,
@@ -76,5 +76,6 @@
     "position and first-order balance do not remove all time/selection/interaction effects; no empirical independence claim",
     "alternative example sets are diagnostic only; later measurement requires separate fixed plan and budget",
     "public development, not independent confirmation; no changes to parent contract, scoring or normative specification"
-  ]
+  ],
+  "pre_execution_erratum": "Supersedes initial 0.1.0 contract at 2843ff34f64293b92c84e8c7752e392da9d7b2f9 (blob 8bc8618176acf23d581faca0c83b4535efdc55ce) before any plan execution or comparative measurement: remove fold term from first-order parity to avoid perfect association between candidate position and pair precedence across folds. Retain original contract in history. No parent plan change."
 }
