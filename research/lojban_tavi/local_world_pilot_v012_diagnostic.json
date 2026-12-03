@@ -1,0 +1,278 @@
+{
+  "deadline_seconds": 120,
+  "elapsed_seconds": 58.79118729798938,
+  "log_sha256": "7f6471639d78ee80d7605f217744e20630fafd202ef0ab83135809989125a334",
+  "memory_before": {
+    "MemAvailable": 4631412,
+    "MemTotal": 6068100,
+    "SwapFree": 1615680,
+    "SwapTotal": 2097152
+  },
+  "model_echo_ok": true,
+  "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "process_exit": 0,
+  "purpose": "GET-only readiness diagnostic, no inference; no evaluation results",
+  "samples": [
+    {
+      "elapsed_seconds": 2.914,
+      "health_error": "ConnectionRefusedError",
+      "log_bytes": 0,
+      "memory": {
+        "MemAvailable": 4627752,
+        "MemTotal": 6068100,
+        "SwapFree": 1615680,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "R (running)",
+        "Threads": "1",
+        "VmRSS": "268 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 7.92,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 768,
+      "memory": {
+        "MemAvailable": 4013988,
+        "MemTotal": 6068100,
+        "SwapFree": 1598732,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "R (running)",
+        "Threads": "19",
+        "VmRSS": "2494536 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 13.029,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 768,
+      "memory": {
+        "MemAvailable": 3400944,
+        "MemTotal": 6068100,
+        "SwapFree": 1581912,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "19",
+        "VmRSS": "2726556 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 18.033,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 768,
+      "memory": {
+        "MemAvailable": 3119252,
+        "MemTotal": 6068100,
+        "SwapFree": 1575400,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "19",
+        "VmRSS": "2729672 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 23.04,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 768,
+      "memory": {
+        "MemAvailable": 2849156,
+        "MemTotal": 6068100,
+        "SwapFree": 1571256,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "R (running)",
+        "Threads": "19",
+        "VmRSS": "2747112 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 28.041,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 768,
+      "memory": {
+        "MemAvailable": 2684076,
+        "MemTotal": 6068100,
+        "SwapFree": 1567052,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "19",
+        "VmRSS": "2803924 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 33.044,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 839,
+      "memory": {
+        "MemAvailable": 2500132,
+        "MemTotal": 6068100,
+        "SwapFree": 1543396,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "R (running)",
+        "Threads": "26",
+        "VmRSS": "2811868 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 38.086,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 839,
+      "memory": {
+        "MemAvailable": 2462044,
+        "MemTotal": 6068100,
+        "SwapFree": 1542708,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "26",
+        "VmRSS": "2725452 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 43.088,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 839,
+      "memory": {
+        "MemAvailable": 2458536,
+        "MemTotal": 6068100,
+        "SwapFree": 1542684,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "26",
+        "VmRSS": "2609092 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 48.09,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 839,
+      "memory": {
+        "MemAvailable": 2470088,
+        "MemTotal": 6068100,
+        "SwapFree": 1542256,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "26",
+        "VmRSS": "2494580 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 53.092,
+      "health_http": 503,
+      "health_status": "Loading model",
+      "log_bytes": 839,
+      "memory": {
+        "MemAvailable": 2461272,
+        "MemTotal": 6068100,
+        "SwapFree": 1541620,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "D (disk sleep)",
+        "Threads": "26",
+        "VmRSS": "2578364 kB",
+        "VmSwap": "0 kB"
+      }
+    },
+    {
+      "elapsed_seconds": 58.095,
+      "health_http": 200,
+      "health_status": "ok",
+      "log_bytes": 1142,
+      "memory": {
+        "MemAvailable": 2505780,
+        "MemTotal": 6068100,
+        "SwapFree": 1512896,
+        "SwapTotal": 2097152
+      },
+      "poll": null,
+      "process": {
+        "State": "S (sleeping)",
+        "Threads": "27",
+        "VmRSS": "2622224 kB",
+        "VmSwap": "0 kB"
+      }
+    }
+  ],
+  "server_args": [
+    "--alias",
+    "sfm-qwen25-3b-q4km",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18082",
+    "--ctx-size",
+    "4096",
+    "--parallel",
+    "1",
+    "--device",
+    "none",
+    "--gpu-layers",
+    "0",
+    "--fit",
+    "off",
+    "--threads",
+    "8",
+    "--threads-batch",
+    "8",
+    "--batch-size",
+    "256",
+    "--ubatch-size",
+    "128",
+    "--cache-ram",
+    "0",
+    "--seed",
+    "42",
+    "--no-webui"
+  ],
+  "server_sha256": "17b3abe5f9c5ef08cda41734faa7edf5a2d806bd91cd24ccfd1f99e07a87302a",
+  "started_utc": "2026-12-03T18:29:36.035814+00:00",
+  "status": "READY"
+}
