@@ -98,9 +98,13 @@ def ctc_tokens(frame_ids, vocab, blank):
     return ids,[inv[i] for i in ids]
 
 
-def write_new(path,value):
+def write_bytes_new(path,raw):
     with path.open("xb") as f:
-        f.write(encoded(value))
+        f.write(raw)
+
+
+def write_new(path,value):
+    write_bytes_new(path,encoded(value))
 
 
 def prepare(out):
@@ -136,6 +140,7 @@ def preflight(exe,data,model):
     blank=cfg["pad_token_id"]
     ctc_tokens([],vocab,blank)
     require(set(vocab.values())==set(range(cfg["vocab_size"])),"model/vocab ID range")
+    require(all(a in vocab and vocab[a]!=blank for a in A),"registered phoneme vocabulary coverage")
     versions={p:version(p) for p in ("torch","transformers","numpy","scipy")}
     require(tuple(map(int,versions["torch"].split("+")[0].split(".")[:2]))>=(2,6),
             "torch >=2.6 required for trusted local weight loading")
@@ -151,6 +156,7 @@ def preflight(exe,data,model):
             "versions":versions,"python":platform.python_version(),"platform":platform.platform(),
             "machine":platform.machine(),"processor":platform.processor(),
             "vocabulary_coverage":{a:a in vocab for a in A},"blank":blank,"cpu_threads":1,
+            "runner_sha256":file_hash(Path(__file__)),
             "approved_audio_trials":0}
 
 
@@ -173,15 +179,42 @@ def audio_input(path):
               "input_hz":16000,"input_samples":len(x),"input_sha256":digest(x.tobytes())}
 
 
-def execute(out,manifest,approved_digest):
-    # Operator must explicitly approve this exact local configuration. This flag
-    # is not independent evidence of consent or authorization.
-    raw=manifest.read_bytes()
-    require(digest(raw)==approved_digest,"approved manifest digest")
-    registered=json.loads(raw)
-    paths=registered["paths"]
-    actual=preflight(*(Path(paths[k]) for k in ("exe","data","model")))
-    require(actual==registered,"preflight drift")
+def failure(e):
+    return {"failure_type":type(e).__name__,"failure_detail":str(e)}
+
+
+def command(trial, name, args, rec):
+    """Preserve captured output and elapsed time even when the command fails."""
+    start=perf_counter_ns()
+    stdout=stderr=None
+    info={"status":"FAILED","returncode":None,"timeout_seconds":None}
+    try:
+        result=subprocess.run(args,capture_output=True,check=True,timeout=30)
+        stdout,stderr=result.stdout,result.stderr
+        info.update(status="COMPLETE",returncode=result.returncode)
+    except subprocess.CalledProcessError as e:
+        stdout,stderr=e.stdout,e.stderr
+        info.update(failure(e),returncode=e.returncode)
+        raise
+    except subprocess.TimeoutExpired as e:
+        stdout,stderr=e.stdout,e.stderr
+        info.update(failure(e),status="TIMEOUT",timeout_seconds=e.timeout)
+        raise
+    except BaseException as e:
+        info.update(failure(e),status="STOPPED" if isinstance(e,KeyboardInterrupt) else "FAILED")
+        raise
+    finally:
+        info["wall_ns"]=perf_counter_ns()-start
+        rec[name+"_wall_ns"]=info["wall_ns"]
+        for label,value in (("stdout",stdout),("stderr",stderr)):
+            if value is not None:
+                filename="tts.ipa.txt" if name=="ipa" and label=="stdout" else name+"."+label
+                write_bytes_new(trial/filename,value)
+                info[label+"_sha256"]=digest(value)
+        write_new(trial/(name+".command.json"),info)
+
+
+def load_listener(paths,actual):
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ["TRANSFORMERS_OFFLINE"]="1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
@@ -190,65 +223,131 @@ def execute(out,manifest,approved_digest):
     torch.set_num_threads(1)
     model_path=paths["model"]
     extractor=Wav2Vec2FeatureExtractor.from_pretrained(model_path,local_files_only=True)
-    model=Wav2Vec2ForCTC.from_pretrained(model_path,local_files_only=True).cpu().eval()
+    model,loading=Wav2Vec2ForCTC.from_pretrained(model_path,local_files_only=True,
+                                                output_loading_info=True)
+    require(not any(loading.get(k) for k in ("missing_keys","mismatched_keys","error_msgs")),
+            "incomplete checkpoint")
+    model=model.cpu().eval()
     vocab=json.loads((Path(model_path)/"vocab.json").read_bytes())
-    stimuli,_=plan()
+    require(extractor.sampling_rate==16000 and model.config.vocab_size==len(vocab)
+            and model.config.pad_token_id==actual["blank"],"loaded model configuration")
+    return torch,extractor,model,vocab
+
+
+def recognize(listener,trial,x,actual,rec):
+    torch,extractor,model,vocab=listener
+    inputs=extractor(x,sampling_rate=16000,return_tensors="pt")
+    saved={}
+    for key,tensor in inputs.items():
+        array=tensor.detach().cpu().numpy()
+        # Preserve all actual model input fields with explicit dtype and shape.
+        array=array.astype(array.dtype.newbyteorder("<"),copy=False)
+        raw=array.tobytes()
+        filename="model_input.f32le" if key=="input_values" else "model_input."+key+".bin"
+        write_bytes_new(trial/filename,raw)
+        saved[key]={"file":filename,"sha256":digest(raw),"shape":list(array.shape),
+                    "dtype":array.dtype.str}
+    rec["model_inputs"]=saved
+    with torch.inference_mode():
+        logits=model(**inputs).logits
+        require(logits.shape[-1]==len(vocab),"logit vocabulary dimension")
+        frame_ids=logits.argmax(dim=-1)[0].tolist()
+    ids,z=ctc_tokens(frame_ids,vocab,actual["blank"])
+    write_new(trial/"recognition.json",{"frame_ids":frame_ids,"collapsed_ids":ids,"tokens":z})
+    return z
+
+
+def execute(out,manifest,approved_digest):
+    # Operator must explicitly approve this exact local configuration.
+    raw=manifest.read_bytes()
+    require(digest(raw)==approved_digest,"approved manifest digest")
+    registered=json.loads(raw)
+    paths=registered["paths"]
+    # Reserve the output before executing even preflight subprocesses or imports.
     prepare(out)
-    write_new(out/"preflight.json",actual)
-    observations={}
-    status=[]
-    for row in stimuli["rows"]:
-        sid=row["id"]
-        trial=out/sid
-        trial.mkdir()
-        base=[paths["exe"],"--path="+str(Path(paths["data"]).parent),
-              "-v","es","-s","175","-p","50","-a","100","-g","0"]
-        rec={"id":sid,"status":"MISSING","stage":"tts"}
-        z=None
+    write_bytes_new(out/"preflight.json",raw)
+    require(file_hash(out/"preflight.json")==approved_digest,"saved approval digest")
+    write_new(out/"start.json",{"status":"STARTED","preflight_sha256":approved_digest,
+                               "contract_blob":BLOB,"runner_sha256":file_hash(Path(__file__)),
+                               "planned_trials":32})
+    stimuli,_=plan()
+    observations={r["id"]:None for r in stimuli["rows"]}
+    status={r["id"]:{"id":r["id"],"status":"NOT-STARTED","stage":"not-started"}
+            for r in stimuli["rows"]}
+    run_status="COMPLETED"
+    stage="preflight"
+    run_error={}
+    try:
+        actual=preflight(*(Path(paths[k]) for k in ("exe","data","model")))
+        write_new(out/"preflight.recomputed.json",actual)
+        require(actual==registered,"preflight drift")
+        stage="initialization"
+        started=perf_counter_ns()
         try:
-            start=perf_counter_ns()
-            tts=subprocess.run(base+["-w",str(trial/"original.wav"),row["text"]],
-                               capture_output=True,check=True,timeout=30)
-            rec["tts_wall_ns"]=perf_counter_ns()-start
-            rec["wav_sha256"]=file_hash(trial/"original.wav")
-            (trial/"tts.stderr").write_bytes(tts.stderr)
-            rec["stage"]="ipa-diagnostic"
-            ipa=subprocess.run(base+["-q","--ipa=1",row["text"]],
-                               capture_output=True,check=True,timeout=30)
-            (trial/"tts.ipa.txt").write_bytes(ipa.stdout)
-            (trial/"ipa.stderr").write_bytes(ipa.stderr)
-            rec["stage"]="resample"
-            x,meta=audio_input(trial/"original.wav")
-            rec.update(meta)
-            (trial/"input.f32le").write_bytes(x.tobytes())
-            rec["stage"]="asr"
-            start=perf_counter_ns()
-            inputs=extractor(x,sampling_rate=16000,return_tensors="pt")
-            model_input=inputs["input_values"].detach().cpu().numpy().astype("<f4")
-            (trial/"model_input.f32le").write_bytes(model_input.tobytes())
-            rec["model_input_sha256"]=digest(model_input.tobytes())
-            rec["model_input_shape"]=list(model_input.shape)
-            with torch.inference_mode():
-                frame_ids=model(**inputs).logits.argmax(dim=-1)[0].tolist()
-            rec["asr_wall_ns"]=perf_counter_ns()-start
-            ids,z=ctc_tokens(frame_ids,vocab,actual["blank"])
-            write_new(trial/"recognition.json",{"frame_ids":frame_ids,
-                                               "collapsed_ids":ids,"tokens":z})
-            rec["status"]="OBSERVED"
-            rec["stage"]="complete"
-        except (OSError,ValueError,RuntimeError,subprocess.SubprocessError,wave.Error) as e:
-            rec["failure_type"]=type(e).__name__
-            rec["failure_detail"]=str(e)
+            listener=load_listener(paths,actual)
+        finally:
+            write_new(out/"initialization-timing.json",{"wall_ns":perf_counter_ns()-started})
+        write_new(out/"initialized.json",{"status":"COMPLETE"})
+        stage="trials"
+        for row in stimuli["rows"]:
+            sid=row["id"]
+            trial=out/sid
+            trial.mkdir()
+            base=[paths["exe"],"--path="+str(Path(paths["data"]).parent),
+                  "-v","es","-s","175","-p","50","-a","100","-g","0"]
+            rec={"id":sid,"status":"MISSING","stage":"tts"}
+            status[sid]=rec
+            write_new(trial/"start.json",{"id":sid,"status":"STARTED"})
             z=None
-        observations[sid]=z
-        write_new(trial/"status.json",rec)
-        status.append(rec)
-    write_new(out/"observations.json",observations)
-    write_new(out/"summary.json",{"role":"LOCAL-DEVELOPMENT-PILOT-UNVERIFIED-PROVENANCE",
-                                 "contract_blob":BLOB,"preflight_sha256":approved_digest,
-                                 "observations_sha256":digest(encoded(observations)),
-                                 "trial_status":status,"paired_diagnostic":replay.replay(observations),
-                                 "certification_effect":"NONE","official_scores":"NOT-ASSESSED"})
+            try:
+                try:
+                    command(trial,"tts",base+["-w",str(trial/"original.wav"),row["text"]],rec)
+                finally:
+                    wav=trial/"original.wav"
+                    if wav.is_file():
+                        rec["wav_sha256"]=file_hash(wav)
+                        rec["wav_bytes"]=wav.stat().st_size
+                rec["stage"]="ipa-diagnostic"
+                # A failed diagnostic is a missing trial under the existing contract.
+                command(trial,"ipa",base+["-q","--ipa=1",row["text"]],rec)
+                rec["stage"]="resample"
+                start=perf_counter_ns()
+                try:
+                    x,meta=audio_input(trial/"original.wav")
+                    rec.update(meta)
+                    write_bytes_new(trial/"input.f32le",x.tobytes())
+                finally:
+                    rec["resample_wall_ns"]=perf_counter_ns()-start
+                rec["stage"]="asr"
+                start=perf_counter_ns()
+                try:
+                    z=recognize(listener,trial,x,actual,rec)
+                finally:
+                    rec["asr_wall_ns"]=perf_counter_ns()-start
+                rec.update(status="OBSERVED",stage="complete")
+            except (OSError,ValueError,RuntimeError,subprocess.SubprocessError,wave.Error) as e:
+                rec.update(failure(e))
+                z=None
+            except BaseException as e:
+                rec.update(failure(e),status="STOPPED")
+                z=None
+                raise
+            finally:
+                observations[sid]=z
+                write_new(trial/"status.json",rec)
+    except BaseException as e:
+        run_status="STOPPED" if isinstance(e,KeyboardInterrupt) else "FAILED"
+        run_error=failure(e)
+        raise
+    finally:
+        write_new(out/"observations.json",observations)
+        write_new(out/"summary.json",{"role":"LOCAL-DEVELOPMENT-PILOT-UNVERIFIED-PROVENANCE",
+                                     "contract_blob":BLOB,"preflight_sha256":approved_digest,
+                                     "observations_sha256":digest(encoded(observations)),
+                                     "run_status":run_status,"run_stage":stage,**run_error,
+                                     "trial_status":list(status.values()),
+                                     "paired_diagnostic":replay.replay(observations),
+                                     "certification_effect":"NONE","official_scores":"NOT-ASSESSED"})
     return out
 
 
