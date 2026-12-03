@@ -27,3 +27,7 @@ Full-text critical review and final citations are outstanding; none of these ref
 
 ### Publication gate
 Before a scientific validation claim: secure original observations and independent rescoring, run viable preregistered development experiments, freeze candidate(s), conduct untouched independent confirmation with multiple models and applicable human/audio conditions, report uncertainty and evidence gaps. G01–G11 and R1–R6 remain managed in #98; no certification claim in this draft.
+
+
+### 2026-12-04 JST: local real-model feasibility pilot 0.1.3
+[実測報告](lojban_tavi/LOCAL_WORLD_PILOT_V013.md) と公開原本32件を追加。Qwen2.5-3B-Instruct Q4_K_M、9条件、各8世界セル、全9応答有効、各5/8、全45/72、欠測0、同一判断列。固定8/8制約frontは空、記述的frontはScope-2（表層32B、総834tokens）。共有課題・順序・説明コスト・キャッシュ等の交絡があり、表現効果の識別・独立一般化は未成立。旧停止0.1.1および実装例外0.1.2は保持。科学的な独立再現は未実施。否定的結果に基づき次の公開開発課題を検討するが、評価基準・候補を事後変更しない。
