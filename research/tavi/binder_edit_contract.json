@@ -1,0 +1,26 @@
+{
+  "protocol": "TAVI-BINDER-EDIT/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "parent": "cc4407241ba849c91d650e99f95596a0f50870f7",
+  "population": {
+    "source": "AAB/ABA/BAA × 2^3 quantifiers × 3! argument orders × 2 whole-negation states = 288 source structures",
+    "edit": "Insert one unused binder (A/B × forall/exists) at each of 4 slots, nonempty domains; 4608 directed edit episodes, reverse deletion implicit; no semantic change by vacuous quantification.",
+    "identity": "Original binder identities 0,1,2 stable, inserted identity 3; each original reference occurs exactly once; reference order preserved."
+  },
+  "registers": {
+    "named": "da [no] (QDOMAIN NAME)+ ro REF REF REF; names pu tu mu nu allocated by identity, stable across edit; fused QDOMAIN isolates naming cost from quantifier/domain fusion.",
+    "absolute": "da [no] QDOMAIN+ ro REF REF REF; pu tu mu nu denote outermost-to-innermost index 0..3.",
+    "relative": "same as absolute, but index 0 denotes innermost binder."
+  },
+  "measurement": {
+    "surface": "ASCII single spaces, two-letter tokens, no external boundary counted (constant); before and after bytes separately.",
+    "edit": "Aligned binder insertion tokens + number of old argument reference token substitutions; inverse deletion same count. Not unrestricted Levenshtein, keystrokes, learning or cognitive cost. No free edit or name allocation information beyond shared four-name vocabulary and stable source IDs.",
+    "gold": "Given source identity sequence [0,1,2], insert 3 at slot s, independently derive each reference index by counting preceding/following binders. Decode before and after, compare identity projection after deleting exactly inserted binder; reject noncanonical shape or unbound references. Semantic preservation theorem: universal/existential quantification of unused variable over nonempty domain preserves body value; whole negation does not affect equivalence.",
+    "expected": "per slot 1152 episodes; named insert=2 substitutions=0; absolute insert=1 substitutions=3-s; relative insert=1 substitutions=s. Aggregate substitution count absolute/relative=6912; aligned edit totals named=9216, absolute/relative=11520. Before and after bytes per episode named=33.5/39.5; absolute/relative=24.5/27.5. Report exact counts."
+  },
+  "limits": [
+    "fixed 3→4 vacuous binder insertion; no semantic-changing edit, arbitrary nesting, free variables or unrestricted FOL",
+    "candidate-specific reference resources shared; acquisition, acoustic, human, AI, empirical editing and error rates NOT-MEASURED",
+    "no normative scoring, certification, general optimum or independent holdout claim"
+  ]
+}
