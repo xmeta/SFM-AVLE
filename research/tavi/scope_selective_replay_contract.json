@@ -1,0 +1,145 @@
+{
+  "protocol": "TAVI-SCOPE-SELECTIVE-REPLAY/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-PHONOLOGY",
+  "certification_effect": "NONE",
+  "parents": {
+    "research/tavi/scope_hybrid_risk.py": "d4ee737f4926c41ddbad11818565eb49fdf59867",
+    "research/tavi/scope_hybrid_risk_contract.json": "efc2101a25a26b76b3a20288a298c468758d1f61"
+  },
+  "population": {
+    "register": "scope-4",
+    "meanings": 32,
+    "phonemes": 8,
+    "alphabet": [
+      "k",
+      "t",
+      "p",
+      "m",
+      "n",
+      "s",
+      "ɾ",
+      "f",
+      "a",
+      "i"
+    ],
+    "strata": [
+      "single",
+      "doubleSame",
+      "doubleDifferent"
+    ],
+    "modes": [
+      "strict",
+      "phoneme",
+      "block",
+      "hybrid",
+      "selective"
+    ],
+    "framing": "Fixed register, aligned pairs and length; identical codewords to #127."
+  },
+  "decoder": "Use hybrid when accepted. Otherwise accept the block decoder's unique meaning only if no other registered meaning has phoneme Hamming distance exactly two from received tokens. Reject invalid input or ambiguous alternative. No original meaning or fault stratum supplied.",
+  "expected": {
+    "single": {
+      "events": 2304,
+      "strict": [
+        1024,
+        0,
+        1280
+      ],
+      "phoneme": [
+        2304,
+        0,
+        0
+      ],
+      "block": [
+        2304,
+        0,
+        0
+      ],
+      "hybrid": [
+        2304,
+        0,
+        0
+      ],
+      "selective": [
+        2304,
+        0,
+        0
+      ]
+    },
+    "doubleSame": {
+      "events": 10368,
+      "strict": [
+        896,
+        0,
+        9472
+      ],
+      "phoneme": [
+        0,
+        0,
+        10368
+      ],
+      "block": [
+        10368,
+        0,
+        0
+      ],
+      "hybrid": [
+        9472,
+        0,
+        896
+      ],
+      "selective": [
+        10304,
+        0,
+        64
+      ]
+    },
+    "doubleDifferent": {
+      "events": 62208,
+      "strict": [
+        0,
+        928,
+        61280
+      ],
+      "phoneme": [
+        0,
+        864,
+        61344
+      ],
+      "block": [
+        0,
+        928,
+        61280
+      ],
+      "hybrid": [
+        0,
+        864,
+        61344
+      ],
+      "selective": [
+        0,
+        864,
+        61344
+      ]
+    }
+  },
+  "oracle": "Enumerate distance-two neighborhoods by two distinct positions and all alternative tokens for all 32 words; use independent parent radius-one tables. For block-only received words 832 have no alternative distance-two origin, 64 do. Verify all 74880 nonoverlapping substitution events and clean inputs; reference acceptance sizes 1952/2336/12704/11808/12640.",
+  "loss": "Conditional mixture as #127; exact rational costs and probabilities, all minimizers. Block minus selective = -ps*R/162+pd*(W-R)/972; pd,R>0 boundary W/R=1+6ps/pd. No empirical interpretation.",
+  "replay": {
+    "status": "SYNTHETIC-NORMALIZED-REPLAY-ONLY",
+    "population": "Exactly one planned observation per registered 32 meaning in ascending x then y; IDs stim-065 through stim-096 from #125. Input mapping keyed by stimulus ID, values token arrays (possibly empty or outside inventory), null or absent for missing. No actual raw audio, provider attestation or user data.",
+    "rules": "Apply all five decoders to identical supplied token arrays without gold. Assign fault stratum only after decoding from canonical origin: clean/single/doubleSame/doubleDifferent/other; outside length/inventory explicitly separate. Preserve 32 denominator; missing not decoded. Counts by mode correct/wrong/rejected/missing, correct bounds [correct/32,(correct+missing)/32]. No empirical probability, pooling, or performance score. Synthetic replay is not a measurement adapter.",
+    "execution_prerequisites": [
+      "Freeze system identities, speech channel, speaker/listener or family, conditions, stimulus/gold and randomization, actual normalized token extraction (including unknown/outside inventory), raw recording/ASR evidence and provenance, time/compute/retry cost, missing/stop rules, privacy, consent and budget before any execution.",
+      "No audio trial approval; #95 original replay blocker remains separate."
+    ]
+  },
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_audio_trials": 0
+  },
+  "limits": [
+    "Selective is not guaranteed to correct every double substitution; retains 864 cross-block wrong outcomes. No universal Bayes optimality or acoustic inference.",
+    "Replay diagnostics do not authenticate origins or validate acoustic extraction. No normative scores, compute costs or empirical evidence."
+  ]
+}
