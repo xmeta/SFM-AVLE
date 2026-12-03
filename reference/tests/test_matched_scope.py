@@ -1,6 +1,7 @@
 """Synthetic controls for the common-scope report; real parser run is separate in CI."""
 import json
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
 
@@ -16,6 +17,28 @@ class MatchedScopeTest(unittest.TestCase):
             for w in c["population"]["world_ids"]:
                 self.assertEqual(m.independent_truth(row["meaning"][1:],w),
                                  m.worlds.evaluate(row["ast"],w))
+
+    def test_inherited_compact_source_mutation_rejected(self):
+        # Simulate a changed file read, without modifying the working tree
+        # or the directly pinned contract. The mapping remains a bijection.
+        read_bytes = Path.read_bytes
+        target = m.ROOT / "research/tavi/compact.py"
+        raw = read_bytes(target)
+        changed = raw.replace(b'for v in "ai"', b'for v in "ia"')
+        self.assertNotEqual(raw,changed)
+        def altered(path):
+            return changed if path==target else read_bytes(path)
+        with patch.object(Path,"read_bytes",altered):
+            for call in (m.contract,m.prepare,lambda:m.run("unused")):
+                with self.subTest(call=call),self.assertRaisesRegex(ValueError,
+                        "scope-code parent changed: research/tavi/compact.py"):
+                    call()
+
+    def test_runtime_alphabet_mismatch_rejected(self):
+        alphabet=m.code.ALPHABET
+        with patch.object(m.code,"ALPHABET",(alphabet[1],alphabet[0],*alphabet[2:])):
+            with self.assertRaisesRegex(ValueError,"scope-code alphabet changed"):
+                m.contract()
 
     def test_report_preserves_failed_denominator(self):
         _,_,rows=m.prepare()
