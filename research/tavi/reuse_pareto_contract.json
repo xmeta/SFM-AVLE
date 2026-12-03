@@ -1,0 +1,52 @@
+{
+  "protocol": "TAVI-REUSE-PARETO/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "coupled_concepts.py": "40908bf53b264ad2ca8df6b9221222fd48dd3419",
+    "coupled_concepts_contract.json": "609dcbe8e328c402e89c7015986fa8824e27d6c1"
+  },
+  "population": "Exact #138 16 sessions, 16 ordered requests each, 256 worlds. Four fixed policies: neither definition, nu only, mu only, both. Each selected definition is transmitted once before requests and called exactly once per request, all other concepts inline. Hybrid parser supports parent direct three-level references and parent calls at active depths 1 or 2; definitions unchanged. Verify identical expanded AST and direct coordinate gold for every request-world in all four policies. Prefix horizons k=1..16 in fixed parent order; no tuning population.",
+  "cost": "Count bytes, messages, tokens including definitions; constant external overhead h>=0 bytes per message is hypothetical, not actual channel. Count expansion node visits (one per AST node of each invoked definition) as structural work, not elapsed time or hardware cost; no retry, storage, acquisition, faults or actual resource measurement. Fixed policies only. All equal objective vectors retained; strict Pareto dominance minimizes bytes, messages, expansion visits separately. Optional deterministic scalar scenario bytes+h*messages: all independent session choices among the four policies, separable exact minimum, retain ties as choices, no scalar score for language. h integer grid 0,1,4,7,16,32,64,128,256,300; exact rational thresholds separately. No claim about arbitrary optimized programs or general Pareto front.",
+  "expected": {
+    "requests": 256,
+    "world_cells_per_policy": 65536,
+    "per_horizon_formula": {
+      "messages": "16*(k+n)",
+      "tokens": "376*k+n*(156-92*k)",
+      "bytes": "1112*k+n*(452-276*k)",
+      "expansion_node_visits": "76*k*n"
+    },
+    "full": {
+      "neither": {
+        "messages": 256,
+        "tokens": 6016,
+        "bytes": 17792,
+        "expansion_node_visits": 0
+      },
+      "nu": {
+        "messages": 272,
+        "tokens": 4700,
+        "bytes": 13828,
+        "expansion_node_visits": 1216
+      },
+      "mu": {
+        "messages": 272,
+        "tokens": 4700,
+        "bytes": 13828,
+        "expansion_node_visits": 1216
+      },
+      "both": {
+        "messages": 288,
+        "tokens": 3384,
+        "bytes": 9864,
+        "expansion_node_visits": 2432
+      }
+    }
+  },
+  "limits": [
+    "Public development; no independent empirical study. Equal expanded AST, not shortest truth-equivalent paraphrase.",
+    "Expansion visits are a structural count; parsing, memory, caching, decoding latency, synchronization/recovery, human/AI learning and sound are unmeasured.",
+    "No normative score or certification changes."
+  ]
+}
