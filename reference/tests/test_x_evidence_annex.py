@@ -149,6 +149,88 @@ class XEvidenceAnnexTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"human role fields"):
             evaluate(b,s,a)
 
+    def test_calibration_identity_fields(self):
+        b,s,a=fixture()
+        cal=b["sfm_avle"]["calibration"]
+        profile=s["profile"]
+        self.assertEqual(evaluate(b,s,a)["calibration_checks"]["fields"]["canonical_manifest_sha256"],
+                         "UNDECLARED")
+        # All declared source fields must be present and identical in the
+        # base report. Recompute both raw digests for every counterexample.
+        for key in (*x.CAL_ID_FIELDS,*x.CAL_HASH_FIELDS):
+            first,second=("a"*64,"b"*64) if key in x.CAL_HASH_FIELDS else ("identity-A","identity-B")
+            for other in (second,None):
+                with self.subTest(key=key,other=other):
+                    cb,cs,ca=copy.deepcopy((b,s,a))
+                    cs["profile"][key]=first
+                    cb["sfm_avle"]["calibration"][key]=other
+                    with self.assertRaisesRegex(ValueError,"calibration mismatch: "+key):
+                        evaluate(cb,cs,ca)
+            cb,cs,ca=copy.deepcopy((b,s,a))
+            cs["profile"][key]=first
+            cb["sfm_avle"]["calibration"].pop(key,None)
+            with self.assertRaisesRegex(ValueError,"calibration mismatch: "+key):
+                evaluate(cb,cs,ca)
+            cal[key]=profile[key]=first
+        checks=evaluate(b,s,a)["calibration_checks"]
+        self.assertTrue(all(checks["fields"][k]=="MATCHED"
+                            for k in (*x.CAL_ID_FIELDS,*x.CAL_HASH_FIELDS)))
+        self.assertEqual(checks["artifact_resolution"],"NOT-VERIFIED")
+        self.assertEqual(checks["certification_identity"],"NOT-VERIFIED")
+        profile.pop("canonical_manifest_sha256")
+        v=evaluate(b,s,a)
+        self.assertEqual(v["calibration_checks"]["fields"]["canonical_manifest_sha256"],
+                         "BASE-ONLY-UNVERIFIED")
+        self.assertIn("BASE-ONLY-UNVERIFIED",x.render(v))
+        for key,value in (("canonical_manifest_sha256","not-a-hash"),("budget_registry_id",False)):
+            cb,cs,ca=copy.deepcopy((b,s,a))
+            cb["sfm_avle"]["calibration"][key]=cs["profile"][key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                evaluate(cb,cs,ca)
+
+    def test_calibration_modes_and_deviations(self):
+        b,s,a=fixture()
+        cal=b["sfm_avle"]["calibration"]
+        profile=s["profile"]
+        for mode in ("CUSTOM","CANONICAL"):
+            cal["mode"]=profile["mode"]=mode
+            self.assertEqual(evaluate(b,s,a)["calibration_checks"]["fields"]["mode"],"MATCHED")
+        cal["mode"]=profile["mode"]="MODIFIED"
+        with self.assertRaisesRegex(ValueError,"unsupported calibration mode"):
+            evaluate(b,s,a)
+        cal["mode"]=profile["mode"]="CUSTOM"
+        cal["deviations"]=profile["deviations"]=[{"field":"example","value":1}]
+        self.assertEqual(evaluate(b,s,a)["calibration_checks"]["fields"]["deviations"],"MATCHED")
+        profile["deviations"]=[{"field":"example","value":True}]
+        with self.assertRaisesRegex(ValueError,"calibration mismatch: deviations"):
+            evaluate(b,s,a)
+        profile["deviations"]=None
+        with self.assertRaisesRegex(ValueError,"calibration deviations type"):
+            evaluate(b,s,a)
+        profile["deviations"]=cal["deviations"]
+        cal["mode"]=profile["mode"]="CANONICAL"
+        with self.assertRaisesRegex(ValueError,"canonical calibration deviations"):
+            evaluate(b,s,a)
+
+    def test_legacy_cell_map_type(self):
+        b,s,a=fixture()
+        record=b["modality_interoperability"]["X3"]
+        key="by_speech_channel_population_cell"
+        self.assertEqual(evaluate(b,s,a)["ecosystem"]["status"],"COMPLETE")
+        for bad in ([],False,0,"",None,["S-AA"],True):
+            record[key]=bad
+            with self.subTest(bad=bad),self.assertRaisesRegex(ValueError,"legacy cell map type"):
+                evaluate(b,s,a)
+        record[key]={}
+        self.assertEqual(evaluate(b,s,a)["ecosystem"]["status"],"COMPLETE")
+        record[key]=copy.deepcopy(s["observations"]["X3"]["cells"])
+        self.assertEqual(evaluate(b,s,a)["ecosystem"]["status"],"COMPLETE")
+        record[key]["S-AA"]["text_to_acoustic"]=1
+        with self.assertRaisesRegex(ValueError,"base quality mismatch"):
+            evaluate(b,s,a)
+        del record[key]
+        self.assertEqual(evaluate(b,s,a)["ecosystem"]["status"],"COMPLETE")
+
     def test_contract_change(self):
         with TemporaryDirectory() as tmp:
             path=Path(tmp)/"contract.json"
