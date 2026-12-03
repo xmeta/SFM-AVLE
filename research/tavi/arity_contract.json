@@ -1,0 +1,111 @@
+{
+  "protocol": "TAVI-COMPOSITIONAL-ARITY/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": {
+    "path": "research/tavi/scope.py",
+    "blob": "ef510b55686f3479f20def003ac164d379f3d323"
+  },
+  "semantics": {
+    "arities": [
+      2,
+      3
+    ],
+    "domains": [
+      "A",
+      "B",
+      "C"
+    ],
+    "quantifiers": [
+      "forall",
+      "exists"
+    ],
+    "act": "assert",
+    "predicate": "R",
+    "binding": "one distinct variable per domain, each quantified once and each appearing exactly once in ordered relation arguments",
+    "negation": "outer whole-formula Boolean negation",
+    "world": "complete Boolean relation on ordered product of domains, with relation truth indexed in canonical A,B,C coordinate order for the particular ordered argument signature",
+    "domain_size": 2,
+    "scope": "all permutations of domains",
+    "arguments": "all permutations of domains; distinct order remains structural even when truth agrees",
+    "census": "all quantifier choices independently, both negations, all scope and argument permutations; 2-ary 32 structures x16 worlds; 3-ary 576 structures x256 worlds",
+    "truth_gold": "independent Cartesian set of satisfying tuples, eliminate last bound coordinate by projection (exists) or complete fiber count (forall); complement final truth for negation",
+    "scope_limit": "argument permutation is part of the typed signature; world masks for different signatures are independent tables, not assertions of truth changes under permutation"
+  },
+  "representations": {
+    "explicit": {
+      "act": "da",
+      "negation": "no",
+      "quantifiers": {
+        "forall": "ve",
+        "exists": "se"
+      },
+      "domains": {
+        "A": "de",
+        "B": "di",
+        "C": "du"
+      },
+      "variables": [
+        "pu",
+        "tu",
+        "mu",
+        "nu"
+      ],
+      "relation": "ro",
+      "grammar": "da [no] (Q VAR DOMAIN)^arity ro VAR^arity; arbitrary distinct registered variables; canonical names pu,tu,mu for A,B,C"
+    },
+    "fused": {
+      "act": "da",
+      "negation": "no",
+      "binders": {
+        "A": {
+          "forall": "ba",
+          "exists": "bi"
+        },
+        "B": {
+          "forall": "ca",
+          "exists": "ci"
+        },
+        "C": {
+          "forall": "ga",
+          "exists": "gi"
+        }
+      },
+      "arguments": {
+        "A": "pu",
+        "B": "tu",
+        "C": "mu"
+      },
+      "relation": "ro",
+      "grammar": "da [no] (QDOMAIN)^arity ro DOMAINREF^arity; no surface variable aliases; distinct domain binding"
+    }
+  },
+  "cost": {
+    "units": [
+      "CV-token count",
+      "ASCII bytes",
+      "one additional boundary byte per message"
+    ],
+    "compare": "canonical one message per structure, equal finite weight, only if exact structural and truth conformance",
+    "resources": "shared register, boundary, lexicon and domain context known; learning/runtime closure NOT-MEASURED"
+  },
+  "controls": [
+    "alpha-renaming explicit binders",
+    "missing/repeated/unbound argument",
+    "repeated/omitted domain",
+    "unknown tokens",
+    "invalid quantifier",
+    "malformed or incomplete relation world",
+    "non-Boolean entries",
+    "reject arity outside 2/3"
+  ],
+  "limits": [
+    "not general first-order logic",
+    "no repeated arguments, same-domain multi-binding, nested connectives, arbitrary predicates or discourse",
+    "no natural-language or Lojban comparison in this extension",
+    "no acoustic or human/AI learning evidence",
+    "no cross-signature truth-change claim",
+    "no fixed-class/global optimum claim",
+    "formal rule reuse across arity is not participant generalization"
+  ]
+}
