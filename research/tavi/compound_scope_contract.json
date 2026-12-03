@@ -1,0 +1,85 @@
+{
+  "protocol": "TAVI-COMPOUND-SCOPE/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": "1cf910592d2ba492650138663ae4c8f8fe1d0750",
+  "population": {
+    "domain": [
+      0,
+      1
+    ],
+    "quantifiers": [
+      "forall",
+      "exists"
+    ],
+    "argument_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "connectives": [
+      "and",
+      "or"
+    ],
+    "negations": [
+      "none",
+      "whole",
+      "left",
+      "right"
+    ],
+    "structures": 512,
+    "worlds": 256,
+    "world_definition": "Independent complete R and S Boolean tables, each 4 bits, index 2*x+y; world mask low 4 bits R, high 4 bits S. Same world for all structures. Two same-domain binders, no implicit inequality, repeated or unused references allowed."
+  },
+  "vocabulary": {
+    "act": "da",
+    "negation": "no",
+    "quantifiers": {
+      "forall": "ba",
+      "exists": "bi"
+    },
+    "names": [
+      "pu",
+      "tu"
+    ],
+    "connectives": {
+      "and": "ke",
+      "or": "ko"
+    },
+    "predicates": [
+      "ro",
+      "so"
+    ]
+  },
+  "grammar": {
+    "named": "da (Q NAME)^2 EXPR; canonical names by binder order; each NAME unique; EXPR = [no] OP [no] ro REF REF [no] so REF REF; at most one no, at specified node",
+    "position": "da Q Q EXPR; references index outer-to-inner binder position; otherwise same"
+  },
+  "gold": "Truth vectors on ordered binder assignment pairs; lookup relation table by argument pair, bitwise negate specified node, AND/OR, then reduce inner and outer axes using all/any. Distinguish structure from logical equivalence.",
+  "expected": {
+    "structures": 512,
+    "world_cells": 131072,
+    "named_tokens": 6528,
+    "named_bytes": 19072,
+    "position_tokens": 5504,
+    "position_bytes": 16000
+  },
+  "limits": [
+    "two binders, two fixed binary atoms, depth one binary connective, at most one negation; no arbitrary recursion, free variables, new predicates or full FOL",
+    "shared resources and boundary known; acquisition, human, AI, speech, fault rates NOT-MEASURED",
+    "not independent holdout, no normative or certification change"
+  ]
+}
