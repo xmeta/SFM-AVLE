@@ -1,5 +1,5 @@
 [#sec-27l]
-== 27L. 3.8.0 → 3.9.0-rc.3 変更要約
+== 27L. 3.8.0 → 3.9.0-rc.4 変更要約
 
 * §22B: paired independent-cluster comparison、保守的fidelity frontier、比較可能性・外的妥当性、共推論の探索的評価を追加。
 * 既存metric、score formula、budget、calibration ID、Gate、認証条件は不変。3.8.0の基底評価を再利用する。3.9.0 draftの診断artifactには独立versionを付す。
@@ -13,3 +13,5 @@
 * 3.9.0-rc.2 では§22Dに比較条件を限定した最適性診断を追加した。全profileで任意とし、既存の採点・認証条件を継続する。
 
 * 3.9.0-rc.3 では§22Eの任意診断と§26の解釈を整備した。既存評価の得点・校正・認証・CVL・比較可能性には3.8.0基底評価の規則を適用する。
+
+* 3.9.0-rc.4 はxref:sec-11b[§11B]、§24、Appendix A/Bに、X1/X2とX3の証拠区分、実測cellの役割・日時・model/provider/version・条件付き表示、Temporal Stability、別報告面、対照例を追加した。既存§11A、§21、Required条件、採点・校正・Gate・CLQI-3・certificate identityを変更せず、基底reportに対する独立artifactとする。旧reportの再採点・既発行certificateの書換えは不要。一般的な適合実装と独立実証は未完了。
