@@ -1,0 +1,122 @@
+{
+  "protocol": "TAVI-SCOPE-PHONEME/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-PHONOLOGY",
+  "certification_effect": "NONE",
+  "parents": {
+    "research/tavi/LANGUAGE.md": "496beaca89c7e633cc1297528e94412fe831e04c",
+    "research/tavi/scope_code_contract.json": "b138645c24c4ff5b6c8388522ee6bdd14700439d",
+    "research/tavi/scope_code.py": "97fac073ee53d07565d893017dd9726cff67834f",
+    "research/tavi/compact.py": "449a58abd5a3e9c28e21571d79f5a09d411d6120"
+  },
+  "population": {
+    "registers": [
+      "scope-2",
+      "scope-3",
+      "scope-4"
+    ],
+    "acts": [
+      "assert",
+      "ask"
+    ],
+    "predicates": [
+      "see",
+      "help"
+    ],
+    "direction": [
+      "xy",
+      "yx"
+    ],
+    "scope": [
+      "xy",
+      "yx"
+    ],
+    "negated": [
+      false,
+      true
+    ],
+    "meanings": 32,
+    "consonants": [
+      "k",
+      "t",
+      "p",
+      "m",
+      "n",
+      "s",
+      "ɾ",
+      "f"
+    ],
+    "vowels": [
+      "a",
+      "i"
+    ],
+    "mapping": "Parent CV symbol text maps characterwise to phoneme tokens; r maps to ɾ. Fixed register and message boundaries shared. Proposed phonological extension of scope-code register, not revised normal Tavi grammar."
+  },
+  "fault": "Exactly one phoneme token substituted with each other member of the registered 10-token inventory, including substitutions violating CV roles. All positions and meanings, per register. No insertions/deletions, acoustic errors, probabilities, or retries.",
+  "receivers": {
+    "strict": "Reject non-CV input before parent registered CV decoder. For legal CV input use unchanged parent decoder.",
+    "phoneme": "Known register and fixed length; exact lookup for scope-2/3; unique nearest registered codeword within phoneme Hamming distance 1 for scope-4. Reject outside radius or ambiguous. No intended meaning supplied."
+  },
+  "gold": "Independent 32-word register dictionary from x=8*p+4*d+2*s+n, y=act, code indices [x,y,x XOR y,x XOR (2*y)] truncated to n. Direct registered phoneme table. Compare clean canonical text, phoneme decode, both conversions by decoded meaning and full 32 meaning identity. Pair distances and each substituted phoneme outcome independently derived; use parent decoder for strict receiver. Phoneme counts are not acoustic duration.",
+  "expected": {
+    "scope-2": {
+      "phonemes": 128,
+      "minimum_distance": 1,
+      "events": 1152,
+      "legal_cv_events": 512,
+      "strict": {
+        "correct": 0,
+        "wrong": 288,
+        "rejected": 864
+      },
+      "phoneme": {
+        "correct": 0,
+        "wrong": 288,
+        "rejected": 864
+      }
+    },
+    "scope-3": {
+      "phonemes": 192,
+      "minimum_distance": 2,
+      "events": 1728,
+      "legal_cv_events": 768,
+      "strict": {
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1728
+      },
+      "phoneme": {
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1728
+      }
+    },
+    "scope-4": {
+      "phonemes": 256,
+      "minimum_distance": 3,
+      "events": 2304,
+      "legal_cv_events": 1024,
+      "strict": {
+        "correct": 1024,
+        "wrong": 0,
+        "rejected": 1280
+      },
+      "phoneme": {
+        "correct": 2304,
+        "wrong": 0,
+        "rejected": 0
+      }
+    }
+  },
+  "stimulus": "Export 96 clean items with register, text, phoneme tokens and opaque stimulus IDs; separate gold mapping by ID. No audio generation or participant-facing materials; known register and framing are side information; production instructions, audio system identity, task order, sampling, actual acoustic duration and empirical scoring must be separately fixed before execution.",
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_audio_trials": 0,
+    "provider": null,
+    "budget": null
+  },
+  "limits": [
+    "formal phoneme tokens, not acoustic data, no general P1/X1/X2 scores or real X3",
+    "single substitution only; multiple substitutions may miscorrect; no speech or human/AI learning result",
+    "public development, no independent confirmation, normative change or certification"
+  ]
+}
