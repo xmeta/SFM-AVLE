@@ -1,0 +1,69 @@
+{
+  "protocol": "MATCHED-SCOPE-ACQUISITION/0.2.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-DESIGN",
+  "certification_effect": "NONE",
+  "parent_blobs": {
+    "research/lojban_tavi/matched_scope.py": "452ff5776814036589fecfee078d944ed5fad4b4",
+    "research/lojban_tavi/matched_scope_contract.json": "7f0790a982c7f49a88966f4212b5c779faeaf0ac",
+    "reference/fixtures/scope-acquisition-design.json": "4156acc5dcc745a2301fb72c0376e0c9b8452be5"
+  },
+  "intended_use": "Compare instruction and demonstration requirements for decoding fixed public assertion fragment; not deployment or general language learning.",
+  "population": {
+    "arms": [
+      "ja",
+      "en",
+      "mini",
+      "lojban",
+      "tavi",
+      "scope-2",
+      "scope-3",
+      "scope-4"
+    ],
+    "meanings": 16,
+    "folds": [
+      0,
+      1
+    ],
+    "budgets": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "orders": [
+      "forward",
+      "reverse"
+    ],
+    "instructions": [
+      "none",
+      "rules"
+    ],
+    "expected_requests": 1792,
+    "partition": "Parity of four semantic axes; complementary training fold only. Pair each training bit index i with i XOR 15. Sort pairs by smaller index; take first b/2 pairs, then sort selected items by index and use forward/reverse of identical set. Each selected set balances all four binary axes. Zero budget shared."
+  },
+  "additional_rules": {
+    "lojban": "In this registered assertion fragment, ro da poi ke'a cmima ko'a ku'o binds universally over A; su'o de poi ke'a cmima ko'e ku'o binds existentially over B. ko'a and ko'e are preassigned sets A and B. Binder order before zo'u is outer-to-inner. After zo'u, agent variable precedes viska (see) or sidju (help), target variable follows; da refers to A, de to B. Initial na ku negates the entire quantified formula. Other predicate places are fixed by the operational convention.",
+    "scope-3": "Three CV symbols. Ordered alphabet: ka ki ta ti pa pi ma mi na ni sa si ra ri fa fi. First symbol index is 8*p+4*d+2*s+n; p=0 see,1 help; d=0 xy,1 yx; s=0 xy,1 yx; n=0 no negation,1 negation. Second symbol ka marks assertion. In this assertion-only fragment the third symbol repeats the first. All targets are clean.",
+    "scope-4": "Four CV symbols. Ordered alphabet: ka ki ta ti pa pi ma mi na ni sa si ra ri fa fi. First symbol index is 8*p+4*d+2*s+n; p=0 see,1 help; d=0 xy,1 yx; s=0 xy,1 yx; n=0 no negation,1 negation. Second symbol ka marks assertion. In this assertion-only fragment the third and fourth symbols repeat the first. All targets are clean."
+  },
+  "wire": "Reuse #110 common instruction and existing arm rules unchanged; additional rules above. Canonical JSON UTF8, fields instruction/rules/examples/target. No target gold or row IDs. All rows independent state; rotate arm order by group. Plan only, no adapter.",
+  "report": "Separate exact 4-axis fidelity, missing, invalid, costs for common instruction/rules/examples/target/full wire; same 16 denominator per arm/instruction/order/budget; no empirical acquisition or threshold until execution. Candidate/prior familiarity and resource differences not causal language effects. Same-set reverse contrast at each nonzero budget; one nested selection per fold, no general order effect.",
+  "execution": {
+    "status": "NOT-RUN",
+    "provider": null,
+    "model": null,
+    "approved_requests": 0,
+    "approved_budget": null,
+    "prerequisites": [
+      "independent instruction/material review (especially Lojban and natural language)",
+      "exact model/version/settings and separate approval/resource budget",
+      "raw evidence capture and offline replay; do not bypass #95 blocker",
+      "independent confirmation population and analysis preregistration before generalization"
+    ]
+  },
+  "limits": [
+    "public development recombination, not independent holdout",
+    "clean decoding only, not fault tolerance",
+    "no human/AI results, audio, API tokens, elapsed time, cost or normative change"
+  ]
+}
