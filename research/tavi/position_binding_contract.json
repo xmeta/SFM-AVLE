@@ -1,0 +1,92 @@
+{
+  "protocol": "TAVI-POSITION-BINDING/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "research/tavi/arity_contract.json": "2baaaab57d6384b5b03ab3a5acef1cd2d8498302",
+    "research/tavi/arity.py": "fc00c017a19cd169f9e8ec17a484ad003e6c4355"
+  },
+  "population": {
+    "domains": [
+      "A",
+      "B"
+    ],
+    "domain_size": 2,
+    "binder_domain_orders": [
+      "AAB",
+      "ABA",
+      "BAA"
+    ],
+    "quantifiers": [
+      "forall",
+      "exists"
+    ],
+    "arguments": "all permutations of outer-to-inner binder indices 0,1,2; each used exactly once",
+    "negations": [
+      false,
+      true
+    ],
+    "structures": 288,
+    "worlds_per_structure": 256,
+    "world": "Complete Boolean table over ordered argument signature, bits in lexicographic index tuple order, same mask denotes same world for the same signature; different signatures not compared as common world.",
+    "act": "assert",
+    "relation": "R",
+    "semantics": "One variable per binder, repeated domain allowed; scope outer-to-inner; variables independently range over their assigned domain (may refer to same individual); arguments identify binder position, not domain. Whole-formula negation.",
+    "gold": "Independent projection of satisfying tuples indexed by ARGUMENT position; eliminate coordinate of innermost binder, exists nonempty fiber, forall full fiber. Structural identity distinguishes argument permutations even if truth agrees."
+  },
+  "representations": {
+    "named": {
+      "act": "da",
+      "negation": "no",
+      "quantifiers": {
+        "forall": "ve",
+        "exists": "se"
+      },
+      "domains": {
+        "A": "de",
+        "B": "di"
+      },
+      "variables": [
+        "pu",
+        "tu",
+        "mu",
+        "nu"
+      ],
+      "relation": "ro",
+      "grammar": "da [no] (Q NAME DOMAIN)^3 ro NAME NAME NAME; canonical names in binder order; 4P3 alpha assignments"
+    },
+    "position": {
+      "act": "da",
+      "negation": "no",
+      "binders": {
+        "A": {
+          "forall": "ba",
+          "exists": "bi"
+        },
+        "B": {
+          "forall": "ca",
+          "exists": "ci"
+        }
+      },
+      "references": [
+        "pu",
+        "tu",
+        "mu"
+      ],
+      "relation": "ro",
+      "grammar": "da [no] (QDOMAIN)^3 ro REF REF REF; REF indexes outer-to-inner binder position, not domain; no alias surface"
+    }
+  },
+  "report": {
+    "cost": "Canonical token count, ASCII bytes and 1 additional external boundary byte per message. Equal finite census. Shared grammar/lexicon/register/boundary known, acquisition NOT-MEASURED.",
+    "contrast": "For every structure exchange the two A binder references in its argument list; same ordered domain signature, compare truth on identical world table. Count each unordered pair once; truth changes and structural changes separate.",
+    "alpha": "named 24 assignments per structure incl canonical; position NOT-APPLICABLE",
+    "limits": [
+      "not unrestricted first-order logic or general arity",
+      "no nested connectives, repeated arguments, free variables, arbitrary predicates, equality operator, new lexical definitions",
+      "same-domain variables may coincide; no implicit inequality",
+      "no learning, human/AI, acoustic or fault evidence",
+      "no global optimum or normative change"
+    ]
+  }
+}
