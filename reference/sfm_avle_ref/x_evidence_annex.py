@@ -101,6 +101,47 @@ def same_json(a,b):
     return json.dumps(a,sort_keys=True,allow_nan=False)==json.dumps(b,sort_keys=True,allow_nan=False)
 
 
+# Fields transferred by scored_to_report_input or resolved by
+# generate_minimum_report. Non-null base-only values are not source-verified.
+CAL_ID_FIELDS = ("canonical_manifest", "budget_registry_id", "budget_registry_path",
+                 "certification_gate_policy_id", "certification_gate_policy_path",
+                 "ai_certification_benchmark_policy_id", "ai_certification_benchmark_policy_path",
+                 "base_canonical_calibration_id", "crosswalk_id")
+CAL_HASH_FIELDS = ("canonical_manifest_sha256", "budget_registry_sha256",
+                   "certification_gate_policy_sha256", "ai_certification_benchmark_policy_sha256")
+
+
+def calibration_view(cal, profile):
+    require(type(cal) is dict and type(profile) is dict,"calibration objects")
+    for key in ("calibration_id","calibration_equivalence_id","mode"):
+        require(identity(cal[key],"calibration "+key)==profile[key],"calibration mismatch: "+key)
+    require(cal["mode"] in ("CANONICAL","CUSTOM"),"unsupported calibration mode")
+    checked = {key:"MATCHED" for key in ("calibration_id","calibration_equivalence_id","mode")}
+    for key in (*CAL_ID_FIELDS,*CAL_HASH_FIELDS):
+        a,b=cal.get(key),profile.get(key)
+        for v in (a,b):
+            if v is not None:
+                if key in CAL_HASH_FIELDS:
+                    hash_id(v)
+                else:
+                    identity(v,"calibration "+key)
+        if b is not None:
+            # A declared source identity must survive into the base report.
+            require(a is not None and same_json(a,b),"calibration mismatch: "+key)
+            checked[key]="MATCHED"
+        elif a is not None:
+            checked[key]="BASE-ONLY-UNVERIFIED"
+        else:
+            checked[key]="UNDECLARED"
+    a,b=cal.get("deviations",[]),profile.get("deviations",[])
+    require(type(a) is list and type(b) is list,"calibration deviations type")
+    require(same_json(a,b),"calibration mismatch: deviations")
+    require(cal["mode"]!="CANONICAL" or not a,"canonical calibration deviations")
+    checked["deviations"]="MATCHED" if "deviations" in cal and "deviations" in profile else "MATCHED-EMPTY-DEFAULT"
+    return {"fields":checked,"artifact_resolution":"NOT-VERIFIED",
+            "certification_identity":"NOT-VERIFIED"}
+
+
 def count(v):
     require(type(v) is int and v>=0,"nonnegative integer count")
     return v
@@ -161,8 +202,7 @@ def validate(base_raw, source_raw, annex_raw):
     for k in ("profile_id","required_cross_modal_directions","required_empirical_cross_modal_channels"):
         require(same_json(sfm[k],profile[k]),"profile mismatch: "+k)
     identity(sfm["profile_id"],"profile id")
-    for k in ("calibration_id","calibration_equivalence_id","mode"):
-        require(identity(sfm["calibration"][k],"calibration "+k)==profile[k],"calibration mismatch")
+    calibration_checks=calibration_view(sfm["calibration"],profile)
     require(day(sfm["evaluation_date"])==source["evaluation_date"],"date mismatch")
     leu=base["leu"]
     for k in ("language_name","language_version"):
@@ -230,9 +270,10 @@ def validate(base_raw, source_raw, annex_raw):
         require(x3["q"] is None,"incomplete X3 aggregate must be null")
     # Legacy raw report cells are optional. Only the narrow source-key shape
     # can be reconciled; richer existing data must use a later adapter.
-    existing=x3.get("by_speech_channel_population_cell")
+    existing=x3.get("by_speech_channel_population_cell",{})
+    require(type(existing) is dict,"legacy cell map type")
     if existing:
-        require(type(existing) is dict and set(existing)==set(channels),"legacy cell coverage")
+        require(set(existing)==set(channels),"legacy cell coverage")
         for channel in channels:
             row=fields(existing[channel],DIRECTIONS.values(),"unsupported legacy cell shape")
             for key,value in row.items():
@@ -253,7 +294,8 @@ def validate(base_raw, source_raw, annex_raw):
             "evidence_status":annex["evidence_status"],"provenance":"NOT-VERIFIED",
             "base_report_sha256":digest(base_raw),"source_input_sha256":digest(source_raw),
             "annex_sha256":digest(annex_raw),"profile_id":sfm["profile_id"],
-            "calibration":sfm["calibration"],"leu":leu,"evaluation_date":sfm["evaluation_date"],
+            "calibration":sfm["calibration"],"calibration_checks":calibration_checks,
+            "leu":leu,"evaluation_date":sfm["evaluation_date"],
             "intrinsic_formal":{"metrics":formal,"protocol_sha256":annex["formal_protocol_sha256"],
                                 "gold_sha256":annex["formal_gold_sha256"],
                                 "coverage_id":annex["formal_coverage_id"]},
@@ -275,6 +317,8 @@ def render(view):
            f"LEU: {view['leu']['language_name']} / {view['leu']['language_version']}",
            f"Profile: {view['profile_id']} / {view['calibration']['calibration_id']}",
            f"Base report SHA256: {view['base_report_sha256']}",
+           "Calibration identity fields: "+str(view["calibration_checks"]["fields"]),
+           "Calibration artifact resolution and certification identity: NOT-VERIFIED",
            "Intrinsic formal interoperability"]
     for k,row in view["intrinsic_formal"]["metrics"].items():
         lines.append(f"  {k}: {row['base_q']} / {row['components']}")
