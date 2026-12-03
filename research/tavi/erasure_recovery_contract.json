@@ -1,0 +1,56 @@
+{
+  "protocol": "TAVI-ERASURE-RECOVERY/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-CHANNEL",
+  "certification_effect": "NONE",
+  "parents": {
+    "reuse_pareto.py": "e359c66cef8c14838bd22604437b54f017659ed8",
+    "reuse_pareto_contract.json": "94c544d7694f7eddb0c38329bb9cc1e1f702b5ca",
+    "mixed_pareto.py": "e89e95079a4a1fefca93aeaafa922d6313569c55",
+    "mixed_pareto_contract.json": "cc18476448daee014645cbfa3b54abb91d489cce"
+  },
+  "population": "Parent #139 full k16: 16 sessions, 16 requests each, exact same ordered pairs and contexts, four representation policies. For each policy and session erase exactly one original frame at each possible position. Separate request and definition strata; neither has zero definition events, not perfect definition reliability. Same request slot census across arms. Reset receiver each event. No pooled error rate across unequal frame censuses.",
+  "channel": "Detected erasure only; delivered frames byte-identical and in order. External framing and reliable instantaneous loss notification oracle assumed. No substitution, insertion, reordering, false ACK or duplicates. Compare no-retry vs immediate one-retry of erased frame before next original frame; in single-erasure census retry guaranteed delivered. All original frames attempted; count attempted payload bytes and messages including lost frames and retry. No feedback/control/latency costs charged; not an operational protocol.",
+  "outcomes": "All 16 planned requests per event: exact expanded AST equals parent structural gold = correct; decoded wrong AST = wrong; delivered but parser rejects = rejected; erased and not retried = missing. Retain per-event outcomes and lost frame ID. Failed definition must not install or be inferred. No gold used for decoding. Parent verified truth on all worlds; do not count new world observations.",
+  "hypothetical_model": "Independent identical per-attempt erasure probability p for every frame including retries; perfect loss oracle; retry at most once. All originals attempted even if definition failed. Effective loss e=p without retry, e=p^2 with retry. For n selected definitions per session, correct probability per request (1-e)^(n+1), missing e, delivered but rejected (1-e)*(1-(1-e)^n). Expected attempts and bytes = original*(1+p) with retry, original without. Use exact fractions p=0,1/100,1/20,1/10,1/4,1/2,1. Validate via independent enumeration of n+1 effective frame loss patterns; report expected counts per 256 planned requests, bytes, messages, and nondominated 8 uniform policies minimizing bytes/messages/unsuccessful. No real probabilities, no adaptive mix claim.",
+  "expected": {
+    "request_events_per_policy": 256,
+    "definition_events": {
+      "neither": 0,
+      "nu": 16,
+      "mu": 16,
+      "both": 32
+    },
+    "request_no_retry": {
+      "correct": 3840,
+      "wrong": 0,
+      "rejected": 0,
+      "missing": 256
+    },
+    "definition_no_retry": "all 16 requests rejected per event",
+    "retry": "all 16 requests correct per event, extra bytes exactly lost frame size, extra messages 1",
+    "total_events": 1088,
+    "total_request_outcomes_both_recovery_modes": 34816,
+    "original_bytes": {
+      "neither": 17792,
+      "nu": 13828,
+      "mu": 13828,
+      "both": 9864
+    },
+    "extra_bytes_request_stratum": {
+      "neither": 17792,
+      "nu": 13376,
+      "mu": 13376,
+      "both": 8960
+    },
+    "extra_bytes_definition_stratum": {
+      "neither": 0,
+      "nu": 452,
+      "mu": 452,
+      "both": 904
+    }
+  },
+  "limits": [
+    "Public development finite channel scenario only. No actual erasure probabilities, feedback protocol, physical channel, speech, timing, learning, substitution or silent state divergence measured.",
+    "No changes to parent contracts, language scoring, normative spec or certification."
+  ]
+}
