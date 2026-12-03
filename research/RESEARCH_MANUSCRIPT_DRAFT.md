@@ -31,3 +31,7 @@ Before a scientific validation claim: secure original observations and independe
 
 ### 2026-12-04 JST: local real-model feasibility pilot 0.1.3
 [実測報告](lojban_tavi/LOCAL_WORLD_PILOT_V013.md) と公開原本32件を追加。Qwen2.5-3B-Instruct Q4_K_M、9条件、各8世界セル、全9応答有効、各5/8、全45/72、欠測0、同一判断列。固定8/8制約frontは空、記述的frontはScope-2（表層32B、総834tokens）。共有課題・順序・説明コスト・キャッシュ等の交絡があり、表現効果の識別・独立一般化は未成立。旧停止0.1.1および実装例外0.1.2は保持。科学的な独立再現は未実施。否定的結果に基づき次の公開開発課題を検討するが、評価基準・候補を事後変更しない。
+
+
+### 2026-12-04 JST: 0.2.0 semantic-decoding/world discrimination pilot
+[実測報告](lojban_tavi/LOCAL_DISCRIMINATION_V020.md)。独立事前査読とCI後、同一Qwen2.5-3Bで18/18 HTTP200、欠測0、389.823秒。属性復号は全9batch形式不適合（18〜33文字、上限未到達、0/288は登録プロトコル上の失敗で意味理解0の証明ではない）。世界は適合5/9各8/16、全適合列FT交互、他4は17文字TF交互、40/144。両形式適合0、忠実度制約front・記述frontとも空、クロス集計null。言語差の識別・因果分離未達。公開59原本・ローカル補助108件区別、再計算成功。候補言語の変更は支持されず、出力インタフェース/単独対batchの公開開発対照を先に検証する。学習・人間・音声・外的妥当性・独立科学再現は未測定。旧0.1.xを変更しない。
