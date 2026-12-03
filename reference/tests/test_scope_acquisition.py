@@ -42,6 +42,50 @@ class ScopeAcquisitionTest(unittest.TestCase):
             self.assertEqual(matched.setdefault(key,signature),signature)
         self.assertEqual(len(matched),224)
 
+    def test_joint_selection_and_order(self):
+        report=a.summarize({})
+        diagnostics=report["schedule_diagnostics"]
+        self.assertEqual(len(diagnostics),6)
+        for d in diagnostics:
+            b=d["budget"]
+            self.assertEqual(d["intersection_count"],8 if b==8 else 0)
+            self.assertEqual(d["same_set"],b==8)
+            self.assertEqual(d["exact_reverse"],b==8)
+            self.assertEqual(d["contrast"],"SAME-SET-REVERSE-ORDER" if b==8
+                             else "JOINT-SELECTION-AND-ORDER")
+            self.assertEqual(d["ascending_predicate_counts"],
+                             {"see":4,"help":4} if b==8 else {"see":b,"help":0})
+            self.assertEqual(d["descending_predicate_counts"],
+                             {"see":4,"help":4} if b==8 else {"see":0,"help":b})
+        self.assertEqual(report["schedule_interpretation"],
+                         "JOINT-SELECTION-AND-ORDER; SAME-SET-REVERSE-ONLY-AT-BUDGET-8")
+
+    def test_registered_threshold_crossings(self):
+        rows=a.build()["rows"]
+        # All 70 groups have complete answers, with exact counts 14,15,16,14
+        # along the four budget points. The last drop must not move B values.
+        correct={0:14,2:15,4:16,8:14}
+        seen={}
+        answers={}
+        for r in rows:
+            key=tuple(r[k] for k in ("arm","instruction","order","budget"))
+            i=seen.get(key,0)
+            seen[key]=i+1
+            answers[r["id"]]=(r["gold"] if i<correct[r["budget"]]
+                              else {**r["gold"],"negated":not r["gold"]["negated"]})
+        report=a.summarize(answers)
+        self.assertEqual(report["threshold_levels"],[90,95,99])
+        expected={"B90":{"budget":2,"status":"REACHED-ON-GRID"},
+                  "B95":{"budget":4,"status":"REACHED-ON-GRID"},
+                  "B99":{"budget":4,"status":"REACHED-ON-GRID"}}
+        self.assertTrue(all(c["thresholds"]==expected for c in report["curves"]))
+        self.assertTrue(all(g["exact"]==correct[g["key"][3]] for g in report["groups"]))
+        # Incomplete and complete curves use exactly the same registered levels.
+        del answers[rows[0]["id"]]
+        incomplete=a.summarize(answers)
+        for c in incomplete["curves"]:
+            self.assertEqual(set(c["thresholds"]),set(expected))
+
     def test_complete_perfect_and_missingness(self):
         rows=a.build()["rows"]
         answers={r["id"]:r["gold"] for r in rows}
