@@ -1,0 +1,32 @@
+{
+  "protocol": "TAVI-SELECTIVE-RETRY/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-CHANNEL",
+  "certification_effect": "NONE",
+  "parents": {
+    "erasure_recovery.py": "4cbda803f7b2149cd0e946509691245e7b381441",
+    "erasure_recovery_contract.json": "2d0da48d1442e775151121672168b97f02cab618"
+  },
+  "population": "Exact parent 1088 single detected erasure events; each replay four retry masks (none, definition, request, both), 16 requests/event. Actual parent parser; parent replay only receives boolean selected by erased frame kind. Preserve per-event traces, no new semantic world observations. Conditional request and definition strata separate. Neither has no definition stratum.",
+  "model": "Parent ideal loss oracle and iid per-attempt p grid unchanged. Retry at most once per selected kind. e_D=p^2 or p, e_R=p^2 or p, s=1-e_D, r=1-e_R. n definitions in each session, K=16, Z=indicator all definitions delivered, X=Binomial(K,r) independent of Z, C=Z*X. Exact session PMF including zero: P(C=j)=s^n*binomial(K,j)*r^j*(1-r)^(K-j)+(1-s^n)*I(j=0). Mean s^n*K*r; variance s^n*K*r*(1-r)+s^n*(1-s^n)*(K*r)^2; all-failed probability P(C=0). Validate independently by effective definition loss pattern enumeration and iterative convolution of K request Bernoulli outcomes. Expected incorrect=256-E(total correct), missing=256*e_R, wrong=0, rejected=residual. Bytes/messages counted separately by stratum, multiply selected stratum by 1+p. Compare all 16 labeled uniform policies on expected bytes/messages/unsuccessful, and separately on same axes plus session P(C=0). Retain equal vectors. No pooling probabilities, no variance as optimization axis, no independence claim about requests within session. No mixed adaptive policies or actual loss observations.",
+  "expected": {
+    "events": 1088,
+    "replay_modes": 4,
+    "request_outcomes": 69632,
+    "scenario_rows": 112,
+    "p01_both_definition": {
+      "bytes": "49772/5",
+      "messages": "1456/5",
+      "correct_probability": "88209/100000"
+    },
+    "p01_both_request": {
+      "bytes": "10760",
+      "messages": "1568/5",
+      "correct_probability": "8019/10000"
+    }
+  },
+  "limits": [
+    "Ideal immediate reliable feedback, order preserving erasure-only channel, all originals attempted. Feedback and control costs omitted; not a deployed protocol.",
+    "Session zero-correct risk is theoretical, not empirical estimate or confidence interval.",
+    "Corrupted but valid definitions, state drift, real feedback, audio, learning, runtime, normative changes and certification out of scope."
+  ]
+}
