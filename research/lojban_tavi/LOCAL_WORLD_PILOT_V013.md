@@ -31,10 +31,10 @@ Refs #96 #97 #98。規範・CLQI・CVL・認証への効果 NONE。実行前HEAD
 同じLF原本を持つcheckoutから（モデル不要、通信なし）:
 
 ```sh
-PYTHONPATH=reference:. python -B -m research.lojban_tavi.local_world_pilot_v013 replay \\
-  --output research/lojban_tavi/local_world_pilot_v013_evidence \\
-  --manifest-pin b64b823a7fb304f841c5e18ebbd63873143d9cd8c9648ab7e8d84b186708b50b \\
-  --omit models.json --omit server-local.log \\
+PYTHONPATH=reference:. python -B -m research.lojban_tavi.local_world_pilot_v013 replay \
+  --output research/lojban_tavi/local_world_pilot_v013_evidence \
+  --manifest-pin b64b823a7fb304f841c5e18ebbd63873143d9cd8c9648ab7e8d84b186708b50b \
+  --omit models.json --omit server-local.log \
   $(printf -- '--omit health-%05d.json ' $(seq 1 24))
 ```
 
