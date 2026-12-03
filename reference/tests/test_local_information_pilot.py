@@ -95,7 +95,7 @@ class InformationPilotTest(unittest.TestCase):
     def test_synthetic_runs(self):
         # All process/runtime/network entrypoints are mocked BEFORE enabling
         # the execution gate. No real server is spawned, no model is loaded.
-        for fail_at,failure in ((None,None),(5,'ENVELOPE'),(145,'HTTP_STATUS')):
+        for fail_at,failure in ((None,None),(-1,'STARTUP'),(5,'ENVELOPE'),(145,'HTTP_STATUS')):
             with self.subTest(fail_at=fail_at),tempfile.TemporaryDirectory() as td:
                 root=Path(td); out=root/'out'; plan=root/'plan'; manifest=root/'manifest'; plan.write_bytes(self.raw)
                 fixed={**self.manifest,'ready_seconds':120}; raw=p.old.encoded(fixed); mpin=p.old.digest(raw); manifest.write_bytes(raw)
@@ -109,22 +109,34 @@ class InformationPilotTest(unittest.TestCase):
                     else: raw=p.old.encoded({'status':'ok'} if path=='/health' else {'data':[{'id':model}]})
                     raw_path.write_bytes(raw); return 200,raw
                 proc=Mock(); proc.poll.return_value=None
-                with patch.object(p,'verify_runtime'),patch.object(p.socket,'socket'),patch.object(p.subprocess,'Popen',return_value=proc),patch.object(p,'stop') as stop,patch.object(p,'http',side_effect=fake_http),patch.object(p,'build_manifest',return_value=fixed):
+                with patch.object(p,'verify_runtime'),patch.object(p.socket,'socket'),patch.object(p.subprocess,'Popen',return_value=proc,side_effect=OSError('synthetic startup') if fail_at==-1 else None),patch.object(p,'stop') as stop,patch.object(p,'http',side_effect=fake_http),patch.object(p,'build_manifest',return_value=fixed):
                     with patch.object(p,'EXECUTION_READY',True): self.assertEqual(p.run(args),0 if fail_at is None else 2)
-                    stop.assert_called_once_with(proc)
-                    n=180 if fail_at is None else fail_at
+                    stop.assert_called_once_with(None if fail_at==-1 else proc)
+                    n=180 if fail_at is None else max(0,fail_at)
                     report=p.replay(out,self.pin,mpin)
                     self.assertEqual(report,p.old.strict_json((out/'summary.json').read_bytes()))
                     self.assertEqual(report['observed_batches'],n)
                     self.assertEqual(report['parent_protocol'],parent.PROTOCOL)
-                    self.assertEqual(posted,[p.old.encoded(r['wire']) for r in self.plan['requests'][:180 if fail_at is None else n+1]])
+                    self.assertEqual(posted,[p.old.encoded(r['wire']) for r in self.plan['requests'][:180 if fail_at is None else 0 if fail_at==-1 else n+1]])
                     self.assertTrue(all(r['status']=='MISSING' and r.get('correct' if r['sequence']<144 else 'latent_label_matches') is None for r in report['rows'][n:]))
                     self.assertEqual(report['comparison']['frontier_status'],'INCOMPLETE' if n<18 else 'COMPUTED')
-                    if fail_at is not None:
+                    if fail_at==-1:
+                        self.assertEqual(report['failure_stage'],'STARTUP'); self.assertEqual(report['attempts'],[])
+                    elif fail_at is not None:
                         self.assertEqual(report['failure_message'],failure); self.assertFalse((out/f'{n+1:03d}-attempt.json').exists())
                     if n>144:
                         self.assertEqual(report['rows'][144]['latent_label_matches'],0); self.assertIsNone(report['rows'][144]['semantic_correct']); self.assertNotIn('correct',report['rows'][144])
-                    omitted=['models.json','server-local.log']
+                    endpath=out/'end.json'; endraw=endpath.read_bytes(); end=p.old.strict_json(endraw)
+                    # Reject metadata contradictions even if artifact hashes are recomputed.
+                    for change in ({'run_status':'BOGUS'}, {'failure_stage':'READINESS' if n else 'BOGUS'}, {'failure_message':None if fail_at is not None else 'DEADLINE'}):
+                        endpath.write_bytes(p.old.encoded({**end,**change}))
+                        with self.assertRaises(ValueError): p.replay(out,self.pin,mpin)
+                    endpath.write_bytes(endraw)
+                    unknown=out/'unexpected.json'; unknown.write_bytes(b'{}')
+                    endpath.write_bytes(p.old.encoded({**end,'artifacts':{**end['artifacts'],'unexpected.json':p.artifact(unknown)}}))
+                    with self.assertRaises(ValueError): p.replay(out,self.pin,mpin)
+                    unknown.unlink(); endpath.write_bytes(endraw)
+                    omitted=[name for name in ('models.json','server-local.log') if (out/name).exists()]
                     for name in omitted: (out/name).unlink()
                     with self.assertRaises(ValueError): p.replay(out,self.pin,mpin)
                     self.assertEqual(p.replay(out,self.pin,mpin,omitted),{**report,'omitted_artifacts':sorted(omitted),'artifact_verification':'PARTIAL-ORIGINALS-NOT-VERIFIED'})

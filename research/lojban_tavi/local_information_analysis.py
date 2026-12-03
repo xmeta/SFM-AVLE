@@ -26,7 +26,7 @@ def summarize(rows, plan):
         key=(r['arm'],r['task'],r['constraint'])
         require(key in original and key not in masked,'masked match census')
         o=original[key]; gold=o['gold']; n=len(gold)
-        require(r['mode']=='batch' and r.get('information')=='withheld' and r.get('matched_sequence')==o['sequence'],'masked identity')
+        require(r['mode']=='batch' and r.get('information')=='withheld' and r.get('scoring_role')=='latent-label-agreement' and type(r.get('matched_sequence')) is int and r['matched_sequence']==o['sequence'],'masked identity')
         require(r['cell_indices']==o['cell_indices'] and r['axis_indices']==o['axis_indices'] and r['decision_denominator']==n,'masked coverage')
         observed=r['status']=='OBSERVED'
         require(observed or r['status']=='MISSING','masked status')
@@ -84,5 +84,5 @@ def summarize(rows, plan):
                 for p in r['world_pairs'].values():
                     checks.extend(p[k]==10 if p[k] is not None else None for k in ('both_correct','relation_correct'))
         strong=False if False in checks else None if None in checks else True
-        evidence.append({'arm':arm,'strong_development_evidence':strong,'status':'SUPPORTED-FIXED-PANEL' if strong else 'INCOMPLETE' if strong is None else 'NOT-SUPPORTED','general_semantic_capability':None})
+        evidence.append({'arm':arm,'strong_development_evidence':strong,'status':'SUPPORTED-FIXED-PANEL' if strong else 'INCOMPLETE' if strong is None else 'NOT-SUPPORTED','missing_checks':sum(x is None for x in checks),'failed_checks':sum(x is False for x in checks),'missing_requests':sorted({r[f'{kind}_sequence'] for r in rr for kind in ('original','permuted','masked') if r[f'{kind}_status']=='MISSING'}),'general_semantic_capability':None})
     return {**result,'masked_controls':sorted(masked.values(),key=lambda r:r['sequence']),'information_diagnostics':diagnostics,'strong_development_evidence':evidence,'information_limits':'Fixed public latent labels, rules and IDs remain; masked prompt length and late execution confound interpretation. No generalization or scientific independent replication. Front is old 144 primary only.'}

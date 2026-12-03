@@ -19,7 +19,7 @@ def fixture():
                 rows.append(dict(sequence=len(rows),arm=str(arm),task=task,mode=mode,constraint=constraint,cell_indices=indices,axis_indices=axes,status='OBSERVED',format_valid=True,decisions=list(g),correct=len(g),decision_denominator=len(g),server_reported_usage={'total_tokens':10+arm},surface_utf8_bytes=10+arm,rule_utf8_bytes=5,wire_utf8_bytes=30+arm))
     for r in list(rows):
         if r['mode']=='batch':
-            n=r['decision_denominator']; rows.append({**r,'sequence':len(rows),'information':'withheld','matched_sequence':r['sequence'],'decisions':[('A' if r['task']=='decode' else 'T')]*n,'correct':n//2})
+            n=r['decision_denominator']; rows.append({**r,'sequence':len(rows),'information':'withheld','scoring_role':'latent-label-agreement','matched_sequence':r['sequence'],'decisions':[('A' if r['task']=='decode' else 'T')]*n,'correct':n//2})
     return rows,plan
 
 
@@ -61,6 +61,19 @@ class InformationAnalysisTest(unittest.TestCase):
         x=summarize(rows,plan)
         self.assertEqual(x['frontier_status'],'INCOMPLETE')
         self.assertTrue(all(d['strong_development_evidence'] is None for d in x['strong_development_evidence']))
+
+    def test_role_and_match_rejected(self):
+        for key,value in [('scoring_role','semantic'),('matched_sequence',False),('matched_sequence',1)]:
+            rows,plan=fixture(); rows[144][key]=value
+            with self.assertRaises(ValueError): summarize(rows,plan)
+
+    def test_false_precedes_missing(self):
+        rows,plan=fixture(); rows[144].update(decisions=list('BAABABBA'),correct=8)
+        rows[145].update(status='MISSING',format_valid=None,decisions=None,correct=None,server_reported_usage=None)
+        result=summarize(rows,plan); x=result['strong_development_evidence'][0]
+        self.assertIs(x['strong_development_evidence'],False)
+        self.assertGreater(x['failed_checks'],0); self.assertGreater(x['missing_checks'],0)
+        self.assertEqual(x['missing_requests'],[145])
 
 
 if __name__=='__main__': unittest.main()

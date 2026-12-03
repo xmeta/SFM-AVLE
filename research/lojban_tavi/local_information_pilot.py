@@ -4,6 +4,7 @@ No real evaluation is authorized by this draft. Preserve v0.4.0 exactly.
 """
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -229,6 +230,14 @@ def replay(out, plan_pin, manifest_pin, omitted=()):
     require(start["wrapper_sha256"] == old.file_digest(Path(__file__)), "wrapper pin")
     require(all(start[k] == m[k] for k in ("model_sha256", "server_sha256", "runtime_dependencies")), "runtime record")
     files = end["artifacts"]
+    require(type(files) is dict, "inventory type")
+    required = {"plan.json", "runtime-manifest.json", "start.json"} | {f"{i:03d}-wire.json" for i in range(N)}
+    require(required <= set(files), "required inventory")
+    def allowed(name):
+        match = re.fullmatch(r"([0-9]{3})-(wire|attempt|response)\.json", name)
+        return name in required or name in {"server-local.log", "models.json"} or bool(re.fullmatch(r"health-[0-9]{5}\.json", name)) or bool(match and int(match[1]) < N)
+    require(all(allowed(name) for name in files), "unregistered artifact")
+    require(all(p.is_file() and not p.is_symlink() for p in out.iterdir()), "nonregular artifact")
     omitted_set = set(omitted)
     require(len(omitted_set) == len(omitted) and all(name in files and (name in {"server-local.log", "models.json"} or re.fullmatch(r"health-[0-9]{5}\.json", name)) for name in omitted_set), "omitted artifact scope")
     require(set(files) - omitted_set == {p.name for p in out.iterdir()} - {"end.json", "summary.json"}, "artifact census")
@@ -238,7 +247,15 @@ def replay(out, plan_pin, manifest_pin, omitted=()):
             require(artifact(out / name) == expected, "artifact digest")
     responses = {}
     attempts = end["attempts"]
-    require(len(attempts) <= N, "attempt census")
+    require(type(attempts) is list and len(attempts) <= N, "attempt census")
+    require(end["run_status"] in ("COMPLETE", "STOPPED"), "run status")
+    elapsed = end["elapsed_seconds"]
+    require(type(elapsed) in (int,float) and math.isfinite(elapsed) and elapsed >= 0, "elapsed seconds")
+    if end["run_status"] == "COMPLETE":
+        require(end["failure_stage"] is None and end["failure_message"] is None and len(attempts) == N, "complete metadata")
+    else:
+        require(end["failure_stage"] in ("STARTUP", "READINESS", "MODEL_ENDPOINT", "REQUEST") and isinstance(end["failure_message"], str) and bool(end["failure_message"]), "stopped metadata")
+        require(end["failure_stage"] == "REQUEST" or not attempts, "pre-request attempts")
     for i, req in enumerate(plan["requests"]):
         require((out / f"{i:03d}-wire.json").read_bytes() == old.encoded(req["wire"]), "wire replay")
         response = out / f"{i:03d}-response.json"
@@ -247,12 +264,25 @@ def replay(out, plan_pin, manifest_pin, omitted=()):
             require(not response.exists() and not attempt.exists(), "unregistered attempt")
             continue
         a = attempts[i]
+        require(type(a) is dict and type(a.get("sequence")) is int and type(a.get("elapsed_ns")) is int and a["elapsed_ns"] >= 0, "attempt metadata")
+        require(a.get("http_status") is None or (type(a["http_status"]) is int and 100 <= a["http_status"] <= 599), "attempt HTTP status")
         require(old.strict_json(attempt.read_bytes()) == a and a["sequence"] == i and a["arm"] == req["arm"] and a["task"] == req["task"] and a["wire_sha256"] == req["wire_sha256"] and a["response"] == artifact(response), "attempt identity")
         if a["state"] == "OBSERVED":
-            require(a["http_status"] == 200 and a["failure_message"] is None, "observed status")
+            require(a["http_status"] == 200 and a["failure_message"] is None and response.is_file(), "observed status")
             responses[i] = response.read_bytes()
         else:
             require(a["state"] == "FAILED" and i == len(attempts)-1, "failed attempt must stop")
+            require(end["run_status"] == "STOPPED" and end["failure_stage"] == "REQUEST" and a["failure_message"] == end["failure_message"], "failed attempt metadata")
+            if a["failure_message"] == "HTTP_STATUS":
+                require(a["http_status"] is not None and a["http_status"] != 200 and response.is_file(), "failed HTTP metadata")
+            if a["failure_message"] == "ENVELOPE":
+                require(a["http_status"] == 200 and response.is_file(), "failed envelope metadata")
+                try:
+                    score_response(response.read_bytes(), req)
+                except Exception:
+                    pass
+                else:
+                    raise ValueError("failed envelope actually valid")
     require((end["run_status"] == "COMPLETE") == (len(responses) == N), "completion census")
     result = summarize(plan, responses)
     result.update(protocol=PROTOCOL, parent_protocol=parent.PROTOCOL, plan_sha256=plan_pin, manifest_sha256=manifest_pin,
