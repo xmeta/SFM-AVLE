@@ -1,0 +1,21 @@
+{
+  "schema": "X-EVIDENCE-REPORT/0.1.0",
+  "role": "RC4-REFERENCE-REPORT-IMPLEMENTATION",
+  "certification_effect": "NONE",
+  "parents": {
+    "spec/3.9.0/12a-cross-modal-evidence.adoc": "ea877080306e31194654b7bb56b70896b973a419",
+    "spec/3.9.0/25-minimum-report.adoc": "80cd0239dcfdbfe302f52c12b1866fdce3f3e768",
+    "reference/sfm_avle_ref/x_evidence_annex.py": "39e200d9621a24707e094c64f446e2a4e5636430"
+  },
+  "scope": "Report and display adapter for rc.4, exact 3.8.0 report and explicit source with per-metric applicability and arbitrary distinct planned cell IDs. One fixed declared system per role per cell. Multiple cells per channel allowed. Does not replace certification or prove provenance.",
+  "rules": [
+    "Require base/source digest and matching LEU, profile/calibration/date/channel declarations. Source applicability, planned cells and records are declared evaluation metadata, not verified against external canonical registry. Source formal components and empirical direction records are the sole raw values, base q sole aggregate; validate arithmetic and any legacy fields present. No score for incomplete or N/A. Optional cells never contribute to required aggregate.",
+    "Source declares X1/X2/X3 applicability REQUIRED/OPTIONAL/N/A and formal status, component values and refs. Report sidecar derived, not manually supplied duplicate scores. Source must declare metric applicability and required metrics consistently; source cells exactly match planned IDs, including unobserved directions explicitly missing. Required X3 must have nonempty required cells and exact required channel coverage; optional X3 has no required cells and no aggregate, N/A no cells. Required cell aggregate equal geometric mean of cell geometric means. Missing optional cell does not block required aggregate. Distinguish observed denominators from claimed provenance.",
+    "Per direction role identity, population, settings, date, condition, benchmark, gold, procedure, sampling, resources, repair, records, uncertainty and counts; fixed shared role identity except direction-specific settings. Human and AI roles validated. Missing/failure reason counts checked. Complete direction fidelity numeric, missing means null; complete required aggregate verified. Synthetic and declared empirical evidence distinguished; no real observation/provenance claim. All nonempty references are content-addressed declarations, not artifact resolution.",
+    "Overlap and temporal diagnostics copied only from base when present; no new inference, no score, no certification. Display all cell/direction/model identities, applicability and states, digest and limitations. No external artifact access."
+  ],
+  "limits": [
+    "Reference format for complete or incomplete declared single-system cells, not the only rc.4-compliant format; no multi-system cell, generalized comparison protocol, canonical manifest validation, raw artifact verification or measurement.",
+    "No changes to released specifications, source implementation of scoring or certification, or frozen prior experiments."
+  ]
+}
