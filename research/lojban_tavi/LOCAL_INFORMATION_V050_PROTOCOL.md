@@ -59,6 +59,11 @@ prepareは既存ファイルを上書きしない。合成テストは実モデ�
 未知primitive、人間学習、音声、対話、外的妥当性等は別の実験契約が必要。
 言語変更は実測が支持する場合のみ別版で行う。支持しない場合は否定的結果を保存する。
 
+研究実装のmain統合と実験実行は別ゲートである。独立査読者が実行禁止の研究コードを正式承認し、必須CIが成功した場合のみ統合できる。統合しても EXECUTION_READY=False、ready_seconds=null、個別承認なしという状態は変わらない。
+停止後の所有プロセス終了待ちは最大5秒ずつのTERM/KILL待ちとし、終了確認できない場合もend/summaryを保存する。
+cleanup.status=UNCONFIRMED は受入失敗であり、観測済み回答を欠測へ書き換えない。run_status=COMPLETE は全180観測の意味に限定し、cleanup未確認ならexit2とする。
+所有leaderの終了は全子孫の終了保証ではない。残留疑いは追加実行を停止する。旧runnerは変更しない。
+
 ## 固定ドラフトの再現と公開境界
 
 `local_information_draft_lock.json` は現在の実行禁止draftのcanonical plan/manifestのSHA-256・サイズ・source pinsと9候補の予定主比較費用を記録する。
@@ -79,8 +84,23 @@ health、models、server-local.logは公開しない。省略原本のhash/size�
 意味正答と潜在ラベル一致を別キーにし、定数/交互回答診断は有効な複数判断列のみを対象とする。
 N=1/10/100の再利用は初期説明を一度だけ送る仮定のバイト計数であって、実測された学習・cache・推論費用ではない。
 公開原本から費用報告を再生成する場合は、publicationのreplay pinsと全omit指定を同じく用い、repository-relative pathで
-`python3 -B -m research.lojban_tavi.local_information_costs --evidence <public-directory> --plan-pin <pin> --manifest-pin <pin> --output <new-report.json>`
-を実行する（PYTHONPATH=reference:.）。現段階で実測原本・実測費用報告は存在しない。
+下記のようにpublication manifestからすべての省略名を引き継ぐ（PYTHONPATH=reference:.、publication manifestは将来の実run後のみ存在）。
+
+```python
+import json
+import subprocess
+from pathlib import Path
+m = json.loads(Path("research/lojban_tavi/local_information_v050_publication.json").read_bytes())
+argv = ["python3", "-B", "-m", "research.lojban_tavi.local_information_costs",
+        "--evidence", "research/lojban_tavi/local_information_v050_evidence",
+        "--plan-pin", m["plan_sha256"], "--manifest-pin", m["manifest_sha256"],
+        "--output", "v050-cost-report.json"]
+for name in sorted(m["omitted_records"]):
+    argv.extend(["--omit", name])
+subprocess.run(argv, check=True)
+```
+
+現段階で実測原本・実測費用報告は存在しない。run_status=NOT-RUN、frontier_status=INCOMPLETE、両front=null。
 
 ## 科学的解釈と設計仮説（実測前）
 

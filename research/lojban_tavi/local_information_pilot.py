@@ -20,7 +20,7 @@ from . import local_information_analysis as analysis
 
 old = parent.old
 require = parent.require
-http, stop, verify_runtime = parent.http, parent.stop, parent.verify_runtime
+http, verify_runtime = parent.http, parent.verify_runtime
 utc, remaining, Failure = parent.utc, parent.remaining, parent.Failure
 artifact, hex_digest, failure_code = parent.artifact, parent.hex_digest, parent.failure_code
 http_client = parent.http_client
@@ -89,6 +89,22 @@ def load_manifest(raw, pin, plan_pin):
 score_response = parent.score_response
 
 
+def stop(proc):
+    """Bounded termination of the process this runner created.
+
+    Never target an unrelated process by name or a reused process-group ID.
+    A reaped leader is not proof that every possible descendant has exited.
+    """
+    if proc is None or proc.poll() is not None:
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=5)
+
+
 def summarize(plan, responses):
     require(set(responses) <= set(range(N)), "unknown response")
     rows = []
@@ -142,6 +158,7 @@ def run(args):
     old.write(out / "start.json", start)
     deadline = started + m["total_execution_seconds"]
     proc, attempts = None, []
+    cleanup = {"status": "NOT-STARTED", "failure": None}
     stage, error = "STARTUP", None
     def interrupted(_signum, _frame):
         raise KeyboardInterrupt
@@ -203,15 +220,19 @@ def run(args):
     finally:
         try:
             stop(proc)
+            if proc is not None:
+                cleanup["status"] = "OWNED-LEADER-EXITED"
+        except BaseException as exc:
+            cleanup = {"status": "UNCONFIRMED", "failure": failure_code(exc)}
         finally:
             signal.signal(signal.SIGTERM, previous)
     end = {"run_status": "COMPLETE" if error is None else "STOPPED", "failure_stage": stage if error else None,
            "failure_message": error, "ended_utc": utc(), "elapsed_seconds": time.monotonic()-started,
-           "attempts": attempts, "artifacts": {p.name: artifact(p) for p in sorted(out.iterdir())}}
+           "cleanup": cleanup, "attempts": attempts, "artifacts": {p.name: artifact(p) for p in sorted(out.iterdir())}}
     old.write(out / "end.json", end)
     report = replay(out, args.plan_pin, args.manifest_pin)
     old.write(out / "summary.json", report)
-    return 0 if error is None and report["observed_batches"] == N else 2
+    return 0 if error is None and report["observed_batches"] == N and cleanup["status"] == "OWNED-LEADER-EXITED" else 2
 
 
 def memory_bytes():
@@ -249,6 +270,12 @@ def replay(out, plan_pin, manifest_pin, omitted=()):
     attempts = end["attempts"]
     require(type(attempts) is list and len(attempts) <= N, "attempt census")
     require(end["run_status"] in ("COMPLETE", "STOPPED"), "run status")
+    cleanup = end["cleanup"]
+    require(type(cleanup) is dict and set(cleanup) == {"status", "failure"}, "cleanup metadata")
+    require(cleanup["status"] in ("NOT-STARTED", "OWNED-LEADER-EXITED", "UNCONFIRMED"), "cleanup status")
+    require((cleanup["failure"] is None and cleanup["status"] != "UNCONFIRMED") or
+            (cleanup["status"] == "UNCONFIRMED" and cleanup["failure"] in ("INTERRUPTED", "DEADLINE", "TRANSPORT", "INTERNAL")), "cleanup failure")
+    require(cleanup["status"] != "NOT-STARTED" or (not attempts and end["failure_stage"] == "STARTUP"), "cleanup/startup consistency")
     elapsed = end["elapsed_seconds"]
     require(type(elapsed) in (int,float) and math.isfinite(elapsed) and elapsed >= 0, "elapsed seconds")
     if end["run_status"] == "COMPLETE":
@@ -286,7 +313,7 @@ def replay(out, plan_pin, manifest_pin, omitted=()):
     require((end["run_status"] == "COMPLETE") == (len(responses) == N), "completion census")
     result = summarize(plan, responses)
     result.update(protocol=PROTOCOL, parent_protocol=parent.PROTOCOL, plan_sha256=plan_pin, manifest_sha256=manifest_pin,
-                  **{k: end[k] for k in ("run_status", "failure_stage", "failure_message", "ended_utc", "elapsed_seconds", "attempts")}, started_utc=start["started_utc"])
+                  **{k: end[k] for k in ("run_status", "failure_stage", "failure_message", "ended_utc", "elapsed_seconds", "attempts", "cleanup")}, started_utc=start["started_utc"])
     result.update(omitted_artifacts=sorted(omitted_set), artifact_verification="PARTIAL-ORIGINALS-NOT-VERIFIED" if omitted_set else "ALL-LISTED-DIGESTS-MATCH")
     return result
 

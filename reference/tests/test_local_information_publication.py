@@ -131,6 +131,7 @@ class PublicationTest(unittest.TestCase):
                     blobs[f"{i:03d}-response.json"]=response
                 end={"run_status":"COMPLETE" if complete else "STOPPED","failure_stage":None if complete else "REQUEST" if count else "STARTUP",
                      "failure_message":None if complete else "DEADLINE" if count else "STARTUP-ERROR",
+                     "cleanup":{"status":"OWNED-LEADER-EXITED" if count else "NOT-STARTED","failure":None},
                      "elapsed_seconds":1,"ended_utc":now,"attempts":attempts,
                      "artifacts":{k:p.metadata(v) for k,v in blobs.items()}}
                 blobs["end.json"]=runner.old.encoded(end)

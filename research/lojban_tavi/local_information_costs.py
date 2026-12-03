@@ -38,7 +38,7 @@ def draft_lock(plan, manifest):
             "planned_requests": len(requests), "planned_wire_utf8_bytes": sum(r["wire_utf8_bytes"] for r in requests),
             "completion_token_ceiling": sum(r["wire"]["max_tokens"] for r in requests),
             "ready_seconds": None, "planned_primary": primary,
-            "frontier_status": "NOT-RUN", "fidelity_constrained_front": None, "descriptive_front": None,
+            "frontier_status": "INCOMPLETE", "fidelity_constrained_front": None, "descriptive_front": None,
             "limits": "Planned comparison only, not model observations, preregistration or a language selection."}
 
 
@@ -70,7 +70,16 @@ def summarize(plan, replay):
         obs = [r for r in rr if r["status"] == "OBSERVED"]
         valid = [r for r in obs if r["format_valid"] is True]
         usage_keys = ("prompt_tokens", "completion_tokens", "total_tokens")
-        usage = [r["server_reported_usage"] for r in obs]
+        usage = []
+        for r in obs:
+            u = r["server_reported_usage"]
+            # Never publish individually plausible counts from an inconsistent
+            # usage tuple. This is independent of strict semantic scoring.
+            if (isinstance(u, dict) and all(type(u.get(k)) is int and u[k] >= 0 for k in usage_keys)
+                    and u["prompt_tokens"] + u["completion_tokens"] == u["total_tokens"]):
+                usage.append(u)
+            else:
+                usage.append(None)
         def complete_sum(values):
             return sum(values) if values and all(type(v) is int and v >= 0 for v in values) else None
         totals = {k: complete_sum([u.get(k) if isinstance(u, dict) else None for u in usage]) for k in usage_keys}
@@ -110,6 +119,7 @@ def summarize(plan, replay):
             "attempt_elapsed_ns": complete_sum([a["elapsed_ns"] for a in aa]),
             "observed_elapsed_ns": complete_sum([a["elapsed_ns"] for a in observed_aa]),
             "server_reported_usage_observed": totals,
+            "observed_valid_usage_requests": sum(u is not None for u in usage),
             "server_reported_usage_complete": totals if complete else dict.fromkeys(usage_keys),
         }
 

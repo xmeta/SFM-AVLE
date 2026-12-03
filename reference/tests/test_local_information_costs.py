@@ -49,6 +49,9 @@ class InformationCostsTest(unittest.TestCase):
         self.assertEqual(raw, pilot.old.encoded(lock))
         self.assertEqual(lock["planned_wire_utf8_bytes"], 442066)
         self.assertFalse(lock["formal_preregistration"])
+        self.assertEqual(lock["run_status"], "NOT-RUN")
+        self.assertEqual(lock["frontier_status"], "INCOMPLETE")
+        self.assertIsNone(lock["fidelity_constrained_front"])
         self.assertTrue(all(a["observed_usage"] is None for a in lock["planned_primary"]))
 
     def test_partial_failed_attempt_distinct(self):
@@ -79,6 +82,16 @@ class InformationCostsTest(unittest.TestCase):
             self.assertEqual(a["primary"]["planned_requests"], 2)
             self.assertEqual(a["withheld"]["planned_requests"], 4)
             self.assertEqual([x["episodes"] for x in a["planned_reuse"]], [1, 10, 100])
+
+    def test_inconsistent_usage_is_not_cost(self):
+        replay = self.fixture(2)
+        replay["rows"][0]["server_reported_usage"] = {
+            "prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 99}
+        result = costs.summarize(self.plan, replay)["informative"]
+        self.assertEqual(result["observed_requests"], 2)
+        self.assertEqual(result["observed_valid_usage_requests"], 1)
+        self.assertEqual(result["server_reported_usage_observed"],
+                         dict.fromkeys(("prompt_tokens", "completion_tokens", "total_tokens")))
 
 
 if __name__ == "__main__":

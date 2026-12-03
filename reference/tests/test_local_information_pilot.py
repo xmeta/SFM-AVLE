@@ -95,7 +95,7 @@ class InformationPilotTest(unittest.TestCase):
     def test_synthetic_runs(self):
         # All process/runtime/network entrypoints are mocked BEFORE enabling
         # the execution gate. No real server is spawned, no model is loaded.
-        for fail_at,failure in ((None,None),(-1,'STARTUP'),(5,'ENVELOPE'),(145,'HTTP_STATUS')):
+        for fail_at,failure in ((None,None),(-1,'STARTUP'),(5,'ENVELOPE'),(145,'HTTP_STATUS'),(0,'HTTP_STATUS')):
             with self.subTest(fail_at=fail_at),tempfile.TemporaryDirectory() as td:
                 root=Path(td); out=root/'out'; plan=root/'plan'; manifest=root/'manifest'; plan.write_bytes(self.raw)
                 fixed={**self.manifest,'ready_seconds':120}; raw=p.old.encoded(fixed); mpin=p.old.digest(raw); manifest.write_bytes(raw)
@@ -109,13 +109,14 @@ class InformationPilotTest(unittest.TestCase):
                     else: raw=p.old.encoded({'status':'ok'} if path=='/health' else {'data':[{'id':model}]})
                     raw_path.write_bytes(raw); return 200,raw
                 proc=Mock(); proc.poll.return_value=None
-                with patch.object(p,'verify_runtime'),patch.object(p.socket,'socket'),patch.object(p.subprocess,'Popen',return_value=proc,side_effect=OSError('synthetic startup') if fail_at==-1 else None),patch.object(p,'stop') as stop,patch.object(p,'http',side_effect=fake_http),patch.object(p,'build_manifest',return_value=fixed):
+                with patch.object(p,'verify_runtime'),patch.object(p.socket,'socket'),patch.object(p.subprocess,'Popen',return_value=proc,side_effect=OSError('synthetic startup') if fail_at==-1 else None),patch.object(p,'stop',side_effect=p.subprocess.TimeoutExpired('synthetic',5) if fail_at==0 else None) as stop,patch.object(p,'http',side_effect=fake_http),patch.object(p,'build_manifest',return_value=fixed):
                     with patch.object(p,'EXECUTION_READY',True): self.assertEqual(p.run(args),0 if fail_at is None else 2)
                     stop.assert_called_once_with(None if fail_at==-1 else proc)
                     n=180 if fail_at is None else max(0,fail_at)
                     report=p.replay(out,self.pin,mpin)
                     self.assertEqual(report,p.old.strict_json((out/'summary.json').read_bytes()))
                     self.assertEqual(report['observed_batches'],n)
+                    self.assertEqual(report['cleanup']['status'],'UNCONFIRMED' if fail_at==0 else 'NOT-STARTED' if fail_at==-1 else 'OWNED-LEADER-EXITED')
                     self.assertEqual(report['parent_protocol'],parent.PROTOCOL)
                     self.assertEqual(posted,[p.old.encoded(r['wire']) for r in self.plan['requests'][:180 if fail_at is None else 0 if fail_at==-1 else n+1]])
                     self.assertTrue(all(r['status']=='MISSING' and r.get('correct' if r['sequence']<144 else 'latent_label_matches') is None for r in report['rows'][n:]))
@@ -132,6 +133,9 @@ class InformationPilotTest(unittest.TestCase):
                         endpath.write_bytes(p.old.encoded({**end,**change}))
                         with self.assertRaises(ValueError): p.replay(out,self.pin,mpin)
                     endpath.write_bytes(endraw)
+                    endpath.write_bytes(p.old.encoded({**end,'cleanup':{'status':'UNCONFIRMED','failure':None}}))
+                    with self.assertRaises(ValueError): p.replay(out,self.pin,mpin)
+                    endpath.write_bytes(endraw)
                     unknown=out/'unexpected.json'; unknown.write_bytes(b'{}')
                     endpath.write_bytes(p.old.encoded({**end,'artifacts':{**end['artifacts'],'unexpected.json':p.artifact(unknown)}}))
                     with self.assertRaises(ValueError): p.replay(out,self.pin,mpin)
@@ -143,6 +147,21 @@ class InformationPilotTest(unittest.TestCase):
                     with self.assertRaises(ValueError): p.replay(out,self.pin,mpin,omitted+['000-wire.json'])
                     (out/'000-wire.json').write_bytes(b'tampered')
                     with self.assertRaises(ValueError): p.replay(out,self.pin,mpin,omitted)
+
+    def test_bounded_owned_cleanup(self):
+        proc=Mock()
+        proc.poll.return_value=None
+        proc.wait.side_effect=[p.subprocess.TimeoutExpired('synthetic',5),p.subprocess.TimeoutExpired('synthetic',5)]
+        with self.assertRaises(p.subprocess.TimeoutExpired): p.stop(proc)
+        proc.terminate.assert_called_once_with()
+        proc.kill.assert_called_once_with()
+        self.assertEqual([c.kwargs for c in proc.wait.call_args_list],[{'timeout':5},{'timeout':5}])
+        proc.reset_mock()
+        proc.poll.return_value=0
+        p.stop(proc)
+        proc.terminate.assert_not_called()
+        proc.kill.assert_not_called()
+        p.stop(None)
 
     @unittest.skipUnless(os.name=='posix','POSIX deadline transport')
     def test_loopback_only(self):
