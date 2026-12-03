@@ -35,3 +35,9 @@ Before a scientific validation claim: secure original observations and independe
 
 ### 2026-12-04 JST: 0.2.0 semantic-decoding/world discrimination pilot
 [実測報告](lojban_tavi/LOCAL_DISCRIMINATION_V020.md)。独立事前査読とCI後、同一Qwen2.5-3Bで18/18 HTTP200、欠測0、389.823秒。属性復号は全9batch形式不適合（18〜33文字、上限未到達、0/288は登録プロトコル上の失敗で意味理解0の証明ではない）。世界は適合5/9各8/16、全適合列FT交互、他4は17文字TF交互、40/144。両形式適合0、忠実度制約front・記述frontとも空、クロス集計null。言語差の識別・因果分離未達。公開59原本・ローカル補助108件区別、再計算成功。候補言語の変更は支持されず、出力インタフェース/単独対batchの公開開発対照を先に検証する。学習・人間・音声・外的妥当性・独立科学再現は未測定。旧0.1.xを変更しない。
+
+
+### 2026-12-04 JST: 0.3.0 short-answer / order / grammar discrimination pilot
+[実測報告](lojban_tavi/LOCAL_SHORT_ANSWER_V030.md)、[公開原本](lojban_tavi/local_short_answer_v030_evidence/)、[公開マッピングと再現](lojban_tavi/local_short_answer_v030_publication.json)。固定HEAD 72bf47f、独立承認6177399915、CI47189192975成功後、単一Qwen2.5-3B CPUで一回のみ実行。75/75 HTTP200、欠測0、352.272秒。主比較は復号形式3/18・属性6/72・構造0/18、世界形式31/36・18/36正答。31有効世界判断中30T/1F、完全列6候補中5候補TTTT、ロジバンTFTT（3/4）。全3 anchorの自由元順/入替/grammar世界batchがTFTF（9/9、各2/4）、元順→入替は各0/4意味セル一致。grammar単独復号3/3形式適合へ改善したが各ABAB・2/4、自由/grammar復号batchの出力一致・10/24。形式改善は意味理解の改善と別。反転両端2/36・関係2/36、非反転両端8/18・関係13/18（依存対）。全75要求30,173 tokens・wire105,632 bytes・response47,463 bytes。両front空、候補仕様を変更する実証根拠なし。公開230原本と非公開補助115件を区別、全原本/公開限定replay同値、リポジトリ相対CLI検証済み。0.1.3/0.2.0の契約・失敗は不変。単独/batch入力文脈、grammar実行順、単一モデル・公開2構造、独立holdoutなし。次は全候補の属性単独・対応grammar、文脈とラベル/位置を統制した対照、別モデルと候補凍結後の独立標本。人間・実音声・未知概念・外的妥当性・独立科学再現・CVL-3/4は未達。#95・正式256要求の代替でない。
+
+追記（独立査読6177477680の指摘、固定gold再計算）：w07/w01/w08/w05の4世界は、外側否定なしのsee/xyでTFFT、see/yxでFFTT、help/xyでTFFF、help/yxでFFTFとなり、いずれも∀A∃Bと∃B∀Aの真理値ベクトルが同じ。従って世界判断の正答は量化順序の識別能力を立証しない。次期別契約にはw03等の作用域識別世界と別構造、軸ごとの最小対を固定する。既存原本・採点・契約は変更しない。
