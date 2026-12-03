@@ -1,0 +1,48 @@
+{
+  "protocol": "TAVI-PAIRED-CONCEPTS/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "unified_scope.py": "25f1fab8d1c5aa27752121d7fa1009e0d8e0bcd5",
+    "unified_scope_contract.json": "c33c0b7099738e008862d5ea15d1a6d9b40d0d3b",
+    "defined_concept.py": "17e238a8dd4b8ccc30e1bae5f5c88e7804a8f316",
+    "defined_concept_contract.json": "a78ae72633bba5bed0ef654475400401c2c835cd"
+  },
+  "grammar": "Parent relative scope, add mu as second named unary definition/call. di NAME EXPR, NAME nu or mu, one immutable definition per name, no calls in definitions, no forward references. Same surface depth two, frame 64 tokens; independent sibling scopes. Shared vocabulary and external message framing; definition messages charged. No new semantic primitive.",
+  "population": {
+    "world": "Parent concept world (256 masks, individuals 0,1, P/S/R); S unused in this task.",
+    "pairs": "16 sessions: all inner quantifier all/any × connective and/or × negation none/whole/p/r. D1 uses R(x,y), D2 uses R(y,x); name nu for D1, mu for D2. Same pair in inline and reuse; one independent session per pair.",
+    "same": "Four joint requests Qx OP(D1(x),D2(x)), outer Q all/any and OP and/or; both definitions once in reuse session, no definitions inline. Exact same 64 requests×256 worlds per arm. Independent structural gold by explicit coordinate indices; independent truth via parent gold concept formula.",
+    "cross": "Separate reuse-only diagnostic, fresh pair session: Qx Qz OP(D1(a),D2(b)), Qx/Qz all/any, OP and/or, (a,b)=(x,z),(z,x). 256 requests×256 worlds. Both definitions charged once per separate session; not comparable to same-variable cost; no claim that arbitrary inline language cannot express cross requests."
+  },
+  "expected": {
+    "pairs": 16,
+    "same": {
+      "requests": 64,
+      "world_cells_per_mode": 16384,
+      "inline": {
+        "messages": 64,
+        "tokens": 1184,
+        "ascii_bytes": 3488
+      },
+      "reuse": {
+        "messages": 96,
+        "tokens": 760,
+        "ascii_bytes": 2184
+      }
+    },
+    "cross": {
+      "requests": 256,
+      "world_cells": 65536,
+      "reuse": {
+        "messages": 288,
+        "tokens": 2344,
+        "ascii_bytes": 6744
+      }
+    }
+  },
+  "limits": [
+    "No claim of arbitrary lexicon, recursive definitions, general language expressivity or optimality.",
+    "Public development; repeated fixed known primitives, not human/AI/speech experiments or holdout. Distinguish structural and truth equality, communication bytes and messages; learning, decoding time, fault rates not measured."
+  ]
+}
