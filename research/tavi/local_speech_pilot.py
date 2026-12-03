@@ -192,7 +192,7 @@ def execute(out,manifest,approved_digest):
     extractor=Wav2Vec2FeatureExtractor.from_pretrained(model_path,local_files_only=True)
     model=Wav2Vec2ForCTC.from_pretrained(model_path,local_files_only=True).cpu().eval()
     vocab=json.loads((Path(model_path)/"vocab.json").read_bytes())
-    stimuli,gold=plan()
+    stimuli,_=plan()
     prepare(out)
     write_new(out/"preflight.json",actual)
     observations={}
@@ -224,6 +224,10 @@ def execute(out,manifest,approved_digest):
             rec["stage"]="asr"
             start=perf_counter_ns()
             inputs=extractor(x,sampling_rate=16000,return_tensors="pt")
+            model_input=inputs["input_values"].detach().cpu().numpy().astype("<f4")
+            (trial/"model_input.f32le").write_bytes(model_input.tobytes())
+            rec["model_input_sha256"]=digest(model_input.tobytes())
+            rec["model_input_shape"]=list(model_input.shape)
             with torch.inference_mode():
                 frame_ids=model(**inputs).logits.argmax(dim=-1)[0].tolist()
             rec["asr_wall_ns"]=perf_counter_ns()-start
@@ -232,7 +236,7 @@ def execute(out,manifest,approved_digest):
                                                "collapsed_ids":ids,"tokens":z})
             rec["status"]="OBSERVED"
             rec["stage"]="complete"
-        except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as e:
+        except (OSError,ValueError,RuntimeError,subprocess.SubprocessError,wave.Error) as e:
             rec["failure_type"]=type(e).__name__
             rec["failure_detail"]=str(e)
             z=None
