@@ -1,0 +1,145 @@
+{
+  "protocol": "MATCHED-WORLD-LOCAL-PILOT/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-EMPIRICAL-CANDIDATE",
+  "certification_effect": "NONE",
+  "purpose": "Small CPU-only feasibility study of matched world-conditioned truth judgment across representations; separate from #96 full 256-request pilot and #95 original archive.",
+  "target_use": "Development diagnostic only; no target population distribution or independent holdout; no applied-use claim.",
+  "parent": {
+    "matched_scope_contract_blob": "7f0790a982c7f49a88966f4212b5c779faeaf0ac",
+    "acquisition_contract_blob": "a9b4fb286484cc3d6b1c7f63f11f15d233140de4",
+    "world_parent_plan_sha256": "a7f365fadceb8a2947766b80ab04cb99515886d1dd17114fcf9d20f94e69e98a"
+  },
+  "arms": [
+    "en",
+    "scope-4",
+    "ja",
+    "tavi",
+    "ast",
+    "mini",
+    "scope-2",
+    "lojban",
+    "scope-3"
+  ],
+  "cells": [
+    [
+      "scope-00",
+      "w01"
+    ],
+    [
+      "scope-06",
+      "w03"
+    ],
+    [
+      "scope-02",
+      "w05"
+    ],
+    [
+      "scope-09",
+      "w07"
+    ],
+    [
+      "scope-01",
+      "w01"
+    ],
+    [
+      "scope-04",
+      "w03"
+    ],
+    [
+      "scope-10",
+      "w05"
+    ],
+    [
+      "scope-13",
+      "w07"
+    ]
+  ],
+  "pairs": [
+    [
+      "negation",
+      0,
+      4
+    ],
+    [
+      "scope",
+      1,
+      5
+    ],
+    [
+      "predicate",
+      2,
+      6
+    ],
+    [
+      "direction",
+      3,
+      7
+    ]
+  ],
+  "design": "One fixed 8-case batch per arm; same case order and all four shared world tables, no demonstrations, fixed rules from the matched acquisition contract plus structured AST rules. One discriminating pair per axis, four true/four false not disclosed to model. Public selection by design, not by outcomes. Fixed arm order; no inference on order effects. No adaptive selection, retry, response repair, or holdout.",
+  "model": {
+    "id": "sfm-qwen25-3b-q4km",
+    "family": "Qwen2.5-3B-Instruct",
+    "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "quantization": "Q4_K_M",
+    "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "server_release": "llama.cpp b12774",
+    "server_sha256": "17b3abe5f9c5ef08cda41734faa7edf5a2d806bd91cd24ccfd1f99e07a87302a",
+    "server_args": [
+      "--alias",
+      "sfm-qwen25-3b-q4km",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18082",
+      "--ctx-size",
+      "4096",
+      "--parallel",
+      "1",
+      "--device",
+      "none",
+      "--gpu-layers",
+      "0",
+      "--fit",
+      "off",
+      "--threads",
+      "8",
+      "--threads-batch",
+      "8",
+      "--batch-size",
+      "256",
+      "--ubatch-size",
+      "128",
+      "--cache-ram",
+      "0",
+      "--seed",
+      "42",
+      "--no-webui"
+    ],
+    "request": {
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 32,
+      "stream": false,
+      "n": 1
+    }
+  },
+  "budget": {
+    "planned_requests": 9,
+    "items_per_request": 8,
+    "ready_seconds": 45,
+    "request_timeout_seconds": 60,
+    "total_execution_seconds": 240,
+    "external_requests": 0,
+    "external_cost": 0
+  },
+  "scoring": "After stripping ASCII space/tab/CR/LF, require exactly 8 ASCII T or F characters and finish_reason stop. Invalid format (including length stop) is observed batch failure, 0 correct on all 8; missing transport/envelope is missing, stop immediately, no partial candidate ranking. Preserve all raw bytes. Per-arm correct/8, pair both-correct/4, format validity and actual elapsed ns; report each cost as actual response usage or null. Per-arm truth-choice/invalid/missing; not Brier (no probabilities). No iid CI, p-values, statistical superiority or CVL escalation. Fixed near-ceiling 8/8, fixed-truth baseline 4/8, descriptive only.",
+  "frontier": "Only if all 9 batches observed with valid usage, compare valid-format arms with 8/8 exact on total surface UTF8 bytes and server-reported total tokens (both minimized). All other candidates reported; if no feasible arm, empty front; no Pareto if incomplete. Timing diagnostic only (one batch per arm). Secondary descriptive non-dominance among valid arms on accuracy, surface bytes, total tokens; no language-wide or causal claim.",
+  "limits": [
+    "#95 remains blocked; no use of its response bytes or reported performance as observations in this pilot.",
+    "Public previously known structures; no new primitives, human, speech, independent model family, repeatability or certification.",
+    "Format/knowledge/description budget differ; AST not pure reasoning; codes require shared register.",
+    "Eight matched cases, nine dependent batches; no significance or generalization.",
+    "Server executable and weight digest checked; dynamic dependency closure and independent runtime attestation not established. No outbound payload or model download."
+  ]
+}
