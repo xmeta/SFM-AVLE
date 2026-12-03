@@ -1,0 +1,115 @@
+{
+  "protocol": "TAVI-SCOPE-HYBRID-RISK/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-PHONOLOGY",
+  "certification_effect": "NONE",
+  "parents": {
+    "research/tavi/scope_block_recovery.py": "06d231de46c82f7a0afb7d1903614ee60ae650e3",
+    "research/tavi/scope_block_recovery_contract.json": "5b6b88210ae3c84237de78ad8282cedb883b6cbc"
+  },
+  "population": {
+    "register": "scope-4",
+    "meanings": 32,
+    "phonemes": 8,
+    "alphabet": [
+      "k",
+      "t",
+      "p",
+      "m",
+      "n",
+      "s",
+      "ɾ",
+      "f",
+      "a",
+      "i"
+    ],
+    "strata": [
+      "single",
+      "doubleSame",
+      "doubleDifferent"
+    ],
+    "framing": "Same fixed aligned length and inventory as #126. No changes to codewords."
+  },
+  "decoder": "If received tokens obey CV roles, use phoneme radius-one; otherwise use aligned block radius-one. No origin supplied. Internal fixed codebook. Reject invalid length/inventory.",
+  "expected": {
+    "single": {
+      "events": 2304,
+      "strict": [
+        1024,
+        0,
+        1280
+      ],
+      "phoneme": [
+        2304,
+        0,
+        0
+      ],
+      "block": [
+        2304,
+        0,
+        0
+      ],
+      "hybrid": [
+        2304,
+        0,
+        0
+      ]
+    },
+    "doubleSame": {
+      "events": 10368,
+      "strict": [
+        896,
+        0,
+        9472
+      ],
+      "phoneme": [
+        0,
+        0,
+        10368
+      ],
+      "block": [
+        10368,
+        0,
+        0
+      ],
+      "hybrid": [
+        9472,
+        0,
+        896
+      ]
+    },
+    "doubleDifferent": {
+      "events": 62208,
+      "strict": [
+        0,
+        928,
+        61280
+      ],
+      "phoneme": [
+        0,
+        864,
+        61344
+      ],
+      "block": [
+        0,
+        928,
+        61280
+      ],
+      "hybrid": [
+        0,
+        864,
+        61344
+      ]
+    }
+  },
+  "oracle": "Build independent reference tables by enumerating each clean word and all one-block replacements. Hybrid reference accepts phoneme neighborhood plus non-CV block neighborhood. Check all 74880 distinct origin/position/replacement events, clean words and reference inclusion. No duplicated union population.",
+  "risk": "Hypothetical conditional mixture over three disjoint strata, uniform within each stratum. Nonnegative rational weights sum to 1. Correct loss zero, wrong cost W>=0, rejection cost R>=0. No empirical probabilities; no compute, retry success, latency or acquisition costs. Report exact weighted outcome probabilities and losses, all minimizing receivers including ties; do not infer a universal winner. Equal-risk condition block-hybrid = -Psame*(896/10368)*R + Pdifferent*(64/62208)*(W-R).",
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_audio_trials": 0
+  },
+  "limits": [
+    "registered aligned substitution strata only; outside-model errors not guaranteed",
+    "uniform-within-stratum assumption hypothetical, not an acoustic channel estimate",
+    "no normative score, real audio, participant study, compute benchmark or certification"
+  ]
+}
