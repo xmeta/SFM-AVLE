@@ -60,7 +60,14 @@ V_{\mathrm{time}}=\frac{1}{K}\sum_{t=1}^K(q_t-\bar q)^2
 
 単位は品質値の二乗。方向別値・cell値・時点・分母を保持し、差を報告する場合は向きを明記する。観測された時点の母分散であり、時間積分、定常性の証明、標本分散や推論区間ではない。K<2、比較不能、不完全なら本診断はnullとして理由を示す。異なるestimandを用いる場合は定義と適用範囲を事前に宣言する。§22/§22Bの不確実性・共同resampling規約を維持する。
 
-欠測の補助診断として、事前固定した非負item重み latexmath:[w_i]、総和 latexmath:[W>0]、観測和 latexmath:[S_{obs}=\sum_{i\in obs}w_if_i]（latexmath:[f_i\in[0,1]]）、欠測重み和 latexmath:[W_{miss}] について、方向平均の有限母集団可能範囲 latexmath:[[S_{obs}/W,(S_{obs}+W_{miss})/W]] を報告してよい。W=0の場合はUNDEFINED。等重みなら予定分母をN、欠測件数をm、観測和をsとして[s/N,(s+m)/N]。共通重みの対比較でも追加の共同制約なしに区間が狭くなるとは限らない。これは基底scoreへの補完規則、非線形X3の推論区間、統計的信頼区間ではない。
+欠測の補助診断として、事前固定した非負item重み latexmath:[w_i]、総和 latexmath:[W>0]、観測和 latexmath:[S_{obs}=\sum_{i\in obs}w_if_i]（latexmath:[f_i\in[0,1]]）、欠測重み和 latexmath:[W_{miss}] について、方向平均の有限母集団可能範囲を報告してよい。
+
+[latexmath]
+++++
+\left[\frac{S_{obs}}{W},\frac{S_{obs}+W_{miss}}{W}\right]
+++++
+
+W=0の場合はUNDEFINED。等重みなら予定分母をN、欠測件数をm、観測和をsとして[s/N,(s+m)/N]。共通重みの対比較でも追加の共同制約なしに区間が狭くなるとは限らない。これは基底scoreへの補完規則、非線形X3の推論区間、統計的信頼区間ではない。
 
 [#sec-11b-4]
 === 11B.4 報告境界と重複防止
