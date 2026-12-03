@@ -1,0 +1,80 @@
+{
+  "protocol": "MATCHED-SCOPE-ORDER-CONTROL/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-DESIGN",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/sfm_avle_ref/matched_scope_acquisition.py": "a392ed631fa7ebe8b90804d964dff6a9b7ae68c9",
+    "reference/fixtures/matched-scope-acquisition-v2.json": "a9b4fb286484cc3d6b1c7f63f11f15d233140de4"
+  },
+  "schedule": {
+    "arms": [
+      "ja",
+      "en",
+      "mini",
+      "lojban",
+      "tavi",
+      "scope-2",
+      "scope-3",
+      "scope-4"
+    ],
+    "folds": [
+      0,
+      1
+    ],
+    "instructions": [
+      "none",
+      "rules"
+    ],
+    "budgets": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "target_rank": "Within each fold, ascending numerical target ID, rank 0..7.",
+    "block_order": "Loop fold, target rank, instruction index, budget index. For budget 0 emit shared block; otherwise emit forward/reverse blocks adjacent, with reverse first iff (rank+fold+instruction_index+budget_index) mod 2 = 1.",
+    "arm_rotation": "Both blocks of each pair use identical cyclic rotation of arms by (rank+fold+instruction_index+budget_index) mod 8; positions 0..7. Each fold/instruction/budget/order/arm has each position once; each fold/instruction/nonzero budget has four targets with forward first and four reverse first. Sequential proposed order only, no execution.",
+    "rows": 1792,
+    "blocks": 224,
+    "paired_blocks": 96,
+    "shared_blocks": 32
+  },
+  "selection_diagnostic": {
+    "rule": "For each fold and nonzero budget enumerate all unions of b/2 of the four complement pairs in the opposite parity fold. Report all six axis-pair 2x2 counts and number of pairs with perfect association (one diagonal or anti-diagonal only), and full 2x2 uniform count when all cells equal. Compare registered selection with all balanced alternative sets; no new requests or results.",
+    "axis_order": [
+      "predicate",
+      "direction",
+      "scope",
+      "negated"
+    ],
+    "expected_sets_per_fold": {
+      "2": 4,
+      "4": 6,
+      "8": 1
+    },
+    "expected_perfect_pairs": {
+      "2": 6,
+      "4": 2,
+      "8": 0
+    },
+    "expected_uniform_pairs": {
+      "2": 0,
+      "4": 4,
+      "8": 6
+    }
+  },
+  "report": "Preserve parent IDs/wire/gold/cost unchanged; output proposed row IDs and positions, hashes of parent canonical plan and ordered ID list, total planned wire cost and per-arm component totals; no prompts or responses in order manifest. Validate exact row coverage, identical same-set pair positions, condition-level position counts, first-order counts and selected-set diagnostics. Parent generation order not execution order.",
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_requests": 0,
+    "provider": null,
+    "model": null,
+    "budget": null
+  },
+  "limits": [
+    "not a dispatch plan or execution approval; no provider adapter, API or original archive access",
+    "position and first-order balance do not remove all time/selection/interaction effects; no empirical independence claim",
+    "alternative example sets are diagnostic only; later measurement requires separate fixed plan and budget",
+    "public development, not independent confirmation; no changes to parent contract, scoring or normative specification"
+  ]
+}
