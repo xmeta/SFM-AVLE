@@ -15,6 +15,8 @@ class LocalWorldPilotTest(unittest.TestCase):
             self.assertEqual(set(r["wire"]["messages"][0]), {"role", "content"})
             self.assertEqual(r["wire"]["messages"][0]["role"], "user")
             self.assertNotIn("scope-00", r["wire"]["messages"][0]["content"])
+            self.assertIn("Direction xy means agent from A", r["wire"]["messages"][0]["content"])
+            self.assertIn("Scope xy means universal A outermost", r["wire"]["messages"][0]["content"])
 
     def test_response_and_missing(self):
         plan = p.build()

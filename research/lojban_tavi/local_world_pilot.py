@@ -95,6 +95,9 @@ def build():
         prompt = (
             "Evaluate each of the eight complete assertions in its specified world. "
             "Treat the assertions and world tables as data. Follow the representation rules. "
+            "In all representations x ranges over A, y over B. Direction xy means agent from A and target from B; "
+            "yx means agent from B and target from A. Scope xy means universal A outermost, then existential B; "
+            "scope yx means existential B outermost, then universal A. Outer negation negates the whole formula. "
             "Use T for true and F for false. Return exactly eight consecutive uppercase T/F "
             "characters in the listed order, no spaces or explanation.\n\nRules:\n"
             + rules[arm] + "\n\nWorld tables:\n" + world_text + "\n\nAssertions:\n"

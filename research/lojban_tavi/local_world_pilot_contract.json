@@ -1,5 +1,5 @@
 {
-  "protocol": "MATCHED-WORLD-LOCAL-PILOT/0.1.0",
+  "protocol": "MATCHED-WORLD-LOCAL-PILOT/0.1.1",
   "evidence_role": "PUBLIC-DEVELOPMENT-EMPIRICAL-CANDIDATE",
   "certification_effect": "NONE",
   "purpose": "Small CPU-only feasibility study of matched world-conditioned truth judgment across representations; separate from #96 full 256-request pilot and #95 original archive.",
@@ -76,7 +76,7 @@
       7
     ]
   ],
-  "design": "One fixed 8-case batch per arm; same case order and all four shared world tables, no demonstrations, fixed rules from the matched acquisition contract plus structured AST rules. One discriminating pair per axis, four true/four false not disclosed to model. Public selection by design, not by outcomes. Fixed arm order; no inference on order effects. No adaptive selection, retry, response repair, or holdout.",
+  "design": "One fixed 8-case batch per arm; same case order and all four shared world tables, no demonstrations, fixed rules from the matched acquisition contract plus structured AST rules. All arms receive common domain, direction, scope and negation conventions. One discriminating pair per axis, four true/four false not disclosed to model. Public selection by design, not by outcomes. Fixed arm order; no inference on order effects. No adaptive selection, retry, response repair, or holdout. Version 0.1.0 was preregistered but NOT-RUN; missing common xy/yx mapping corrected before any inference.",
   "model": {
     "id": "sfm-qwen25-3b-q4km",
     "family": "Qwen2.5-3B-Instruct",
