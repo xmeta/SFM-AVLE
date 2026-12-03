@@ -1,0 +1,45 @@
+[#sec-24-target-use]
+=== 24.2 Target-use付属報告（3.9.0-rc.5）
+
+xref:sec-22b-4-target-use[§22B.4.1]適用時の最小報告面を以下に示す。これは空templateであり、実利用claimの根拠ではない。manifestと報告を別version/digestで保持する。基底reportのexact bytesと参照を結び、候補比較では各候補の対応を記録する。
+
+[source,yaml]
+----
+target_use:
+  schema: "SFM-AVLE-TARGET-USE-REPORT/1.0.0"
+  contract_id: "SFM-AVLE-TARGET-USE-CONTRACT/1.0.0"
+  contract_ref: null
+  contract_sha256: null
+  preregistration_ref: null
+  base_reports: []
+  intended_use: null
+  target_population: null
+  target_environment: null
+  channels_modalities: []
+  task_scope: null
+  candidate_resource_contract_ref: null
+  measurement_unit_and_success_rule: null
+  target_sampling_frame: null
+  benchmark_sampling_frame: null
+  stratification_rule_ref: null
+  criticality_rule_ref: null
+  target_distribution_ref: null
+  distribution_uncertainty_ref: null
+  tolerance_and_minimum_evidence_ref: null
+  missingness_rule_ref: null
+  exclusions: []
+  strata: []
+  alternatives: []
+  distribution_status: "UNKNOWN-TARGET-DISTRIBUTION"
+  coverage_status: "NOT-ASSESSABLE"
+  mismatch_status: "NOT-ASSESSABLE"
+  transport_evidence_status: "NOT-ASSESSED"
+  applied_use_claim: "NOT-ASSESSED"
+  transport_validation_ref: null
+  dependence_uncertainty_ref: null
+  evidence_limitations: []
+  claim_scope: null
+  certification_effect: "NONE"
+----
+
+base_reportsの各recordは候補ID、LEU、benchmark/profile/calibration identity、report refとSHA-256を保持する。strataの各recordは固定層ID、定義、重要度、対象重み（不明ならnull）、benchmark頻度と候補別の予定/観測/欠測/失敗分母・raw値・不確実性・証拠参照・不足理由を含む。alternativesは事前登録済み対象分布、適用した仮定、全候補結果、順位変動を保持する。重みの感度は元のscoreを変更しない。原本digest照合、参照解決、事前登録/真正性の検証は別々に記録する。

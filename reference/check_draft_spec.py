@@ -11,7 +11,7 @@ NEW = ROOT / "spec/3.9.0"
 CHANGED = {"00-summary.adoc", "02-architecture.adoc", "23-uncertainty-sensitivity.adoc",
            "35-appendix-a-checklist.adoc", "23b-comparison-diagnostics.adoc", "45-changes-380-to-390.adoc",
            "23c-identifiability.adoc", "23d-bounded-optimality.adoc", "23e-lexical-generativity.adoc",
-           "25-minimum-report.adoc", "27-lexicalization-interpretation.adoc",
+           "25-minimum-report.adoc", "25a-target-use-report.adoc", "27-lexicalization-interpretation.adoc",
            "12a-cross-modal-evidence.adoc", "36-appendix-b-display-format.adoc"}
 
 

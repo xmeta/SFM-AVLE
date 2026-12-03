@@ -86,6 +86,8 @@ include::spec/3.9.0/24-reproducibility.adoc[]
 
 include::spec/3.9.0/25-minimum-report.adoc[]
 
+include::spec/3.9.0/25a-target-use-report.adoc[]
+
 include::spec/3.9.0/26-open-world-procedure.adoc[]
 
 include::spec/3.9.0/27-lexicalization-interpretation.adoc[]
