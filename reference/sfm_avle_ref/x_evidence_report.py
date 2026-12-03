@@ -174,12 +174,13 @@ def validate(base_raw,source_raw,manifest_raw):
     for cell_id,plan in sorted(plans.items()):
         a.identity(cell_id,"cell id")
         a.fields(plan,("applicability","channel","condition_id","speaker_population_id",
-                       "listener_population_id","planned"),"planned cell fields")
+                       "listener_population_id","planned","role_identities"),"planned cell fields")
         app,ch=plan["applicability"],plan["channel"]
         require(app in ("REQUIRED","OPTIONAL") and ch in a.CHANNELS,"cell applicability/channel")
         for k in ("condition_id","speaker_population_id","listener_population_id"):
             a.identity(plan[k],k)
         a.fields(plan["planned"],a.DIRECTIONS,"planned directions")
+        fixed=a.fields(plan["role_identities"],("speaker","listener"),"planned role identities")
         entry=a.fields(records[cell_id],a.DIRECTIONS,"cell directions")
         rows={d:direction(entry[d],plan["planned"][d],ch) for d in a.DIRECTIONS}
         require(all(row["date"]<=sfm["evaluation_date"] for row in rows.values()),"future observation")
@@ -188,6 +189,8 @@ def validate(base_raw,source_raw,manifest_raw):
             require(a.same_json({k:v for k,v in left.items() if k!="settings_sha256"},
                                 {k:v for k,v in right.items() if k!="settings_sha256"}),
                     "direction role identity mismatch")
+            require(a.same_json(fixed[role],{k:v for k,v in left.items() if k!="settings_sha256"}),
+                    "planned role identity mismatch")
             if left["kind"]=="HUMAN":
                 require(left["population_protocol_id"]==plan[role+"_population_id"],
                         "human population mismatch")
