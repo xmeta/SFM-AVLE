@@ -1,0 +1,127 @@
+{
+  "protocol": "TAVI-SCOPE-BLOCK-RECOVERY/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-PHONOLOGY",
+  "certification_effect": "NONE",
+  "parents": {
+    "research/tavi/scope_phoneme.py": "b14de5c94589870ee4b12b2420168c8a605eb324",
+    "research/tavi/scope_phoneme_contract.json": "914a33d855032cc0f3d2f12bc46d0f40b4b70992"
+  },
+  "population": {
+    "register": "scope-4",
+    "meanings": 32,
+    "phonemes": 8,
+    "blocks": 4,
+    "alphabet": [
+      "k",
+      "t",
+      "p",
+      "m",
+      "n",
+      "s",
+      "ɾ",
+      "f",
+      "a",
+      "i"
+    ],
+    "framing": "Known register, message length 8, and four aligned two-token blocks."
+  },
+  "faults": {
+    "single": "Exactly one of 8 tokens replaced by any other of 10.",
+    "doubleSame": "Exactly two tokens of the same block replaced independently by other inventory tokens.",
+    "doubleDifferent": "Exactly two tokens in different blocks replaced independently by other inventory tokens.",
+    "block": "Exactly one aligned block replaced by any of the other 99 ordered pairs of inventory tokens. Equals disjoint union of single and doubleSame; not an independent population."
+  },
+  "receivers": {
+    "strict": "Pinned parent CV-role validation and CV-distance-1 decoder.",
+    "phoneme": "Pinned parent phoneme-distance-1 decoder.",
+    "block": "Accept any 8 registered tokens, group by fixed adjacent pairs; unique registered codeword within block Hamming distance 1. No CV-role restriction on received pairs. Reject otherwise. Internal immutable codebook only."
+  },
+  "gold": "Independent parent direct codeword formula and explicit phoneme table, exhaustive independent neighborhood construction. Verify distinct radius-one block balls and exact decoder agreement. All 32 clean words; enumerate every registered fault, preserve correct/wrong/rejected. DoubleDifferent is outside guarantee. No empirical probabilities.",
+  "expected": {
+    "single": {
+      "events": 2304,
+      "strict": [
+        1024,
+        0,
+        1280
+      ],
+      "phoneme": [
+        2304,
+        0,
+        0
+      ],
+      "block": [
+        2304,
+        0,
+        0
+      ]
+    },
+    "doubleSame": {
+      "events": 10368,
+      "strict": [
+        896,
+        0,
+        9472
+      ],
+      "phoneme": [
+        0,
+        0,
+        10368
+      ],
+      "block": [
+        10368,
+        0,
+        0
+      ]
+    },
+    "doubleDifferent": {
+      "events": 62208,
+      "strict": [
+        0,
+        928,
+        61280
+      ],
+      "phoneme": [
+        0,
+        864,
+        61344
+      ],
+      "block": [
+        0,
+        928,
+        61280
+      ]
+    },
+    "block": {
+      "events": 12672,
+      "strict": [
+        1920,
+        0,
+        10752
+      ],
+      "phoneme": [
+        2304,
+        0,
+        10368
+      ],
+      "block": [
+        12672,
+        0,
+        0
+      ]
+    }
+  },
+  "order": [
+    "correct",
+    "wrong",
+    "rejected"
+  ],
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_audio_trials": 0
+  },
+  "limits": [
+    "fixed aligned blocks, substitutions only; no insertion/deletion, real audio, probabilities or general multi-error guarantee",
+    "no empirical performance, measured compute cost, human/AI learning, independent holdout, normative score or certification"
+  ]
+}
