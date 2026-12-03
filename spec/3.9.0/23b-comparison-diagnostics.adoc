@@ -40,9 +40,36 @@ L_k がtau以上の候補から、全観測episode上の平均costが最小の�
 
 異なるhidden setは、同じgeneratorであってもscoreの同等性を自動的に保証しない。rotation間比較ではversionを分離し、事前固定されたanchor design、独立validation set、適用範囲、linking error、driftを報告する。anchor leakage防止のためactive secretを公開せず、公開済みanchorとhidden itemを区別する。有効なlinking evidenceがなければ `CONTEXT-NONCOMPARABLE` または `NOT-ASSESSED` とし、§16.7を緩和しない。
 
-実利用への外挿claimでは、target-use population、タスク、frequency/criticality strata、sampling frame、benchmark coverage、未評価領域を明示する。実利用標本での独立validationなしにbenchmark scoreを実環境の性能保証と称してはならない。
+実利用への外挿claimにはxref:sec-22b-4-target-use[§22B.4.1]を適用する。実利用標本での独立validationなしにbenchmark scoreを実環境の性能保証と称してはならない。
 
 AI比較では同一task、model/configuration、training/instruction budgetを可能な限り対応させ、model family別差、language × model interaction、欠損cellを報告する。family平均だけから言語固有の因果効果を主張しない。
+
+[#sec-22b-4-target-use]
+==== 22B.4.1 Target-use / External Validity Contract（3.9.0-rc.5）
+
+intended-useは得点・比較結果を用いる意思決定と主張、target-use domainはその意思決定が対象とする集団・課題・環境・頻度・重要度の範囲である。construct validity（意図した能力を測るか）、benchmark linking（異なる試験形式間の比較可能性）、external validity（特定領域への移送の妥当性）は別の証拠である。いずれかの成立から他を推定してはならない。
+
+実利用への外挿claimを行う場合、評価前に `SFM-AVLE-TARGET-USE-CONTRACT/1.0.0` manifestを固定し、xref:sec-24-target-use[§24.2]の独立報告をMUSTとする。限定されたbenchmark内の記述のみを行う研究はこの契約で実利用を認証する必要はないが、適用範囲を明示し、実利用claimを行ってはならない。事後の対象領域の提案は探索的とし、事前登録済みと表示しない。
+
+* 意思決定、対象population（モデルfamily/人間集団を含む）、環境、channel/modality、タスク・意味特徴・複雑度・対話条件、候補と比較資源、測定単位、成功/失敗の定義を固定する。
+* 排反・全域のstratification rule、未知/分類不能層、criticality rule、対象とbenchmarkのsampling frame、除外範囲、予定分母、目標分布の出所・推定法・不確実性、許容する分布差、重要層の最低証拠、欠測処理を事前登録する。重複特徴は交差層または別の診断として扱い、同一観測を二重計上しない。
+* 層別に計画/観測/欠測/失敗とその理由、候補別raw value、不確実性、benchmark頻度、対象頻度、重要度を報告する。共通条件の候補比較では同じ層・対象分布・成功基準を用いる。対象頻度が不明ならnullとし、等重みや観測頻度で補完しない。観測がない層を0点とみなさず、重要層は対象重み0でも未評価を開示する。
+
+対象分布が既知なら、共通層のbenchmark頻度 q_h と対象頻度 w_h（各々非負で合計1）の差を、例えば total variation (1/2) sum_h |w_h-q_h| で記述してよい。benchmarkの全予定分母が0、または対象分布が不明ならTVは算出しない。許容差は用途別に事前登録し、普遍的な閾値を仮定しない。層内の分布差、population/model/channelの不一致、標本枠の不一致は頻度差と別に点検する。
+
+二値成功率の限定診断では、観測済み層の対象成功率が観測比率 r_kh に等しいと仮定する場合に限り、候補 k の仮想対象平均の下限 L_k=sum_observed w_h r_kh、上限 H_k=L_k+sum_unobserved w_h を報告できる。観測比率は当該層の固定分母に対する完全観測の値とし、部分欠測の層を完全観測に見せない。未観測層を[0,1]とした条件付き範囲であり、信頼区間でも実利用性能の保証でもない。観測層での移送仮定が成立しなければこの範囲すら外挿できない。差の範囲 [L_A-H_B,H_A-L_B] が0を含むなら、この診断から優位を判定しない。対象分布不明なら主scenarioはnull。代替分布は事前に登録し、結果を見て都合のよい順位だけを採用しない。
+
+外挿を支持するには、対象領域の独立標本、同等の意味gold/尺度、層内整合性または独立検証された移送モデル、依存構造を保持した推定誤差、欠測/失敗の処理、重要層の最低証拠、事前許容差への適合をMUSTとする。異なる課題・尺度を混合した診断、有限censusのみ、形式的証明のみ、自己申告だけでは充足しない。#27の有限二値研究例は一般の外挿推定器ではない。
+
+報告では以下を別軸として保持する。複数の制約を単一のPASSへ畳み込まない。
+
+* distribution_status: KNOWN / UNKNOWN-TARGET-DISTRIBUTION。KNOWNは重みの出所・不確実性が記録されたことを意味し、妥当性の合格ではない。
+* coverage_status: COMPLETE / INCOMPLETE-COVERAGE / NOT-ASSESSABLE。COMPLETEは予定層の観測と必要な対象範囲のcoverageが確認された場合に限る。分布不明時は対象重みcoverageをNOT-ASSESSABLEとし、既知の未測定層は別掲する。
+* mismatch_status: WITHIN-DECLARED-TOLERANCE / MATERIAL-MISMATCH / NOT-ASSESSABLE。検証した軸と未検証の軸を併記し、許容差未登録を適合としない。
+* transport_evidence_status: NOT-ASSESSED / DESCRIPTIVE-ONLY / INSUFFICIENT / SUPPORTED-IN-DECLARED-SCOPE。SUPPORTEDは上記の独立証拠と事前条件をすべて満たした場合のみ。範囲・証拠・推定誤差・未評価領域を明示する。
+* applied_use_claim: NOT-ASSESSED / WITHHELD / BOUNDED-SUPPORTED。BOUNDED-SUPPORTEDは外挿対象を明示し、KNOWN、COMPLETE、WITHIN-DECLARED-TOLERANCE、SUPPORTED-IN-DECLARED-SCOPEが揃う場合のみ。欠測/不一致時はclaimを保留するか対象を縮小した新しい契約で評価する。対象縮小は元のclaimを成立させない。
+
+本契約のartifactは基底reportと独立し、既存の25指標・CLQI-3・認証・CVL・Gate・calibrationを変更しない。付属manifestの存在は証拠の真正性を保証しない。研究用 `research/target_use/` の限定二値算術と状態は参考実装であり、上記全体の適合や移送を自動判定しない。
 
 [#sec-22b-5]
 === 22B.5 共推論の探索的研究protocol
