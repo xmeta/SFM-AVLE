@@ -1,18 +1,34 @@
 """Public-development matched assertion comparison; not general language evaluation."""
 import argparse
 import json
-from hashlib import sha256
+from hashlib import sha1, sha256
 from pathlib import Path
 import subprocess
 
 from sfm_avle_ref import paired_scope as scope, paired_scope_worlds as worlds
 from research.tavi import scope as tavi, scope_code as code
-from research.tavi.scope_code_audit import blob, relations, DOMAINS
 from research.lojban_tavi import scope_compare as lojban
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PIN = "7f0790a982c7f49a88966f4212b5c779faeaf0ac"
+CODE_CONTRACT = "research/tavi/scope_code_contract.json"
+DOMAINS = {"A": ("A0", "A1"), "B": ("B0", "B1")}
+
+
+def blob(data):
+    return sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+
+
+def relations(w):
+    """Derive the complete relation table directly from the pinned worlds."""
+    result = {}
+    for (p,d),mask in zip(worlds.TABLES,worlds.get_world(w).masks,strict=True):
+        for i,a in enumerate(DOMAINS["A"]):
+            for j,b in enumerate(DOMAINS["B"]):
+                u,v = (a,b) if d=="xy" else (b,a)
+                result[p,u,v] = bool(mask & (1 << (2*i+j)))
+    return result
 
 
 def require(ok, detail):
@@ -26,6 +42,13 @@ def contract():
     c=json.loads(raw)
     for path,pin in c["parents"].items():
         require(blob((ROOT/path).read_bytes())==pin,"parent changed: "+path)
+    # The frozen scope-code contract also binds its alphabet-defining
+    # compact.py dependency. Validate it even in a standalone comparison.
+    code_contract=json.loads((ROOT/CODE_CONTRACT).read_bytes())
+    for path,pin in code_contract["parents"].items():
+        require(blob((ROOT/path).read_bytes())==pin,"scope-code parent changed: "+path)
+    require(tuple(code_contract["channel"]["alphabet"])==code.ALPHABET,
+            "scope-code alphabet changed")
     return c,sha256(raw).hexdigest()
 
 
@@ -135,7 +158,8 @@ def run(playground):
     return {"protocol":c["protocol"],"contract_sha256":pin,
             "evidence_role":c["evidence_role"],"certification_effect":"NONE",
             "candidates":report,
-            "pinned_source_bytes":{path:len((ROOT/path).read_bytes()) for path in c["parents"]},
+            "pinned_source_bytes":{path:len((ROOT/path).read_bytes()) for path in sorted(
+                set(c["parents"]) | set(json.loads((ROOT/CODE_CONTRACT).read_bytes())["parents"]))},
             "qualified_length_order":[{"utf8_bytes":k,"candidates":sorted(groups[k])}
                                       for k in sorted(groups)],
             "questions":"NOT-COMPARABLE-NOT-REGISTERED-FOR-ALL",
