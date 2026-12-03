@@ -1,0 +1,96 @@
+{
+  "protocol": "TAVI-DEFINITION-FAULT/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": "70724caaca3ac30f49e24f0eba7b4cb761d503cb",
+  "parent_blobs": {
+    "research/tavi/defined_concept.py": "17e238a8dd4b8ccc30e1bae5f5c88e7804a8f316",
+    "research/tavi/defined_concept_contract.json": "a78ae72633bba5bed0ef654475400401c2c835cd"
+  },
+  "population": {
+    "quantifiers": [
+      "all",
+      "any"
+    ],
+    "connectives": [
+      "and",
+      "or"
+    ],
+    "orientations": [
+      "xy",
+      "yx"
+    ],
+    "negations": [
+      "none",
+      "whole",
+      "p",
+      "r"
+    ],
+    "concepts": 32,
+    "worlds": 256,
+    "contexts": 4,
+    "world": "P bits 0..1, S bits 2..3, R bits 4..7 (4+2*x+y); two individuals; context order all/and, all/or, any/and, any/or.",
+    "ordered_distinct_concept_pairs": 992
+  },
+  "faults": {
+    "reuse": "For each ordered distinct intended and replacement concept, transmit the replacement definition as the one installed definition; all four original calls intact. One fault event per pair.",
+    "inline": "For each ordered distinct pair and each of four target request slots, replace the concept body only in that slot; other three requests intact. No definition installed. One event per pair and slot.",
+    "missing": "For each intended concept and all four contexts, attempt reuse with a fresh uninitialized Session. Reject each; inline with an empty Session must succeed and recover the intended AST. Separate no-definition control, not a simulated packet-loss protocol."
+  },
+  "gold": "Independent Boolean coordinate/bit-vector evaluation of intended and replacement concept in each context; compare normalized AST to independently constructed expected tree and candidate truth vectors to gold. Valid wrong definition not rejected by syntax; structural mismatch distinct from finite-world truth mismatch. Evaluate each unique decoded AST once over all worlds and reuse the verified vector for episode census.",
+  "cost": "Equal conceptual replacement intervention, not equal bit/token edit distance, not a random channel. Report event counts, all four request slots per event, mismatch counts and world-cell denominators separately. Do not infer empirical error probabilities, channel correction or general language robustness.",
+  "expected": {
+    "concepts": 32,
+    "contexts": 4,
+    "worlds": 256,
+    "ordered_pairs": 992,
+    "reuse": {
+      "events": 992,
+      "request_slots": 3968,
+      "structural_mismatches": 3968,
+      "world_cells": 1015808,
+      "truth_mismatches": 253952,
+      "distinguishable_request_slots": 3952,
+      "affected_slots_histogram": {
+        "3": 16,
+        "4": 976
+      },
+      "by_context_truth_mismatches": [
+        30720,
+        96256,
+        96256,
+        30720
+      ]
+    },
+    "inline": {
+      "events": 3968,
+      "request_slots": 15872,
+      "structural_mismatches": 3968,
+      "world_cells": 4063232,
+      "truth_mismatches": 253952,
+      "distinguishable_request_slots": 3952,
+      "affected_slots_histogram": {
+        "0": 16,
+        "1": 3952
+      },
+      "by_context_truth_mismatches": [
+        30720,
+        96256,
+        96256,
+        30720
+      ]
+    },
+    "missing": {
+      "reuse_attempts": 128,
+      "reuse_rejected": 128,
+      "inline_attempts": 128,
+      "inline_recovered": 128
+    }
+  },
+  "limits": [
+    "registered finite coherent semantic replacement; not single-symbol errors, not arbitrary loss, no distribution or rate estimates",
+    "one definition per session, four fixed uses, fixed contexts, intact reuse calls; no synchronization or repair protocol",
+    "no human/AI/speech, empirical fault rate, held-out validation or general robustness claim",
+    "no normative scoring or certification effect"
+  ]
+}
