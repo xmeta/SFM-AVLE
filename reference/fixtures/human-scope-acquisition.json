@@ -1,0 +1,63 @@
+{
+  "protocol": "HUMAN-SCOPE-ACQUISITION/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-DESIGN",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/fixtures/matched-scope-acquisition-v2.json": "a9b4fb286484cc3d6b1c7f63f11f15d233140de4",
+    "research/lojban_tavi/matched_scope_contract.json": "7f0790a982c7f49a88966f4212b5c779faeaf0ac",
+    "spec/3.9.0/10-human-usability.adoc": "277fcfbb127de361fc0347acc03d53f511df6157",
+    "spec/3.9.0/21-human-study.adoc": "edcaaa2e365183dca89d63e6855d1d0c7a963e99"
+  },
+  "target_use": "Japanese-literate adult novices learning a narrow public assertion decoding fragment in a controlled text environment. No applied-use claim.",
+  "arms": [
+    "ja",
+    "lojban",
+    "tavi"
+  ],
+  "population": {
+    "participant_unit": "person",
+    "allocation": "parallel groups; stratify by preregistered logic experience and prior relevant language exposure, concealed computer randomized blocks (multiples of 3); exclude prior Tavi/Lojban formal training according to frozen eligibility rule, not by post-randomization performance",
+    "baseline": "Japanese controlled fragment is a familiar-language reference, not a fair novel-language acquisition control; Tavi vs Lojban primary, Japanese descriptive",
+    "sample_size": "NOT-FIXED: requires ethics, recruitment feasibility and blinded planning variance; hypothetical sensitivity only"
+  },
+  "task": {
+    "meanings": 16,
+    "act": "assert",
+    "surface": "canonical #108 surfaces; exact four-axis meaning recovery (predicate,direction,scope,negated), not a general H1 score",
+    "assessment": "16 meaning items per wave, same public item pool, independently randomized within wave; no feedback, repeated assessments can create practice; training and test time separately recorded, no new independent holdout claim",
+    "training_minutes": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "retention": "7 days ±1 day after final wave, report actual elapsed hours, no training in interval; self-reported exposure recorded, not post-hoc exclusion",
+    "time_axis": "Assigned cumulative instruction/practice minutes, excluding assessment and breaks; actual exposure deviations logged, intention-to-treat on assigned grid; no observed exposure causal claim",
+    "generation": "NOT-MEASURED",
+    "h2": "NOT-MEASURED",
+    "h3": "NOT-MEASURED",
+    "speech": "NOT-MEASURED"
+  },
+  "analysis": {
+    "primary": "Participant-level normalized trapezoidal AUC over 0,10,20,30-minute grid, exact proportions with denominator 16 each. Primary between-arm Tavi minus Lojban, fixed direction two-sided, randomization unit participant, no threshold score or CLQI.",
+    "missing": "Each wave reports correct/incorrect/missing with fixed denominator16. Submitted invalid or timed-out item is incorrect if presented under valid conditions; unpresented or lost observation missing. No item deletion or complete-case primary estimate. Interval endpoints from per-wave [correct/16,(correct+missing)/16], trapezoidal integration; participant-level and arm means with all randomized IDs. Contrast lower=mean lower Tavi minus mean upper Lojban, upper=mean upper Tavi minus mean lower Lojban. These are finite missingness bounds, not confidence intervals.",
+    "retention": "Separate same fixed item denominator bounds; outside window missing for registered retention endpoint; retain actual timing as descriptive only.",
+    "thresholds": "T80/T90 first observed complete wave meeting threshold, no interpolation; if any wave incomplete status INCOMPLETE-CURVE (not imputed). On complete curve no crossing NOT-REACHED-ON-GRID; 16 denominator 13/16 and 15/16.",
+    "inference": "Study execution must fix sample size, randomization implementation and 95% participant-level stratified resampling or randomization inference before recruitment; no inferential CI produced by this diagnostic. Missingness bounds separate from sampling uncertainty. No outcome-driven exclusions. Only one primary comparison; all other contrasts and retention descriptive/exploratory."
+  },
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_participants": 0,
+    "ethics_approval": null,
+    "recruitment": null,
+    "budget": null,
+    "materials_review": null,
+    "allocation_seed_commitment": null,
+    "analysis_registration": null
+  },
+  "limits": [
+    "non-normative protocol example; H1 operational comprehension diagnostic only, not certified H1/H2/H3",
+    "public repeated items, prior familiarity and material quality differences, no generalization/causal language claim",
+    "no recruitment, personal data, participants, speech or API; explicit approvals needed before execution"
+  ]
+}
