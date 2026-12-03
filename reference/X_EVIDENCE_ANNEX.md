@@ -6,6 +6,10 @@ Refs #14 #77 #97 #98。先行契約 cd25ad2、blob e130886adfb6796bc87bdf88593fc
 
 現行 engine.py の score_metric は X1/X2/X3 のqを返すがdetailは空dictであり、report.py の scored_to_report_input はqとdetailを転記する。通常の採点結果だけではX1/X2の成分、X3の方向別入力を復元できない。既存reportの意味を変更したり未記録値を推測したりせず、**元の採点入力と基底reportの両原本**を別々にSHA256で拘束し、元の入力の成分と基底qの整合性を確認する。旧reportに対応するraw成分がある場合も照合する。SHA256は真正性・実際の採点への利用・由来を認証するものではない。
 
+初回査読（HEAD 0869d8a、CI 47115988807 全10job成功・両Python各301テスト）でP2を2件指摘された。校正照合は次の規則とする。基底仕様§16のmodeはCANONICALまたはCUSTOMのみを受理する（MODIFIED等は未対応）。両原本のcalibration_id、calibration_equivalence_id、modeは必須かつ一致。canonical_manifest、budget_registry_id/path、certification_gate_policy_id/path、ai_certification_benchmark_policy_id/path、base_canonical_calibration_id、crosswalk_id、およびmanifest/budget/gate/AI policyのSHA256を個別に検査する。非nullのsource値がbaseに存在せず、または一致しなければ拒否する。hashは小文字16進64桁、その他は識別文字列として型検査。両原本で一致した値はMATCHED、sourceが欠落/nullでbaseだけが宣言する値はBASE-ONLY-UNVERIFIED（report生成時に解決したhash等も含む）、両方が欠落/nullならUNDECLARED。deviationsは配列、欠落時のみ空配列とし、型を含めて一致を要求する。CANONICALで非空deviationsを拒否する。modeに応じた完全な校正/認証適格性（canonical IDの実在、custom派生関係、manifest内容、認証identity等）はこの限定adapterでは判定せず、artifact_resolutionとcertification_identityをNOT-VERIFIEDとする。各項目の状態をJSON・text両方に出す。未宣言/片側だけの値を一致と表示しない。
+
+既存X3 raw cell map（by_speech_channel_population_cell）はキー欠落または空dictのみ未記録として許容する。キーが存在する場合は値がdictでなければ拒否する。null、false、0、空文字列、空配列を空dict扱いしない。非空mapでは全Required channel、方向成分、sourceとの数値一致を検査する。
+
 本試作の入力は3つのUTF-8 JSONファイル。base（3.8.0 report）、source（元の評価入力または未完了観測記録）、annex（下記の付加metadata）。欠測時のnull方向値を含むsourceは現行engineで採点可能な入力ではない。未完了の記録を新しい認証値として扱わない。重複key・非有限数、digest不一致、profile/calibration/date/coverage不一致、q不一致、余分なslot/方向や役割を拒否する。LEU name/versionはbaseで明示必須。sourceにもLEUがある場合はbaseと照合する。現行reportにLEUが入らない場合、推測で埋めず適切な記録済みLEUを持つ別の開発reportを用意する。本試作を使うため既発行証明書のreportを改変してはならない。
 
 ## 最小入力構造
@@ -72,4 +76,4 @@ PYTHONPATH=reference:. python -B -m unittest discover -s reference/tests -p test
 
 ## 検証と残課題
 
-6回帰テストは合成入力のみ。実際のscore_evaluation/scored_to_report_input経路でraw成分が出力されないことを確認し、.25/1の2cell等重みq=.5、原本digest、矛盾、欠測・UNKNOWN、human/AI role、余分なslot、非有限値、重複key、契約変更を検査する。未実行の音声、人間/AIの習得、provider由来、実原本の真正性、独立性、統計的推論は検証しない。ローカルPython未実行、最新CI/独立査読待ち。#14は規範統合・一般schema/rendererの完成前であり全7チェックを維持する。#102は実schedule確認待ち、CI設定不変。実験承認0、#95阻害維持。
+9回帰テストは合成入力のみ。初回の6件に加え、P2修正として校正identityの全13追加項目について正しい両原本digestを再計算した矛盾・source宣言に対するbase欠落/null・一致・片側宣言・型対照、mode/deviations、legacy mapの欠落/空dict/正しいmap/矛盾/不正型を検査する3件を追加した。実際のscore_evaluation/scored_to_report_input経路でraw成分が出力されないことを確認し、.25/1の2cell等重みq=.5、原本digest、矛盾、欠測・UNKNOWN、human/AI role、余分なslot、非有限値、重複key、契約変更を検査する。未実行の音声、人間/AIの習得、provider由来、実原本の真正性、独立性、統計的推論は検証しない。修正後のローカルPython未実行、最新CI/独立再査読待ち。#14は規範統合・一般schema/rendererの完成前であり全7チェックを維持する。#102は実schedule確認待ち、CI設定不変。実験承認0、#95阻害維持。
