@@ -1,0 +1,88 @@
+{
+  "protocol": "MATCHED-SCOPE-ASSERTION/0.1.0",
+  "evidence_role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "reference/sfm_avle_ref/paired_scope.py": "7e7c9d12fcda00ed35d710ce1c521bf741ed6027",
+    "reference/sfm_avle_ref/paired_scope_worlds.py": "ab5408c89b0e8452a32de650fefe12acc47a8a7d",
+    "research/tavi/scope.py": "ef510b55686f3479f20def003ac164d379f3d323",
+    "research/tavi/scope_code_contract.json": "b138645c24c4ff5b6c8388522ee6bdd14700439d",
+    "research/tavi/scope_code.py": "97fac073ee53d07565d893017dd9726cff67834f",
+    "research/lojban_tavi/scope_contract.json": "065bc334293ed6a7f0120b06b612720203a0dd72",
+    "research/lojban_tavi/parse_scope.mjs": "4c40034d622bc6ee8b44341600282a44def0883a",
+    "research/lojban_tavi/scope_compare.py": "9d9f466369d99ab2815101c5297cbe8bc67e52c6"
+  },
+  "population": {
+    "act": "assert",
+    "structures": 16,
+    "world_ids": [
+      "w01",
+      "w02",
+      "w03",
+      "w04",
+      "w05",
+      "w06",
+      "w07",
+      "w08"
+    ],
+    "weighting": "UNIFORM-FINITE-CENSUS",
+    "base_names": {
+      "ja": [
+        "x",
+        "y"
+      ],
+      "en": [
+        "x",
+        "y"
+      ],
+      "mini": [
+        "x",
+        "y"
+      ],
+      "lojban": [
+        "da",
+        "de"
+      ],
+      "tavi": [
+        "pu",
+        "tu"
+      ]
+    },
+    "questions": "NOT-COMPARABLE-NOT-REGISTERED-FOR-ALL"
+  },
+  "candidates": [
+    "ja",
+    "en",
+    "mini",
+    "lojban",
+    "tavi",
+    "scope-2",
+    "scope-3",
+    "scope-4"
+  ],
+  "fidelity": {
+    "required_structure_matches": 16,
+    "required_world_matches": 128,
+    "failure": "REPORT-FAILURE-NO-QUALIFIED-COST-RANKING",
+    "gold": "Pinned parent ASTs and eight contrast worlds, independently computed bitmask truth by row/column quantification; act assert is fixed in this comparison, not independently tested.",
+    "methods": "Existing finite grammar decoders for ja/en/mini, pinned actual Lojban Wasm parser and restricted lowering, Tavi explicit/compact decoders. Apply truth to decoded axes. No general natural language or independent human equivalence claim."
+  },
+  "cost": {
+    "primary": "UTF8-BYTES-OF-EXACT-REGISTERED-SURFACE",
+    "secondary": "UNICODE-CODEPOINTS-NOT-COMMON-SPEECH-UNITS",
+    "framing": "ONE-EXTERNAL-BYTE-PER-MESSAGE-SENSITIVITY",
+    "shared_resources": "REGISTER AND BOUNDARY AND DOMAIN/PREDICATE/VARIABLE CONVENTIONS KNOWN; acquisition/runtime closure NOT-MEASURED",
+    "source_attribution": "Existing pinned file sizes only, not closure or minimum decoder size"
+  },
+  "robustness": "Do not compare fault rates across incompatible alphabets or infer acoustic or real-world error performance. Prior scope-code distance results only as separate fixed-register design evidence, no robustness score for other candidates.",
+  "report": "Individual formal fidelity and representation costs; no aggregate CLQI, no empirical Pareto claim. Conditional length-only ordering for perfect finite conformance, no global superiority. Missing learning/audio/human/AI/operational costs explicitly NOT-MEASURED.",
+  "limits": [
+    "public known parent tasks",
+    "no native speaker audit",
+    "assertion-only common denominator",
+    "no new API calls",
+    "no independent holdout",
+    "no actual speech or human/AI understanding",
+    "no global optimality"
+  ]
+}

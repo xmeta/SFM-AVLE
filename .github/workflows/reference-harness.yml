@@ -231,6 +231,18 @@ jobs:
           name: lojban-tavi-scope
           path: /tmp/lojban-tavi-scope.json
           if-no-files-found: error
+      - name: Compare all registered scope assertion representations
+        env:
+          PYTHONPATH: reference:.
+        run: |
+          python -B -m research.lojban_tavi.matched_scope /tmp/lojban-playground.html > /tmp/matched-scope.json
+          python -c 'import json; r=json.load(open("/tmp/matched-scope.json")); assert len(r["candidates"]) == 8 and all(v["cost_qualified"] for v in r["candidates"].values())'
+      - name: Upload common scope comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: matched-scope
+          path: /tmp/matched-scope.json
+          if-no-files-found: error
       - name: Audit finite novel primitive introduction and reuse
         run: |
           python -B -m unittest research.tavi.test_novel -v

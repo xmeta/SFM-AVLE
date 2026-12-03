@@ -1,4 +1,6 @@
 import unittest
+import json
+from itertools import product
 
 from research.tavi import scope_code as code, scope_code_audit as audit
 
@@ -34,6 +36,28 @@ class ScopeCodeFrontierTest(unittest.TestCase):
         self.assertEqual(code.encode("scope-2","assert","see","xy","xy",False),"kaka")
         self.assertEqual([code.mul2(x) for x in range(16)],
                          [0,2,4,6,8,10,12,14,3,1,7,5,11,9,15,13])
+
+    def test_all_registered_mapping_witnesses(self):
+        # Independently derive all registered words without candidate
+        # axes/word/mul2/ALPHABET helpers or round-trip-generated gold.
+        contract = json.loads((audit.HERE / "scope_code_contract.json").read_bytes())
+        m = contract["meanings"]
+        alphabet = contract["channel"]["alphabet"]
+        witnessed = 0
+        for p,d,s,n in product(range(2), repeat=4):
+            x = int(f"{p}{d}{s}{n}", 2)
+            for y,act in enumerate(m["acts"]):
+                meaning = (act,m["predicates"][p],m["direction"][d],
+                           m["scope"][s],m["negated"][n])
+                expected = (x,y,x ^ y,x ^ (2*y))
+                for length in (2,3,4):
+                    reg = f"scope-{length}"
+                    surface = "".join(alphabet[i] for i in expected[:length])
+                    with self.subTest(meaning=meaning,register=reg):
+                        self.assertEqual(code.encode(reg,*meaning),surface)
+                        self.assertEqual(code.decode(reg,surface),meaning)
+                    witnessed += 1
+        self.assertEqual(witnessed,96)
 
     def test_out_of_register_controls(self):
         for register,message in (
