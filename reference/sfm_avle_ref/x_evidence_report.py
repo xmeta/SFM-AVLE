@@ -23,6 +23,8 @@ def contract():
     c=a.load(raw)
     for path,pin in c["parents"].items():
         require(a.blob((ROOT/path).read_bytes())==pin,"parent changed: "+path)
+    require(Path(a.__file__).resolve()==(ROOT/"reference/sfm_avle_ref/x_evidence_annex.py").resolve(),
+            "parent module")
     return c
 
 
@@ -94,7 +96,10 @@ def formal(metric,decl,base,app):
     elif decl["refs"] is not None:
         refs(decl["refs"],("protocol","benchmark_gold","coverage"))
     q=sqrt(values[keys[0]]*values[keys[1]]) if present==2 else None
-    equal_q(base["q"],q)
+    # The base scorer may omit an observed optional metric entirely.
+    # Do not invent a base q or equate absence of a score with missing evidence.
+    if not (app=="OPTIONAL" and status=="COMPLETE" and base["q"] is None):
+        equal_q(base["q"],q)
     for key in keys:
         alias={"text_roundtrip":"text_to_phonology_to_text_semantic_roundtrip",
                "phonology_roundtrip":"phonology_to_text_to_phonology_semantic_roundtrip"}.get(key,key)
