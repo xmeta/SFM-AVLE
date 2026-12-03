@@ -36,8 +36,8 @@
       "world_cells": 65536,
       "reuse": {
         "messages": 288,
-        "tokens": 2344,
-        "ascii_bytes": 6744
+        "tokens": 2360,
+        "ascii_bytes": 6792
       }
     }
   },
