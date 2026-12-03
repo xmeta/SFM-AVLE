@@ -17,7 +17,7 @@ sourceの構造（値やIDの例は test_x_evidence_report.py のfixture参照�
 * profile: 基底reportに対応するprofile_id、calibration_id/equivalence_id/modeと明示済み校正identity、required_metrics、required_text_channels、required_speech_channels、required_cross_modal_directions、required_empirical_cross_modal_channels。親#132の校正照合規則を再利用。required_metricsと以下のapplicabilityを一致させる。canonical registryやprofileの真正性・全Requiredの完全性そのものは判定しない。
 * leu, evaluation_date: 基底reportと一致する明示的なLEU全object（language_name/version必須）、ISO日付。
 * applicability: X1/X2/X3それぞれREQUIRED/OPTIONAL/N/A。
-* formal: X1/X2各々status、evidence_kind（FORMAL/SYNTHETIC）、components（X1 neutral_structure_agreement/semantic_correctness、X2 text_roundtrip/phonology_roundtrip）、refs（protocol/benchmark_gold/coverageのSHA256、N/Aはnull）。成分未測定はnull、両成分なしNOT-ASSESSED、一方のみINCOMPLETE、両成分ありCOMPLETE。N/Aは両成分nullかつrefs null。基底qは両成分がある場合の幾何平均と照合。Optional formalの基底qが存在する場合も照合するが追加加点しない。
+* formal: X1/X2各々status、evidence_kind（FORMAL/SYNTHETIC）、components（X1 neutral_structure_agreement/semantic_correctness、X2 text_roundtrip/phonology_roundtrip）、refs（protocol/benchmark_gold/coverageのSHA256、N/Aはnull）。成分未測定はnull、両成分なしNOT-ASSESSED、一方のみINCOMPLETE、両成分ありCOMPLETE。N/Aは両成分nullかつrefs null。基底qは両成分がある場合の幾何平均と照合。Optional formalの両成分が揃っていても基底qがnullなら観測状態COMPLETEと成分を保持し、base_qをnullのまま報告する。基底の採点器はRequired metricのみ採点するためである。Optionalの基底qが存在する場合は成分からの値と厳格に照合し、追加加点しない。Required COMPLETEでは基底qのnullを拒否し、INCOMPLETE/NOT-ASSESSED/N/Aでは非nullの基底qを拒否する。既存raw成分との照合はOptionalでも省略しない。
 * planned_cells: distinct cell IDをkeyとするobject。各valueはapplicability(REQUIRED/OPTIONAL)、channel、condition_id、speaker_population_id/listener_population_id、planned（T->A/A->Tの正整数分母）、role_identities（speaker/listenerそれぞれの実行identityからsettings_sha256を除いたもの）。評価前に固定すべき宣言を記録する。事前登録の真正性は判定しない。
 * cells: planned_cellsと同一ID集合。各valueはT->A/A->T record object。各方向にspeaker/listener（#132のrole形式）、date、evidence_kind（EMPIRICAL/SYNTHETIC）、observed/missing/failures、missing_reasons/failure_reasons（正整数countを理由別に集計、合計一致）、fidelity（欠測時null）、refs（benchmark/gold/procedure/sampling/resources/repair/records/uncertaintyのSHA256）。各digestはその内容を保持する外部artifactへの宣言参照。procedureには変換条件・刺激/音声源・voice/decoding等、samplingには重みや失敗規約を含む。実体の参照解決は未実装。明示的に未開始の方向もobserved=0, missing=planned, fidelity=nullで残す。
 
@@ -37,8 +37,8 @@ Temporal StabilityとP3/X3 overlap、X4 policyは既存base diagnosticsを参照
 
 ## 検証
 
-6件の合成回帰（同一channel複数RequiredとOptional欠測、Required欠測/zero/未評価、Optional/N/A、role対応/UNKNOWN/S-TT、破損入力/参照/型/証拠種別/制御文字、exact bytes/契約変更）。generate_minimum_reportを使った合成開発report経路。例: Required cell q=.25,1なら等重み幾何平均=.5。Optional q=.81を追加しても.5、Optional欠測時も.5。
+8件の合成回帰（同一channel複数RequiredとOptional欠測、Required欠測/zero/未評価、Optional/N/A、role対応/UNKNOWN/S-TT、破損入力/参照/型/証拠種別/制御文字、exact bytes/契約変更）。generate_minimum_reportを使った合成開発report経路。例: Required cell q=.25,1なら等重み幾何平均=.5。Optional q=.81を追加しても.5、Optional欠測時も.5。初回査読（HEAD 9de6702、CI 47136995553全10job成功、両Python各316テスト）でOptional formalのCOMPLETE/base nullを拒否するP2が指摘された。修正後はX1/X2それぞれについて実際のscore_evaluation→scored_to_report_input→generate_minimum_reportでOptionalを基底採点から外した対照、Optional基底値の一致・矛盾・raw成分矛盾、Required/Optional/N/Aと成分0/1/2件・基底null/正値/矛盾の組合せを追加する。合成fixtureの3cellは条件IDと方向別records digestを別にした。これは実際の原本や事前登録の一意性を証明しない。親moduleの実行pathも検査する。model_family_coverageは宣言されたfamily集合であり実測coverageではない（未観測・合成も含む）。観測coverageの分離、重複cellの一般的な意味同一性検査、参照解決・一般schemaは別途必要。
 
 #134査読の非阻害事項: 形式証拠単独で実音響成功を主張してはならないことと、事前登録された予測妥当性の研究を排除しないことを区別する。§11Bの例A/Bは各例内でLEUを固定する別々の架空対照。比較推論には§22/22Bの独立sampling unit・共有依存・推論法を事前登録する。規範本文の修正は版管理された別提案で扱う。
 
-実験/API/費用なし。ローカルPython未実行、CI・独立査読待ち。#14は規格受入と実装受入を区別。#102実schedule待ち、#77第5/#97/#98実証、#95阻害を維持。
+実験/API/費用なし。修正後のローカルPython未実行、CI・独立再査読待ち。#14は規格受入と実装受入を区別。#102実schedule待ち、#77第5/#97/#98実証、#95阻害を維持。
