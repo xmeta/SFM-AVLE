@@ -1,0 +1,54 @@
+{
+  "protocol": "TAVI-SCOPE-LOCAL-SPEECH-PILOT/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-EXECUTION-DESIGN",
+  "certification_effect": "NONE",
+  "parents": {
+    "research/tavi/scope_selective_replay.py": "a75939271db1a444c38f239128fd75234ade3b3d",
+    "research/tavi/scope_selective_replay_contract.json": "0798d0ed34727eebedede5bd0a87ea01a92234a0",
+    "research/tavi/scope_phoneme.py": "b14de5c94589870ee4b12b2420168c8a605eb324"
+  },
+  "population": {
+    "register": "scope-4",
+    "n": 32,
+    "channel": "S-AA",
+    "condition": "direct digital clean, no added noise",
+    "order": "Sort SHA256(UTF8('SCOPE-LOCAL-SPEECH-PILOT/0.1.0:'+stimulus_id)), tie by stimulus ID. One trial per meaning; fixed public order, not blinded independent holdout.",
+    "side_information": "All decoders know Scope-4, inventory and expected aligned 8-token format. Recognition receives audio only; no target text, meaning, expected token count, dictionary or codebook."
+  },
+  "speaker": {
+    "tool": "eSpeak NG",
+    "voice": "es",
+    "speed_wpm": 175,
+    "pitch": 50,
+    "amplitude": 100,
+    "word_gap": 0,
+    "input": "Exact registered ASCII text as a single word (not forced IPA). Capture diagnostic IPA output separately, no post-hoc repairs. Actual pronunciation conformance unknown.",
+    "version": "FREEZE-BEFORE-RUN"
+  },
+  "listener": {
+    "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "revision": "2c733782da5604684829819a5eb744c193fe9398",
+    "source": "https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft/tree/2c733782da5604684829819a5eb744c193fe9398",
+    "input_hz": 16000,
+    "mode": "CPU eval, greedy CTC argmax, collapse adjacent repeated IDs before removing pad/blank; preserve every nonblank vocab token verbatim; no lexical decoder, phone mapping, filtering or forced alignment. Unknown/out-of-inventory token stays outside. Local files only, no automatic model download.",
+    "version": "FREEZE-BEFORE-RUN"
+  },
+  "audio": "Record original PCM WAV, mono signed 16-bit, validate rate; deterministic scipy.signal.resample_poly with gcd factors to 16kHz and float32 normalized by 32768; save actual input float32 little endian bytes and hashes. No clipping, trimming, noise or denoising. Record duration from original frames/rate; TTS and ASR wall times separately.",
+  "budget": "At most 32 TTS waveform calls and 32 ASR calls; one attempt per stimulus; no paid service, no retries. IPA diagnostic command separate, at most 32. No execution approval in contract.",
+  "analysis": "Capture exact per-trial original wav, IPA diagnostic, recognition input hash, raw collapsed ID list and raw frame IDs, token list, timings and failure stage. Apply existing five modes via #128 synthetic replay for development only. Retain denominator32; failures/missing not decoded, empty observed recognition is rejection; out-of-inventory and length mismatch retained. No P3/X3 scores, no empirical generalization; only one S-AA cell and forward pipeline, no reverse transfer.",
+  "execution": {
+    "status": "NOT-RUN",
+    "approved_audio_trials": 0,
+    "required_before_run": [
+      "explicit separate approval for local run and resource use",
+      "trusted local installation; exact eSpeak executable/data identity and model snapshot digest, Python/torch/transformers/scipy versions, CPU/system and output location fixed; preflight vocab check and safety of local weights",
+      "independent review of stimulus plan, extraction, provenance and scoring; no network or API; no personal data",
+      "user authorization to execute; #95 original replay blocker not bypassed"
+    ]
+  },
+  "limits": [
+    "single synthetic TTS and ASR family, limited model coverage; not human speech or bidirectional X3",
+    "TTS orthography may diverge from intended phones, diagnostic IPA does not prove acoustic conformance; measure end-to-end without correcting output",
+    "pilot plan, no downloads or run, no normative certification"
+  ]
+}
