@@ -127,7 +127,8 @@ def tree_hashes(path):
     return files
 
 
-def preflight(exe,data,model):
+def preflight_static(exe,data,model):
+    """Inspect local files and metadata without launching an executable or model."""
     c,h=contract()
     exe,data,model=(p.resolve(strict=True) for p in (exe,data,model))
     require(exe.is_file() and data.name=="espeak-ng-data","local eSpeak paths")
@@ -144,20 +145,39 @@ def preflight(exe,data,model):
     versions={p:version(p) for p in ("torch","transformers","numpy","scipy")}
     require(tuple(map(int,versions["torch"].split("+")[0].split(".")[:2]))>=(2,6),
             "torch >=2.6 required for trusted local weight loading")
-    ver=subprocess.run([str(exe),"--version"],capture_output=True,check=True,timeout=10)
     stimuli,gold=plan()
     return {"role":"LOCAL-PREFLIGHT-NOT-EXECUTION-APPROVAL","contract_blob":BLOB,
             "contract_sha256":h,"stimuli_sha256":digest(encoded(stimuli)),
             "gold_sha256":digest(encoded(gold)),"model_id":c["listener"]["model"],
             "claimed_revision":REVISION,"revision_provenance":"OPERATOR-SUPPLIED-LOCAL-SNAPSHOT",
             "paths":{"exe":str(exe),"data":str(data),"model":str(model)},
-            "exe_sha256":file_hash(exe),"espeak_version":ver.stdout.decode("utf-8","replace").strip(),
+            "exe_sha256":file_hash(exe),
             "espeak_data_hashes":tree_hashes(data),"model_file_hashes":tree_hashes(model),
             "versions":versions,"python":platform.python_version(),"platform":platform.platform(),
             "machine":platform.machine(),"processor":platform.processor(),
             "vocabulary_coverage":{a:a in vocab for a in A},"blank":blank,"cpu_threads":1,
             "runner_sha256":file_hash(Path(__file__)),
             "approved_audio_trials":0}
+
+
+def preflight(exe,data,model,*,approved=None):
+    """Compare approved static identities before invoking even --version.
+
+    Initial inspection is for trusted local installations only. This is not
+    a sandbox or protection against concurrent mutation of local assets.
+    """
+    static=preflight_static(exe,data,model)
+    if approved is not None:
+        require(type(approved) is dict and set(approved)==set(static)|{"espeak_version"},
+                "approved preflight fields")
+        require(encoded(static)==encoded({k:v for k,v in approved.items() if k!="espeak_version"}),
+                "approved static preflight drift")
+    ver=subprocess.run([static["paths"]["exe"],"--version"],capture_output=True,
+                       check=True,timeout=10)
+    result={**static,"espeak_version":ver.stdout.decode("utf-8","replace").strip()}
+    if approved is not None:
+        require(encoded(result)==encoded(approved),"approved version drift")
+    return result
 
 
 def audio_input(path):
@@ -278,9 +298,9 @@ def execute(out,manifest,approved_digest):
     stage="preflight"
     run_error={}
     try:
-        actual=preflight(*(Path(paths[k]) for k in ("exe","data","model")))
+        actual=preflight(*(Path(paths[k]) for k in ("exe","data","model")),approved=registered)
         write_new(out/"preflight.recomputed.json",actual)
-        require(actual==registered,"preflight drift")
+        require(encoded(actual)==encoded(registered),"preflight drift")
         stage="initialization"
         started=perf_counter_ns()
         try:
