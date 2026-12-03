@@ -1,0 +1,92 @@
+{
+  "protocol": "TAVI-DEFINED-CONCEPT/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": "ae95bcb36bec2140c74467e68e2c1491888bc0e0",
+  "population": {
+    "domain": [
+      0,
+      1
+    ],
+    "quantifiers": [
+      "all",
+      "any"
+    ],
+    "connectives": [
+      "and",
+      "or"
+    ],
+    "orientations": [
+      "xy",
+      "yx"
+    ],
+    "negations": [
+      "none",
+      "whole",
+      "p",
+      "r"
+    ],
+    "concepts": 32,
+    "contexts": 4,
+    "requests": 128,
+    "worlds": 256,
+    "world": "P(x) bits 0..1, S(x) bits 2..3, R(x,y) bits 4..7 at 4+2*x+y; same mask is same world.",
+    "concept": "D(x)=Qy OP(P(y), R(x,y) or R(y,x)); negation at none, entire quantified concept, P, or R. One concept per isolated session; 4 requests in fixed outer Q then OP order: Qx OP(S(x),D(x))."
+  },
+  "vocabulary": {
+    "assert": "da",
+    "define": "di",
+    "name": "nu",
+    "not": "no",
+    "quantifiers": {
+      "all": "ba",
+      "any": "bi"
+    },
+    "connectives": {
+      "and": "ke",
+      "or": "ko"
+    },
+    "predicates": {
+      "p": "po",
+      "s": "so",
+      "r": "ro"
+    },
+    "references": [
+      "pu",
+      "tu"
+    ]
+  },
+  "grammar": {
+    "inline": "da Q OP so pu BODY; BODY ::= [no] Q OP [no] po tu [no] ro REF REF; at most one no, registered positions only.",
+    "definition": "di nu BODY; implicit parameter at lexical depth 0, binder at depth 1. Exactly one installed immutable definition per session; no recursion; no prior knowledge of body.",
+    "reuse": "da Q OP so pu nu pu; expansion of installed definition into the caller's depth-0 parameter, fresh inner scope. Definition cost charged once, four uses. No cross-session shared definitions."
+  },
+  "gold": "Direct coordinate formula based on registered meaning, independent of parser and AST evaluator. Definition identity is compared as open unary truth vector on every (world,x); request structure and truth compare separately. No assertion may use uninstalled or mismatched concept; reset between sessions.",
+  "cost": "Canonical ASCII tokens separated by one space, external message boundary known but excluded; count definition message in reuse and report both messages and bytes. Break-even by exact per-concept costs for repeated contexts, not elapsed time. Shared grammar/primitive vocabulary known; no acquisition or actual learning claim.",
+  "expected": {
+    "concepts": 32,
+    "requests": 128,
+    "world_cells": 32768,
+    "concept_cells": 16384,
+    "distinct_concept_vectors": 32,
+    "distinct_request_vectors": 120,
+    "true_request_cells": 16384,
+    "inline": {
+      "messages": 128,
+      "tokens": 1632,
+      "ascii_bytes": 4768
+    },
+    "reuse": {
+      "messages": 160,
+      "tokens": 1208,
+      "ascii_bytes": 3464
+    },
+    "break_even_uses": 2
+  },
+  "limits": [
+    "registered finite novel combinations of known primitives, not independent holdout, lexical grounding or new primitives",
+    "one immutable concept per session, closed requests, bounded depth, no general macro system",
+    "human/AI learning, speech, fault rates, external validity NOT-MEASURED",
+    "no normative scoring, certification, global optimum"
+  ]
+}
