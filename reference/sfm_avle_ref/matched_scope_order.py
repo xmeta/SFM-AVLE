@@ -9,7 +9,7 @@ from . import matched_scope_acquisition as parent
 
 ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / "reference/fixtures/matched-scope-order-control.json"
-BLOB = "8bc8618176acf23d581faca0c83b4535efdc55ce"
+BLOB = "b2457edb13fcd45a990f4b678710a60d74fe77f9"
 AXES = ("predicate", "direction", "scope", "negated")
 
 
@@ -37,7 +37,7 @@ def contract():
             (ROOT / "reference/sfm_avle_ref/matched_scope_acquisition.py").resolve(),
             "parent module path")
     require((c["protocol"], c["evidence_role"], c["certification_effect"]) ==
-            ("MATCHED-SCOPE-ORDER-CONTROL/0.1.0", "PUBLIC-DEVELOPMENT-DESIGN", "NONE"),
+            ("MATCHED-SCOPE-ORDER-CONTROL/0.1.1", "PUBLIC-DEVELOPMENT-DESIGN", "NONE"),
             "identity")
     require(c["execution"]["status"] == "NOT-RUN" and c["execution"]["approved_requests"] == 0,
             "execution boundary")
@@ -100,7 +100,7 @@ def build():
                 "parent wire digest")
         by_key[key] = row
     entries, blocks = [], []
-    positions, first_counts = defaultdict(Counter), defaultdict(Counter)
+    positions, first_counts, joint = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
     costs = {a: Counter() for a in arms}
     for fold in cfg["folds"]:
         targets = [f"scope-{i:02d}" for i in range(16) if i.bit_count()%2 == fold]
@@ -109,7 +109,7 @@ def build():
                 for bi, budget in enumerate(cfg["budgets"]):
                     offset = (rank + fold + ii + bi) % len(arms)
                     orders = (["shared"] if budget == 0 else
-                              ["reverse", "forward"] if offset%2 else ["forward", "reverse"])
+                              ["reverse", "forward"] if (rank+ii+bi)%2 else ["forward", "reverse"])
                     if budget:
                         first_counts[fold,instruction,budget][orders[0]] += 1
                     for order in orders:
@@ -118,6 +118,8 @@ def build():
                         for pos, arm in enumerate(arms[offset:] + arms[:offset]):
                             row = by_key[fold,target,instruction,budget,order,arm]
                             positions[fold,instruction,budget,order,arm][pos] += 1
+                            if budget:
+                                joint[instruction,budget,order,arm,pos]["first" if order == orders[0] else "second"] += 1
                             row_ids.append(row["id"])
                             entries.append({"row_id": row["id"], "wire_sha256": row["wire_sha256"],
                                             "block": block, "position": pos})
@@ -136,6 +138,8 @@ def build():
             "condition position balance")
     require(all(v == {"forward":4,"reverse":4} for v in first_counts.values()),
             "first order balance")
+    require(len(joint) == 768 and all(v == {"first":1,"second":1} for v in joint.values()),
+            "cross-fold joint balance")
     # Verify actual pair positions and exact wire equivalence except demo order.
     pairs = defaultdict(dict)
     for b in blocks:
@@ -168,6 +172,7 @@ def build():
             "execution_status": "NOT-RUN", "approved_requests": 0, "model": None,
             "provider": None, "n_requests": len(entries), "n_blocks": len(blocks),
             "position_cells": len(positions), "paired_blocks": len(pairs),
+            "joint_position_precedence_cells": len(joint),
             "first_order_counts": [{"fold":k[0],"instruction":k[1],"budget":k[2],**v}
                                    for k,v in sorted(first_counts.items())],
             "planned_cost_totals": dict(total),
