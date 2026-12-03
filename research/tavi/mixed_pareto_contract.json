@@ -1,0 +1,78 @@
+{
+  "protocol": "TAVI-MIXED-PARETO/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "reuse_pareto.py": "e359c66cef8c14838bd22604437b54f017659ed8",
+    "reuse_pareto_contract.json": "94c544d7694f7eddb0c38329bb9cc1e1f702b5ca"
+  },
+  "scope": "Exact parent 16 independent sessions and 16 ordered prefix horizons. Choose each session's neither/nu/mu/both independently, no mid-session switches. Parent #139 establishes identical full AST and all 262144 truth checks for the four policies; no new empirical observation. There are 32 labeled binary definition choices, 8 without negation and 24 with negation. Class (a,b) counts selected definitions of each group. All 4^16 assignments represented exactly by 225 count classes, multiplicity C(8,a)*C(24,b).",
+  "cost": {
+    "axes": [
+      "bytes",
+      "messages",
+      "expansion_node_visits"
+    ],
+    "auxiliary": "tokens",
+    "formulas": {
+      "bytes": "1112*k+(26-15*k)*a+(29-18*k)*b",
+      "messages": "16*k+a+b",
+      "expansion_node_visits": "k*(4*a+5*b)",
+      "tokens": "376*k+(9-5*k)*a+(10-6*k)*b"
+    },
+    "validation": "Derive per-session four vectors independently from actual parent vocabulary templates, definition lengths and AST node counts; fold the four choices per session by additive cost vector using exact integer counts. Compare full distribution against count classes, not only the frontier. Strict dominance retains all distinct objective vectors and multiplicity; objective equality does not imply semantic or experimental equivalence.",
+    "scalar": "For each k include parent integer overhead grid plus nonnegative exact per-group thresholds 15*k-26 and 18*k-29. Minimize B+h*M, report every minimizing class and total labeled assignments. Preserve session label groups and class membership rule, no expansion of billions of assignments. Fixed four-policy points compared against mixed frontier. No measured framing overhead or resource cost."
+  },
+  "expected": {
+    "classes_per_horizon": 225,
+    "total_assignments": 4294967296,
+    "frontier_counts": [
+      1,
+      87,
+      141,
+      141,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225,
+      225
+    ],
+    "k2_fixed_single_dominated": {
+      "a": 4,
+      "b": 12,
+      "bytes": 2124,
+      "messages": 48,
+      "expansion_node_visits": 152,
+      "witness": {
+        "a": 0,
+        "b": 15,
+        "bytes": 2119,
+        "messages": 47,
+        "expansion_node_visits": 150
+      }
+    },
+    "k16_boundary": {
+      "no_negation": 214,
+      "negation": 259,
+      "interior": {
+        "a": 0,
+        "b": 24,
+        "bytes": 11576,
+        "messages": 280,
+        "expansion_node_visits": 1920
+      }
+    }
+  },
+  "limits": [
+    "This is the complete frontier only over the registered 4^16 policy assignments and common prefix horizons, not arbitrary session schedules or candidate languages.",
+    "No actual decoding time, learning, sound, message loss, retransmission, synchronization or certification measurement. No retry cost inferred.",
+    "Old contracts and normative spec unchanged."
+  ]
+}
