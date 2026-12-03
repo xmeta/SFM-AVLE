@@ -1,0 +1,29 @@
+# Research manuscript outline (work in progress; not a validation claim)
+
+## Language-independent assessment and constrained Pareto exploration of artificial languages
+
+### Abstract
+SFM-AVLE separates language specification, interpretation fidelity, resource use, applicability, and evidence status. We investigate whether common semantic tasks and explicit resource constraints enable meaningful comparisons between language representations without optimizing the measurement standard for a preferred candidate. Current results comprise finite formal comparisons and synthetic/executable diagnostics. Independent empirical validation is not yet established. A preregistered local feasibility pilot terminated before inference; its missingness is preserved.
+
+### Methods and evidence
+Freeze the intended-use domain, language versions, semantic gold, control conditions, denominator, explanation resources, cost units, missingness, budgets, and development/confirmation split before responses. Use a common meaning/world panel; AST is a diagnostic comparator, not a causal decomposition. Report semantic correctness and costs jointly, retaining incomparable and missing conditions. A Pareto set is restricted to the registered sample and objectives. Do not use held-out results to select the language or change scoring.
+
+### Results available for a future paper
+- Formal matched comparison: [#108](https://github.com/xmeta/SFM-AVLE/pull/108), 8 representations, 16 structures and 128 structure/world cells per representation; exact finite checks. See [matched scope](lojban_tavi/MATCHED_SCOPE.md).
+- Bounded code construction: [Tavi research](tavi/README.md), 6,560 meanings under fixed 16-symbol code and known boundaries; finite lower bound, not universal language optimality.
+- Selective retry: [#142](https://github.com/xmeta/SFM-AVLE/pull/142), theoretical constrained retransmission trade-off, not actual network performance.
+- Gold agreement: [#144](https://github.com/xmeta/SFM-AVLE/pull/144), 256 planned items independently checked; not 256 model responses.
+- [Local pilot](lojban_tavi/LOCAL_WORLD_PILOT.md): 9 planned batches, 0 observed; startup stop, no empirical front.
+- Construct evidence: [synthetic validation](../validation/README.md) and [executable MINIREL](../validation/executable/README.md), no CVL-3/4 award. See [#98](https://github.com/xmeta/SFM-AVLE/issues/98) for evidence ledger.
+
+### Validity, limitations, and planned confirmation
+Public finite examples do not demonstrate unseen semantic acquisition or natural human use. A single model and one batch per arm cannot estimate generalization uncertainty. Use-case transport requires the preregistered target population, sampling/coverage/weighting and post-run validity evidence contract in #143. Real users, human consent and ethics, audio and independent model/implementation confirmation remain pending. Preserve the #95 archive blocker and avoid treating reported aggregate counts as independently rescored evidence.
+
+### Literature starting points (abstract/landing-page review only)
+- Siska et al. (2024), benchmark distributional assumptions, DOI 10.18653/v1/2024.acl-long.560.
+- Schmidgall et al. (2019), ETS RR-19-30, domain analysis and assessment design.
+- ETS TOEFL iBT Technical Manual (2025), RR-25-12, validity and intended use.
+Full-text critical review and final citations are outstanding; none of these references validates SFM-AVLE by itself.
+
+### Publication gate
+Before a scientific validation claim: secure original observations and independent rescoring, run viable preregistered development experiments, freeze candidate(s), conduct untouched independent confirmation with multiple models and applicable human/audio conditions, report uncertainty and evidence gaps. G01–G11 and R1–R6 remain managed in #98; no certification claim in this draft.
