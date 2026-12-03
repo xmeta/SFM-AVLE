@@ -1,0 +1,35 @@
+{
+  "protocol": "TAVI-COUPLED-CONCEPTS/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parents": {
+    "paired_concepts.py": "9de2b92ac0c86a11e61e008a54e534e8ef71909e",
+    "paired_concepts_contract.json": "5b479a94fd459534f71f53ded48e1382481b6442"
+  },
+  "population": "Exactly #137 cross pairs, contexts, 256 requests and 256 worlds per request, now with a conjunct R(x,z) before the original OP(D1(a),D2(b)). Both arms express the same full AST. R table bits 4+2*x+z, S unused. Same independent 16 sessions. Gold direct coordinate formula using parent independent concept gold. No new semantic primitive.",
+  "arms": {
+    "inline": "Definition-free parent prefix grammar, extend relative references by vu for third active binder. Directly express original full AST with depth<=3. No definitions or calls.",
+    "reuse": "Unchanged #137 grammar with two names, surface depth<=2, charge both definitions once per session. Expanded AST depth<=3."
+  },
+  "cost": "Canonical ASCII, single spaces, external framing excluded. Record bytes, tokens, messages and active surface depth separately; shared grammar/vocabulary known, no cost for learning. No claim of shortest possible semantic paraphrase or dominance across all axes.",
+  "diagnostic": "For each request and world before the two outer quantifiers, compute the 2x2 truth matrix of the coupled body. Test whether its true set is a Cartesian rectangle (possibly empty) or its false set is a Cartesian rectangle (possibly empty), corresponding to conjunction/disjunction of arbitrary unary Boolean functions. Count matrices for which neither holds. Count request-world differences versus unlinked body separately; do not equate matrix nonseparability with a lower bound for closed truth-equivalent formula length. Explicit witness: D1,D2 both existential OR without negation, P both true, R diagonal, body matrix [[1,0],[0,1]] for both ops and swaps. No fitting or filtering on results.",
+  "expected": {
+    "pairs": 16,
+    "requests": 256,
+    "world_cells_per_mode": 65536,
+    "inline": {
+      "messages": 256,
+      "tokens": 6016,
+      "ascii_bytes": 17792
+    },
+    "reuse": {
+      "messages": 288,
+      "tokens": 3384,
+      "ascii_bytes": 9864
+    }
+  },
+  "limits": [
+    "Public development, not holdout or real-world performance; exact structural fidelity for registered expressions only.",
+    "Learning, sound, faults, inference time, general optimum, certification NOT-MEASURED."
+  ]
+}
