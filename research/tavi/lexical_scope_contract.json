@@ -1,0 +1,112 @@
+{
+  "protocol": "TAVI-LEXICAL-SCOPE/0.1.0",
+  "role": "PUBLIC-DEVELOPMENT-FORMAL-TEXT",
+  "certification_effect": "NONE",
+  "parent": "d26f5d0a98569074dfb7dd90bc85c43bf056ffb7",
+  "population": {
+    "domain": [
+      0,
+      1
+    ],
+    "quantifiers": [
+      "forall",
+      "exists"
+    ],
+    "shapes": [
+      "prefix",
+      "local"
+    ],
+    "argument_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "connectives": [
+      "and",
+      "or"
+    ],
+    "negations": [
+      "none",
+      "inner",
+      "connective",
+      "p",
+      "r"
+    ],
+    "structures": 320,
+    "worlds": 64,
+    "world": "P unary table bits 0,1; R binary table bits 2..5 at 2+2*x+y. Same mask is same world for every structure.",
+    "meaning": "prefix Qx Qy OP(P(x), R(a,b)); local Qx OP(P(x), Qy R(a,b)); negation wraps exactly one of inner quantifier, connective, P, R, or none. Binder IDs 0=x,1=y. P uses x. R args chosen independently. No inequality."
+  },
+  "vocabulary": {
+    "act": "da",
+    "negation": "no",
+    "quantifiers": {
+      "forall": "ba",
+      "exists": "bi"
+    },
+    "references": [
+      "pu",
+      "tu"
+    ],
+    "connectives": {
+      "and": "ke",
+      "or": "ko"
+    },
+    "predicates": {
+      "p": "po",
+      "r": "ro"
+    }
+  },
+  "grammar": {
+    "named": "Prefix AST: Q NAME EXPR; name denotes active binder, canonical by depth; no shadowing.",
+    "absolute": "Q EXPR; reference indexes active binders outer-to-inner.",
+    "relative": "Q EXPR; reference indexes active binders inner-to-outer.",
+    "common": "da EXPR; EXPR ::= Q [NAME] EXPR | OP EXPR EXPR | no EXPR | po REF | ro REF REF. Fixed research census above. Closed expressions, at most two active binders; named aliases accepted but canonical measured. No delimiter needed within prefix grammar."
+  },
+  "gold": "Direct assignment-coordinate evaluation using explicit shape formulas, not AST interpreter; negation applies at specified node. Quantifier-local scope ends at subtree boundary.",
+  "measurement": {
+    "cost": "Canonical ASCII tokens separated by single spaces; external message boundary known, excluded. Three modes, same census.",
+    "contrast": "Compare prefix/local with identical qx,qy,args,op,neg on same worlds, 160 unordered pairs; count truth changes and discriminated pairs; count distinct full 64-bit truth vectors separately from structure."
+  },
+  "expected": {
+    "structures": 320,
+    "world_cells": 20480,
+    "named_tokens": 3776,
+    "named_bytes": 11008,
+    "absolute_tokens": 3136,
+    "absolute_bytes": 9088,
+    "relative_tokens": 3136,
+    "relative_bytes": 9088,
+    "true_cells": 10240,
+    "truth_classes": 96,
+    "shape_pairs": 160,
+    "pair_world_cells": 10240,
+    "truth_changed": 1408,
+    "discriminated_pairs": 56,
+    "pair_difference_histogram": {
+      "0": 104,
+      "8": 12,
+      "24": 24,
+      "32": 8,
+      "40": 12
+    }
+  },
+  "limits": [
+    "bounded two-binder, two-atom shapes only; recursive parser not a proof of general FOL coverage",
+    "shared resources known; learning, speech, AI/human, empirical edit and error rates NOT-MEASURED",
+    "public development, no independent holdout, normative change or general optimum"
+  ]
+}
