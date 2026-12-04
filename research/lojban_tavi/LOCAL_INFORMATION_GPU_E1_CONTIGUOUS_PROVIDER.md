@@ -1,0 +1,37 @@
+# E1 contiguous placement and proposed provider closure
+
+Continuation from merged PR 156 (`e8b9aa5a0bd50c99bbe1a952ac12748f6f583201`). No use of PR 151. The existing E1 and 180-request locks are unchanged. New code operates offline; no target executable is invoked.
+
+## Placement and storage
+
+The new kernel prefix protocol uses a single independent non-executable, single-link inode, exclusive intent/commit pairs, completed source digest evidence, exact offsets, 1 MiB units, at most four units per invocation and 16 MiB lifetime cap. The cooperative deadline is at most 20 seconds; an external supervisor is mandatory. Each transfer charges four logical bytes per payload byte (kernel read/write plus source/target readback); no fallback or retry after incomplete intent, failure or corrupt evidence. The final validator additionally checks exact journal schema and claims, bounded census, current stat identity, and optionally rereads only the new verified prefix against each range digest. It does not hash an entire large source or claim physical block independence.
+
+Actual backend: fresh 4 MiB in 5.640 seconds, resumed same inode for another 4 MiB in 3.119 seconds, both exit 0 under 20-second external limits. Previous eight metadata records unchanged. Final chain `b50ac8a05a8c0398f15aa235e086c45ed520669ca405d64e1faf9a08090a63d8`. Current read-only reread of 8 MiB matches all recorded range pins. 214,088,440 bytes remain outside this target. Old 64 MiB and 4 MiB prefixes and the earlier isolated 1 MiB range are distinct artifacts; never add them to the new prefix. Old failure originals were not modified or retried.
+
+Actual model: new 1 MiB prefix in 1.381 seconds, exit 0, existing 118-checkpoint complete source digest reused. Read-only 1 MiB reread matches the recorded range digest. 2,103,884,192 bytes remain. Neither target has a whole-file SHA-256 or complete placement. No further transfer was attempted. The fresh logical payload requirement is 3,278,668,160 bytes; this slice uses a conservative additional 512 MiB reserve, not a proof of overhead. Ext4 and VHD backing logical capacity exceed the lower bound. Same-filesystem ext4 is a viable bounded-copy candidate, not proven large-scale throughput; prior NTFS-9p 1 MiB is a separate synthetic observation. No whole model/backend copy, filesystem changes, WSL restart or process intervention.
+
+## Actual-file proposed dependency graph
+
+The existing 43 historical entries are validated individually with their pinned evidence and current stat. Exact filename keys from the inventory are assigned to a hypothetical common ORIGIN group; materialized partial filenames may be mapped only via the existing pinned materialization evidence. No inferred SONAME alias, cross-group loader fallback, symlink creation, or actual flat layout claim. Host entries retain the fixed canonical allowlist, extended only for the observed standard `libgomp.so.1` provider. Host providers are non-isolated; only the pre-existing fixed CUDA driver hardlink exception remains.
+
+55 actual candidates (43 historical local, 12 host) were inspected without observation failures. ELF section/segment and dynamic-tag bindings include PT_DYNAMIC, PT_LOAD, DT_STRTAB/STRSZ, DT_SYMTAB/SYMENT, GNU VERNEED/VERDEF/VERSYM. Final bounded ELF metadata reads: 12,199,796 bytes, excluding separate checkpoint/record metadata. Server 15 nodes/63 edges/0 unresolved; backend 15 nodes/51 edges/0 unresolved. These are proposed exact-name edges, not actual loader closure. Version labels: 413/413. Versioned undefined symbol name/version to explicit provider: 3,771/3,944. All 173 direct nonmatches have a same-name/version export in another reachable observed candidate (legacy libpthread/libdl/librt requirements); this is a separate observation, not credited as direct resolution or a loader fallback. Unversioned imports, defined requirement symbols (including possible copy relocations), interposition, visibility/runtime relocation and ABI remain outside the proof. No runtime loader invocation. Inherited CUDA-specific 97/97 and sm_75 PTX retain their limited scopes.
+
+## Archive and admission
+
+The completed official llama archive digest is reused for a finite header-only scan: 3,407,882 compressed / 9,601,024 decompressed bytes, 17 headers, 2 historical alias header mappings with equal historical pins. `libggml.so.1` -> `libggml.so.1.1.1`; `libllama-common.so` -> `libllama-common.so.1`. Zero member payload hashes, no extraction, stopped before the large backend. Header mapping is not verified target payload, complete alias chain, or full archive member provenance. Previous CUDA archive budget stop remains.
+
+The integrated admission reproduces the fixed bridge, validates existing layout, binds the proposed pair and provider aggregates, revalidates both prefix journals read-only without repeating payload rereads, and separates storage capacity from initial resource thresholds. Actual CLI exit 2 BLOCKED. Sequential point: VRAM 3925/5120 MiB, WSL 4788/4096, host 9384/6144. WSL and host pass this point only, VRAM fails by 1195 MiB. Actual flat/model placement, full static closure, actual provider identity, direct symbol completeness, resource stability and readiness remain unproved. Synthetic-only acceptance remains the existing in-memory adapter, never a live grant.
+
+## Reproduction
+
+Use the actual externally pinned private records and fresh evidence output locations. The CLI is repo-relative; all Linux I/O needs an external bounded wall-clock supervisor. Do not replay failed transfers or overwrite prior evidence. Public summary `local_information_gpu_e1_progress_v6.json` uses abstract record IDs, sizes and digests; it omits private source locations and raw checkpoints.
+
+```text
+python -m research.lojban_tavi.local_information_gpu_kernel_prefix --source SOURCE --output NEW_PREFIX --checkpoint-dir COMPLETED_CHAIN --source-chain PIN --sha256 PIN --size SIZE --expected-chain '' --units 4 --budget-seconds 20
+python -m research.lojban_tavi.local_information_gpu_kernel_prefix --source SOURCE --output EXISTING_PREFIX --checkpoint-dir COMPLETED_CHAIN --source-chain PIN --sha256 PIN --size SIZE --expected-chain PREFIX_CHAIN --verify-only --readback
+python -m research.lojban_tavi.local_information_gpu_provider_closure --inventory HISTORICAL_INVENTORY --inventory-sha256 PIN --host-inventory HOST_INVENTORY --host-sha256 PIN --output NEW_RECORD
+python -m research.lojban_tavi.local_information_gpu_archive_aliases --archive OFFICIAL_ARCHIVE --checkpoints COMPLETED_CHAIN --final-chain PIN --inventory HISTORICAL_INVENTORY --inventory-sha256 PIN --output NEW_RECORD
+python -m research.lojban_tavi.local_information_gpu_placement_admission --config PRIVATE_CONFIG --config-sha256 PIN --output NEW_RECORD
+```
+
+Private config keys: inventory, provider, pair, observation (each path plus SHA-256), prefixes (backend/model, each source, target, checkpoint_dir, source_chain, expected_chain, record), storage (ext4_free, backing_free bytes). Pair is the exact canonical proposed_graph from the provider report. The original fixed 180 wires, 144 semantic and 36 masked, context 4096, planned 442,066 B, generation cap 5,760, no-retry/stop/replay rules, three 300-second readiness attempts and cleanup remain unchanged. GPU starts 0; POSTs 0; actual cost null; both Pareto fronts INCOMPLETE/null; no language change or scientific certification. #95/#98 and independent preapproval remain separate gates; #151 and #102 restrictions remain.
