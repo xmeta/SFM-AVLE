@@ -1,0 +1,557 @@
+{
+  "actual_context_equivalence": null,
+  "actual_cuda_abi_verified": false,
+  "actual_observed_cost": null,
+  "actual_sm75_verified": false,
+  "candidate_language_changed": false,
+  "cuda_archive": {
+    "checkpoint_count": 36,
+    "confirmed_bytes": 594377009,
+    "final_chain": "2e211e6b7dc71ef8a2a1e99d54519512d6b9511c79a18dd9dda7807bcaa719b5",
+    "final_sha256": "b8fd3ce0bf1a3f437bcd2b2df81e635828d58f3c9f0606faddbe813d56589590",
+    "last_record": {
+      "bytes": 906,
+      "sha256": "4e47f6739b088d0297c388fb8dde911924ca96969354376ace257ceb9c59464c"
+    }
+  },
+  "cuda_first_member": {
+    "archive_bytes": 594377009,
+    "archive_final_chain": "2e211e6b7dc71ef8a2a1e99d54519512d6b9511c79a18dd9dda7807bcaa719b5",
+    "archive_sha256": "b8fd3ce0bf1a3f437bcd2b2df81e635828d58f3c9f0606faddbe813d56589590",
+    "archive_sha256_verified": true,
+    "compressed_bytes_read": 88473610,
+    "compressed_limit": 134217728,
+    "decompressed_bytes_read": 116391936,
+    "decompressed_limit": 134217728,
+    "evaluation_posts": 0,
+    "full_inventory_verified": false,
+    "member_actual_sha256": "18a5df540d156e9aff0363776fefab7884b614f122847b51c3eb1da772048e5c",
+    "member_bytes_hashed": 116388640,
+    "member_expected_bytes": 116388640,
+    "member_expected_sha256": "18a5df540d156e9aff0363776fefab7884b614f122847b51c3eb1da772048e5c",
+    "member_name": "cudart-llama-b12774-bin-ubuntu-cuda-12.8-x64/libcublas.so.12",
+    "member_provenance_verified": true,
+    "schema": "E1-FIRST-ARCHIVE-MEMBER/1",
+    "startup_authorized": false,
+    "status": "PINNED-FIRST-MEMBER-VERIFIED"
+  },
+  "descriptive_front": null,
+  "evaluation_posts": 0,
+  "evidence_kind": "OBSERVED-NON-INFERENCE-ENGINEERING",
+  "execution_ready": false,
+  "fidelity_constrained_front": null,
+  "frontier_status": "INCOMPLETE",
+  "full_runtime_identity_verified": false,
+  "gpu_startup_count": 0,
+  "independent_copies": [
+    {
+      "bytes": 55960,
+      "distinct_inode": true,
+      "elapsed": 11.964391850022366,
+      "io": {
+        "source_read_bytes": 55960,
+        "target_readback_bytes": 55960,
+        "target_write_bytes": 55960
+      },
+      "name": "libggml.so",
+      "nonexecutable": true,
+      "sha256": "543a065a12a6bfa7a99e0d98ea35fe68c7944c404e1f3d1849292e7b29812db7",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 55960,
+      "distinct_inode": true,
+      "elapsed": 12.76427027201862,
+      "io": {
+        "source_read_bytes": 55960,
+        "target_readback_bytes": 55960,
+        "target_write_bytes": 55960
+      },
+      "name": "libggml.so.1",
+      "nonexecutable": true,
+      "sha256": "543a065a12a6bfa7a99e0d98ea35fe68c7944c404e1f3d1849292e7b29812db7",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 333392,
+      "distinct_inode": true,
+      "elapsed": 14.934887859999435,
+      "io": {
+        "source_read_bytes": 333392,
+        "target_readback_bytes": 333392,
+        "target_write_bytes": 333392
+      },
+      "name": "libggml-rpc.so",
+      "nonexecutable": true,
+      "sha256": "b5872b292454369a4c01fc50f34a7defcafa5efb6bd1d7572fc066e1fb1190c2",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 44656,
+      "distinct_inode": true,
+      "elapsed": 17.60484050901141,
+      "io": {
+        "source_read_bytes": 44656,
+        "target_readback_bytes": 44656,
+        "target_write_bytes": 44656
+      },
+      "name": "libllama-batched-bench-impl.so",
+      "nonexecutable": true,
+      "sha256": "4566899eddf740fe8ed9d2151842474418661b35f31982189cb7113bce00dd02",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 490056,
+      "distinct_inode": true,
+      "elapsed": 25.521608495007968,
+      "io": {
+        "source_read_bytes": 490056,
+        "target_readback_bytes": 490056,
+        "target_write_bytes": 490056
+      },
+      "name": "libllama-bench-impl.so",
+      "nonexecutable": true,
+      "sha256": "0e70022c5197094ea00328bcff6b92e5017030b6c7c02b80d28d0c91f2ad9996",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 268744,
+      "distinct_inode": true,
+      "elapsed": 30.036001636006404,
+      "io": {
+        "source_read_bytes": 268744,
+        "target_readback_bytes": 268744,
+        "target_write_bytes": 268744
+      },
+      "name": "libllama-cli-impl.so",
+      "nonexecutable": true,
+      "sha256": "39955a8a70d9eeb87720642b79544b1b7e6e5fd4440b74d30695140f834565a5",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 143768,
+      "distinct_inode": true,
+      "elapsed": 32.65802185802022,
+      "io": {
+        "source_read_bytes": 143768,
+        "target_readback_bytes": 143768,
+        "target_write_bytes": 143768
+      },
+      "name": "libllama-completion-impl.so",
+      "nonexecutable": true,
+      "sha256": "77300bb28accb34f1349bf2006e40214dd0259e1800cddec8ba1d13506ebc967",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 164776,
+      "distinct_inode": true,
+      "elapsed": 33.03416906201164,
+      "io": {
+        "source_read_bytes": 164776,
+        "target_readback_bytes": 164776,
+        "target_write_bytes": 164776
+      },
+      "name": "libllama-perplexity-impl.so",
+      "nonexecutable": true,
+      "sha256": "1277b7e32a144ff934cbc7c3b8096322a0d64ef07e45d44eca69498ac70654b0",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 120592,
+      "distinct_inode": true,
+      "elapsed": 37.48135777900461,
+      "io": {
+        "source_read_bytes": 120592,
+        "target_readback_bytes": 120592,
+        "target_write_bytes": 120592
+      },
+      "name": "libllama-quantize-impl.so",
+      "nonexecutable": true,
+      "sha256": "469f1af25dedb3541d8da0fa22e753f26f222ee77cb651c5020a9389559c4629",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 7821272,
+      "distinct_inode": true,
+      "elapsed": 1.3726094540033955,
+      "io": {
+        "source_read_bytes": 7821272,
+        "target_readback_bytes": 7821272,
+        "target_write_bytes": 7821272
+      },
+      "name": "libllama-server-impl.so",
+      "nonexecutable": true,
+      "sha256": "a79d7433fca064747bebfe0d24d6834ee0119be64fe45ad6a25d674ccefbe9f5",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 7104568,
+      "distinct_inode": true,
+      "elapsed": 1.9264990990050137,
+      "io": {
+        "source_read_bytes": 7104568,
+        "target_readback_bytes": 7104568,
+        "target_write_bytes": 7104568
+      },
+      "name": "libllama-common.so.1.1.0",
+      "nonexecutable": true,
+      "sha256": "a7e966a545edc266c2db958713afa6c18ea63b0a4c30c5e04bfc8af5297f4ed8",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 6129032,
+      "distinct_inode": true,
+      "elapsed": 2.4750116130162496,
+      "io": {
+        "source_read_bytes": 6129032,
+        "target_readback_bytes": 6129032,
+        "target_write_bytes": 6129032
+      },
+      "name": "libllama.so.1.1.0",
+      "nonexecutable": true,
+      "sha256": "f6d77264ed68a06d9974ba468e9c44dee341f0c28aa03b8c9b172a454c0a0184",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 7104568,
+      "distinct_inode": true,
+      "elapsed": 3.3843040840001777,
+      "io": {
+        "source_read_bytes": 7104568,
+        "target_readback_bytes": 7104568,
+        "target_write_bytes": 7104568
+      },
+      "name": "libllama-common.so.1",
+      "nonexecutable": true,
+      "sha256": "a7e966a545edc266c2db958713afa6c18ea63b0a4c30c5e04bfc8af5297f4ed8",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 7104568,
+      "distinct_inode": true,
+      "elapsed": 6.0929033440188505,
+      "io": {
+        "source_read_bytes": 7104568,
+        "target_readback_bytes": 7104568,
+        "target_write_bytes": 7104568
+      },
+      "name": "libllama-common.so",
+      "nonexecutable": true,
+      "sha256": "a7e966a545edc266c2db958713afa6c18ea63b0a4c30c5e04bfc8af5297f4ed8",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 3016152,
+      "distinct_inode": true,
+      "elapsed": 9.875489821017254,
+      "io": {
+        "source_read_bytes": 3016152,
+        "target_readback_bytes": 3016152,
+        "target_write_bytes": 3016152
+      },
+      "name": "libmtmd.so.1.1.0",
+      "nonexecutable": true,
+      "sha256": "5710c3ca2592e15c7aaa10a2dbe8ebeb433f865bf810c34b4d8e829689167edb",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 6129032,
+      "distinct_inode": true,
+      "elapsed": 4.707169729983434,
+      "io": {
+        "source_read_bytes": 6129032,
+        "target_readback_bytes": 6129032,
+        "target_write_bytes": 6129032
+      },
+      "name": "libllama.so.1",
+      "nonexecutable": true,
+      "sha256": "f6d77264ed68a06d9974ba468e9c44dee341f0c28aa03b8c9b172a454c0a0184",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 6129032,
+      "distinct_inode": true,
+      "elapsed": 8.370273242995609,
+      "io": {
+        "source_read_bytes": 6129032,
+        "target_readback_bytes": 6129032,
+        "target_write_bytes": 6129032
+      },
+      "name": "libllama.so",
+      "nonexecutable": true,
+      "sha256": "f6d77264ed68a06d9974ba468e9c44dee341f0c28aa03b8c9b172a454c0a0184",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 3016152,
+      "distinct_inode": true,
+      "elapsed": 15.466769700986333,
+      "io": {
+        "source_read_bytes": 3016152,
+        "target_readback_bytes": 3016152,
+        "target_write_bytes": 3016152
+      },
+      "name": "libmtmd.so.1",
+      "nonexecutable": true,
+      "sha256": "5710c3ca2592e15c7aaa10a2dbe8ebeb433f865bf810c34b4d8e829689167edb",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    },
+    {
+      "bytes": 3016152,
+      "distinct_inode": true,
+      "elapsed": 15.956966883008135,
+      "io": {
+        "source_read_bytes": 3016152,
+        "target_readback_bytes": 3016152,
+        "target_write_bytes": 3016152
+      },
+      "name": "libmtmd.so",
+      "nonexecutable": true,
+      "sha256": "5710c3ca2592e15c7aaa10a2dbe8ebeb433f865bf810c34b4d8e829689167edb",
+      "status": "SOURCE-AND-INDEPENDENT-TARGET-SHA256-VERIFIED"
+    }
+  ],
+  "loader_closure_verified": false,
+  "model": {
+    "checkpoint_count": 118,
+    "confirmed_bytes": 2104932768,
+    "final_chain": "1b6e7ce5a9e3ce8cd176de8a3605ab913e169be053160b909bb8451ee94e0fa1",
+    "final_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "last_record": {
+      "bytes": 910,
+      "sha256": "2effb84e3ad8215643f48aa69c14b5a29f17430b2dd0e86e8e586b851c562678"
+    }
+  },
+  "new_independent_bytes": 58248432,
+  "new_independent_file_count": 19,
+  "physical_isolation_verified": false,
+  "pidfd_probe": {
+    "evaluation_posts": 0,
+    "gpu_startup_count": 0,
+    "pidfd_signal_api_present": true,
+    "self_pidfd_open_close": true,
+    "signal_sent": false
+  },
+  "previous_missing_count": 20,
+  "prior_llama_archive": {
+    "bytes": 220356732,
+    "sha256": "0b21de91989e04e7cca05a320b1c075046ce427b59256ba51038df61e52bd5fe",
+    "verification": "inherited PR 153 evidence"
+  },
+  "private_record_metadata_only": {
+    "copy_aliases-a": {
+      "bytes": 1304,
+      "sha256": "d03057d43401432d9f07a7ce92872fa91c32a1255eaadd7c512b22eefd456108"
+    },
+    "copy_aliases-b": {
+      "bytes": 1686,
+      "sha256": "f287d1b38a368dfcb6aac3603da3ddcd4c0ef7d3bd3f812e35c455a878bc5251"
+    },
+    "copy_core": {
+      "bytes": 1325,
+      "sha256": "22d9d22498ba52a914dbef8496062c8a301ca6967225a6b5cb20cc0d68e4f204"
+    },
+    "copy_small": {
+      "bytes": 3900,
+      "sha256": "cb12d14b55d1beac1f0974a4281a598dfb3746b34aa4e5199464fc43c7b94fd1"
+    },
+    "cuda_first_member": {
+      "bytes": 877,
+      "sha256": "584ca75669b2b54afa84ad1d3b84bfd389272f7c19ac5cd73a903b8fab2aaa9e"
+    },
+    "digest_batch-01": {
+      "bytes": 3869,
+      "sha256": "556261fecfe11ecdbad2af8d48ca0d7de76ef8dfb68f54e7707f3085d14eea38"
+    },
+    "digest_batch-02": {
+      "bytes": 7748,
+      "sha256": "717b20155f02bb78eeed8bebaa86451da28c77a110973f90c989813835d28588"
+    },
+    "digest_batch-03": {
+      "bytes": 7102,
+      "sha256": "9cd9a59e48a3e342027c955a80943c3fcecc5fcb8989667ef0cb7b339d1a1a3b"
+    },
+    "digest_batch-04": {
+      "bytes": 3163,
+      "sha256": "8f90013d7a4bb29b9725b37c98a73923edd6efd97430201a78468dfb704cbc17"
+    },
+    "digest_batch-05": {
+      "bytes": 7102,
+      "sha256": "fdc4e8f02dae13bbb6f72db9ffb278aa6747a707dfada59e895b2f65c3b02c71"
+    },
+    "digest_batch-06": {
+      "bytes": 7268,
+      "sha256": "7c056320b86707696234ed1dba5c9f7ef439a8658ec4a7ee38ae93637330fcec"
+    },
+    "digest_batch-07": {
+      "bytes": 7297,
+      "sha256": "2e326237091419edc581ecc83cad54f29aff043daacc9d8adace8c9c4f485df7"
+    },
+    "digest_batch-08": {
+      "bytes": 7303,
+      "sha256": "9824a6b9f7c769e47179616aa04749ba460a5c937da6c338f170b3d02966230a"
+    },
+    "digest_batch-09": {
+      "bytes": 7296,
+      "sha256": "62629d1001aa8c8e394ed8cdd881ae22866e4333da2aa002946ea209821a273f"
+    },
+    "digest_batch-10": {
+      "bytes": 7297,
+      "sha256": "c0ca4834d79ec5174f026d2b4bd142bda573b06f5f8f95d6814c5343ded5876a"
+    },
+    "digest_batch-11": {
+      "bytes": 2405,
+      "sha256": "170eaa9edabf5fbb36129e285ea664e1718f2462ec62ed5a3fb51da9f519ab95"
+    },
+    "pidfd_probe": {
+      "bytes": 134,
+      "sha256": "64bfa95e15eb72d87bc203f2575c2cb944fd4673215c646195e694aae88406df"
+    },
+    "resource_observation": {
+      "bytes": 501,
+      "sha256": "1805aa2b467c0641ae886e4f039a8531256e136960be99da0ef07f2e510d76e5"
+    },
+    "staged_cublas": {
+      "bytes": 3496,
+      "sha256": "51dcec912d158481bd766b3a50f2ce9c1ad762a0fb727ab9027be059ff1bd272"
+    },
+    "static_core": {
+      "bytes": 1975,
+      "sha256": "c6f95b7e6152f82a1761f996a79f6c53c9ad32c0e8ce443cfe489c91d862d022"
+    }
+  },
+  "remaining_missing_bytes": 222477048,
+  "remaining_missing_count": 1,
+  "remaining_missing_name": "libggml-cuda.so",
+  "resource_observation": {
+    "assessment": {
+      "evaluation_posts_authorized": false,
+      "reasons": [
+        "vram-initial",
+        "host-initial"
+      ],
+      "runtime_identity_verified": false,
+      "startup_authorized": false,
+      "status": "BLOCKED"
+    },
+    "evaluation_posts": 0,
+    "gpu_startup_count": 0,
+    "observation": {
+      "compute_capability": "7.5",
+      "dxg_present": true,
+      "gpu_name": "NVIDIA GeForce RTX 2070 SUPER",
+      "host_available_mib": 4764,
+      "model_filesystem": "ext4",
+      "vram_free_mib": 3860,
+      "vram_total_mib": 8192,
+      "wsl_available_mib": 4814
+    },
+    "single_point_only": true
+  },
+  "schema": "E1-OFFLINE-PROGRESS/3",
+  "staged_cublas": {
+    "completed_new_units": 7,
+    "confirmed_new_bytes": 116388640,
+    "elapsed_seconds": 4.7817233389941975,
+    "evaluation_posts": 0,
+    "event": "END",
+    "final_chain": "47cd97764a7dcaee83e8c3f4a88f3019419002513fb55e737ac77ee5e0ebcdb9",
+    "final_sha256": "18a5df540d156e9aff0363776fefab7884b614f122847b51c3eb1da772048e5c",
+    "startup_authorized": false,
+    "status": "FULL-PIN-MATCH"
+  },
+  "static_core": {
+    "actual_cuda_abi_verified": false,
+    "evaluation_posts": 0,
+    "loader_closure_verified": false,
+    "rows": [
+      {
+        "bytes": 7821272,
+        "elapsed": 1.042944749002345,
+        "metadata": {
+          "elf_class": "ELF64",
+          "endianness": "little",
+          "machine": "Advanced Micro Devices X86-64",
+          "needed": [
+            "libllama-common.so.1",
+            "libmtmd.so.1",
+            "libllama.so.1",
+            "libggml.so.1",
+            "libggml-base.so.1",
+            "libssl.so.3",
+            "libcrypto.so.3",
+            "libstdc++.so.6",
+            "libm.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath": null,
+          "runpath": "$ORIGIN",
+          "soname": "libllama-server-impl.so",
+          "type": "DYN"
+        },
+        "metadata_sha256": "d51663d845b13b6d3f28c3ecf55830cf63c64b05c34080469c7384c9f2bc9915",
+        "name": "libllama-server-impl.so",
+        "status": "OBSERVED",
+        "verified_copy_sha256": "a79d7433fca064747bebfe0d24d6834ee0119be64fe45ad6a25d674ccefbe9f5"
+      },
+      {
+        "bytes": 7104568,
+        "elapsed": 0.27617722301511094,
+        "metadata": {
+          "elf_class": "ELF64",
+          "endianness": "little",
+          "machine": "Advanced Micro Devices X86-64",
+          "needed": [
+            "libllama.so.1",
+            "libssl.so.3",
+            "libcrypto.so.3",
+            "libggml.so.1",
+            "libggml-base.so.1",
+            "libstdc++.so.6",
+            "libm.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath": null,
+          "runpath": "$ORIGIN",
+          "soname": "libllama-common.so.1",
+          "type": "DYN"
+        },
+        "metadata_sha256": "b100b350139141da7787501bcb10f37d870e62c032b8efb5476ec6b45193798c",
+        "name": "libllama-common.so.1.1.0",
+        "status": "OBSERVED",
+        "verified_copy_sha256": "a7e966a545edc266c2db958713afa6c18ea63b0a4c30c5e04bfc8af5297f4ed8"
+      },
+      {
+        "bytes": 6129032,
+        "elapsed": 0.5946442360000219,
+        "metadata": {
+          "elf_class": "ELF64",
+          "endianness": "little",
+          "machine": "Advanced Micro Devices X86-64",
+          "needed": [
+            "libggml.so.1",
+            "libggml-base.so.1",
+            "libstdc++.so.6",
+            "libm.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath": null,
+          "runpath": "$ORIGIN",
+          "soname": "libllama.so.1",
+          "type": "DYN"
+        },
+        "metadata_sha256": "4118afe800622c72e57b203145d0833785ebb3e58d62b1768d7200a63c25a0e9",
+        "name": "libllama.so.1.1.0",
+        "status": "OBSERVED",
+        "verified_copy_sha256": "f6d77264ed68a06d9974ba468e9c44dee341f0c28aa03b8c9b172a454c0a0184"
+      }
+    ],
+    "startup_authorized": false
+  }
+}
