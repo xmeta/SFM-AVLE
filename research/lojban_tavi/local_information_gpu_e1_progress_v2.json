@@ -1,0 +1,85 @@
+{
+  "schema": "E1-OFFLINE-PROGRESS/2",
+  "evidence_kind": "OBSERVED-NON-INFERENCE-ENGINEERING",
+  "parent_main": "499900660c2ee9486e909777d3468b57f5520c87",
+  "parent_pr": 152,
+  "previous_catalog": {"required": 43, "completed_records": 20, "missing_records": 23, "previous_content_verified": 1},
+  "model": {
+    "bytes": 2104932768,
+    "expected_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "previous_prefix_bytes": 16777216,
+    "new_chunks": [
+      {"start": 16777216, "end": 33554432, "chain": "9f6e380bc6dd1f513c272f33130ab667f3c334741fad9df21cf43587c662fe4d", "chunk_sha256": "a2282d02dae5c8a62503cd79eab947a4771d0d346aabd68597d49a8585d89ee7", "elapsed_seconds": 0.3485025990230497},
+      {"start": 33554432, "end": 100663296, "chain": "91c0f3d58849d5aba9ee2ac93c8c8d3d3915b82c0a242c98d68bc1fcf51dc247", "chunk_sha256": "572da848a5f625ea2cbf5fc300aa42f6c4a8fd0d33fc0a4494b7e6b69190c851", "batch_elapsed_seconds": 9.822379671008093, "wsl_available_kib": 4690312},
+      {"start": 100663296, "end": 167772160, "chain": "849389222a9421d9df575bc6bafdc307351e70b7015a75ad08ea5b885769d73d", "chunk_sha256": "c06c26c7fd540e4df93f636e59227432ee3a7c28ee58fdbf022280ed04cc5a14", "batch_elapsed_seconds": 14.586485178995645, "wsl_available_kib": 4711736},
+      {"start": 167772160, "end": 234881024, "chain": "04cbc317c52fd58e77b32d6d523390579382b03b520b547947013331cc6fd029", "chunk_sha256": "744fb9f6beb3e946ccbb47a51e64eb106958eedcea2e6797fc9cae155fb08b8c", "batch_elapsed_seconds": 17.85786021599779, "wsl_available_kib": 4735260}
+    ],
+    "first_continuation_exit_code": 0,
+    "first_continuation_deadline_seconds": 45,
+    "batch": {"unit_cap_bytes": 67108864, "unit_cap_count": 4, "total_cap_bytes": 268435456, "wsl_min_available_kib": 2097152, "deadline_seconds": 60, "kill_after_seconds": 5, "exit_code": 124, "confirmed_units": 3, "fourth_checkpoint_present": false, "retry_automatic": false},
+    "confirmed_prefix_bytes": 234881024,
+    "checkpoint_count": 6,
+    "final_sha256": null,
+    "full_identity_verified": false
+  },
+  "llama_archive": {
+    "name": "llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "bytes": 220356732,
+    "expected_sha256": "0b21de91989e04e7cca05a320b1c075046ce427b59256ba51038df61e52bd5fe",
+    "actual_sha256": "0b21de91989e04e7cca05a320b1c075046ce427b59256ba51038df61e52bd5fe",
+    "full_identity_verified": true,
+    "batch": {"unit_cap_bytes": 67108864, "unit_cap_count": 4, "deadline_seconds": 60, "kill_after_seconds": 5, "exit_code": 0, "elapsed_seconds": 41.82470406999346, "final_chain": "af3d5c372cfe99f6068f13ef209f63d0e7ddca7ee3c6a8e950b5736fd565576c"},
+    "prefix": {"exit_code": 0, "status": "BYTE-BUDGET-STOP", "compressed_read_bytes": 1179658, "compressed_limit": 4194304, "decompressed_read_bytes": 3256320, "decompressed_limit": 8388608, "member_count": 7, "complete_regular_members": 5},
+    "prefix_binding": {"exit_code": 0, "scope": "PINNED-ARCHIVE-PREFIX-TRUSTED-LOCAL", "full_inventory_verified": false},
+    "members": [
+      {"name": "llama-minicpmv-cli", "bytes": 17008, "sha256": "b97e6722bf5d263b68e0f25dd6480d44f2e12ec752fc80204600a82e2d773372", "historical_runtime_pin_match": null},
+      {"name": "libggml-cpu-haswell.so", "bytes": 1467256, "sha256": "2d89b0813a8ed2503a88559d8ac58c9b1f942489c8a62f13a946d1c2ed7bf518", "historical_runtime_pin_match": true},
+      {"name": "libggml.so.1.1.1", "bytes": 55960, "sha256": "543a065a12a6bfa7a99e0d98ea35fe68c7944c404e1f3d1849292e7b29812db7", "historical_runtime_pin_match": true},
+      {"name": "libggml-cpu-cooperlake.so", "bytes": 1666984, "sha256": "89abdd520322c53b808a7ec804cf6dfceaf75ebccb1032dac683d28ec6ea3dd3", "historical_runtime_pin_match": true},
+      {"name": "libllama-fit-params-impl.so", "bytes": 44344, "sha256": "50e1f5c0d44bc0c4e39c8c29bd87cab3b8fcab69cf6e17a09a4a882394582c21", "historical_runtime_pin_match": true}
+    ]
+  },
+  "cuda_archive": {
+    "name": "cudart-llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "bytes": 594377009,
+    "expected_sha256": "b8fd3ce0bf1a3f437bcd2b2df81e635828d58f3c9f0606faddbe813d56589590",
+    "actual_sha256": null,
+    "full_identity_verified": false,
+    "prefix": {"exit_code": 0, "status": "BYTE-BUDGET-STOP", "compressed_read_bytes": 131082, "decompressed_read_bytes": 4096, "compressed_limit": 4194304, "decompressed_limit": 8388608, "first_regular_member": "libcublas.so.12", "first_regular_member_bytes": 116388640, "first_regular_member_sha256": null}
+  },
+  "independent_materializations": [
+    {"name": "libggml.so.1.1.1", "bytes": 55960, "sha256": "543a065a12a6bfa7a99e0d98ea35fe68c7944c404e1f3d1849292e7b29812db7", "chunks": [32768, 23192], "per_call_logical_io_cap_bytes": 98304, "source_read_bytes": 55960, "target_write_bytes": 55960, "target_readback_bytes": 55960, "independent_final_read_bytes": 55960, "independent_target_sha256_verified": true, "distinct_inode": true, "nonexecutable": true, "archive_prefix_match": true, "exit_codes": [0, 0], "final_chain": "e9c61d961f1a944733e32bf8f75ffa7e2c8c86d9816ce4eb8efe57ac2fbe213e"},
+    {"name": "llama-server", "bytes": 30872, "sha256": "17b3abe5f9c5ef08cda41734faa7edf5a2d806bd91cd24ccfd1f99e07a87302a", "chunks": [30872], "per_call_logical_io_cap_bytes": 92616, "source_read_bytes": 30872, "target_write_bytes": 30872, "target_readback_bytes": 30872, "independent_final_read_bytes": 30872, "independent_target_sha256_verified": true, "distinct_inode": true, "nonexecutable": true, "archive_prefix_match": null, "exit_codes": [0], "final_chain": "900ca4286bed0ec4cb32717252f26a6c4cd5370dd6bcbd256d748159241f5e95"},
+    {"name": "libllama-fit-params-impl.so", "bytes": 44344, "sha256": "50e1f5c0d44bc0c4e39c8c29bd87cab3b8fcab69cf6e17a09a4a882394582c21", "chunks": [44344], "per_call_logical_io_cap_bytes": 133032, "source_read_bytes": 44344, "target_write_bytes": 44344, "target_readback_bytes": 44344, "independent_final_read_bytes": 44344, "independent_target_sha256_verified": true, "distinct_inode": true, "nonexecutable": true, "archive_prefix_match": true, "exit_codes": [0], "final_chain": "d52095591d459f28d3cff16aa7d6f111ff22a48370d66c1620fd66c5fa9ffd58"}
+  ],
+  "remaining_previously_missing_not_materialized": 20,
+  "static_elf": {
+    "method": "readelf header dynamic and section metadata only",
+    "server": {"exit_code": 0, "bytes": 30872, "x86_64": true, "needed": ["libllama-server-impl.so", "libstdc++.so.6", "libgcc_s.so.1", "libc.so.6"], "runpath": "$ORIGIN", "stderr_bytes": 0},
+    "cuda_backend": {"exit_code": 0, "bytes": 222477048, "x86_64": true, "needed": ["libggml-base.so.1", "libcudart.so.12", "libcublas.so.12", "libcublasLt.so.12", "libcuda.so.1", "libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6", "ld-linux-x86-64.so.2"], "runpath": "$ORIGIN", "fatbin_sections": [".nv_fatbin", ".nvFatBinSegment"], "stderr_bytes": 0},
+    "sm_75_verified": false,
+    "complete_cuda_abi_verified": false,
+    "complete_loader_closure_verified": false
+  },
+  "private_record_metadata_only": {
+    "llama_prefix": {"bytes": 1579, "sha256": "a82502e618157aa94aea62d1feb5e37d421c87e4f814332f703bde17094797ff"},
+    "llama_prefix_binding": {"bytes": 1327, "sha256": "1c90a99031dfe002000ed1bc23a048fbb132401496a99f47979d0b3fd6dd00b2"},
+    "cuda_prefix": {"bytes": 867, "sha256": "24032a481b57bfe23fc8d9eedf6793ebefcc11b78a9e856887598ddcca507c69"},
+    "libggml_target_check": {"bytes": 216, "sha256": "2e0be9c82d144651edb5d056648c905ff8c19836f52d6a27aa3fbdee0c459c79"},
+    "server_target_check": {"bytes": 799, "sha256": "226a4ab85e010efab3a90faaf11c5efff315584a7735285e68e2f1c9ed667b3f"},
+    "fit_params_target_check": {"bytes": 814, "sha256": "626d12d1efb3911747e7a29649f66fd25c0ebf2638938927fe55b4426b2fcb68"}
+  },
+  "full_runtime_identity_verified": false,
+  "physical_isolation_verified": false,
+  "gpu_startup_count": 0,
+  "evaluation_posts": 0,
+  "gpu_ready_trials": null,
+  "actual_context_equivalence": null,
+  "execution_ready": false,
+  "actual_observed_cost": null,
+  "frontier_status": "INCOMPLETE",
+  "fidelity_constrained_front": null,
+  "descriptive_front": null,
+  "candidate_language_changed": false,
+  "limitations": "Separate nonexecutable file copies are not a loader-ready runtime. Archive proof covers a prefix of one fully pinned compressed archive under trusted local custody; CUDA archive remains unverified. No actual GPU readiness or evaluation. Timeouts do not establish a root cause. Prior failure originals remain unchanged."
+}
