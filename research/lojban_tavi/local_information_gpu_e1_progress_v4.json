@@ -1,0 +1,477 @@
+{
+  "actual_context_equivalence": null,
+  "actual_cuda_abi_verified": false,
+  "actual_observed_cost": null,
+  "actual_sm75_verified": false,
+  "backend_source_digest": {
+    "completed_new_units": 14,
+    "confirmed_new_bytes": 222477048,
+    "elapsed_seconds": 5.412830568006029,
+    "evaluation_posts": 0,
+    "event": "END",
+    "final_chain": "1b0c58ec51aebedb3000b99bca3c010885a0e79ab11a29e6f1eef9c0e5d725b4",
+    "final_sha256": "ee5f49ef23f475a6c0cef498fb41b9700b9819eee5144f6e97cfdc05cda06f2c",
+    "startup_authorized": false,
+    "status": "FULL-PIN-MATCH"
+  },
+  "candidate_language_changed": false,
+  "cublaslt_digest": {
+    "completed_new_units": 13,
+    "confirmed_new_bytes": 214904912,
+    "elapsed_seconds": 13.433370459999423,
+    "evaluation_posts": 0,
+    "event": "END",
+    "final_chain": "16f915816536460f68adab4036bff96ec31e80d072b66f116fdff73db0ec5eda",
+    "final_sha256": "974927b9af78cadc0412ea3ab296da791af02c2dd0de5a35b5f0fbb8dc5d0a4d",
+    "startup_authorized": false,
+    "status": "FULL-PIN-MATCH"
+  },
+  "descriptive_front": null,
+  "evaluation_posts": 0,
+  "evidence_kind": "OBSERVED-NON-INFERENCE-ENGINEERING",
+  "execution_ready": false,
+  "fidelity_constrained_front": null,
+  "frontier_status": "INCOMPLETE",
+  "full_runtime_identity_verified": false,
+  "gguf": {
+    "completed_chain": "1b6e7ce5a9e3ce8cd176de8a3605ab913e169be053160b909bb8451ee94e0fa1",
+    "evidence_limit": "Existing externally pinned local completion chain; not adversarial authentication.",
+    "execution_authorized": false,
+    "format": "GGUF-v3-LE",
+    "kv_count": 26,
+    "metadata_bytes_read": 5931190,
+    "metadata_prefix_sha256": "e7622b422ba6d98a7605202debd4ef371b23d0707c73023104ac309b523ee264",
+    "model_bytes": 2104932768,
+    "model_full_rehash_performed": false,
+    "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "selected": {
+      "general.architecture": {
+        "sha256": "a7b9a042ed47b2e33c54acf5b92815729f08e700415a38a8d744a7938f773f4c",
+        "utf8_bytes": 5
+      },
+      "qwen2.context_length": 32768,
+      "tokenizer.chat_template": {
+        "sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+        "utf8_bytes": 2509
+      },
+      "tokenizer.ggml.add_bos_token": false,
+      "tokenizer.ggml.bos_token_id": 151643,
+      "tokenizer.ggml.eos_token_id": 151645,
+      "tokenizer.ggml.merges": {
+        "count": 151387,
+        "sha256_length_prefixed_utf8_le64": "907981a313a6e78ef2223229042674a39cd4995ee4c4ed40a31b58754e82c26c"
+      },
+      "tokenizer.ggml.model": {
+        "sha256": "238f51b7c7c924fa3fe77ce7d0b214a05408df5b1ec84f9e614462017c42b005",
+        "utf8_bytes": 4
+      },
+      "tokenizer.ggml.padding_token_id": 151643,
+      "tokenizer.ggml.pre": {
+        "sha256": "a7b9a042ed47b2e33c54acf5b92815729f08e700415a38a8d744a7938f773f4c",
+        "utf8_bytes": 5
+      },
+      "tokenizer.ggml.tokens": {
+        "count": 151936,
+        "sha256_length_prefixed_utf8_le64": "8656e079473b857729cf444f772368cd6428dcd64513d46aac3f694b2f695282"
+      }
+    },
+    "server_tokenizer_template_equivalence": null,
+    "source_stat_before_after_match": true,
+    "tensor_count": 435,
+    "tensor_descriptors_or_data_read": false
+  },
+  "gpu_startup_count": 0,
+  "layout": {
+    "archive_member_provenance": null,
+    "blocked_names": [],
+    "blockers": [
+      {
+        "name": "model",
+        "type": "Missing"
+      },
+      {
+        "name": "flat-layout",
+        "type": "NotProvided"
+      }
+    ],
+    "current_payload_sha256_verified": false,
+    "evaluation_posts": 0,
+    "expected_count": 43,
+    "flat_candidate_layout_verified": false,
+    "flat_layout_verified": false,
+    "historical_inventory_verified": true,
+    "independent_placement_count": 23,
+    "independent_target_hash_evidence_count": 20,
+    "limitations": "Metadata and pinned historical evidence only; no current payload hash, loader, GPU or archive provenance verification.",
+    "loader_closure_verified": false,
+    "missing_names": [],
+    "model_completion_verified": false,
+    "model_independent_placement_verified": false,
+    "physical_isolation": false,
+    "reference_count": 20,
+    "runtime_identity_verified": false,
+    "startup_authorized": false,
+    "status": "BLOCKED",
+    "verified_count": 43
+  },
+  "loader_closure_verified": false,
+  "model": {
+    "bytes": 2104932768,
+    "completed_chain": "1b6e7ce5a9e3ce8cd176de8a3605ab913e169be053160b909bb8451ee94e0fa1",
+    "independent_placement_verified": false,
+    "metadata_sha256": "2b5a84a7e798c0b617f928c6d6557ab9190a31449c62f1a0153a858cf44a4bfd",
+    "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+  },
+  "new_failure_record": {
+    "bytes": 67,
+    "sha256": "b1d364b59681cabbc44cb09f8978428653fd61ec354bc53847eb1dc871f74a7a"
+  },
+  "old_failure_record": {
+    "bytes": 67,
+    "sha256": "b1d364b59681cabbc44cb09f8978428653fd61ec354bc53847eb1dc871f74a7a"
+  },
+  "physical_isolation_verified": false,
+  "private_record_metadata_only": {
+    "R01": {
+      "bytes": 1609,
+      "sha256": "2b5a84a7e798c0b617f928c6d6557ab9190a31449c62f1a0153a858cf44a4bfd"
+    },
+    "R02": {
+      "bytes": 6418,
+      "sha256": "a3e0e2904369f3dcde5cd4a0c83a0a4ba16ee4a658c24ac4b8df8755fdd04215"
+    },
+    "R03": {
+      "bytes": 684,
+      "sha256": "974593b04f1bc4d81e7726f67c2f4cbc86d3364619069954684337ac8a007f9c"
+    },
+    "R04": {
+      "bytes": 3605,
+      "sha256": "13b9b90b469a9253500177bb0ecca2b9b1207c7f2000a5550768b64b937ce1b1"
+    },
+    "R05": {
+      "bytes": 97,
+      "sha256": "9369583d06e06fef7e9a3c8f72ce34cecafc9da2f91d5566b4c0b3107a0ef975"
+    },
+    "R06": {
+      "bytes": 7122,
+      "sha256": "0aa679086f1816f37f4e0e9fba07f5aa1c0818b247cd6b65a1aecff2be3c715c"
+    },
+    "R07": {
+      "bytes": 7267,
+      "sha256": "eae7a627a3fb6571944d78f24698bb3a74d31392c9518ec85c4352740170b5db"
+    },
+    "R08": {
+      "bytes": 6144,
+      "sha256": "25859aa457f2511540de01b7473c1766abc9c9a40b1e221e15e0adc1190d7e9c"
+    },
+    "R09": {
+      "bytes": 2239,
+      "sha256": "619c84fc393ca4d76d0df4f6a7b435fed6b4c38ff8c8dead1aa1b1c32c2fb770"
+    },
+    "R10": {
+      "bytes": 22569,
+      "sha256": "b6c8daf77a2f244f3b17ba7835ed78deb1199a7d540486467c4c0fc67c9e0d11"
+    },
+    "R11": {
+      "bytes": 821,
+      "sha256": "cf0f032fcbba07aac965a5cf3cc9ec397c245524233b6a54d965ac288ee9e73a"
+    },
+    "R12": {
+      "bytes": 931,
+      "sha256": "f34f1799996bb69422934c266194364754bf64ec2df48ccf02e0b3c4ca578ddd"
+    }
+  },
+  "ptx": {
+    "actual_sm75_compatibility_verified": false,
+    "all_kernels_verified": false,
+    "completed_chain": "1b0c58ec51aebedb3000b99bca3c010885a0e79ab11a29e6f1eef9c0e5d725b4",
+    "compressed_bytes": 9945,
+    "evaluation_posts": 0,
+    "expanded_bytes": 99806,
+    "expanded_sha256": "80efc242738771cbd3f1c8727c2820e96cffd1169f8bfc0de74647831b0b2567",
+    "fatbin_bytes": 194591928,
+    "logical_read_bytes": 12664,
+    "native_sass_verified": false,
+    "observed_arch_field": 75,
+    "ptx_target_sm75_observed": true,
+    "schema": "E1-STATIC-PTX/1",
+    "source_bytes": 222477048,
+    "source_full_rehash_performed": false,
+    "source_full_sha256_verified": true,
+    "source_sha256": "ee5f49ef23f475a6c0cef498fb41b9700b9819eee5144f6e97cfdc05cda06f2c",
+    "startup_authorized": false
+  },
+  "recovery": {
+    "automatic_retry": false,
+    "backend_complete": false,
+    "new_chain": "74d34f39a5cb0ee4085a241a416c7c165eac1030ef9f1bd76934d6334dc9e188",
+    "new_committed_bytes": 4194304,
+    "new_exit_code": 2,
+    "new_failure_stage": "readback",
+    "new_failure_type": "TimeoutError",
+    "new_prefix_sha256": "49e0d22b9028a859faedf832b0ed62b8a2a3d4193d636e0c314a7ab4680e62d9",
+    "new_uncommitted_bytes": 4194304,
+    "old_committed_bytes": 67108864,
+    "old_exit_code": 1,
+    "old_failure_type": "TimeoutError",
+    "old_prefix_preserved": true,
+    "old_uncommitted_bytes": 16777216,
+    "remaining_bytes_from_new_commit": 218282744,
+    "uncommitted_fifth_adopted": false,
+    "verified_new_unit_io": {
+      "old_read_bytes": 4194304,
+      "source_read_bytes": 4194304,
+      "target_readback_bytes": 4194304,
+      "target_write_bytes": 4194304
+    }
+  },
+  "reference_validation": {
+    "blocked_names": [
+      "libggml-base.so"
+    ],
+    "byte_budget_deferred_names": [],
+    "evaluation_posts": 0,
+    "full_runtime_identity_verified": false,
+    "limitations": "Stat continuity is provisional, not cryptographic revalidation against privileged modification. Reference is mutable; FICLONE needs same filesystem support. No automatic retries or full identity claim.",
+    "loader_closure_verified": false,
+    "max_bytes": 33554432,
+    "missing_names": [
+      "libggml-cuda.so",
+      "libggml-rpc.so",
+      "libggml.so",
+      "libggml.so.1",
+      "libggml.so.1.1.1",
+      "libllama-batched-bench-impl.so",
+      "libllama-bench-impl.so",
+      "libllama-cli-impl.so",
+      "libllama-common.so",
+      "libllama-common.so.1",
+      "libllama-common.so.1.1.0",
+      "libllama-completion-impl.so",
+      "libllama-fit-params-impl.so",
+      "libllama-perplexity-impl.so",
+      "libllama-quantize-impl.so",
+      "libllama-server-impl.so",
+      "libllama.so",
+      "libllama.so.1",
+      "libllama.so.1.1.0",
+      "libmtmd.so",
+      "libmtmd.so.1",
+      "libmtmd.so.1.1.0",
+      "llama-server"
+    ],
+    "model_verified": false,
+    "new_unit_bytes_reserved": 23006400,
+    "new_units_attempted": 16,
+    "official_archive_member_provenance": null,
+    "pending_names": [
+      "libcublas.so.12",
+      "libcublasLt.so.12"
+    ],
+    "prior_result_trust": "LOCAL-OUTPUT-TRUST-REQUIRED; intent/record/stat checked, not authenticated proof of past hashing",
+    "reused_local_result_names": [
+      "libcudart.so.12"
+    ],
+    "selected_names": [
+      "libggml-base.so.1",
+      "libggml-base.so.1.1.1",
+      "libggml-cpu-alderlake.so",
+      "libggml-cpu-cannonlake.so",
+      "libggml-cpu-cascadelake.so",
+      "libggml-cpu-cooperlake.so",
+      "libggml-cpu-haswell.so",
+      "libggml-cpu-icelake.so",
+      "libggml-cpu-ivybridge.so",
+      "libggml-cpu-piledriver.so",
+      "libggml-cpu-sandybridge.so",
+      "libggml-cpu-sapphirerapids.so",
+      "libggml-cpu-skylakex.so",
+      "libggml-cpu-sse42.so",
+      "libggml-cpu-x64.so",
+      "libggml-cpu-zen4.so"
+    ],
+    "staged_census_verified": false,
+    "startup_authorized": false,
+    "status": "PARTIAL-CHECKPOINT-VERIFIED",
+    "verified_names": [
+      "libcudart.so.12",
+      "libggml-base.so.1",
+      "libggml-base.so.1.1.1",
+      "libggml-cpu-alderlake.so",
+      "libggml-cpu-cannonlake.so",
+      "libggml-cpu-cascadelake.so",
+      "libggml-cpu-cooperlake.so",
+      "libggml-cpu-haswell.so",
+      "libggml-cpu-icelake.so",
+      "libggml-cpu-ivybridge.so",
+      "libggml-cpu-piledriver.so",
+      "libggml-cpu-sandybridge.so",
+      "libggml-cpu-sapphirerapids.so",
+      "libggml-cpu-skylakex.so",
+      "libggml-cpu-sse42.so",
+      "libggml-cpu-x64.so",
+      "libggml-cpu-zen4.so"
+    ]
+  },
+  "resource_observation": {
+    "assessment": {
+      "evaluation_posts_authorized": false,
+      "reasons": [
+        "vram-initial",
+        "wsl-initial",
+        "host-initial"
+      ],
+      "runtime_identity_verified": false,
+      "startup_authorized": false,
+      "status": "BLOCKED"
+    },
+    "observation": {
+      "compute_capability": "7.5",
+      "dxg_present": true,
+      "gpu_name": "NVIDIA GeForce RTX 2070 SUPER",
+      "host_available_mib": 1848,
+      "model_filesystem": "ext4",
+      "vram_free_mib": 3965,
+      "vram_total_mib": 8192,
+      "wsl_available_mib": 3955
+    },
+    "single_point_only": true
+  },
+  "schema": "E1-OFFLINE-PROGRESS/4",
+  "symbols": {
+    "abi_verified": false,
+    "actual_loader_verified": false,
+    "comparison": "NAME-ONLY",
+    "consumer_import_count": 97,
+    "consumer_import_sha256": "d2c9f4c00365cdeaf629472f96390bfac6730acff3ab1df123641189f1a20950",
+    "consumer_logical_read_bytes": 206323,
+    "consumer_version_sections": {
+      ".gnu.version": {
+        "bytes": 3108,
+        "sha256": "94a00c3550715b62ac9b70be9e0b0d3e23bd204085feeb443e17e7ed0f53446f"
+      },
+      ".gnu.version_r": {
+        "bytes": 496,
+        "sha256": "43ac3dd73670e7888e53135c79281ccb3b8a8a6b4d8c6cc0c3efa4f786ddb88f"
+      }
+    },
+    "evaluation_posts": 0,
+    "limits": "Static version/SONAME candidate matching only; not loader order, relocations, transitive closure or ABI compatibility.",
+    "matched_name_count": 97,
+    "missing_global_count": 0,
+    "missing_names": [],
+    "missing_weak_count": 0,
+    "providers": [
+      {
+        "export_count": 742,
+        "export_sha256": "db7fa637ddbe0b9bd17bd12657c0d90bb094d474ca6b79238f018ee66ad59fa3",
+        "logical_read_bytes": 48123,
+        "version_sections": {
+          ".gnu.version": {
+            "bytes": 2112,
+            "sha256": "a98449eeacf7e33b0f97e9b2b1cbf588c3620e0152e0d9292cd33e6fb30606cb"
+          },
+          ".gnu.version_d": {
+            "bytes": 48,
+            "sha256": "35a8555ba6d3efe9206d6c626ab80c6b3b59475516748a40994635c88494c885"
+          },
+          ".gnu.version_r": {
+            "bytes": 400,
+            "sha256": "4bf813d687bcad0349019d9e5a7d0141315b302309bfff7e3456991215075bad"
+          }
+        }
+      },
+      {
+        "export_count": 177,
+        "export_sha256": "287909a7fc94f056c610c1eea51ad9083e9393f610412378962f5bd13761cd55",
+        "logical_read_bytes": 22925,
+        "version_sections": {
+          ".gnu.version": {
+            "bytes": 850,
+            "sha256": "5746b9714bdb3bc7bf846cad9bcd02f85b30289366c6c2f2dbeebc7848a3fc85"
+          },
+          ".gnu.version_d": {
+            "bytes": 48,
+            "sha256": "46b64cf27564b2823bea70450a2dcc3c0de665529feb72c8369fbec1cf3b7ece"
+          },
+          ".gnu.version_r": {
+            "bytes": 416,
+            "sha256": "f9eecce85f2d59ccf9ff0bb07278ee7e4ef40e298a5f6832dbc2f8afaee0072a"
+          }
+        }
+      },
+      {
+        "export_count": 435,
+        "export_sha256": "8150b0a128acc884972060f53a1e3218a62393b1b039ee566b8fae45ea0c316c",
+        "logical_read_bytes": 31371,
+        "version_sections": {
+          ".gnu.version": {
+            "bytes": 1184,
+            "sha256": "abb24fa4c213ce41040342a748edd6dafd793bd8e1f0de02512633c41559f7b1"
+          },
+          ".gnu.version_d": {
+            "bytes": 48,
+            "sha256": "e05043ae9a778b4a14aac7e113f7e119ab6d8890100c96191ae5b3eda73f581c"
+          },
+          ".gnu.version_r": {
+            "bytes": 256,
+            "sha256": "dc4d7886f4738ba493406f077582fbc1ec492695d894722c716e9280d47b4e73"
+          }
+        }
+      },
+      {
+        "export_count": 709,
+        "export_sha256": "ce54a2bc77b0a25a9514b4e9eb59af63ab5e278aab14d4f4c6f68532624d30e1",
+        "logical_read_bytes": 38204,
+        "version_sections": {
+          ".gnu.version": {
+            "bytes": 1472,
+            "sha256": "3f6844280e5070dd8a6097eb20678423ec5cc164f87f760aea2d1afb3d8cd8b0"
+          },
+          ".gnu.version_r": {
+            "bytes": 96,
+            "sha256": "d9baa16581f17a958815371b55b25e3967339fcbf3b7e50f5d14baf680cab5ad"
+          }
+        }
+      }
+    ],
+    "qualified_import_count": 97,
+    "qualified_import_sha256": "84cb6afb7586c0f07cf5ac799bfa24a663b1de181552bb25ad9bd0a94792f9dc",
+    "qualified_matched_count": 97,
+    "qualified_missing": [],
+    "qualified_providers": [
+      {
+        "export_count": 742,
+        "export_sha256": "4772456c5040f16a5cf7cd23131b62a114d0b84ce10e769977fac1d3984d3794",
+        "isolated": null,
+        "provider_class": "EXPLICIT-LOCAL-CANDIDATE",
+        "soname": "libcublas.so.12"
+      },
+      {
+        "export_count": 177,
+        "export_sha256": "2637b985651fad63453e65b404491b0eaa5361c13581e1490b3e7111f308bc90",
+        "isolated": null,
+        "provider_class": "EXPLICIT-LOCAL-CANDIDATE",
+        "soname": "libcublasLt.so.12"
+      },
+      {
+        "export_count": 435,
+        "export_sha256": "862cae6a8e08527353d5ba4bdb9001d4e00d80f757288c762195f27709d1f86d",
+        "isolated": null,
+        "provider_class": "EXPLICIT-LOCAL-CANDIDATE",
+        "soname": "libcudart.so.12"
+      },
+      {
+        "export_count": 709,
+        "export_sha256": "04cc6ccee68003e52de6e20140fe6cf4c34d462259cba0c14e0c6d21c202e9bb",
+        "isolated": false,
+        "provider_class": "WSL-HOST-SYSTEM",
+        "soname": "libcuda.so.1"
+      }
+    ],
+    "schema": "E1-CUDA-SYMBOL-NAMES/1",
+    "startup_authorized": false,
+    "symbol_versions_verified": true,
+    "version_comparison": "STATIC-NAME-VERSION-SONAME"
+  }
+}
