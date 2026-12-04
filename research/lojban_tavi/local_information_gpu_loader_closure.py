@@ -11,10 +11,10 @@ from . import local_information_gpu_fatbin as elf
 
 SYSTEM_PROVIDER=Path("/usr/lib/wsl/lib/libcuda.so.1")
 HOST_STANDARD={Path("/usr/lib/x86_64-linux-gnu")/n:
-               ("libstdc++.so.6" if n=="libstdc++.so.6.0.33" else n)
+               ({"libstdc++.so.6.0.33":"libstdc++.so.6","libgomp.so.1.0.0":"libgomp.so.1"}.get(n,n))
                for n in ("libc.so.6","libm.so.6","libstdc++.so.6.0.33",
                          "libgcc_s.so.1","libpthread.so.0","libdl.so.2",
-                         "librt.so.1","ld-linux-x86-64.so.2","libcrypto.so.3","libssl.so.3")}
+                         "librt.so.1","ld-linux-x86-64.so.2","libcrypto.so.3","libssl.so.3","libgomp.so.1.0.0")}
 HOST_NAMES=frozenset(HOST_STANDARD.values())|{"libcuda.so.1"}
 ORIGIN=("$ORIGIN","${ORIGIN}")
 MAX_NODES=128
