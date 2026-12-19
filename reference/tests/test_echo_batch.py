@@ -65,6 +65,29 @@ class BatchTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 logic.encode_requests(bad)
 
+    def test_compact_codec(self):
+        from research.tavi import echo_batch_codec as codec
+
+        ops = tuple(logic.WORDS)
+        codes, groups = echo_batch.tables(ops)
+        for syllables in product(logic.ALPHABET, repeat=3):
+            word = "".join(syllables)
+            if word in groups:
+                group = codec.decode_group(word, ops)
+                self.assertEqual(group, groups[word])
+                self.assertEqual(codec.encode_group(group, ops), word)
+            else:
+                with self.assertRaises(ValueError):
+                    codec.decode_group(word, ops)
+        for index in (False, 1.0, -1, 4):
+            with self.assertRaises(ValueError):
+                codec.encode_group((("use", (index, "all", "and")),) * 2, ops)
+        for bad in ("ka", "kaka", "kakaka!", "xakaka"):
+            with self.assertRaises(ValueError):
+                codec.decode_group(bad, ops)
+        with self.assertRaises(ValueError):
+            codec.encode_group((next(iter(codes))[0], next(reversed(codes))[0]), ops)
+
     def test_truth(self):
         requests = run(0, 8) + run(1, 2)
         text = logic.encode_requests(requests)
