@@ -1,0 +1,117 @@
+"""Echo Logic 0.1 — 閉じた命題の前置文法と列末検査。公開実験。
+
+列 = 発話+ 検査音節。発話 = 命題 | 単独質問。
+命題 = 既存の断定 | nanana 命題 | tatata 命題 命題 | sasasi 命題 命題。
+順に外側否定・連言・選言。#174 の語形を保ち、演算子は未使用の
+3音節語を使う。量化子の変数は葉ごとに閉じ、葉間で共有しない。
+例 nananakatama は kata 全体の否定。末尾 ma が検査音節。
+API は発話ごとに前置順の平坦なトークン列を渡す。深さ制限は設けない。
+
+列末は外部で既知。GF(16) で左から h ← 2h + 記号番号、初期値0。
+最後に 2h を送ると検査音節を含む最終値は0。単置換の差は非零値に
+2の冪を掛けたもの、異なる隣接音節の交換ならさらに (2+1) 倍で
+共に非零。終端まで発話を確定しない。挿入・削除・多重誤り・
+任意距離の交換・自動訂正・真正性は保証しない。旧列と自動判別しない。
+"""
+
+from . import echo, echo_stream, compound_scope
+from .compact import ALPHABET
+from .scope_code import mul2
+
+OPS = {"not": "nanana", "and": "tatata", "or": "sasasi"}
+WORDS = {v: k for k, v in OPS.items()}
+
+
+def _residue(text):
+    value = 0
+    for i in range(0, len(text), 2):
+        value = mul2(value) ^ ALPHABET.index(text[i:i+2])
+    return value
+
+
+def _group(tokens):
+    result = []
+    current = []
+    slots = 1
+    for token in tokens:
+        if isinstance(token, str):
+            if token not in OPS:
+                raise ValueError("unknown operator")
+            slots += int(token != "not")
+        else:
+            if (type(token) is not tuple or len(token) != 2
+                    or type(token[1]) is not tuple or len(token[1]) != 5):
+                raise ValueError("expected a typed leaf")
+            kind, meaning = token
+            if kind == "simple" and meaning[0] == "ask" and current:
+                raise ValueError("embedded question")
+            slots -= 1
+        current.append(token)
+        if slots == 0:
+            result.append(tuple(current))
+            current = []
+            slots = 1
+    if current or not result:
+        raise ValueError("empty or incomplete expression")
+    return tuple(result)
+
+
+def encode(messages):
+    parts = []
+    for message in messages:
+        tokens = tuple(message)
+        if len(_group(tokens)) != 1:
+            raise ValueError("expected one expression per message")
+        for token in tokens:
+            parts.append(OPS[token] if isinstance(token, str)
+                         else echo_stream.encode([token]))
+    if not parts:
+        raise ValueError("empty stream")
+    body = "".join(parts)
+    return body + ALPHABET[mul2(_residue(body))]
+
+
+def decode(text):
+    if not isinstance(text, str) or len(text) < 6 or len(text) % 2 or _residue(text):
+        raise ValueError("invalid frame")
+    body = text[:-2]
+    tokens = []
+    pos = 0
+    while pos < len(body):
+        word = body[pos:pos+6]
+        if word in WORDS:
+            tokens.append(WORDS[word])
+            pos += 6
+            continue
+        try:
+            simple = echo.decode(body[pos:pos+4])
+        except ValueError:
+            tokens.append(echo_stream.decode(word)[0])
+            pos += 6
+        else:
+            tokens.append(("simple", simple))
+            pos += 4
+    return _group(tokens)
+
+
+def interpret(text, domains, relations, mask):
+    """Return (speech act, truth of proposition) for each message."""
+    result = []
+    for tokens in decode(text):
+        values = []
+        act = "assert"
+        for token in reversed(tokens):
+            if token == "not":
+                values.append(not values.pop())
+            elif token in ("and", "or"):
+                left, right = values.pop(), values.pop()
+                values.append(left and right if token == "and" else left or right)
+            else:
+                kind, meaning = token
+                if kind == "simple":
+                    act, truth = echo.interpret(echo.encode(*meaning), domains, relations)
+                else:
+                    truth = compound_scope.evaluate(meaning, mask)
+                values.append(truth)
+        result.append((act, values.pop()))
+    return tuple(result)
