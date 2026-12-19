@@ -12,10 +12,14 @@ SUITES = ("reference", "specification", "comparison", "archive", "parity", "targ
 ALL = frozenset(SUITES)
 
 
+# Standalone, self-checking scripts without downstream consumers.
+STANDALONE = ("research/lojban_tavi/world_axis_coverage.py",)
+
+
 def select(paths):
     selected = set()
     for path in paths:
-        if path in ("README.md", "CONTRIBUTING.md"):
+        if path in STANDALONE or path in ("README.md", "CONTRIBUTING.md"):
             continue
         if path.startswith("research/target_use/"):
             selected.add("target_use")
@@ -95,6 +99,10 @@ def main():
         selected, reason = route(os.environ["GITHUB_EVENT_NAME"], event, os.environ["GITHUB_SHA"])
     except (OSError, ValueError, KeyError, TypeError):
         selected, reason = ALL, "event-unavailable-full"
+    # Run the cheap controls even on full runs. A missing file fails closed.
+    import sys
+    for script in STANDALONE:
+        subprocess.run([sys.executable, "-I", "-B", script], check=True, timeout=15)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         for suite in SUITES:
             print(f"{suite}={'true' if suite in selected else 'false'}", file=out)
