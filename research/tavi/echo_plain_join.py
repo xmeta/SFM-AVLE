@@ -1,4 +1,4 @@
-"""Echo Plain Join 0.2 — 同一対象に対する条件を前置記法で合成する。
+"""Echo Plain Join 0.3 — 同一対象に対する条件を前置記法で合成する。
 
 列 = (式 外側+)+ 検査音節。式 = 基本概念 | ra 式 式 | ri 式 式。
 #179 の a（かつ）と i（または）を踏襲する。基本概念は従来の2音節。
@@ -13,6 +13,10 @@ recall=True では、現在を含む最近の異なる式を最大3個、列内�
 等しさは語順・括弧を含む構造で判定する。個体や真理値への参照はない。
 明示的な再提示も受理するので旧列はそのまま読める。旧復号器は短縮語を拒否。
 正しい検査音節を伴う合法な参照の言い間違いは検出できない。
+fixed=True は先頭の fa を標識とし、最初の異なる2式を列内で fa, fi に
+固定する。A B C fa fi は A B C A B。呼び出しても対応は動かない。
+現在の式は外側だけで繰り返すので、その部分には選択誤りが伝播する。
+他の方式と同時に指定できない。終端検査は標識も含む。
 API の式は前置順の平坦なタプル。例 ("and", D, E)。葉は #179 の4項組。
 """
 
@@ -54,15 +58,27 @@ def _remember(history, expr):
     del history[3:]
 
 
-def encode(requests, *, recall=False):
+def _bind(names, expr):
+    if len(names) < 2 and expr not in names:
+        names.append(expr)
+
+
+def encode(requests, *, recall=False, fixed=False):
+    if fixed and recall:
+        raise ValueError("conflicting reference modes")
+    names = []
     history = []
     parts = []
     for expr, context in requests:
         if not history or expr != history[0]:
-            if recall and expr in history:
+            if fixed and expr in names:
+                parts.append(_REFERENCES[names.index(expr)])
+            elif recall and expr in history:
                 parts.append(_REFERENCES[history.index(expr) - 1])
             else:
                 parts.append(_header(expr))
+            if fixed:
+                _bind(names, expr)
             if recall:
                 _remember(history, expr)
             else:
@@ -70,20 +86,33 @@ def encode(requests, *, recall=False):
         parts.append(base.CONTEXTS[lex.CONTEXTS.index(context)])
     if not parts:
         raise ValueError("empty frame")
-    body = "".join(parts)
+    body = ("fa" if fixed else "") + "".join(parts)
     return body + logic.ALPHABET[logic.mul2(logic._residue(body))]
 
 
-def decode(text, *, recall=False):
+def decode(text, *, recall=False, fixed=False):
+    if fixed and recall:
+        raise ValueError("conflicting reference modes")
     if not isinstance(text, str) or len(text) < 8 or len(text) % 2 or logic._residue(text):
         raise ValueError("invalid frame")
     body = text[:-2]
+    if fixed:
+        if not body.startswith("fa") or len(body) == 2:
+            raise ValueError("missing fixed frame")
+        body = body[2:]
+    names = []
     rows = []
     history = []
     pos = 0
     while pos < len(body):
         first = body[pos:pos+2]
-        if recall and first in _REFERENCES:
+        if fixed and first in _REFERENCES:
+            index = _REFERENCES.index(first)
+            if index >= len(names):
+                raise ValueError("undefined fixed reference")
+            expr = names[index]
+            pos += 2
+        elif recall and first in _REFERENCES:
             index = _REFERENCES.index(first) + 1
             if index >= len(history):
                 raise ValueError("missing antecedent")
@@ -111,6 +140,8 @@ def decode(text, *, recall=False):
             raise ValueError("redundant expression")
         if body[pos:pos+2] not in base.CONTEXTS:
             raise ValueError("missing outer context")
+        if fixed:
+            _bind(names, expr)
         if recall:
             _remember(history, expr)
         while body[pos:pos+2] in base.CONTEXTS:
@@ -132,13 +163,13 @@ def _extension(expr, mask):
     return stack.pop()
 
 
-def interpret(text, mask, *, recall=False):
+def interpret(text, mask, *, recall=False, fixed=False):
     if type(mask) is not int or not 0 <= mask < 256:
         raise ValueError("invalid world")
     s = (mask >> 2) & 3
     previous = None
     result = []
-    for expr, (q, op) in decode(text, recall=recall):
+    for expr, (q, op) in decode(text, recall=recall, fixed=fixed):
         if expr != previous:
             d = _extension(expr, mask)
             previous = expr
