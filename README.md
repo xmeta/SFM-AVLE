@@ -29,6 +29,14 @@ SFM-AVLEは候補言語・論理処理系から独立した評価規格です。
 
 外部論理検証器を利用した既存実験は任意の補助証拠です。特定処理系の接続・保守は本規格の受入条件ではありません。
 
+## Language candidate recommendation
+
+- [言語規格化に向けた推奨候補の整理（ドラフト）](./research/tavi/CANDIDATE_SPEC_RECOMMENDATION.md) — 形式証拠・有限全数検査にもとづく二層プロファイル構成（`Tavi 0.1` + `Echo Refer 0.1` コア / 機械間コンパクト符号）の提案。
+
+## License & Citation
+
+This repository is licensed under the [MIT License](./LICENSE). Citation metadata is available in [`CITATION.cff`](./CITATION.cff).
+
 ## Development workflow
 
 This repository uses **GitHub Flow**.

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "SFM-AVLE: Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages"
+message: "If you use this specification, reference harness, or research artifacts, please cite it using the metadata below."
+type: software
+authors:
+  - alias: xmeta
+repository-code: "https://github.com/xmeta/SFM-AVLE"
+url: "https://github.com/xmeta/SFM-AVLE"
+license: MIT
+abstract: >-
+  Scientific Framework for Measuring Artificial, Verification, and Co-reasoning
+  Languages, providing versioned evaluation specifications, construct-validation
+  suites, an executable reference harness, and finite formal language benchmarks.
