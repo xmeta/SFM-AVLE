@@ -19,7 +19,7 @@ API は発話ごとに前置順の平坦なトークン列を渡す。深さ制�
 
 from . import echo, echo_stream, compound_scope
 from . import echo_lexicon as lex, defined_concept
-from . import echo_batch
+from . import echo_batch, echo_batch_codec as codec
 from .compact import ALPHABET
 from .scope_code import mul2
 
@@ -94,8 +94,9 @@ def encode(messages):
 
 def encode_requests(requests):
     groups = echo_batch.plan(requests)
-    codes, _ = echo_batch.tables(tuple(WORDS))
-    body = "".join(lex.FORMS[g[0]] if len(g) == 1 else codes[g] for g in groups)
+    operators = tuple(WORDS)
+    body = "".join(lex.FORMS[g[0]] if len(g) == 1 else codec.encode_planned(g, operators)
+                   for g in groups)
     return body + ALPHABET[mul2(_residue(body))]
 
 
@@ -121,10 +122,7 @@ def decode(text):
             try:
                 tokens.append(echo_stream.decode(word)[0])
             except ValueError:
-                _, groups = echo_batch.tables(tuple(WORDS))
-                if word not in groups:
-                    raise ValueError("unknown word") from None
-                tokens.append(_Batch(groups[word]))
+                tokens.append(_Batch(codec.decode_group(word, tuple(WORDS))))
             pos += 6
         else:
             tokens.append(("simple", simple))
