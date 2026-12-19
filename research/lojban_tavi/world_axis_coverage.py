@@ -16,6 +16,10 @@
 従って最小値3は不可能。下記で2の達成可能性と全候補数を検算する。
 同じ真理パターンの具体的な世界は代表1件にまとめ、世界の順序は区別する。これは実世界の抽出確率
 ではない。公開済み世界の除外、独立性、順序、予算、gold点検は別条件。
+さらに述語×方向の4関係について、二世界それぞれの作用域別真理値を
+連結した列が全て異なることを提案する。これなら関係を固定的に
+取り違えると少なくとも一つの世界・作用域で誤る。世界に応じて
+取り違えを変える場合や、他の属性も同時に変える誤りは保証外。
 既存契約・採点・受入状態は変更しない。
 
 Run: python research/lojban_tavi/world_axis_coverage.py
@@ -54,22 +58,30 @@ def analyze():
     edges = list(map(changes, worlds))
     minima = [min(counts(e)) for e in edges]
     histogram = Counter()
+    distinct = Counter()
     for i, left in enumerate(edges):
         for j, right in enumerate(edges):
             if i != j and all(a | b == 15 for a, b in zip(left, right)):
-                histogram[min(minima[i], minima[j])] += 1
+                minimum = min(minima[i], minima[j])
+                histogram[minimum] += 1
+                if minimum == 2:
+                    # A swap of two identical columns is invisible in both
+                    # worlds for every scope and either polarity.
+                    columns = set(zip(worlds[i], worlds[j]))
+                    distinct[len(columns)] += 1
 
     # Public fixture from local_information_prospective_bridge.public_fixture.
     fixture = ((15, 0, 0, 15), (6, 9, 9, 6))
     public = [changes(tuple(map(signature, row))) for row in fixture]
     expected = {(False, False): 7, (True, False): 2, (True, True): 7}
-    if (classes != expected or histogram != {0: 4, 1: 16, 2: 12}
+    if (distinct != {2: 4, 4: 8} or classes != expected or histogram != {0: 4, 1: 16, 2: 12}
             or list(map(counts, public)) != [(4, 4, 0), (0, 0, 4)]
             or any(a | b != 15 for a, b in zip(*public))):
         raise ValueError("Unexpected finite design or public control")
     return {"axes": ["predicate", "direction", "scope"],
             "public_changed_pairs_out_of_four": list(map(counts, public)),
             "ordered_signature_pairs_by_minimum": dict(sorted(histogram.items())),
+            "distinct_relations_at_minimum_two": dict(sorted(distinct.items())),
             "best_minimum": max(histogram)}
 
 
