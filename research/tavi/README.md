@@ -36,3 +36,13 @@ PYTHONPATH=reference python -m unittest discover -s research/tavi -p 'test_*.py'
 ```
 
 ロジバンとの対称な対象共有・対象明示の比較と、16単音節記号の符号対照は [Issue #73 の再現検証](../lojban_tavi/README.md) にある。
+
+## 主な関連ドキュメント・実装（案内）
+
+| ファイル | 内容 |
+|---|---|
+| [LANGUAGE.md](LANGUAGE.md) | Tavi 0.1 の文法・意味・発音仕様 |
+| [CANDIDATE_SPEC_RECOMMENDATION.md](CANDIDATE_SPEC_RECOMMENDATION.md) | 二層プロファイル構成の推奨案（規格化ドラフト） |
+| [SPEC_V1_DRAFT.md](SPEC_V1_DRAFT.md) | Tavi / Echo 統合言語仕様ドラフト（v1.0.0-draft・EBNF） |
+| `echo_refer.py` | Echo Refer 0.1 / 0.2（個体の一意導入・再参照・確認質問） |
+| `echo_refer_compact.py` | Echo Refer 0.2 Compact（述語束 1 音節化・最大 54.5% 削減） |
