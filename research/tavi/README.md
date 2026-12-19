@@ -41,6 +41,7 @@ PYTHONPATH=reference python -m unittest discover -s research/tavi -p 'test_*.py'
 
 | ファイル | 内容 |
 |---|---|
+| [THE_COMPLETE_TAVI_LANGUAGE.md](THE_COMPLETE_TAVI_LANGUAGE.md) | **CLL 形式の完全版リファレンス（音韻・形態・統語・意味・語用・符号）** |
 | [LANGUAGE.md](LANGUAGE.md) | Tavi 0.1 の文法・意味・発音仕様 |
 | [CANDIDATE_SPEC_RECOMMENDATION.md](CANDIDATE_SPEC_RECOMMENDATION.md) | 二層プロファイル構成の推奨案（規格化ドラフト） |
 | [SPEC_V1_DRAFT.md](SPEC_V1_DRAFT.md) | Tavi / Echo 統合言語仕様ドラフト（v1.0.0-draft・EBNF） |
