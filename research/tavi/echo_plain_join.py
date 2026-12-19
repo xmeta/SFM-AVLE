@@ -90,6 +90,27 @@ def encode(requests, *, recall=False, fixed=False):
     return body + logic.ALPHABET[logic.mul2(logic._residue(body))]
 
 
+def read_expression(body, pos):
+    """Read one prefix expression at a validated CV boundary."""
+    tokens = []
+    slots = 1
+    while slots:
+        cv = body[pos:pos+2]
+        pos += 2
+        if cv in WORDS:
+            tokens.append(WORDS[cv])
+            slots += 1
+        else:
+            if len(cv) != 2 or pos+2 > len(body):
+                raise ValueError("missing operand")
+            inner = lex.CONTEXTS[base.CONTEXTS.index(body[pos:pos+2])]
+            pos += 2
+            tokens.append(inner + (base.DIRECTIONS["ai".index(cv[1])],
+                                   base.NEGATIONS["pmns".index(cv[0])]))
+            slots -= 1
+    return tuple(tokens), pos
+
+
 def decode(text, *, recall=False, fixed=False):
     if fixed and recall:
         raise ValueError("conflicting reference modes")
@@ -119,23 +140,7 @@ def decode(text, *, recall=False, fixed=False):
             expr = history[index]
             pos += 2
         else:
-            tokens = []
-            slots = 1
-            while slots:
-                cv = body[pos:pos+2]
-                pos += 2
-                if cv in WORDS:
-                    tokens.append(WORDS[cv])
-                    slots += 1
-                else:
-                    if len(cv) != 2 or pos+2 > len(body):
-                        raise ValueError("missing operand")
-                    inner = lex.CONTEXTS[base.CONTEXTS.index(body[pos:pos+2])]
-                    pos += 2
-                    tokens.append(inner + (base.DIRECTIONS["ai".index(cv[1])],
-                                           base.NEGATIONS["pmns".index(cv[0])]))
-                    slots -= 1
-            expr = tuple(tokens)
+            expr, pos = read_expression(body, pos)
         if rows and expr == rows[-1][0]:
             raise ValueError("redundant expression")
         if body[pos:pos+2] not in base.CONTEXTS:
