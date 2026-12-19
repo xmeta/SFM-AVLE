@@ -17,6 +17,15 @@ class EchoTest(unittest.TestCase):
             text = encode(*meaning)
             self.assertEqual(len(text), 4)
             self.assertEqual(decode(text), meaning)
+            swapped = text[2:] + text[:2]
+            if swapped != text:
+                errors["changed_order"] += 1
+                try:
+                    decode(swapped)
+                except ValueError:
+                    pass
+                else:
+                    errors["silent_order"] += 1
             for pos in (0, 2):
                 old = text[pos:pos+2]
                 self.assertIn(old, ALPHABET)
@@ -36,13 +45,14 @@ class EchoTest(unittest.TestCase):
                     if decode is echo.decode:
                         self.assertEqual(result[1:4], meaning[1:4])
                         self.assertNotEqual(result[0] != meaning[0], result[4] != meaning[4])
-        return tuple(errors[k] for k in ("total", "single", "silent", "silent_single"))
+        return tuple(errors[k] for k in ("total", "single", "silent", "silent_single",
+                                         "changed_order", "silent_order"))
 
     def test_substitutions(self):
         self.assertEqual(self.census(partial(scope_code.encode, "scope-2"),
                                      partial(scope_code.decode, "scope-2")),
-                         (960, 512, 512, 288))
-        self.assertEqual(self.census(echo.encode, echo.decode), (960, 512, 64, 0))
+                         (960, 512, 512, 288, 30, 2))
+        self.assertEqual(self.census(echo.encode, echo.decode), (960, 512, 64, 0, 32, 0))
 
     def test_semantics(self):
         for act, p, d, s, n in product(("assert", "ask"), ("see", "help"),
@@ -53,8 +63,8 @@ class EchoTest(unittest.TestCase):
                                  (act, oracle(s, n, mask)))
 
     def test_examples_and_rejections(self):
-        for text, act, n in (("kaka", "assert", False), ("nika", "assert", True),
-                             ("kani", "ask", False)):
+        for text, act, n in (("kata", "assert", False), ("nita", "assert", True),
+                             ("kasi", "ask", False)):
             self.assertEqual(echo.decode(text), (act, "see", "xy", "xy", n))
         for text in (None, "", "ka", "kakaa", "kaki", "xaka", "kuka", "kaka "):
             with self.assertRaises(ValueError):
