@@ -3,12 +3,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ci_select import ALL, select, route
+from ci_select import STANDALONE, ALL, select, route
 
 
 class SelectionTest(unittest.TestCase):
     def test_leaf_and_shared_paths(self):
         cases = [
+            ([STANDALONE[0]], set()),
+            ([STANDALONE[0], "reference/tests/test_scope.py"], {"reference"}),
+            ([STANDALONE[0] + ".bak"], {"reference", "comparison"}),
             (["README.md"], set()),
             (["research/target_use/example.json"], {"target_use"}),
             (["reference/tests/test_scope.py"], {"reference"}),
