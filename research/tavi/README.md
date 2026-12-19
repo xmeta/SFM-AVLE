@@ -28,11 +28,11 @@ SFM-AVLE-BOUNDED/1.0.0。比較契約は [SIGNED-CONJUNCTION-8/1.0](contract.jso
 
 [結果JSON](results.json) に共有の評価器、通常形の文解釈器、圧縮実装のソースサイズを記録した。固定長の処理は評価器と圧縮実装の意味番号処理を使う。これらは配布物のサイズであり、最小復号器サイズや人の習得費用は未測定。未知課題での理解、人間・AIの共推論、聞き取り、SFM-AVLEのRequired指標が未測定のため、総合CLQI・認証・一般の人工言語間の総合順位は未確定である。
 
-リポジトリ直下で以下を実行すると、公開された全意味の再評価と、例文・エラー処理の回帰検査ができる。外部ライブラリは不要。
+リポジトリ直下で以下を実行すると、公開された全意味の再評価と、例文・エラー処理の回帰検査ができる。外部ライブラリは不要（`scope_audit.py` の参照には `PYTHONPATH=reference` または `pip install -e reference` が必要）。
 
 ```sh
 python research/tavi/evaluate.py
-python -m unittest discover -s research/tavi -p 'test_*.py'
+PYTHONPATH=reference python -m unittest discover -s research/tavi -p 'test_*.py'
 ```
 
 ロジバンとの対称な対象共有・対象明示の比較と、16単音節記号の符号対照は [Issue #73 の再現検証](../lojban_tavi/README.md) にある。
