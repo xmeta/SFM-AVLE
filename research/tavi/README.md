@@ -46,3 +46,5 @@ PYTHONPATH=reference python -m unittest discover -s research/tavi -p 'test_*.py'
 | [SPEC_V1_DRAFT.md](SPEC_V1_DRAFT.md) | Tavi / Echo 統合言語仕様ドラフト（v1.0.0-draft・EBNF） |
 | `echo_refer.py` | Echo Refer 0.1 / 0.2（個体の一意導入・再参照・確認質問） |
 | `echo_refer_compact.py` | Echo Refer 0.2 Compact（述語束 1 音節化・最大 54.5% 削減） |
+| `echo_confirmation.py` | Echo Refer 確認プロトコル（保留・決選・確定前撤回、`#193`） |
+| [SCOPE_ORACLE.md](SCOPE_ORACLE.md) | 量化順序・方向を識別する 5 世界最小パネルと全数オラクル（`#194`） |
