@@ -1,6 +1,7 @@
-"""Echo Logic 0.1 — 閉じた命題の前置文法と列末検査。公開実験。
+"""Echo Logic 0.2 — 閉じた命題の前置文法と列末検査。公開実験。
 
-列 = 発話+ 検査音節。発話 = 命題 | 単独質問。
+列 = 発話+ 検査音節。発話 = 命題 | 単独質問 | 概念定義。
+命題には echo_lexicon の use / inline も含む。
 命題 = 既存の断定 | nanana 命題 | tatata 命題 命題 | sasasi 命題 命題。
 順に外側否定・連言・選言。#174 の語形を保ち、演算子は未使用の
 3音節語を使う。量化子の変数は葉ごとに閉じ、葉間で共有しない。
@@ -15,6 +16,7 @@ API は発話ごとに前置順の平坦なトークン列を渡す。深さ制�
 """
 
 from . import echo, echo_stream, compound_scope
+from . import echo_lexicon as lex, defined_concept
 from .compact import ALPHABET
 from .scope_code import mul2
 
@@ -40,7 +42,8 @@ def _group(tokens):
             slots += int(token != "not")
         else:
             if (type(token) is not tuple or len(token) != 2
-                    or type(token[1]) is not tuple or len(token[1]) != 5):
+                    or type(token[1]) is not tuple
+                    or (token[0] not in lex.KINDS and len(token[1]) != 5)):
                 raise ValueError("expected a typed leaf")
             kind, meaning = token
             if kind == "simple" and meaning[0] == "ask" and current:
@@ -58,13 +61,19 @@ def _group(tokens):
 
 def encode(messages):
     parts = []
-    for message in messages:
-        tokens = tuple(message)
+    frames = tuple(tuple(message) for message in messages)
+    for tokens in frames:
         if len(_group(tokens)) != 1:
             raise ValueError("expected one expression per message")
+    lex.resolve(frames)
+    for tokens in frames:
         for token in tokens:
-            parts.append(OPS[token] if isinstance(token, str)
-                         else echo_stream.encode([token]))
+            if isinstance(token, str):
+                parts.append(OPS[token])
+            elif token[0] in lex.KINDS:
+                parts.append(lex.FORMS[token])
+            else:
+                parts.append(echo_stream.encode([token]))
     if not parts:
         raise ValueError("empty stream")
     body = "".join(parts)
@@ -79,6 +88,10 @@ def decode(text):
     pos = 0
     while pos < len(body):
         word = body[pos:pos+6]
+        if word in lex.WORDS:
+            tokens.append(lex.WORDS[word])
+            pos += 6
+            continue
         if word in WORDS:
             tokens.append(WORDS[word])
             pos += 6
@@ -91,13 +104,19 @@ def decode(text):
         else:
             tokens.append(("simple", simple))
             pos += 4
-    return _group(tokens)
+    frames = _group(tokens)
+    lex.resolve(frames)
+    return frames
 
 
-def interpret(text, domains, relations, mask):
-    """Return (speech act, truth of proposition) for each message."""
+def interpret(text, domains, relations, mask, *, concept_mask=None):
+    """Return (speech act, truth of proposition) for each non-definition."""
     result = []
-    for tokens in decode(text):
+    frames = decode(text)
+    resolved = lex.resolve(frames)
+    for tokens in frames:
+        if tokens[0][0] in ("define", "join"):
+            continue
         values = []
         act = "assert"
         for token in reversed(tokens):
@@ -108,7 +127,9 @@ def interpret(text, domains, relations, mask):
                 values.append(left and right if token == "and" else left or right)
             else:
                 kind, meaning = token
-                if kind == "simple":
+                if kind in ("use", "inline"):
+                    truth = defined_concept.evaluate(resolved[token], concept_mask)
+                elif kind == "simple":
                     act, truth = echo.interpret(echo.encode(*meaning), domains, relations)
                 else:
                     truth = compound_scope.evaluate(meaning, mask)
