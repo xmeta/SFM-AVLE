@@ -1,50 +1,71 @@
 # SFM-AVLE
 
-Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages.
+**Scientific Framework for Measuring Artificial, Verification, and Co-reasoning Languages**
 
-人工言語・論理言語・制御自然言語・人間–AI共推論言語を、再現可能な形式試験・人間実験・AI実験・統計的手続きによって評価するための研究候補標準です。
+人工言語・論理言語・制御自然言語・人間–AI 共推論言語を、再現可能な形式試験・人間実験・AI 実験・統計的手続きで評価するための研究候補標準です。評価対象から独立した規格として設計しており、特定候補の得点を上げるために基準を変更しません。
 
-## Current specification
+## クイックスタート
 
-AsciiDoc is the normative source format. `SFM-AVLE_3.8.0.adoc` is the entry point and includes the chapter files under `spec/3.8.0/`.
+リポジトリ直下から以下のコマンドで、主要な検証とテストを実行できます（外部ライブラリは不要、Python 3.11 以上）。
 
-- [SFM-AVLE 3.8.0](./SFM-AVLE_3.8.0.adoc) — Research Candidate Standard
-- Canonical calibration manifests: `spec/3.8.0/calibration/` (`CR-T/5.0.0`, `CR-S/5.0.0`, `AV-M/4.0.0`, `IL-A/4.0.1`; portable certification identity + `AI-CERT-BENCH/1.0.0`)
-- Framework construct-validation reference suite: `validation/` (synthetic `CVL-1` evidence only)
-- Executable reference benchmark/scoring harness: `reference/` (non-normative; targets SFM-AVLE 3.8.0, including hidden-seed commitment/audit and portable certification support)
+```sh
+# 構成妥当性検証（合成 CVL-1 スイート）
+python3 validation/run_validation.py --check
 
-## 最新の仕様候補 3.9.0-rc.5
+# Tavi / Echo 系の単体テスト
+PYTHONPATH=reference:. python3 -m unittest discover -s research/tavi -p 'test_*.py'
 
-- [SFM-AVLE 3.9.0-rc.5](./SFM-AVLE_3.9.0.adoc) — §22Bで比較の不確実性・外的妥当性契約、§22Cで意味仮説の識別可能性、§22Dで比較条件を限定した最適性、§22Eで語彙生成・意味合成、§11Bで形式的相互運用性とエコシステム依存の性能の分離を扱う。認証基準は3.8.0。
-- [Target-use / 外的妥当性の限定研究実装](./research/target_use/README.md) — 実利用への外挿は未実証。
-- [Diagnostic reference implementation](./reference/DIAGNOSTICS.md) — independent-cluster comparison and conservative fidelity frontier.
-- [§22Eの仕様と再現例](./research/lexgen/README.md) — Tavi、ロジバン、句と共有符号の比較。
-- [Tavi 0.1 の言語仕様と比較結果](./research/tavi/README.md) — §22Dを使い、意味の完全復元と一語の通信費の下界を全数検査した例。
+# Echo Refer 0.1 / 0.2 Compact の全数検証
+PYTHONPATH=. python3 -m unittest reference/tests/test_echo_refer.py reference/tests/test_echo_refer_compact.py -v
 
-## 研究方針
+# CI 選択ロジックのテスト
+python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+```
 
-SFM-AVLEは候補言語・論理処理系から独立した評価規格です。Taviは規格の有用性を検証し、評価結果を言語設計へ反映するための候補の一つです。ロジバンを含む他候補も共通条件で評価し、特定候補の得点を上げるために規格を変更しません。
+## リポジトリ構成
 
-次の優先課題は、測定妥当性と識別力（[#45](https://github.com/xmeta/SFM-AVLE/issues/45)）、適用領域・外的妥当性（[#27](https://github.com/xmeta/SFM-AVLE/issues/27)）、独立した課題による候補比較と人間・AI・音声の実証（[#65](https://github.com/xmeta/SFM-AVLE/issues/65)、[#77](https://github.com/xmeta/SFM-AVLE/issues/77)）です。公開開発試験は設計改善に用い、独立確認試験は設計や候補選択に使わない形で明確に分離します。候補の最適化は固定された利用条件と意味忠実度制約の範囲内で行い、未測定の指標や総合最適性は主張しません。
+| ディレクトリ | 役割 |
+|---|---|
+| `spec/` | 規範仕様の正本（AsciiDoc）。現行基準は `3.8.0`、最新ドラフトは `3.9.0-rc.5`。 |
+| `reference/` | 非規範の参照ハーネス・採点器・回帰テスト群（`SFM-AVLE 3.8.0` 対象）。 |
+| `research/` | 言語候補・比較実験・仕様ドラフトの作業領域（[案内](./research/README.md)）。 |
+| `validation/` | 構成妥当性検証スイート（`CVL-1`）および実測アーカイブのオフライン監査（[案内](./validation/empirical/README.md)）。 |
+| `.github/` | CI ワークフロー・テスト選択スクリプト・PR テンプレート。 |
 
-外部論理検証器を利用した既存実験は任意の補助証拠です。特定処理系の接続・保守は本規格の受入条件ではありません。
+## 現行仕様と最新ドラフト
 
-## Language candidate recommendation
+* **現行基準（認証対象）：[SFM-AVLE 3.8.0](./SFM-AVLE_3.8.0.adoc)**
+  * 校正マニフェスト：`spec/3.8.0/calibration/`（`CR-T/5.0.0`, `CR-S/5.0.0`, `AV-M/4.0.0`, `IL-A/4.0.1`, `AI-CERT-BENCH/1.0.0`）
+  * 構成妥当性スイート：`validation/`（合成 `CVL-1` のみ。人間・AI・音声の実証を代替しません）
+  * 参照ハーネス：`reference/`（非規範。シードコミット・監査・可搬証明に対応）
+* **仕様候補ドラフト：[SFM-AVLE 3.9.0-rc.5](./SFM-AVLE_3.9.0.adoc)**
+  * §22B（比較の不確実性・外的妥当性契約）、§22C（意味仮説の識別可能性）、§22D（比較条件を限定した最適性）、§22E（語彙生成・意味合成）、§11B（形式的相互運用性と経験的性能の分離）を追加。認証基準は `3.8.0` のままです。
+  * 関連ドキュメント：[診断リファレンス](./reference/DIAGNOSTICS.md) / [Target-use 実装](./research/target_use/README.md) / [§22E 語彙生成比較](./research/lexgen/README.md)
 
-- [言語規格化に向けた推奨候補の整理（ドラフト）](./research/tavi/CANDIDATE_SPEC_RECOMMENDATION.md) — 形式証拠・有限全数検査にもとづく二層プロファイル構成（`Tavi 0.1` + `Echo Refer 0.1` コア / 機械間コンパクト符号）の提案。
+## 言語候補と規格化ドラフト
 
-## License & Citation
+* **[言語規格化に向けた推奨候補の整理](./research/tavi/CANDIDATE_SPEC_RECOMMENDATION.md)** — 検証済み証拠に基づく二層プロファイル構成（Core / Readable 層 ＋ Compact / Wire 層）の提案。
+* **[Tavi / Echo 統合言語仕様ドラフト（v1.0.0-draft）](./research/tavi/SPEC_V1_DRAFT.md)** — EBNF・GF(16) 検査符号・適合契約・`Echo Refer 0.2 Compact` の定量比較。
+* **[Tavi 0.1 の言語仕様と比較結果](./research/tavi/README.md)** — 6,560 意味の全数検査と下界比較。
 
-This repository is licensed under the [MIT License](./LICENSE). Citation metadata is available in [`CITATION.cff`](./CITATION.cff).
+## 研究方針と優先課題
 
-## Development workflow
+公開開発試験は設計改善に使い、独立確認試験は設計や候補選択に流用しない形で分離しています。最適化は固定された利用条件と意味忠実度制約の範囲内でのみ行い、未測定の指標や総合最適性は主張しません。
 
-This repository uses **GitHub Flow**.
+* 測定妥当性と識別力：[#45](https://github.com/xmeta/SFM-AVLE/issues/45) / [#65](https://github.com/xmeta/SFM-AVLE/issues/65) / [#96](https://github.com/xmeta/SFM-AVLE/issues/96)
+* 適用領域・外的妥当性：[#27](https://github.com/xmeta/SFM-AVLE/issues/27)
+* 候補比較と人間・AI・音声の実証：[#77](https://github.com/xmeta/SFM-AVLE/issues/77) / [#97](https://github.com/xmeta/SFM-AVLE/issues/97) / [#98](https://github.com/xmeta/SFM-AVLE/issues/98)
 
-- `main` is the stable branch.
-- Changes are made on short-lived `feature/*`, `fix/*`, `docs/*`, or `research/*` branches.
-- Every substantive revision is proposed through a Pull Request.
-- The specification version, normative changes, rationale, and validation impact must be described in the Pull Request.
-- Direct changes to `main` are avoided after repository bootstrap.
+※外部の論理検証器を使った既存実験は任意の補助証拠であり、特定処理系の接続・保守は本規格の受入条件ではありません。
 
-See `AGENTS.md` and `CONTRIBUTING.md` for repository rules.
+## 開発フロー
+
+本リポジトリは **GitHub Flow** を採用しています。
+
+* `main` を安定ブランチとし、変更は `feature/*`・`fix/*`・`docs/*`・`refactor/*`・`research/*` などの短命ブランチで行います。
+* 実質的な変更はすべて Pull Request 経由で提出し、対象仕様版・規範変更の有無・根拠・検証への影響を記載します。
+* 詳細は [`AGENTS.md`](./AGENTS.md) および [`CONTRIBUTING.md`](./CONTRIBUTING.md) を参照してください。
+
+## ライセンスと引用
+
+本リポジトリは [MIT License](./LICENSE) の下で公開しています。引用メタデータは [`CITATION.cff`](./CITATION.cff) に記載しています。
