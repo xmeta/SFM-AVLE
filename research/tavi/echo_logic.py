@@ -1,6 +1,8 @@
-"""Echo Logic 0.2 — 閉じた命題の前置文法と列末検査。公開実験。
+"""Echo Logic 0.3 — 閉じた命題の前置文法と列末検査。公開実験。
 
 列 = 発話+ 検査音節。発話 = 命題 | 単独質問 | 概念定義。
+連続要求の短縮語は発話境界でのみ受理し、decode は元の複数要求に展開する。
+encode_requests は (概念, 文脈) の列を受け取り、必要時に定義を追加する。
 命題には echo_lexicon の use / inline も含む。
 命題 = 既存の断定 | nanana 命題 | tatata 命題 命題 | sasasi 命題 命題。
 順に外側否定・連言・選言。#174 の語形を保ち、演算子は未使用の
@@ -17,6 +19,7 @@ API は発話ごとに前置順の平坦なトークン列を渡す。深さ制�
 
 from . import echo, echo_stream, compound_scope
 from . import echo_lexicon as lex, defined_concept
+from . import echo_batch
 from .compact import ALPHABET
 from .scope_code import mul2
 
@@ -31,11 +34,20 @@ def _residue(text):
     return value
 
 
+class _Batch(tuple):
+    """Decoder-only marker for an indivisible group of complete requests."""
+
+
 def _group(tokens):
     result = []
     current = []
     slots = 1
     for token in tokens:
+        if isinstance(token, _Batch):
+            if current:
+                raise ValueError("embedded request batch")
+            result.extend((item,) for item in token)
+            continue
         if isinstance(token, str):
             if token not in OPS:
                 raise ValueError("unknown operator")
@@ -80,6 +92,13 @@ def encode(messages):
     return body + ALPHABET[mul2(_residue(body))]
 
 
+def encode_requests(requests):
+    groups = echo_batch.plan(requests)
+    codes, _ = echo_batch.tables(tuple(WORDS))
+    body = "".join(lex.FORMS[g[0]] if len(g) == 1 else codes[g] for g in groups)
+    return body + ALPHABET[mul2(_residue(body))]
+
+
 def decode(text):
     if not isinstance(text, str) or len(text) < 6 or len(text) % 2 or _residue(text):
         raise ValueError("invalid frame")
@@ -99,7 +118,13 @@ def decode(text):
         try:
             simple = echo.decode(body[pos:pos+4])
         except ValueError:
-            tokens.append(echo_stream.decode(word)[0])
+            try:
+                tokens.append(echo_stream.decode(word)[0])
+            except ValueError:
+                _, groups = echo_batch.tables(tuple(WORDS))
+                if word not in groups:
+                    raise ValueError("unknown word") from None
+                tokens.append(_Batch(groups[word]))
             pos += 6
         else:
             tokens.append(("simple", simple))
