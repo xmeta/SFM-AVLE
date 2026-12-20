@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tier": {
+      "const": 0
+    },
+    "roots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+$"
+          },
+          "form": {
+            "type": "string",
+            "pattern": "^[ktpmnsrf][aeiou][ktpmnsrf][aeiou]$"
+          },
+          "arity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "pattern": "^[a-z]+$"
+                },
+                "type": {
+                  "enum": [
+                    "entity",
+                    "set",
+                    "proposition",
+                    "time",
+                    "utterance"
+                  ]
+                }
+              },
+              "required": [
+                "role",
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "opposite": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z]+$"
+          }
+        },
+        "required": [
+          "id",
+          "form",
+          "arity",
+          "args",
+          "opposite"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "arity": {
+                "const": 1
+              },
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "arity": {
+                "const": 2
+              },
+              "args": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          {
+            "properties": {
+              "arity": {
+                "const": 3
+              },
+              "args": {
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 16,
+      "maxItems": 24
+    }
+  },
+  "required": [
+    "tier",
+    "roots"
+  ],
+  "additionalProperties": false
+}
