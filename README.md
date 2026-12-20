@@ -50,7 +50,7 @@ python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
 **[Tavi 入門・練習問題](./research/tavi/LEARN_TAVI.md)** ｜ [統合版の語彙表](./research/tavi/EVERYDAY.md)
 
-Tavi Unified 0.1 は日常語・文法語165語と既存の16語根を使う実験用の文字構文。例えば `va pa doli tu mi pani` は「私に水を渡してください」。リポジトリ直下で `python -m research.tavi.unified` を実行すると入力文の構造を確認できます。人間による習得・聞き取り試験は未実施です。
+Tavi Unified 0.2 は日常語・文法語172語と既存の16語根を使う実験用の文字構文。例えば `va pa doli tu mi pani` は「私に水を渡してください」。リポジトリ直下で `python -m research.tavi.unified` を実行すると入力文の構造を確認できます。人間による習得・聞き取り試験は未実施です。
 
 
 * **[言語規格化に向けた推奨候補の整理](./research/tavi/CANDIDATE_SPEC_RECOMMENDATION.md)** — 検証済み証拠に基づく二層プロファイル構成（Core / Readable 層 ＋ Compact / Wire 層）の提案。
@@ -77,6 +77,10 @@ Tavi Unified 0.1 は日常語・文法語165語と既存の16語根を使う実�
 [保護付き形式](./research/tavi/PROTECTED.md) は6,560意味すべてを復元。従来と同じ16音節の体系で平均4.290音節、40音節に広げると平均3.744音節。両形式で計1,380,000件の単一音節置換をすべて検出した。
 
 [日常会話の文法と例](./research/tavi/DIALOGUE.md) では公開16条件の対話状態・応答を機械検証した。頻度別の短縮で40発話が101→88音節（辞書共有時）。人間による成績は未測定。
+
+### 査読を受けた改善
+
+[共通の型付き意味表現と日常の10例](./research/tavi/SEMANTIC.md)では、同じ物理属性を表す4形式を全6,560意味で照合した。[境界込みの費用](./research/tavi/STREAM_COST.md)は合成分布別に報告する。[量化の4式](./research/tavi/SCOPE_ORACLE.md)を識別するだけなら最小2世界。空関係を含め、任意の1世界の欠測にも耐える場合は最小5世界となる。これらは開発試験であり、認証得点は未算出。
 
 ## 研究方針と優先課題
 
