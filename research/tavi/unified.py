@@ -67,6 +67,8 @@ def parse(text):
             if len(numbers) != len(parts) or any(type(n) is not int or n > 9999 for n in numbers):
                 raise ValueError("date and clock require integer literals")
             (date if form == "data" else time)(*numbers)
+        if form in ("da", "di") and parts[0][1]:
+            raise ValueError("modifier cannot capture a relative gap")
         if form == "ri":
             if parts[1][1] != 1:
                 raise ValueError("relative clause requires one local gap")

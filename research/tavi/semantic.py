@@ -41,6 +41,8 @@ rule("horo", "duration", N)
 rule("meto", "distance", N)
 rule("me la so lo se ne", P, P, P)
 rule("ku", E, E, E)
+rule("da di", E, E, E)
+rule("reka noka", P, E, E)
 rule("ri", E, E, P)
 rule("ni", P, T, P)
 rule("nu mita", P, E, P)
@@ -91,6 +93,10 @@ def _visit(node, bound=False):
         if arg.kind not in (types if isinstance(types, tuple) else (types,)):
             raise ValueError(f"{node.form} argument {index+1}: expected {types}, got {arg.kind}")
     op = WORDS[node.form][0]
+    if node.form in ("da", "di"):
+        modifier, head = args
+        relation = "designed_for" if node.form == "da" else "contains"
+        return Meaning(E, "relative", (head, Meaning(P, relation, (Meaning(E, "gap"), modifier))))
     if op == "receive":
         return Meaning(P, "give", (args[1], args[0], args[2]))
     return Meaning(result, op, args)

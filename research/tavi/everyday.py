@@ -80,3 +80,9 @@ gona/depart/出かける nori/together/一緒に
 kema/well/大丈夫だ pino/forbid/禁止する
 """)
 group(2, "mafu/meet/主体→相手 memo/remember/主体→対象")
+
+# Relations and their short, modifier-first nominal forms.
+group(2, """
+reka/designed_for/容器→想定内容物 noka/contains/容器→実際の内容物
+da/purpose_term/想定内容物→容器 di/content_term/実際の内容物→容器
+""")
