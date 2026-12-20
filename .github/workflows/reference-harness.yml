@@ -195,6 +195,8 @@ jobs:
           python -B -m research.lojban_tavi.compare /tmp/lojban-playground.html --check
           python -B research/tavi/evaluate.py > /tmp/tavi-original.json
           cmp research/tavi/results.json /tmp/tavi-original.json
+      - name: Test Tavi Daily open recipient question
+        run: python -B -m unittest research.tavi.test_dialogue_who -v
       - name: Replay frozen LEXGEN extension and restricted composition audit
         env:
           PYTHONPATH: reference:.
