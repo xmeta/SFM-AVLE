@@ -1,0 +1,18 @@
+{"tier": 0, "roots": [
+  {"id": "exists", "form": "teke", "arity": 1, "args": [{"role": "referent", "type": "entity"}], "opposite": null},
+  {"id": "identical", "form": "tosu", "arity": 2, "args": [{"role": "left", "type": "entity"}, {"role": "right", "type": "entity"}], "opposite": null},
+  {"id": "member", "form": "turi", "arity": 2, "args": [{"role": "element", "type": "entity"}, {"role": "collection", "type": "set"}], "opposite": null},
+  {"id": "subset", "form": "tafo", "arity": 2, "args": [{"role": "smaller", "type": "set"}, {"role": "larger", "type": "set"}], "opposite": null},
+  {"id": "before", "form": "peso", "arity": 2, "args": [{"role": "earlier", "type": "time"}, {"role": "later", "type": "time"}], "opposite": null},
+  {"id": "holds", "form": "poki", "arity": 2, "args": [{"role": "claim", "type": "proposition"}, {"role": "instant", "type": "time"}], "opposite": null},
+  {"id": "persists", "form": "pufu", "arity": 3, "args": [{"role": "claim", "type": "proposition"}, {"role": "start", "type": "time"}, {"role": "end", "type": "time"}], "opposite": null},
+  {"id": "changes", "form": "pare", "arity": 3, "args": [{"role": "subject", "type": "entity"}, {"role": "initial", "type": "proposition"}, {"role": "final", "type": "proposition"}], "opposite": null},
+  {"id": "causes", "form": "meru", "arity": 2, "args": [{"role": "cause", "type": "proposition"}, {"role": "effect", "type": "proposition"}], "opposite": null},
+  {"id": "observes", "form": "mofe", "arity": 2, "args": [{"role": "observer", "type": "entity"}, {"role": "fact", "type": "proposition"}], "opposite": null},
+  {"id": "confirms", "form": "muko", "arity": 2, "args": [{"role": "agent", "type": "entity"}, {"role": "claim", "type": "proposition"}], "opposite": null},
+  {"id": "satisfies", "form": "seta", "arity": 2, "args": [{"role": "candidate", "type": "entity"}, {"role": "constraint", "type": "proposition"}], "opposite": null},
+  {"id": "speaker", "form": "nefi", "arity": 2, "args": [{"role": "message", "type": "utterance"}, {"role": "agent", "type": "entity"}], "opposite": null},
+  {"id": "source", "form": "noro", "arity": 2, "args": [{"role": "message", "type": "utterance"}, {"role": "declared", "type": "entity"}], "opposite": null},
+  {"id": "quotes", "form": "nuse", "arity": 2, "args": [{"role": "message", "type": "utterance"}, {"role": "original", "type": "utterance"}], "opposite": null},
+  {"id": "endorses", "form": "naku", "arity": 2, "args": [{"role": "agent", "type": "entity"}, {"role": "claim", "type": "proposition"}], "opposite": null}
+]}
