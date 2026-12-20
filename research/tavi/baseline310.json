@@ -1,0 +1,146 @@
+{
+  "CLQI-3": null,
+  "DAILY": null,
+  "compact": {
+    "known": 6560,
+    "negative": 73185,
+    "parsed": 6560,
+    "positive": 6560,
+    "rejected": 73185,
+    "roundtrip": 6560,
+    "semantic": 6560,
+    "silent_change": 273632,
+    "substitutions": 323760,
+    "syllables": 21584
+  },
+  "core": {
+    "known": 6560,
+    "negative": 78049,
+    "parsed": 6560,
+    "positive": 6560,
+    "rejected": 78049,
+    "roundtrip": 6560,
+    "semantic": 6560,
+    "silent_change": 91856,
+    "substitutions": 524880,
+    "syllables": 34992,
+    "truth_cases": 1679360,
+    "truth_correct": 1679360
+  },
+  "panel": {
+    "checked/arithmetic": {
+      "bytes": 11112,
+      "max": 6,
+      "mutations": 116676,
+      "recovered": 1008,
+      "rejected": 116676,
+      "syllables": 5556
+    },
+    "checked/comparison": {
+      "bytes": 16896,
+      "max": 6,
+      "mutations": 177408,
+      "recovered": 1536,
+      "rejected": 177408,
+      "syllables": 8448
+    },
+    "checked/count": {
+      "bytes": 608,
+      "max": 3,
+      "mutations": 6384,
+      "recovered": 104,
+      "rejected": 6384,
+      "syllables": 304
+    },
+    "checked/literal": {
+      "bytes": 88,
+      "max": 3,
+      "mutations": 924,
+      "recovered": 16,
+      "rejected": 924,
+      "syllables": 44
+    },
+    "number/arithmetic": {
+      "bytes": 9096,
+      "max": 5,
+      "mutations": 95508,
+      "recovered": 1008,
+      "rejected": 77436,
+      "silent_answer_change": 17762,
+      "silent_tree_change": 18072,
+      "syllables": 4548
+    },
+    "number/comparison": {
+      "bytes": 13824,
+      "max": 5,
+      "mutations": 145152,
+      "recovered": 1536,
+      "rejected": 117600,
+      "silent_answer_change": 12896,
+      "silent_tree_change": 27552,
+      "syllables": 6912
+    },
+    "number/count": {
+      "bytes": 400,
+      "max": 2,
+      "mutations": 4200,
+      "recovered": 104,
+      "rejected": 3304,
+      "silent_answer_change": 600,
+      "silent_tree_change": 896,
+      "syllables": 200
+    },
+    "number/literal": {
+      "bytes": 56,
+      "max": 2,
+      "mutations": 588,
+      "recovered": 16,
+      "rejected": 516,
+      "silent_answer_change": 72,
+      "silent_tree_change": 72,
+      "syllables": 28
+    },
+    "scope/compact": {
+      "bytes": 432,
+      "max": 3,
+      "mutations": 3240,
+      "recovered": 72,
+      "rejected": 3240,
+      "syllables": 216
+    },
+    "scope/long": {
+      "bytes": 720,
+      "max": 5,
+      "mutations": 5400,
+      "recovered": 72,
+      "rejected": 5400,
+      "syllables": 360
+    },
+    "shared/checked": {
+      "bytes": 972,
+      "max": 3,
+      "mutations": 10206,
+      "recovered": 162,
+      "rejected": 10206,
+      "syllables": 486
+    },
+    "shared/number": {
+      "bytes": 648,
+      "max": 2,
+      "mutations": 6804,
+      "recovered": 162,
+      "rejected": 5346,
+      "silent_answer_change": 933,
+      "silent_tree_change": 1458,
+      "syllables": 324
+    },
+    "shared/scope": {
+      "bytes": 972,
+      "max": 3,
+      "mutations": 7290,
+      "recovered": 162,
+      "rejected": 7290,
+      "syllables": 486
+    }
+  }
+}
