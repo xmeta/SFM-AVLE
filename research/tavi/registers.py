@@ -1,6 +1,6 @@
 """Explicit embedded syntax. No evaluation or implicit mode guessing."""
-from . import language, dialogue, echo_refer
-from .concepts import scope, binding, chain
+from . import language, dialogue, echo_refer, compact, protected
+from .concepts import scope, binding, chain, join, context
 
 
 def number(text):
@@ -35,7 +35,10 @@ def number(text):
     return result
 
 
-READ = {"scope": scope.decode, "binding": binding.unpack,
+READ = {"compact": compact.decode, "checked16": protected.decode,
+        "checked40": lambda s: protected.decode(s, wide=True),
+        "join": join.unpack, "context": context.unpack,
+        "scope": scope.decode, "binding": binding.unpack,
         "chain": lambda s: chain.unpack(tuple(s.split(" "))),
         "physical": language.decode, "daily": dialogue.decode,
         "number": number, "refer": echo_refer.decode}

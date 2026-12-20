@@ -19,7 +19,7 @@ class Unified(unittest.TestCase):
         self.assertEqual(parse('va zu "pani"').meaning(), ("daily", ("request", "stay")))
 
     def test_lexicon(self):
-        self.assertEqual(len(WORDS), 181)
+        self.assertEqual(len(WORDS), 188)
         self.assertEqual(len({v[0] for v in WORDS.values()}), len(WORDS))
         table = Path(__file__).with_name("EVERYDAY.md").read_text(encoding="utf8")
         for word, (name, n, gloss) in LEXICON.items():

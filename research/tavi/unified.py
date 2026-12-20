@@ -1,4 +1,4 @@
-"""Tavi Unified 0.1. One explicitly marked prefix tree per text turn."""
+"""Tavi Unified 0.2. One explicitly marked prefix tree per text turn."""
 from dataclasses import dataclass
 from datetime import date, time
 import json
@@ -11,7 +11,8 @@ from . import registers
 
 TAGS = {"za": "name", "zi": "loan", "xa": "scope", "xi": "binding",
         "xe": "chain", "xo": "physical", "zu": "daily", "xu": "number",
-        "ze": "refer"}
+        "ze": "refer", "vo": "join", "zo": "context",
+        "vi": "compact", "ve": "checked16", "vu": "checked40"}
 WORDS = {root["form"]: (name, root["arity"]) for name, root in ROOTS.items()}
 if (set(WORDS) | set(TAGS) | {"va"}).intersection(LEXICON):
     raise RuntimeError("ambiguous vocabulary")
