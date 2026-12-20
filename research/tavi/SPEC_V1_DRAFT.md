@@ -158,6 +158,14 @@ PYTHONPATH=reference:. python -B -m unittest \
   reference.tests.test_scope_oracle -v
 ```
 
+## 7. 関連する独立研究プロファイル（`#205`〜`#219`）
+
+以下は本ドラフト（`Tavi 0.1` / `Echo Refer`）とは**別レジスタ・非規範**として実装・検証されている関連プロファイルである。いずれも既存仕様・固定契約・公式得点には自動統合しない。
+
+* **語根・概念選定**: [Tier 0 基本語根 16 語](roots/README.md)（`#205`）、[概念選定実験 01（LOGICAL-8 / WordNet）](concepts/README.md)（`#206`）
+* **作用域・文脈・連鎖参照**: [Scope 0.1](concepts/SCOPE.md)（`#207`）、[Scope Join 0.1](concepts/JOIN.md)（`#211`）、[Scope Context 0.1](concepts/CONTEXT.md)（`#213`）、[Binding 0.1](concepts/BINDING.md)（`#214`）、[Chain 0.1](concepts/CHAIN.md)（`#215`）
+* **数値・算術・共通課題・ロジバン比較**: [Tavi Number 0.1](NUMBERS.md)（`#217`）、[共通課題 0.1](COMMON_PANEL.md)（`#218`）、[`NUMBER-DEV-1` 比較結果](../lojban_tavi/NUMBER_RESULTS.md)（`#219`）
+
 ## 付録 A. オプションアダプター：確認質問・保留・決選・確定前撤回（`echo_confirmation.py`）
 
 曖昧な導入に対して同期的に確認質問を行う場合は、`research/tavi/echo_confirmation.py`（`#193`）のアダプターを適用できる。既定の動作・旧形式・評価規格・認証には影響しないため、コア仕様からは分離して記載する。
