@@ -57,11 +57,17 @@ def parse(text):
                 raise ValueError("invalid quoted data")
             node = Node(form, payload=data)
             node.meaning()  # Validate the nested grammar before accepting its frame.
-            return node, 0
+            return node, ()
         if form not in WORDS:
             raise ValueError("unknown word: " + form)
         parts = [read(depth+1) for _ in range(WORDS[form][1])]
-        gaps = sum(n for _, n in parts) + int(form == "re")
+        gaps = tuple(index for _, refs in parts for index in refs)
+        if form == "re":
+            gaps = (0,)
+        if form == "ru":
+            if parts[0][0].form not in ("ru", "re"):
+                raise ValueError("ru must prefix a relative reference")
+            gaps = (gaps[0]+1,)
         if form in ("data", "tima"):
             numbers = [child.meaning()[1] for child, _ in parts if child.form == "xu"]
             if len(numbers) != len(parts) or any(type(n) is not int or n > 9999 for n in numbers):
@@ -70,9 +76,9 @@ def parse(text):
         if form in ("da", "di") and parts[0][1]:
             raise ValueError("modifier cannot capture a relative gap")
         if form == "ri":
-            if parts[1][1] != 1:
+            if parts[1][1].count(0) != 1:
                 raise ValueError("relative clause requires one local gap")
-            gaps -= 1
+            gaps = parts[0][1] + tuple(i-1 for i in parts[1][1] if i)
         return Node(form, tuple(child for child, _ in parts)), gaps
 
     tree, gaps = read(0)
