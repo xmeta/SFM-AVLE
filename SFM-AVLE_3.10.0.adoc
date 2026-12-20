@@ -1,4 +1,4 @@
-= SFM-AVLE 3.10.0-draft.1
+= SFM-AVLE 3.10.0-draft.2
 :toc: macro
 :toclevels: 2
 
@@ -8,7 +8,7 @@
 [#scientific-framework-for-measuring-artificial-verification-and-co-sub-1]
 === 科学的人工・検証・共推論言語評価標準 — 完全仕様書（改訂版）
 
-*版* 3.10.0-draft.1（2026-12-20、研究草案） +
+*版* 3.10.0-draft.2（2026-12-20、研究草案） +
 *基底* 3.9.0-rc.5 の全章を継承。正式認証基準は 3.8.0。旧版を置換しない。 +
 *規範語* MUST / SHALL は必須、SHOULD は推奨、MAY は任意。
 
