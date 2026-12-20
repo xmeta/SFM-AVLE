@@ -48,6 +48,11 @@ python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
 ## 言語候補と規格化ドラフト
 
+**[Tavi 入門・練習問題](./research/tavi/LEARN_TAVI.md)** ｜ [統合版の語彙表](./research/tavi/EVERYDAY.md)
+
+Tavi Unified 0.1 は日常語・文法語165語と既存の16語根を使う実験用の文字構文。例えば `va pa doli tu mi pani` は「私に水を渡してください」。リポジトリ直下で `python -m research.tavi.unified` を実行すると入力文の構造を確認できます。人間による習得・聞き取り試験は未実施です。
+
+
 * **[言語規格化に向けた推奨候補の整理](./research/tavi/CANDIDATE_SPEC_RECOMMENDATION.md)** — 検証済み証拠に基づく二層プロファイル構成（Core / Readable 層 ＋ Compact / Wire 層）の提案。
 * **[Tavi / Echo 統合言語仕様ドラフト（v1.0.0-draft）](./research/tavi/SPEC_V1_DRAFT.md)** — EBNF・GF(16) 検査符号・適合契約・`Echo Refer 0.2 Compact` の定量比較。
 * **[Tavi 0.1 の言語仕様と比較結果](./research/tavi/README.md)** — 6,560 意味の全数検査と下界比較。
