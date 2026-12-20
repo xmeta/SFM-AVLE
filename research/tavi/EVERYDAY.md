@@ -1,6 +1,6 @@
 # Tavi Unified 0.1 語彙表
 
-日常語・文法語165語。引数は左から順に読む。語形はこの版で固定し、頻度順の選定は未実施。既存の[論理語根16語](roots/roots_tier0.json)も使える。
+日常語・文法語172語。引数は左から順に読む。語形はこの版で固定し、頻度順の選定は未実施。既存の[論理語根16語](roots/roots_tier0.json)も使える。
 
 |語形|意味ID|引数の数|意味または項順|
 |---|---|---:|---|
@@ -169,3 +169,10 @@
 |teru|say|3|主体→相手→内容|
 |tori|receive|3|主体→渡し手→物|
 |data|date|3|年→月→日|
+|sena|context_claim|0|文脈で示された命題|
+|gona|depart|1|出かける|
+|nori|together|1|一緒に|
+|kema|well|1|大丈夫だ|
+|pino|forbid|1|禁止する|
+|mafu|meet|2|主体→相手|
+|memo|remember|2|主体→対象|
