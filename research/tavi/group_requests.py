@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from .dialogue import literal
 from .protected import protect, verify
 from .registers import number
-from .unified_context import Transfer, _delivery, _parts, _resolve
+from .unified_context import participant, Transfer, _delivery, _parts, _resolve
 
 
 @dataclass(frozen=True)
@@ -40,11 +40,11 @@ def _read(text):
 def _terms(speaker, listener, body, act, people):
     source, target, item = _parts(_resolve(speaker, listener, body), act)
     giver = speaker if act == "promise" else listener
-    if source != ("participant", giver):
+    if source != participant(giver):
         raise ValueError("giver must be the person asked")
-    if target[0] not in ("participant", "name") or target[1] not in people or target[1] == giver:
+    if target.op not in ("participant", "name") or target.args[0] not in people or target.args[0] == giver:
         raise ValueError("unknown or self recipient")
-    return _delivery(giver, target[1], item)
+    return _delivery(giver, target.args[0], item)
 
 
 def _id(value):
