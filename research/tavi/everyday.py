@@ -72,3 +72,11 @@ group(3, """
 doli/give/主体→受取人→物 teru/say/主体→相手→内容
 tori/receive/主体→渡し手→物 data/date/年→月→日
 """)
+
+# Unified 0.2 additions. Existing forms remain unchanged.
+group(0, "sena/context_claim/文脈で示された命題")
+group(1, """
+gona/depart/出かける nori/together/一緒に
+kema/well/大丈夫だ pino/forbid/禁止する
+""")
+group(2, "mafu/meet/主体→相手 memo/remember/主体→対象")
