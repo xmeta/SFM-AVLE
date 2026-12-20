@@ -26,7 +26,7 @@ python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
 | ディレクトリ | 役割 |
 |---|---|
-| `spec/` | 規範仕様の正本（AsciiDoc）。現行基準は `3.8.0`、最新ドラフトは `3.9.0-rc.5`。 |
+| `spec/` | 規範仕様の正本（AsciiDoc）。現行基準は `3.8.0`、最新ドラフトは `3.10.0-draft.1`。 |
 | `reference/` | 非規範の参照ハーネス・採点器・回帰テスト群（`SFM-AVLE 3.8.0` 対象）。 |
 | `research/` | 言語候補・比較実験・仕様ドラフトの作業領域（[案内](./research/README.md)）。 |
 | `validation/` | 構成妥当性検証スイート（`CVL-1`）および実測アーカイブのオフライン監査（[案内](./validation/empirical/README.md)）。 |
@@ -38,7 +38,10 @@ python3 -m unittest discover -s .github/scripts -p 'test_*.py'
   * 校正マニフェスト：`spec/3.8.0/calibration/`（`CR-T/5.0.0`, `CR-S/5.0.0`, `AV-M/4.0.0`, `IL-A/4.0.1`, `AI-CERT-BENCH/1.0.0`）
   * 構成妥当性スイート：`validation/`（合成 `CVL-1` のみ。人間・AI・音声の実証を代替しません）
   * 参照ハーネス：`reference/`（非規範。シードコミット・監査・可搬証明に対応）
-* **仕様候補ドラフト：[SFM-AVLE 3.9.0-rc.5](./SFM-AVLE_3.9.0.adoc)**
+* **最新研究草案 [SFM-AVLE 3.10.0-draft.1](./SFM-AVLE_3.10.0.adoc)**
+  * [日常会話の採点規則](./spec/3.10.0/23f-daily.adoc) と [8領域の公開課題](./spec/3.10.0/daily-items.adoc) を追加。基本表現・対話達成と使用頻度を反映した伝達費を分けて報告します。[報告要件と採点例](./spec/3.10.0/25b-daily-report.adoc) を参照してください。既存の認証とCLQI-3は維持します。
+  * 完全版はリポジトリ直下で `asciidoctor SFM-AVLE_3.10.0.adoc` により生成できます。
+* **前段の仕様候補ドラフト：[SFM-AVLE 3.9.0-rc.5](./SFM-AVLE_3.9.0.adoc)**
   * §22B（比較の不確実性・外的妥当性契約）、§22C（意味仮説の識別可能性）、§22D（比較条件を限定した最適性）、§22E（語彙生成・意味合成）、§11B（形式的相互運用性と経験的性能の分離）を追加。認証基準は `3.8.0` のままです。
   * 関連ドキュメント：[診断リファレンス](./reference/DIAGNOSTICS.md) / [Target-use 実装](./research/target_use/README.md) / [§22E 語彙生成比較](./research/lexgen/README.md)
 
