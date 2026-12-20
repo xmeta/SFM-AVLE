@@ -38,8 +38,13 @@ def separating_worlds(pair):
     return tuple(w for w in range(256) if formulas(w)[a] != formulas(w)[b])
 
 
-def canonical_minimal_panel():
-    """Return canonical minimal 4-bit relation worlds that separate ALL 4 formulas.
+def minimum_identification_panel():
+    """Two worlds suffice for the four binary formula signatures."""
+    return (0b1001 << 4, 0b0011 << 4)
+
+
+def anchored_redundant_panel():
+    """Require the empty anchor and separation after any one missing world.
 
     Relation nibbles (bits 4..7, with P=S=0 for purity):
       - 0b0000 (0):   all False -> anchor (no relation holds)
@@ -66,3 +71,8 @@ def non_identifiable_pairs(worlds):
     names = ("AE_xy", "EA_xy", "AE_yx", "EA_yx")
     sigs = [formulas(w) for w in worlds]
     return tuple((a, b) for a, b in combinations(names, 2) if all(s[a] == s[b] for s in sigs))
+
+
+def canonical_minimal_panel():
+    """Legacy name for the five-world regression fixture, not the two-world minimum."""
+    return anchored_redundant_panel()
