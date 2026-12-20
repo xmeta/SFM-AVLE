@@ -185,6 +185,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test Tavi Daily dialogue and personal handover
+        run: python -B -m unittest research.tavi.test_dialogue research.tavi.test_dialogue_person -v
       - name: Fetch the pinned public parser
         run: |
           curl -fsSL --max-time 60 --retry 3 \
