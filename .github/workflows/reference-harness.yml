@@ -243,6 +243,8 @@ jobs:
           name: matched-scope
           path: /tmp/matched-scope.json
           if-no-files-found: error
+      - name: Test Tavi Daily open meeting day question
+        run: python -B -m unittest research.tavi.test_dialogue_day -v
       - name: Audit finite novel primitive introduction and reuse
         run: |
           python -B -m unittest research.tavi.test_novel -v
