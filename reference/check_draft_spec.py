@@ -1,5 +1,7 @@
-"""Verify the 3.9 draft's mirrors, includes, explicit anchors and rendered links."""
+"""Verify the 3.9 and 3.10 drafts’ mirrors, includes, explicit anchors and rendered links."""
 import argparse
+import subprocess
+import tempfile
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,6 +31,32 @@ class Links(HTMLParser):
             self.refs.append(unquote(attrs["href"][1:]))
 
 
+def check_daily(render):
+    entry = (ROOT / "SFM-AVLE_3.10.0.adoc").read_text(encoding="utf-8")
+    paths = re.findall(r"^include::([^\[]+)\[\]$", entry, re.M)
+    assert len(paths) == len(set(paths))
+    assert {Path(p).name for p in paths} == {p.name for p in NEW.glob("*.adoc")} | {
+        "23f-daily.adoc", "25b-daily-report.adoc", "46-changes.adoc", "daily-items.adoc"}
+    joined = entry + "\n" + "\n".join((ROOT / p).read_text(encoding="utf-8") for p in paths)
+    ids = re.findall(r"^\[#([a-zA-Z0-9_-]+)\]$", joined, re.M)
+    assert len(ids) == len(set(ids)), "duplicate daily draft ID"
+    lines = joined.splitlines()
+    for i, line in enumerate(lines):
+        if re.match(r"^==+ ", line):
+            assert re.fullmatch(r"\[#[a-zA-Z0-9_-]+\]", lines[i-1]), line
+    assert set(re.findall(r"xref:([a-zA-Z0-9_-]+)\[", joined)) <= set(ids)
+    if render:
+        with tempfile.TemporaryDirectory() as tmp:
+            html = Path(tmp) / "daily.html"
+            subprocess.run(["asciidoctor", "--failure-level", "WARN", "-o", str(html),
+                            "SFM-AVLE_3.10.0.adoc"], cwd=ROOT, check=True)
+            links = Links()
+            links.feed(html.read_text(encoding="utf-8"))
+            assert set(ids) <= links.ids, set(ids) - links.ids
+            assert set(links.refs) - {""} <= links.ids
+    print("3.10 daily draft checked", len(paths), "includes", len(ids), "anchors")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--html", type=Path)
@@ -52,6 +80,7 @@ def main():
         links.feed(args.html.read_text(encoding="utf-8"))
         assert set(anchors) <= links.ids, f"missing rendered anchors: {set(anchors) - links.ids}"
         assert set(links.refs) - {""} <= links.ids, f"unresolved rendered links: {set(links.refs) - links.ids}"
+    check_daily(bool(args.html))
     print("draft specification checks passed")
 
 
