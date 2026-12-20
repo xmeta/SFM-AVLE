@@ -21,4 +21,4 @@ PYTHONPATH=reference:. python -B -m research.tavi.paired_concepts
 PYTHONPATH=reference:. python -B -m unittest discover -s reference/tests -p test_paired_concepts.py -v
 ```
 
-公開開発比較であり、独立holdout、音声、習得、一般的な語彙体系、再帰、規範変更、CLQI、認証の主張なし。ローカルPython未実行、CIと独立査読待ち。#102週次CI実イベント待ち、#95阻害維持。
+本結果は公開開発用の形式比較であり、独立 holdout、音声、習得、一般的な語彙体系、再帰、規範変更、CLQI、認証のいずれも主張しません。

@@ -38,4 +38,4 @@ PYTHONPATH=reference:. python -B -m research.tavi.unified_scope
 PYTHONPATH=reference:. python -B -m unittest discover -s reference/tests -p test_unified_scope.py -v
 ```
 
-本研究は既存比較の言語設計上の不整合を修正する候補統合である。追加の語彙は不要、先行課題上のbytes削減は旧方式との比較で維持される見込みだが、一般的な最適性・習得・音声・誤り耐性・推論資源・独立課題への一般化は未測定。新たなCLQIや規格変更、実験/API/費用なし。ローカルPython未実行、最新CIと独立査読待ち。
+本研究は既存比較の言語設計上の不整合を修正する候補統合です。追加の語彙は不要で、先行課題上のバイト削減は旧方式比で維持される見込みですが、一般的な最適性・習得・音声・誤り耐性・推論資源・独立課題への一般化は未測定です。新たな CLQI・規格変更・実測は伴いません。
