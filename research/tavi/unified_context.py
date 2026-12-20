@@ -3,7 +3,8 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from .dialogue_person import Frame
-from .unified import TAGS, WORDS, parse
+from .unified import WORDS
+from .semantic import E, T, Meaning, analyze
 
 # Only concrete bare nouns in this delivery exercise. Other words remain
 # available for general grounding without implying an executable request.
@@ -15,24 +16,33 @@ def ground(frame, text, *, local_day=None):
     if type(frame) is not Frame or (local_day is not None and type(local_day) is not date):
         raise ValueError("explicit A/B frame and optional local calendar date required")
 
-    return _resolve(frame.speaker, frame.listener, text, local_day)
+    return _as_tuple(_resolve(frame.speaker, frame.listener, text, local_day))
+
+
+def _as_tuple(value):
+    """Public tuple view of the normalized IR, leaving embedded data opaque."""
+    if not isinstance(value, Meaning):
+        return value
+    if value.op == "integer":
+        return ("number", value.args[0])
+    return (value.op, *map(_as_tuple, value.args))
 
 
 def _resolve(speaker, listener, text, local_day=None):
     def visit(node):
-        if node.form in TAGS:
-            return node.meaning()
-        if node.form in ("mi", "tu"):
-            return ("participant", speaker if node.form == "mi" else listener)
-        if local_day is not None and node.form in ("nani", "natu"):
+        if not isinstance(node, Meaning):
+            return node
+        if node.op in ("i", "you"):
+            return Meaning(E, "participant", (speaker if node.op == "i" else listener,))
+        if local_day is not None and node.op in ("yesterday", "tomorrow"):
             try:
-                day = local_day + timedelta(days=1 if node.form == "natu" else -1)
+                day = local_day + timedelta(days=1 if node.op == "tomorrow" else -1)
             except OverflowError as error:
                 raise ValueError("date outside calendar") from error
-            return ("calendar_day", day.isoformat())
-        return (WORDS[node.form][0], *(visit(child) for child in node.children))
+            return Meaning(T, "calendar_day", (day.isoformat(),))
+        return Meaning(node.kind, node.op, tuple(map(visit, node.args)))
 
-    return visit(parse(text))
+    return visit(analyze(text))
 
 
 @dataclass(frozen=True)
@@ -44,40 +54,38 @@ class Transfer:
 
 
 def _transfer(frame, text, act):
-    meaning = ground(frame, text)
+    meaning = _resolve(frame.speaker, frame.listener, text)
     giver, recipient, item = _parts(meaning, act)
     expected = frame.speaker if act == "promise" else frame.listener
     other = frame.listener if act == "promise" else frame.speaker
-    if (giver, recipient) != (("participant", expected), ("participant", other)):
+    if (giver, recipient) != (participant(expected), participant(other)):
         raise ValueError("reversed or unresolved roles")
     return _delivery(expected, other, item)
 
 
+def participant(name):
+    return Meaning(E, "participant", (name,))
+
+
 def _parts(meaning, act):
-    if meaning[0] != act:
-        raise ValueError("wrong speech act")
-    event = meaning[1]
-    if event[0] not in ("give", "receive"):
-        raise ValueError("expected give or receive")
-    verb, source, target, item = event
-    if verb == "receive":
-        source, target = target, source
-    return source, target, item
+    if meaning.op != act or meaning.args[0].op != "give":
+        raise ValueError("expected a normalized delivery with the requested speech act")
+    return meaning.args[0].args
 
 
 def _delivery(giver, recipient, item):
     count = None
-    if item[0] == "quantity":
-        _, number, item = item
-        if number[0] != "number" or type(number[1]) is not int or number[1] <= 0:
+    if item.op == "quantity":
+        number, item = item.args
+        if number.op != "integer" or number.args[0] <= 0:
             raise ValueError("expected a positive integer literal")
-        count = number[1]
+        count = number.args[0]
     if item not in OBJECTS:
         raise ValueError("expected a supported item")
-    return Transfer(giver, recipient, item[0], count)
+    return Transfer(giver, recipient, item.op, count)
 
 
-OBJECTS = frozenset((WORDS[word][0],) for word in ITEMS)
+OBJECTS = frozenset(Meaning(E, WORDS[word][0]) for word in ITEMS)
 
 
 def replay(turns):
