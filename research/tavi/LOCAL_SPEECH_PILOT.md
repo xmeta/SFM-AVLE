@@ -40,4 +40,4 @@ preflightを査読し、環境・原本保存・予算・実行承認を確定�
 PYTHONPATH=reference:. python -B -m research.tavi.local_speech_pilot execute /path/to/new-output --manifest preflight.json --approved-sha256 APPROVED_DIGEST --approve-local-run
 ```
 
-原本・ローカルpath・エラー詳細は公開前に検査。保存済み原本は改変せず、公開版の由来とdigestを分離する。人の録音・個人情報は対象外。実装は未試験の外部依存を持ち、現時点でpreflight・推論・音声生成は未実行。初回査読（HEAD 2669020、CI 47061742246、各290テスト成功）でP2-1承認原本の再シリアライズとP2-2失敗原本/開始記録の不足を指摘された。修正では既存5件に加え、外部依存をmock化した32試行の正常・非零終了・timeout・IPA診断失敗・ASR失敗、非正準承認JSON原本一致、初期化失敗・出力衝突、停止の3回帰を追加した。合成mockの成功は実際のモデル/TTSの動作保証ではない。#129再査読（HEAD 1a8d97a、CI 47064013674、各293テスト、8回帰成功）では承認された静的資産の照合をversion照会より先にすることが推奨された。本修正で静的preflight分離と、合成ローカルファイルの実hash・変更されたexe/data/model、manifest型不一致、version不一致の対照、executeでの静的不一致時の全32未開始/失敗保存を検査する2回帰を追加する。実機では未検証。ローカルPython未実行、CI/独立査読待ち。#95の既存阻害維持、#77第5未達、規範/CLQI/認証不変。
+原本・ローカルパスやエラー詳細は公開前に検査し、保存済み原本は改変せず、公開版の由来とダイジェストを分離します。人の録音・個人情報は対象外です。実装は外部依存を伴うため、合成モックの成功は実際のモデルや TTS の動作保証ではありません。現時点で実機での preflight・推論・音声生成は未実行です。

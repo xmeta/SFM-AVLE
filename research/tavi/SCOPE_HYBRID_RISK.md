@@ -37,4 +37,4 @@ PYTHONPATH=reference:. python -B -m research.tavi.scope_hybrid_risk
 PYTHONPATH=reference:. python -B -m unittest discover -s reference/tests -p test_scope_hybrid_risk.py -v
 ```
 
-親契約・blobを保持。独立誤り球と新hybridの実復号結果を全事象で照合し、親3方式は独立辞書で再集計（親実復号器の再実行ではない）。受理集合サイズ・包含、条件付き損失の完全有理数演算、同率・無効入力・二重置換反例を検査。ローカルPython未実行、最新CI/独立査読待ち。NOT-RUN/承認音声0、実参加者/実音響/API/費用なし。正式score、CLQI、認証に効果なし。
+親契約・blob を保持したうえで、独立誤り球と新 hybrid の実復号結果を全事象で照合しています（親 3 方式は独立辞書による再集計）。受理集合サイズ・包含、条件付き損失の完全有理数演算、同率・無効入力・二重置換反例を検査します。実参加者・実音響・API 実行は行っておらず、正式 score・CLQI・認証には影響しません。

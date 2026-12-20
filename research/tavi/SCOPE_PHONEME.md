@@ -31,4 +31,4 @@ PYTHONPATH=reference:. python -B -m research.tavi.scope_phoneme
 PYTHONPATH=reference:. python -B -m unittest discover -s reference/tests -p test_scope_phoneme.py -v
 ```
 
-固定契約・親blob、独立符号語式と明示IPA表、全96正準刺激・双方向変換、全5184単一置換と分母、CV違反の回復、二重置換反例を検査する。独立JSで先行期待値を計算した。ローカルPython未実行、CI/独立査読待ち。NOT-RUN/承認音声trial 0を維持し、音響・API・参加者・費用、正式規格・採点・認証への変更なし。
+固定契約・親 blob、独立符号語式と明示 IPA 表、全 96 正準刺激の双方向変換、全 5,184 単一置換と分母、CV 違反の回復、および二重置換反例を検査します（先行期待値は独立 JS で計算）。実音響・API・参加者を伴う試行は未実施で、正式規格・採点・認証には影響しません。
