@@ -44,3 +44,12 @@ class DailyScore(unittest.TestCase):
                      panel() + panel(), panel((11, 2)), panel((0, 2))):
             with self.assertRaises(ValueError):
                 run(rows)
+
+    def test_exact_threshold(self):
+        rows = panel((4, 4))
+        rows[0][-2][:] = [True]*17 + [False]*3
+        rows.append(("second", "people", 0, 10, False, [True]*19 + [False], [(True, 4, False)]))
+        result = score(rows, u=0.9, v=0.9, r=0, budget=4)
+        self.assertEqual(result["domains"]["people"], (0.9, 1))
+        self.assertEqual(result["Q"], 50)
+        self.assertIsNone(score(rows, u=0.9000000000000001, v=0.9, r=0, budget=4)["Q"])
