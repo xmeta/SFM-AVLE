@@ -65,6 +65,7 @@ def audit(plan, observations):
             start, end, severe, cost = (entry[k] for k in ("first", "final", "severe", "cost"))
             require(all(type(x) is bool for x in (start, end, severe)))
             require(real(cost) and cost >= 0 and (speech or type(cost) is int))
+            require(not start or cost > 0)
             require(not end or 0 < cost <= cap)
             require(not severe or (critical and not end))
             if critical:
