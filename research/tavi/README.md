@@ -49,3 +49,13 @@ PYTHONPATH=reference python -m unittest discover -s research/tavi -p 'test_*.py'
 | `echo_refer_compact.py` | Echo Refer 0.2 Compact（述語束 1 音節化・最大 54.5% 削減） |
 | `echo_confirmation.py` | Echo Refer 確認プロトコル（保留・決選・確定前撤回、`#193`） |
 | [SCOPE_ORACLE.md](SCOPE_ORACLE.md) | 量化順序・方向を識別する 5 世界最小パネルと全数オラクル（`#194`） |
+| [roots/README.md](roots/README.md) | Tavi Tier 0 基本語根 16 語・項構造・スキーマ（`#205`） |
+| [concepts/README.md](concepts/README.md) | 概念選定実験 01（LOGICAL-8 直交検査・[WORDNET.md](concepts/WORDNET.md)、`#206`） |
+| [concepts/SCOPE.md](concepts/SCOPE.md) | Tavi Scope 0.1（量化順序・欠測・許可/実行可能性の 3 音節識別、`#207`） |
+| [concepts/JOIN.md](concepts/JOIN.md) | Tavi Scope Join 0.1（2 文の条件結合、`#211`） |
+| [concepts/CONTEXT.md](concepts/CONTEXT.md) | Tavi Scope Context 0.1（文と判定用記録の一括伝送・文脈共有、`#213`） |
+| [concepts/BINDING.md](concepts/BINDING.md) | Tavi Binding 0.1（Tier 0 語根と Scope の統合・対象役割伝送、`#214`） |
+| [concepts/CHAIN.md](concepts/CHAIN.md) | Tavi Chain 0.1（文をまたぐ型付き参照と音節数による形式選択、`#215`） |
+| [NUMBERS.md](NUMBERS.md) | Tavi Number 0.1（4 進正準リテラル・`Fraction` 四則演算・比較・計数量化、`#217`） |
+| [COMMON_PANEL.md](COMMON_PANEL.md) | Tavi 共通課題 0.1（構文復元と答えの一致を分離した診断、`#218`） |
+| [../lojban_tavi/NUMBER_RESULTS.md](../lojban_tavi/NUMBER_RESULTS.md) | `NUMBER-DEV-1` ロジバン限定形 vs Tavi 比較結果（[契約](../lojban_tavi/NUMBER_PROTOCOL.md)、`#219`） |
