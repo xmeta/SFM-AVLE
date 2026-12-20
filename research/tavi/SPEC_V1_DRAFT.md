@@ -160,7 +160,7 @@ PYTHONPATH=reference:. python -B -m unittest \
 
 ## 7. 関連する独立研究プロファイル（`#205`〜`#219`）
 
-以下は本ドラフト（`Tavi 0.1` / `Echo Refer`）とは**別レジスタ・非規範**として実装・検証されている関連プロファイルである。いずれも既存仕様・固定契約・公式得点には自動統合しない。
+以下は本ドラフト（`Tavi 0.1` / `Echo Refer`）とは独立した、**非規範の言語プロファイルと、その設計・評価資料**である。いずれも既存仕様・固定契約・公式得点には自動統合しない。
 
 * **語根・概念選定**: [Tier 0 基本語根 16 語](roots/README.md)（`#205`）、[概念選定実験 01（LOGICAL-8 / WordNet）](concepts/README.md)（`#206`）
 * **作用域・文脈・連鎖参照**: [Scope 0.1](concepts/SCOPE.md)（`#207`）、[Scope Join 0.1](concepts/JOIN.md)（`#211`）、[Scope Context 0.1](concepts/CONTEXT.md)（`#213`）、[Binding 0.1](concepts/BINDING.md)（`#214`）、[Chain 0.1](concepts/CHAIN.md)（`#215`）
