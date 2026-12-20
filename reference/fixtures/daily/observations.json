@@ -1,0 +1,62 @@
+{
+  "id": "synthetic-01",
+  "channel": "S-HH",
+  "trials": {
+    "people-b": true,
+    "people-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    },
+    "health-b": true,
+    "health-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    },
+    "travel-b": true,
+    "travel-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    },
+    "plans-b": true,
+    "plans-d": {
+      "first": false,
+      "final": true,
+      "severe": false,
+      "cost": 8
+    },
+    "shopping-b": true,
+    "shopping-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    },
+    "work-b": true,
+    "work-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    },
+    "social-b": true,
+    "social-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    },
+    "safety-b": true,
+    "safety-d": {
+      "first": true,
+      "final": true,
+      "severe": false,
+      "cost": 3
+    }
+  }
+}
