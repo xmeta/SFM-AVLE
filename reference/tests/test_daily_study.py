@@ -46,6 +46,19 @@ class DailyStudy(unittest.TestCase):
         self.assertEqual(result["state"], "INELIGIBLE")
         self.assertIsNone(result["Q"])
 
+    def test_first_requires_communication(self):
+        row = self.t["safety-d"]
+        row.update(first=True, final=False, severe=False, cost=0)
+        with self.assertRaises(ValueError):
+            audit(self.plan, self.obs)
+        row.update(first=False)
+        silent = audit(self.plan, self.obs)
+        row.update(first=True, cost=2)
+        spoken = audit(self.plan, self.obs)
+        self.assertEqual(spoken["first"] - silent["first"], 1/8)
+        self.assertEqual(spoken["D"], silent["D"])
+        self.assertEqual(spoken["L"], silent["L"])
+
     def test_unknown_frequency(self):
         for scene in self.plan["scenes"]:
             scene["weight"] = None
