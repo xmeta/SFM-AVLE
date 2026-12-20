@@ -18,6 +18,19 @@ import test_openrouter_study as fixtures
 from test_openrouter_study import fixture_config, fixture_envelope, http_response, frozen_request
 
 
+CLOCK_HOOK = """
+import os
+if os.environ.get("SFM_TEST_FIXED_UTC_ISO"):
+    import datetime as _dt_mod
+    _fixed = _dt_mod.datetime.fromisoformat(os.environ["SFM_TEST_FIXED_UTC_ISO"])
+    class _FixedDatetime(_dt_mod.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return _fixed.astimezone(tz) if tz is not None else _fixed.replace(tzinfo=None)
+    _dt_mod.datetime = _FixedDatetime
+"""
+
+
 class CompositionCloudTests(unittest.TestCase):
     def prepare(self, root, **kwargs):
         files = remote.prepare_files(local.json_bytes(fixture_config()), b"synthetic fixture evidence",
@@ -166,7 +179,7 @@ class CompositionCloudTests(unittest.TestCase):
                 root=Path(d)
                 hook=root/"hook"
                 hook.mkdir()
-                (hook/"sitecustomize.py").write_text(fixtures.SYNTHETIC_HTTPS_FIXTURE,encoding="utf-8")
+                (hook/"sitecustomize.py").write_text(fixtures.SYNTHETIC_HTTPS_FIXTURE + CLOCK_HOOK,encoding="utf-8")
                 config=root/"config.json"
                 evidence=root/"model-evidence"
                 config.write_bytes(local.json_bytes(fixture_config()))
@@ -180,8 +193,10 @@ class CompositionCloudTests(unittest.TestCase):
                 expected=[trial.request_for(r["surface"],spec) for r in rows]
                 gold_file=root/"fixture-golds.json"
                 gold_file.write_bytes(local.json_bytes({r["surface"]:golds[r["item_id"]] for r in rows}))
+                fixed_utc="2026-11-27T12:00:00+00:00"
                 env={"OPENROUTER_API_KEY":"fixture-secret",
                      "SFM_TEST_CALLS":str(log),"SFM_TEST_MODE":mode,"SFM_TEST_GOLDS":str(gold_file),
+                     "SFM_TEST_FIXED_UTC_ISO":fixed_utc,
                      "PYTHONPATH":str(hook)+os.pathsep+str(Path(__file__).resolve().parents[1])}
                 prepare=["prepare","--config",str(config),"--model-evidence",str(evidence),
                          "--bundle",str(bundle),"--study-id","comp-fixture-cli","--preregistration-id","fixture",
@@ -194,12 +209,17 @@ class CompositionCloudTests(unittest.TestCase):
                 common=["--bundle",str(bundle),"--study-sha256",pin]
                 args=["run-arm"]+common+["--ack-public-cloud"]
                 quota={"used":0,"limit":1000,"remaining":1000}
-                # Only quota metadata and pacing are mocked in the parent.
-                # Children use the actual same-day clock guard and fake HTTPS.
-                with patch.dict(os.environ,env),patch.object(trial.time,"sleep"),patch.object(remote,"fetch_free_quota",return_value=quota),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                # Only quota metadata, pacing, and the test clock are controlled so
+                # UTC midnight rollover cannot flake the synthetic success path (#204).
+                # Children still execute the real same-day clock guard and fake HTTPS.
+                parent_now=datetime.fromisoformat(fixed_utc)
+                child_out,child_err=io.StringIO(),io.StringIO()
+                with patch.dict(os.environ,env),patch.object(trial.time,"sleep"),patch.object(remote,"utcnow",return_value=parent_now),patch.object(remote,"fetch_free_quota",return_value=quota),contextlib.redirect_stdout(child_out),contextlib.redirect_stderr(child_err):
                     self.assertEqual(0,remote.main(["verify"]+common))
                     self.assertFalse(log.exists())
-                    self.assertEqual(0 if mode=="complete" else 2,remote.main(args))
+                    rc=remote.main(args)
+                    sanitized=child_err.getvalue().replace("fixture-secret","[REDACTED]")[-500:]
+                    self.assertEqual(0 if mode=="complete" else 2,rc,f"mode={mode} rc={rc} stderr={sanitized!r}")
                     calls=[json.loads(x) for x in log.read_text().splitlines()]
                     n=96 if mode=="complete" else 2
                     self.assertEqual(expected[:n],calls)
@@ -238,3 +258,48 @@ class CompositionCloudTests(unittest.TestCase):
                     self.assertIsNone(saved["paired_comparisons"])
                     self.assertFalse((output/"ja-started.json").exists())
                     self.assertNotIn(b"fixture-secret",(output/"mini-report.json").read_bytes())
+
+
+    def test_real_child_cli_rejects_utc_midnight_rollover(self):
+        # Parent starts right before UTC midnight while the real child executes
+        # after rollover; check_send_window must reject before sending HTTPS.
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            hook=root/"hook"
+            hook.mkdir()
+            (hook/"sitecustomize.py").write_text(fixtures.SYNTHETIC_HTTPS_FIXTURE + CLOCK_HOOK,encoding="utf-8")
+            config=root/"config.json"
+            evidence=root/"model-evidence"
+            config.write_bytes(local.json_bytes(fixture_config()))
+            evidence.write_bytes(b"synthetic HTTPS fixture only")
+            bundle=root/"study"
+            log=root/"calls.jsonl"
+            files=remote.frozen_files(comp.CORPUS_ID)
+            golds={i["id"]:i["cmr"] for i in json.loads(files["benchmark.json"])["items"]}
+            rows=sorted(json.loads(files["mini-surfaces.json"])["items"],key=lambda r:r["item_id"])
+            gold_file=root/"fixture-golds.json"
+            gold_file.write_bytes(local.json_bytes({r["surface"]:golds[r["item_id"]] for r in rows}))
+            env={"OPENROUTER_API_KEY":"fixture-secret",
+                 "SFM_TEST_CALLS":str(log),"SFM_TEST_MODE":"complete","SFM_TEST_GOLDS":str(gold_file),
+                 "SFM_TEST_FIXED_UTC_ISO":"2026-11-28T00:00:00+00:00",
+                 "PYTHONPATH":str(hook)+os.pathsep+str(Path(__file__).resolve().parents[1])}
+            prepare=["prepare","--config",str(config),"--model-evidence",str(evidence),
+                     "--bundle",str(bundle),"--study-id","comp-fixture-rollover","--preregistration-id","fixture",
+                     "--timeout-seconds","10","--order","mini","ja","en",
+                     "--corpus-id",comp.CORPUS_ID,"--schedule","same-utc-day"]
+            captured=io.StringIO()
+            with patch.dict(os.environ,env),contextlib.redirect_stdout(captured):
+                self.assertEqual(0,remote.main(prepare))
+            pin=captured.getvalue().strip()
+            args=["run-arm","--bundle",str(bundle),"--study-sha256",pin,"--ack-public-cloud"]
+            parent_now=datetime(2026,11,27,23,59,59,tzinfo=timezone.utc)
+            quota={"used":0,"limit":1000,"remaining":1000}
+            child_err=io.StringIO()
+            with patch.dict(os.environ,env),patch.object(trial.time,"sleep"),patch.object(remote,"utcnow",return_value=parent_now),patch.object(remote,"fetch_free_quota",return_value=quota),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(child_err):
+                rc=remote.main(args)
+                sanitized=child_err.getvalue().replace("fixture-secret","[REDACTED]")[-500:]
+                self.assertEqual(2,rc,f"expected rollover reject, stderr={sanitized!r}")
+            self.assertFalse(log.exists(),"child must not issue HTTPS call after UTC midnight rollover")
+            report=trial.parse_json((remote.result_dir(bundle)/"mini-report.json").read_bytes())
+            self.assertEqual("NOT-ASSESSABLE",report["status"])
+            self.assertEqual("QUOTA-WINDOW",report["rows"][-1]["adapter_diagnostic"]["reason"])
