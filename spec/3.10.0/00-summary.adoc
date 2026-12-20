@@ -1,0 +1,55 @@
+[#sec-0]
+== 0. 要旨
+
+SFM-AVLE 3.10.0-draft.1 は、人工言語、論理言語、制御自然言語、形式化対話言語、および人間–AI共推論言語を、再現可能な形式試験・人間実験・AI実験・統計的手続きによって評価するための標準である。
+
+評価は次の4層に分離される。
+
+[arabic]
+. *Measurement Layer* — 実際に観測・証明する量
+. *Calibration Layer* — 生測定量を用途別の0–1品質値へ写像する手続き
+. *Aggregation Layer* — 領域スコア・Pareto比較・CLQI-3
+. *Certification Layer* — Hard Gate、Profile Floor、再現可能性要件
+
+3.1.0までに、未知構成概念のゼロショット表現（C2/C3/C3a）、対話的修復コスト（C5）、データ/命令境界（V3）が中核測定へ導入された。
+
+3.2系ではSpeech Moduleのchannel parameterization、3.3.0ではText–Speech Modality Interoperability、3.4.0ではimmutable canonical calibration profileとscalar comparability ruleを導入した。
+
+*3.5.0は、SFM-AVLEそのものをmeasurement instrumentとして検証する Framework Construct Validation protocol と Construct Validation Evidence Level（CVL）を導入した。*
+
+*3.6.0は、CMR gold自体のannotation reliability・adjudication provenance・versioningを規範化し、意味基準の不確実性をG1 certificationへ接続する。*
+
+特に次を保証する。
+
+____
+*(1) metric/domainが意図したconstructへ選択的に反応するかを、controlled interventionで直接検証する。*
+
+*(2) interventionごとに、影響を受けるmetric、影響を受けないnegative-control metric、期待方向、effect-size閾値、equivalence margin、cross-metric leakage上限を結果観察前にpreregisterする。*
+
+*(3) discriminant validityを「有意差が出なかった」だけで成功扱いせず、negative-control metricのintervalが事前登録equivalence margin内へ収まることを要求する。*
+
+*(4) construct-validation evidenceを`CVL-0`〜`CVL-4`のordinal evidence levelとして報告し、CLQI-3等へ加点しない。*
+
+*(5) validation failureからmetricを改訂した場合、その同じ介入データを改訂後metricの独立validation evidenceとして再利用しない。untouched holdoutまたは独立replicationを要求する。*
+
+*(6) synthetic controlled ablationはCVL-1までしか支持せず、人間・AI・音声に関するempirical construct validityを代替しない。*
+
+*(7) CMR goldの信頼性をindependent annotation、layer別agreement、adjudication provenance、versioningで監査可能にする。*
+
+*(8) 基底の評価・認証要件を維持する。3.9.0 draftでは§22Bの診断を追加するが、正式certificateは3.8.0のままとする。*
+____
+
+3.7.0ではportable certification identity、3.8.0ではhidden benchmark governanceを追加した。3.9.0 draftは比較・統計診断を独立artifactとして追加する。
+
+3.9.0-rc.1 は、有限課題で異なる意味に同じ正答列が割り当てられる問題を測定前に検出する（§22C）。
+
+3.9.0-rc.2 は、意味を完全に伝達できる候補について、比較対象内の最小費用と、宣言クラス全体に対する最適性の証明を区別する（§22D）。
+
+3.9.0-rc.3 は、未知概念の表現と復元、意味構造、通信費用を宣言した比較条件で測る任意診断を加える（§22E）。
+
+3.9.0-rc.4 は、形式的な相互運用性（X1/X2）と利用環境に依存する経験的な相互運用性（X3）を分け、条件付き表示・報告・Temporal Stabilityを規定する（xref:sec-11b[§11B]）。既存採点式・校正・認証は不変。
+
+3.9.0-rc.5 は、xref:sec-22b-4[§22B.4]に対象用途・標本枠・層別coverage・外挿証拠の契約を定義する。基底得点、校正、認証は不変。
+
+
+3.10.0-draft.1 は日常の8領域について、基本表現の復元、対話の達成、頻度を考慮した伝達費を追加する。日常用途を主張する場合は xref:sec-22f[§22F] と xref:sec-24-3[§24.3] が必須となる。汎用言語の総合順位への外挿は認めない。
