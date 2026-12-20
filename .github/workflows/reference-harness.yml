@@ -217,7 +217,7 @@ jobs:
         run: |
           python -B -m unittest research.tavi.test_scope_audit -v
           python -B -m unittest research.tavi.test_unified research.tavi.test_unified_context research.tavi.test_group_requests research.tavi.test_protected -v
-          python -B -m unittest research.tavi.test_semantic research.tavi.test_scope_panels research.tavi.test_stream_cost -v
+          python -B -m unittest research.tavi.test_semantic research.tavi.test_concept_use research.tavi.test_scope_panels research.tavi.test_stream_cost -v
           python -B -m research.tavi.scope_audit > /tmp/tavi-scope-audit.json
       - name: Upload Tavi typed scope evidence
         uses: actions/upload-artifact@v4
