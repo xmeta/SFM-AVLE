@@ -1,0 +1,106 @@
+{
+  "id": "synthetic-01",
+  "channel": "S-HH",
+  "u": 0.8,
+  "v": 0.8,
+  "r": 0.05,
+  "budget": 4,
+  "scenes": [
+    {
+      "domain": "people",
+      "weight": 0.1,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "people-b"
+      ],
+      "dialogue": [
+        "people-d"
+      ]
+    },
+    {
+      "domain": "health",
+      "weight": 0.1,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "health-b"
+      ],
+      "dialogue": [
+        "health-d"
+      ]
+    },
+    {
+      "domain": "travel",
+      "weight": 0.1,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "travel-b"
+      ],
+      "dialogue": [
+        "travel-d"
+      ]
+    },
+    {
+      "domain": "plans",
+      "weight": 0.2,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "plans-b"
+      ],
+      "dialogue": [
+        "plans-d"
+      ]
+    },
+    {
+      "domain": "shopping",
+      "weight": 0.2,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "shopping-b"
+      ],
+      "dialogue": [
+        "shopping-d"
+      ]
+    },
+    {
+      "domain": "work",
+      "weight": 0.1,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "work-b"
+      ],
+      "dialogue": [
+        "work-d"
+      ]
+    },
+    {
+      "domain": "social",
+      "weight": 0.15,
+      "cap": 12,
+      "critical": false,
+      "basic": [
+        "social-b"
+      ],
+      "dialogue": [
+        "social-d"
+      ]
+    },
+    {
+      "domain": "safety",
+      "weight": 0.05,
+      "cap": 12,
+      "critical": true,
+      "basic": [
+        "safety-b"
+      ],
+      "dialogue": [
+        "safety-d"
+      ]
+    }
+  ]
+}
