@@ -15,11 +15,15 @@ def ground(frame, text, *, local_day=None):
     if type(frame) is not Frame or (local_day is not None and type(local_day) is not date):
         raise ValueError("explicit A/B frame and optional local calendar date required")
 
+    return _resolve(frame.speaker, frame.listener, text, local_day)
+
+
+def _resolve(speaker, listener, text, local_day=None):
     def visit(node):
         if node.form in TAGS:
             return node.meaning()
         if node.form in ("mi", "tu"):
-            return ("participant", frame.speaker if node.form == "mi" else frame.listener)
+            return ("participant", speaker if node.form == "mi" else listener)
         if local_day is not None and node.form in ("nani", "natu"):
             try:
                 day = local_day + timedelta(days=1 if node.form == "natu" else -1)
@@ -41,6 +45,15 @@ class Transfer:
 
 def _transfer(frame, text, act):
     meaning = ground(frame, text)
+    giver, recipient, item = _parts(meaning, act)
+    expected = frame.speaker if act == "promise" else frame.listener
+    other = frame.listener if act == "promise" else frame.speaker
+    if (giver, recipient) != (("participant", expected), ("participant", other)):
+        raise ValueError("reversed or unresolved roles")
+    return _delivery(expected, other, item)
+
+
+def _parts(meaning, act):
     if meaning[0] != act:
         raise ValueError("wrong speech act")
     event = meaning[1]
@@ -49,10 +62,10 @@ def _transfer(frame, text, act):
     verb, source, target, item = event
     if verb == "receive":
         source, target = target, source
-    giver = frame.speaker if act == "promise" else frame.listener
-    recipient = frame.listener if act == "promise" else frame.speaker
-    if (source, target) != (("participant", giver), ("participant", recipient)):
-        raise ValueError("reversed or unresolved roles")
+    return source, target, item
+
+
+def _delivery(giver, recipient, item):
     count = None
     if item[0] == "quantity":
         _, number, item = item
