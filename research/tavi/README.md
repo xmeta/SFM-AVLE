@@ -1,5 +1,7 @@
 # Tavi 0.1 と SFM-AVLE の比較結果
 
+[Unified 0.2 の型付き意味表現・10例](SEMANTIC.md) ｜ [頻度と境界を含む通信費用](STREAM_COST.md) ｜ [入門](LEARN_TAVI.md)
+
 [3.10.0-draft.2 開発評価と再現手順](BASELINE310.md) — 基本述語の復元、圧縮と置換誤り、未採点項目。
 
 Tavi は、観測した対象の性質を言い表し、質問できる小さな人工言語である。「大きくなく、滑らかで、発光しているもの」なら、通常形では `pisafa` と組み立てる。完全な文法、作用域、指示対象、発音、実行例は [言語仕様](LANGUAGE.md) にある。機械間で同じ意味を短く渡す用途には、別途合意する圧縮形式がある。
@@ -50,7 +52,7 @@ PYTHONPATH=reference python -m unittest discover -s research/tavi -p 'test_*.py'
 | `echo_refer.py` | Echo Refer 0.1 / 0.2（個体の一意導入・再参照・確認質問） |
 | `echo_refer_compact.py` | Echo Refer 0.2 Compact（述語束 1 音節化・最大 54.5% 削減） |
 | `echo_confirmation.py` | Echo Refer 確認プロトコル（保留・決選・確定前撤回、`#193`） |
-| [SCOPE_ORACLE.md](SCOPE_ORACLE.md) | 量化順序・方向を識別する 5 世界最小パネルと全数オラクル（`#194`） |
+| [SCOPE_ORACLE.md](SCOPE_ORACLE.md) | 量化順序・方向の最小2世界と空関係・欠測耐性付き5世界の全数オラクル（`#194`） |
 | [roots/README.md](roots/README.md) | Tavi Tier 0 基本語根 16 語・項構造・スキーマ（`#205`） |
 | [concepts/README.md](concepts/README.md) | 概念選定実験 01（LOGICAL-8 直交検査・[WORDNET.md](concepts/WORDNET.md)、`#206`） |
 | [concepts/SCOPE.md](concepts/SCOPE.md) | Tavi Scope 0.1（量化順序・欠測・許可/実行可能性の 3 音節識別、`#207`） |
