@@ -87,6 +87,29 @@ python -m research.tavi.unified
 
 練習問題は「あなたは昨日何を買いましたか」。答えの一例は `va ke ni nani baki tu mo`。質問と依頼、私とあなた、過去と未来を一つずつ入れ替え、復元結果を比べる。
 
+## 話者が交代する場合の確認
+
+[文脈を指定する追加機能](unified_context.py)では、発話ごとに話者と聞き手を指定できる。以下をリポジトリ直下の Python で実行する。
+
+```python
+from research.tavi.unified_context import Frame, replay
+
+a = Frame("A", "B")
+b = Frame("B", "A")
+print(replay([
+    (a, "va pa doli tu mi pani"),                # 水を渡してください
+    (b, "va ho"),                               # ちょっと待って
+    (a, 'va te doli tu mi kasu xu "gu" buka'),  # 訂正します。本を2冊です
+    (b, 'va pu doli mi tu kasu xu "gu" buka'),  # あなたに本を2冊渡します
+]))
+```
+
+結果は `('promised', Transfer(giver='B', recipient='A', item='book', count=2))`。この約束は受け渡しの実行を意味しない。最後の動詞句の先頭を `tori tu mi`（あなたが私から受け取る）に替えても同じ関係になる。訂正後に水を渡すと答えた場合は不一致として ValueError になる。
+
+対象は一つの依頼に対する二人の会話。依頼者の te は依頼全体を置き換える。返答側の ho は保留、haku は拒否。約束または拒否で終了する。he だけでは確定しない。扱える品物は buka、pena、kasi、teli、kaba、peko、kopa、pani、pano、riso、tana、kafi、pomo、sola。数量は省略または正の整数リテラルで、省略を1とはみなさない。
+
+一般の式では `ground(a, "va ni natu kuru mi", local_day=date(2024, 2, 28))` のように発話時点の現地日付を渡せる（`from datetime import date`）。この例は A が2月29日に来るという意味になる。日付を渡さなければ昨日・明日は相対表現のまま残す。mi と tu の解決は統合版の式に限り、引用内の名前や旧形式の中は変更しない。CLI は構文確認専用で、この追加機能は Python API から使う。
+
 ## 人間試験への引き継ぎ
 
 この教材と同じ例文は練習用に限る。確認試験では未知の組合せを別に用意し、学習時間、事前知識、辞書条件を固定する。文字で意味を選ぶ課題と音声だけで行動を選ぶ課題を別に実施し、初回の正解、聞き返し後の正解、時間、授受や否定の反転、遅延後の再生を記録する。参加同意と撤回手順を整え、匿名の試行IDで欠測と失敗を分ける。現時点で可読性、聞き取りやすさ、習得時間、DAILY得点は未測定。
