@@ -1,14 +1,17 @@
 """Synthetic channel resilience & cost audit for Tavi Protected / Spoken (#229).
 
 Measures exact detection vs. misacceptance rates for:
-- single-syllable substitutions,
-- adjacent transpositions,
-- single-syllable deletions and insertions,
-- compensating 2-syllable substitutions (explicitly quantifying collisions),
-- explicit frame-boundary resynchronization after insertion/deletion.
+- single-syllable substitutions (exhaustive),
+- adjacent transpositions of distinct syllables (exhaustive),
+- single-syllable deletions (exhaustive) and insertions (exhaustive over all n+1 positions),
+- dual-checksum-preserving 2-syllable substitutions `(i - j) * d ≡ 0 (mod 16)`
+  stratified by header vs. body, explicitly separating `checksum_passed` from
+  final `spoken.hear` acceptance (`misaccepted`),
+- explicit frame-boundary resynchronization after insertion/deletion assuming
+  an intact out-of-band marker `|`.
 
-Also separates plain Unified syllable cost (`semantic.seal`) from full routed
-CV spelling (`spoken.spell`: session/speaker/listener/body/check).
+Also separates plain Unified syllable cost (`semantic.seal` subset only) from
+full routed CV spelling (`spoken.spell`: session/speaker/listener/body/check).
 
 Note: Real-speech acoustic confusion matrices across native languages, noise,
 and speech rates are NOT measured here.
@@ -28,6 +31,8 @@ class PerturbationStats:
     tested: int
     rejected: int
     misaccepted: int
+    checksum_passed: int = 0
+    decoded_collisions: tuple[tuple[str, str, str], ...] = ()
 
     @property
     def misaccept_rate(self) -> float:
@@ -35,7 +40,12 @@ class PerturbationStats:
 
 
 def cost_breakdown(session: str, speaker: str, listener: str, text: str) -> dict[str, int]:
-    """Separate body, routing/session, check, and spelling syllable costs."""
+    """Separate body, routing/session, check, and spelling syllable costs.
+
+    Scope: restricted to the canonical Unified subset accepted by `semantic.seal`
+    (bare CV words and integer `xu` tags; excludes `name`/`loan` tags and `vo `
+    group-addressed turns).
+    """
     sealed = semantic.seal(text)
     plain_body_syllables = len(text.replace(" ", "").replace('"', "")) // 2
     sealed_syllables = len(sealed.replace(" ", "").replace('"', "")) // 2
@@ -43,7 +53,6 @@ def cost_breakdown(session: str, speaker: str, listener: str, text: str) -> dict
 
     spelled = spoken.spell(session, speaker, listener, text)
     spelled_syllables = len(spelled) // 2
-    # spoken.spell encodes UTF-8 bytes as 2 hex-CV syllables/byte + 2 check CV syllables.
     header_bytes = len("\n".join((session, speaker, listener, "")).encode("utf8"))
     body_bytes = len(text.encode("utf8"))
     return {
@@ -64,51 +73,108 @@ def _split_cv(frame: str) -> list[str]:
     return [frame[i:i + 2] for i in range(0, len(frame), 2)]
 
 
+def _passes_spoken_checksum(syls: list[str]) -> bool:
+    alpha = protected.SHORT
+    digits = [alpha.index(s) for s in syls]
+    return spoken._checks(digits[:-2]) == digits[-2:]
+
+
+def _probe_dual_check_preserving(
+    syls: list[str],
+    positions: range,
+    *,
+    session: str,
+    kind: str,
+    max_decoded_samples: int = 3,
+) -> PerturbationStats:
+    """Exhaustively probe 2-syllable payload perturbations preserving BOTH mod-16 checks:
+    `d_i' = (d_i + d) % 16`, `d_j' = (d_j - d) % 16` with `(i - j) * d ≡ 0 (mod 16)`.
+    """
+    alpha = protected.SHORT
+    tested = rejected = misaccepted = checksum_passed = 0
+    collisions: list[tuple[str, str, str]] = []
+    pos_list = list(positions)
+    for idx_a, i in enumerate(pos_list):
+        orig_i = alpha.index(syls[i])
+        for j in pos_list[idx_a + 1:]:
+            orig_j = alpha.index(syls[j])
+            for d in range(1, 16):
+                if ((i - j) * d) % 16 != 0:
+                    continue
+                mut = list(syls)
+                mut[i] = alpha[(orig_i + d) % 16]
+                mut[j] = alpha[(orig_j - d) % 16]
+                tested += 1
+                if _passes_spoken_checksum(mut):
+                    checksum_passed += 1
+                cand = "".join(mut)
+                try:
+                    decoded = spoken.hear(cand, session=session)
+                except ValueError:
+                    rejected += 1
+                else:
+                    misaccepted += 1
+                    if len(collisions) < max_decoded_samples:
+                        collisions.append(decoded)
+    return PerturbationStats(
+        kind=kind,
+        tested=tested,
+        rejected=rejected,
+        misaccepted=misaccepted,
+        checksum_passed=checksum_passed,
+        decoded_collisions=tuple(collisions),
+    )
+
+
 def audit_spoken_frame(
     session: str,
     speaker: str,
     listener: str,
     text: str,
-    *,
-    max_two_sub_pairs: int = 200,
 ) -> dict[str, PerturbationStats]:
     """Audit `spoken.spell` / `spoken.hear` across synthetic syllable faults."""
     frame = spoken.spell(session, speaker, listener, text)
     syls = _split_cv(frame)
     n = len(syls)
     alpha = protected.SHORT
+    header_len = 2 * len("\n".join((session, speaker, listener, "")).encode("utf8"))
+    payload_end = n - 2  # exclude 2 trailing check syllables
 
-    # 1. Single-syllable substitutions (exhaustive).
-    sub_tested = sub_rej = sub_mis = 0
+    # 1. Single-syllable substitutions (exhaustive over all n positions × 15 alternatives).
+    sub_tested = sub_rej = sub_mis = sub_chk = 0
     for i in range(n):
         orig = syls[i]
         for alt in alpha:
             if alt == orig:
                 continue
-            cand = "".join(syls[:i] + [alt] + syls[i + 1:])
+            mut = syls[:i] + [alt] + syls[i + 1:]
             sub_tested += 1
+            if _passes_spoken_checksum(mut):
+                sub_chk += 1
             try:
-                spoken.hear(cand, session=session)
+                spoken.hear("".join(mut), session=session)
             except ValueError:
                 sub_rej += 1
             else:
                 sub_mis += 1
 
     # 2. Adjacent transpositions of distinct syllables (exhaustive).
-    tr_tested = tr_rej = tr_mis = 0
+    tr_tested = tr_rej = tr_mis = tr_chk = 0
     for i in range(n - 1):
         if syls[i] == syls[i + 1]:
             continue
-        cand = "".join(syls[:i] + [syls[i + 1], syls[i]] + syls[i + 2:])
+        mut = syls[:i] + [syls[i + 1], syls[i]] + syls[i + 2:]
         tr_tested += 1
+        if _passes_spoken_checksum(mut):
+            tr_chk += 1
         try:
-            spoken.hear(cand, session=session)
+            spoken.hear("".join(mut), session=session)
         except ValueError:
             tr_rej += 1
         else:
             tr_mis += 1
 
-    # 3. Single-syllable deletions (exhaustive).
+    # 3. Single-syllable deletions (exhaustive over all n positions).
     del_tested = del_rej = del_mis = 0
     for i in range(n):
         cand = "".join(syls[:i] + syls[i + 1:])
@@ -120,9 +186,9 @@ def audit_spoken_frame(
         else:
             del_mis += 1
 
-    # 4. Single-syllable insertions (exhaustive over alphabet at start, middle, end).
+    # 4. Single-syllable insertions (exhaustive over all n + 1 positions × 16 syllables).
     ins_tested = ins_rej = ins_mis = 0
-    for i in (0, n // 2, n):
+    for i in range(n + 1):
         for alt in alpha:
             cand = "".join(syls[:i] + [alt] + syls[i:])
             ins_tested += 1
@@ -133,51 +199,32 @@ def audit_spoken_frame(
             else:
                 ins_mis += 1
 
-    # 5. Double-syllable substitutions (sampled positions, all (delta != 0) pairs)
-    #    explicitly exposing any undetected multi-error collisions.
-    d2_tested = d2_rej = d2_mis = 0
-    pair_count = 0
-    for i in range(n):
-        for j in range(i + 1, n):
-            if pair_count >= max_two_sub_pairs:
-                break
-            pair_count += 1
-            orig_i = alpha.index(syls[i])
-            orig_j = alpha.index(syls[j])
-            # Pick two non-zero deltas that preserve total sum mod 16 (worst-case probe).
-            for d in range(1, 16):
-                alt_i = alpha[(orig_i + d) % 16]
-                alt_j = alpha[(orig_j - d) % 16]
-                mut = list(syls)
-                mut[i] = alt_i
-                mut[j] = alt_j
-                cand = "".join(mut)
-                d2_tested += 1
-                try:
-                    spoken.hear(cand, session=session)
-                except ValueError:
-                    d2_rej += 1
-                else:
-                    d2_mis += 1
-        if pair_count >= max_two_sub_pairs:
-            break
+    # 5. Dual-checksum-preserving 2-syllable substitutions stratified by region:
+    #    header (session/speaker/listener) vs. body (canonical Unified text).
+    two_header = _probe_dual_check_preserving(
+        syls, range(0, header_len), session=session, kind="two_sub_dual_check_header"
+    )
+    two_body = _probe_dual_check_preserving(
+        syls, range(header_len, payload_end), session=session, kind="two_sub_dual_check_body"
+    )
 
     return {
-        "single_sub": PerturbationStats("single_sub", sub_tested, sub_rej, sub_mis),
-        "adj_transpose": PerturbationStats("adj_transpose", tr_tested, tr_rej, tr_mis),
+        "single_sub": PerturbationStats("single_sub", sub_tested, sub_rej, sub_mis, sub_chk),
+        "adj_transpose": PerturbationStats("adj_transpose", tr_tested, tr_rej, tr_mis, tr_chk),
         "single_delete": PerturbationStats("single_delete", del_tested, del_rej, del_mis),
         "single_insert": PerturbationStats("single_insert", ins_tested, ins_rej, ins_mis),
-        "two_sub_sum_preserving": PerturbationStats("two_sub_sum_preserving", d2_tested, d2_rej, d2_mis),
+        "two_sub_dual_check_header": two_header,
+        "two_sub_dual_check_body": two_body,
     }
 
 
 def encode_stream(frames: Iterable[str]) -> str:
-    """Join externally delimited spoken frames with an explicit out-of-band sync marker."""
+    """Join externally delimited spoken frames with an out-of-band sync marker."""
     return SYNC_MARKER.join(frames)
 
 
 def decode_stream_resync(stream: str, *, session: str) -> list[tuple[str, str, str] | None]:
-    """Decode each delimited turn independently; failed turns yield `None` without losing sync."""
+    """Decode each delimited turn independently; assumes intact `|` sync markers."""
     results: list[tuple[str, str, str] | None] = []
     for chunk in stream.split(SYNC_MARKER):
         try:

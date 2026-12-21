@@ -28,26 +28,30 @@ class ChannelResilienceTests(unittest.TestCase):
         )
         self.assertGreater(costs["spoken_overhead_vs_plain"], 0)
 
-    def test_spoken_single_fault_and_transpose_rejected(self):
-        stats = audit_spoken_frame("sess1", "A", "B", "va ta no hosi mi ka", max_two_sub_pairs=60)
+    def test_spoken_single_fault_insert_and_dual_check_stratified(self):
+        stats = audit_spoken_frame("sess1", "A", "B", "va ta no hosi mi ka")
         for key in ("single_sub", "adj_transpose", "single_delete", "single_insert"):
             with self.subTest(fault=key):
                 self.assertGreater(stats[key].tested, 0)
                 self.assertEqual(stats[key].misaccepted, 0)
                 self.assertEqual(stats[key].rejected, stats[key].tested)
-        # Double-error sum-preserving probe is measured explicitly (never claimed 0).
-        self.assertGreater(stats["two_sub_sum_preserving"].tested, 0)
-        self.assertEqual(
-            stats["two_sub_sum_preserving"].rejected + stats["two_sub_sum_preserving"].misaccepted,
-            stats["two_sub_sum_preserving"].tested,
-        )
+        # Verify single_insert is truly exhaustive across all n + 1 positions.
+        n = len(spoken.spell("sess1", "A", "B", "va ta no hosi mi ka")) // 2
+        self.assertEqual(stats["single_insert"].tested, (n + 1) * 16)
+
+        # Dual-checksum-preserving perturbations genuinely pass BOTH checksum equations.
+        for key in ("two_sub_dual_check_header", "two_sub_dual_check_body"):
+            with self.subTest(fault=key):
+                st = stats[key]
+                self.assertGreater(st.tested, 0)
+                self.assertEqual(st.checksum_passed, st.tested)
+                self.assertEqual(st.rejected + st.misaccepted, st.tested)
 
     def test_resync_after_deletion_and_insertion(self):
         f1 = spoken.spell("s1", "A", "B", "va pe gona tu")
         f2 = spoken.spell("s1", "B", "A", "va pino gona tu")
         f3 = spoken.spell("s1", "A", "B", "va ta no hosi mi ka")
 
-        # Delete one syllable from f2 and insert one syllable into f1.
         bad_f1 = "ka" + f1
         bad_f2 = f2[:-2]
         stream = encode_stream((bad_f1, bad_f2, f3))
