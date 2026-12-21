@@ -1,6 +1,6 @@
 """Non-normative prototype scorer for IL-A everyday expression & dialogue (#225).
 
-This module is strictly a synthetic research prototype and discriminative-control
+This module is strictly a synthetic research prototype and aggregator invariant
 harness. It does NOT alter SFM-AVLE normative specifications, fixed contracts,
 certification rules, or official scores (nor does it produce HH / S-HH data).
 """
@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 import math
-from typing import Iterable, Mapping, Sequence
+from typing import Collection, Iterable, Mapping, Sequence
 
 DOMAINS: tuple[str, ...] = (
     "people_relationships",  # 人と関係
@@ -97,12 +97,15 @@ class BasicItemResult:
     utterance_units: int
     first_try_success: bool
     post_repair_success: bool
+    generalization_passed: bool = True
     speaking_seconds: Fraction = Fraction(0)
     shared_lexicon_cost: int = 0
     training_seconds: Fraction = Fraction(0)
     source_split: str = "dev"
 
     def __post_init__(self) -> None:
+        if not self.item_id:
+            raise ValueError("item_id must be non-empty")
         _validate_common(
             domain=self.domain,
             speech_act=self.speech_act,
@@ -118,9 +121,20 @@ class BasicItemResult:
             raise ValueError(f"Unknown expression_kind: {self.expression_kind!r}")
         if self.utterance_units < 0:
             raise ValueError("utterance_units must be non-negative")
+        if self.status != "measured" and (
+            self.first_try_success or self.post_repair_success
+        ):
+            raise ValueError(
+                "first_try_success and post_repair_success must be False when "
+                f"status is {self.status!r}"
+            )
         if self.first_try_success and self.utterance_units == 0:
             raise ValueError(
                 "first_try_success requires positive utterance_units (> 0)"
+            )
+        if (self.first_try_success or self.post_repair_success) and not self.succeeded:
+            raise ValueError(
+                "first_try_success / post_repair_success require final success"
             )
 
     @property
@@ -132,7 +146,9 @@ class BasicItemResult:
     def succeeded(self) -> bool:
         if self.status != "measured":
             return False
-        if self.expression_kind in ("unexpressed", "canned", "silence"):
+        if self.expression_kind in ("unexpressed", "silence"):
+            return False
+        if not self.generalization_passed:
             return False
         if self.utterance_units <= 0:
             return False
@@ -172,6 +188,8 @@ class DialogueResult:
     source_split: str = "dev"
 
     def __post_init__(self) -> None:
+        if not self.dialogue_id:
+            raise ValueError("dialogue_id must be non-empty")
         _validate_common(
             domain=self.domain,
             speech_act=self.speech_act,
@@ -189,9 +207,33 @@ class DialogueResult:
             raise ValueError("turns_used must be non-negative")
         if self.total_utterance_units < 0:
             raise ValueError("total_utterance_units must be non-negative")
+        if self.total_utterance_units > 0 and self.turns_used == 0:
+            raise ValueError(
+                "positive total_utterance_units requires turns_used >= 1"
+            )
+        if self.status != "measured" and (
+            self.goal_achieved
+            or self.first_try_success
+            or self.post_repair_success
+        ):
+            raise ValueError(
+                "goal_achieved, first_try_success, and post_repair_success "
+                f"must be False when status is {self.status!r}"
+            )
         if self.first_try_success and self.total_utterance_units == 0:
             raise ValueError(
                 "first_try_success requires positive total_utterance_units (> 0)"
+            )
+        if self.requires_communication and (
+            self.first_try_success or self.post_repair_success
+        ) and not self.succeeded:
+            raise ValueError(
+                "first_try_success / post_repair_success require final success "
+                "within turn_budget"
+            )
+        if not self.requires_communication and self.first_try_success:
+            raise ValueError(
+                "zero-utterance control cannot be marked first_try_success"
             )
 
     @property
@@ -208,7 +250,7 @@ class DialogueResult:
             return False
         if not self.requires_communication:
             return False
-        if self.total_utterance_units <= 0:
+        if self.total_utterance_units <= 0 or self.turns_used < 1:
             return False
         if self.turns_used > self.turn_budget:
             return False
@@ -222,12 +264,19 @@ class DialogueResult:
 
 @dataclass(frozen=True)
 class PanelReport:
-    """Aggregated non-normative report for a single (channel, actor) slice."""
+    """Aggregated non-normative report for a single (channel, actor, split) slice."""
 
     channel: str
     actor: str
+    source_split: str
+    panel_complete: bool
     basic_domain_rates: Mapping[str, Fraction | None]
     dialogue_domain_rates: Mapping[str, Fraction | None]
+    basic_domain_denom_counts: Mapping[str, int]
+    dialogue_domain_denom_counts: Mapping[str, int]
+    basic_measurement_rate: Fraction | None
+    dialogue_measurement_rate: Fraction | None
+    overall_measurement_rate: Fraction | None
     basic_score_b: Fraction | None
     dialogue_score_d: Fraction | None
     basic_domain_min: Fraction | None
@@ -258,18 +307,20 @@ def _mean_fraction(values: Sequence[Fraction]) -> Fraction | None:
     return sum(values, Fraction(0)) / len(values)
 
 
-def _domain_rates(
+def _domain_rates_and_counts(
     items: Sequence[BasicItemResult | DialogueResult],
-) -> dict[str, Fraction | None]:
+) -> tuple[dict[str, Fraction | None], dict[str, int]]:
     rates: dict[str, Fraction | None] = {}
+    counts: dict[str, int] = {}
     for domain in DOMAINS:
         denom = [item for item in items if item.domain == domain and item.is_denominator]
+        counts[domain] = len(denom)
         if not denom:
             rates[domain] = None
         else:
             ok = sum(1 for item in denom if item.succeeded)
             rates[domain] = Fraction(ok, len(denom))
-    return rates
+    return rates, counts
 
 
 def evaluate_panel(
@@ -278,22 +329,33 @@ def evaluate_panel(
     *,
     expected_channel: str,
     expected_actor: str,
+    expected_split: str,
+    expected_basic_ids: Collection[str] | None = None,
+    expected_dialogue_ids: Collection[str] | None = None,
 ) -> PanelReport:
-    """Evaluate B, D, and 100*sqrt(B*D) for a single (channel, actor) slice.
+    """Evaluate B, D, and 100*sqrt(B*D) for a single (channel, actor, split) slice.
 
-    Mixing text vs speech or human vs machine raises ValueError.
-    Unmeasured items are never conflated with failures, while unexpressible
-    items remain in the denominator as failures.
+    Mixing text vs speech, human vs machine, or dev vs eval raises ValueError.
+    Duplicate item_id / dialogue_id values raise ValueError.
+    When unmeasured items remain or any domain lacks denominator coverage,
+    panel_complete is False and aggregate scores (B, D, combined) are gated
+    to None so incomplete panels cannot masquerade as full-panel scores.
     """
     if expected_channel not in CHANNELS:
         raise ValueError(f"Unknown expected_channel: {expected_channel!r}")
     if expected_actor not in ACTORS:
         raise ValueError(f"Unknown expected_actor: {expected_actor!r}")
+    if expected_split not in SPLITS:
+        raise ValueError(f"Unknown expected_split: {expected_split!r}")
 
     basic_list = list(basic_items)
     dialogue_list = list(dialogue_items)
 
+    seen_basic: set[str] = set()
     for item in basic_list:
+        if item.item_id in seen_basic:
+            raise ValueError(f"Duplicate basic item_id: {item.item_id!r}")
+        seen_basic.add(item.item_id)
         if item.channel != expected_channel:
             raise ValueError(
                 f"Channel mismatch in basic item {item.item_id}: "
@@ -304,8 +366,17 @@ def evaluate_panel(
                 f"Actor mismatch in basic item {item.item_id}: "
                 f"{item.actor!r} != {expected_actor!r}"
             )
+        if item.source_split != expected_split:
+            raise ValueError(
+                f"Split mismatch in basic item {item.item_id}: "
+                f"{item.source_split!r} != {expected_split!r}"
+            )
 
+    seen_dialogue: set[str] = set()
     for item in dialogue_list:
+        if item.dialogue_id in seen_dialogue:
+            raise ValueError(f"Duplicate dialogue_id: {item.dialogue_id!r}")
+        seen_dialogue.add(item.dialogue_id)
         if item.channel != expected_channel:
             raise ValueError(
                 f"Channel mismatch in dialogue item {item.dialogue_id}: "
@@ -316,28 +387,61 @@ def evaluate_panel(
                 f"Actor mismatch in dialogue item {item.dialogue_id}: "
                 f"{item.actor!r} != {expected_actor!r}"
             )
+        if item.source_split != expected_split:
+            raise ValueError(
+                f"Split mismatch in dialogue item {item.dialogue_id}: "
+                f"{item.source_split!r} != {expected_split!r}"
+            )
 
-    b_rates = _domain_rates(basic_list)
-    d_rates = _domain_rates(dialogue_list)
+    if expected_basic_ids is not None:
+        expected_b_set = set(expected_basic_ids)
+        if seen_basic != expected_b_set:
+            missing = sorted(expected_b_set - seen_basic)
+            extra = sorted(seen_basic - expected_b_set)
+            raise ValueError(
+                f"Basic panel ID mismatch: missing={missing}, extra={extra}"
+            )
+
+    if expected_dialogue_ids is not None:
+        expected_d_set = set(expected_dialogue_ids)
+        if seen_dialogue != expected_d_set:
+            missing = sorted(expected_d_set - seen_dialogue)
+            extra = sorted(seen_dialogue - expected_d_set)
+            raise ValueError(
+                f"Dialogue panel ID mismatch: missing={missing}, extra={extra}"
+            )
+
+    b_rates, b_counts = _domain_rates_and_counts(basic_list)
+    d_rates, d_counts = _domain_rates_and_counts(dialogue_list)
+
+    unmeasured_basic = sum(1 for x in basic_list if x.status == "unmeasured")
+    unexpressible_basic = sum(1 for x in basic_list if x.status == "unexpressible")
+    unmeasured_dialogue = sum(1 for x in dialogue_list if x.status == "unmeasured")
+    unexpressible_dialogue = sum(
+        1 for x in dialogue_list if x.status == "unexpressible"
+    )
 
     all_b_covered = all(b_rates[d] is not None for d in DOMAINS)
     all_d_covered = all(d_rates[d] is not None for d in DOMAINS)
+    basic_complete = all_b_covered and unmeasured_basic == 0
+    dialogue_complete = all_d_covered and unmeasured_dialogue == 0
+    panel_complete = basic_complete and dialogue_complete
 
     b_values = [r for r in b_rates.values() if r is not None]
     d_values = [r for r in d_rates.values() if r is not None]
 
     basic_score_b = (
-        sum(b_values, Fraction(0)) / len(DOMAINS) if all_b_covered else None
+        sum(b_values, Fraction(0)) / len(DOMAINS) if basic_complete else None
     )
     dialogue_score_d = (
-        sum(d_values, Fraction(0)) / len(DOMAINS) if all_d_covered else None
+        sum(d_values, Fraction(0)) / len(DOMAINS) if dialogue_complete else None
     )
 
     basic_domain_min = min(b_values) if b_values else None
     dialogue_domain_min = min(d_values) if d_values else None
 
     if basic_score_b is not None and dialogue_score_d is not None:
-        bd_product = basic_score_b * dialogue_score_d
+        bd_product: Fraction | None = basic_score_b * dialogue_score_d
         combined_score: float | None = 100.0 * math.sqrt(float(bd_product))
     else:
         bd_product = None
@@ -346,6 +450,18 @@ def evaluate_panel(
     b_denom = [x for x in basic_list if x.is_denominator]
     d_denom = [x for x in dialogue_list if x.is_denominator]
     all_denom = [*b_denom, *d_denom]
+
+    d_comm = [x for x in dialogue_list if x.requires_communication]
+    basic_measurement_rate = (
+        Fraction(len(b_denom), len(basic_list)) if basic_list else None
+    )
+    dialogue_measurement_rate = (
+        Fraction(len(d_denom), len(d_comm)) if d_comm else None
+    )
+    total_target = len(basic_list) + len(d_comm)
+    overall_measurement_rate = (
+        Fraction(len(all_denom), total_target) if total_target else None
+    )
 
     critical_rate = (
         Fraction(
@@ -389,8 +505,15 @@ def evaluate_panel(
     return PanelReport(
         channel=expected_channel,
         actor=expected_actor,
+        source_split=expected_split,
+        panel_complete=panel_complete,
         basic_domain_rates=b_rates,
         dialogue_domain_rates=d_rates,
+        basic_domain_denom_counts=b_counts,
+        dialogue_domain_denom_counts=d_counts,
+        basic_measurement_rate=basic_measurement_rate,
+        dialogue_measurement_rate=dialogue_measurement_rate,
+        overall_measurement_rate=overall_measurement_rate,
         basic_score_b=basic_score_b,
         dialogue_score_d=dialogue_score_d,
         basic_domain_min=basic_domain_min,
@@ -400,18 +523,10 @@ def evaluate_panel(
         critical_misunderstanding_rate=critical_rate,
         first_try_success_rate=first_try_rate,
         post_repair_success_rate=post_repair_rate,
-        unmeasured_basic_count=sum(
-            1 for x in basic_list if x.status == "unmeasured"
-        ),
-        unexpressible_basic_count=sum(
-            1 for x in basic_list if x.status == "unexpressible"
-        ),
-        unmeasured_dialogue_count=sum(
-            1 for x in dialogue_list if x.status == "unmeasured"
-        ),
-        unexpressible_dialogue_count=sum(
-            1 for x in dialogue_list if x.status == "unexpressible"
-        ),
+        unmeasured_basic_count=unmeasured_basic,
+        unexpressible_basic_count=unexpressible_basic,
+        unmeasured_dialogue_count=unmeasured_dialogue,
+        unexpressible_dialogue_count=unexpressible_dialogue,
         zero_utterance_controls_excluded=sum(
             1 for x in dialogue_list if not x.requires_communication
         ),
@@ -434,6 +549,7 @@ def build_synthetic_8domain_panel(
     *,
     channel: str = "text",
     actor: str = "human",
+    source_split: str = "dev",
     include_dialogues: bool = True,
 ) -> tuple[list[BasicItemResult], list[DialogueResult]]:
     """Return a synthetic 8-domain fixture (NOT HH / S-HH observations)."""
@@ -461,7 +577,7 @@ def build_synthetic_8domain_panel(
                 speaking_seconds=Fraction(2 if idx % 2 == 0 else 4),
                 shared_lexicon_cost=20,
                 training_seconds=Fraction(60),
-                source_split="dev",
+                source_split=source_split,
             )
         )
         if include_dialogues:
@@ -490,14 +606,20 @@ def build_synthetic_8domain_panel(
                     speaking_seconds=Fraction(6),
                     shared_lexicon_cost=20,
                     training_seconds=Fraction(60),
-                    source_split="dev",
+                    source_split=source_split,
                 )
             )
     return basic_items, dialogue_items
 
 
 def run_discriminative_controls() -> dict[str, bool]:
-    """Verify the scorer rejects all 5 negative controls from Issue #225."""
+    """Verify aggregator handling on 5 injected synthetic negative-control cases.
+
+    NOTE: This tests the scorer's aggregation invariants given pre-labeled
+    synthetic observations. It is NOT evidence of detecting real-world
+    memorization or always-agree behavior from raw utterances; independent
+    observation generation remains follow-up work.
+    """
     short_fragment = BasicItemResult(
         item_id="ctrl_short_fragment",
         domain="time_schedule",
@@ -515,8 +637,8 @@ def run_discriminative_controls() -> dict[str, bool]:
         post_repair_success=False,
     )
 
-    canned_phrase = BasicItemResult(
-        item_id="ctrl_canned",
+    canned_generalization_fail = BasicItemResult(
+        item_id="ctrl_canned_gen_fail",
         domain="emotion_smalltalk",
         speech_act="thanks",
         channel="text",
@@ -530,6 +652,7 @@ def run_discriminative_controls() -> dict[str, bool]:
         utterance_units=2,
         first_try_success=False,
         post_repair_success=False,
+        generalization_passed=False,  # failed held-out paraphrase/variation
     )
 
     always_agree = DialogueResult(
@@ -600,7 +723,9 @@ def run_discriminative_controls() -> dict[str, bool]:
 
     return {
         "short_unexpressive_fragment_rejected": not short_fragment.succeeded,
-        "memorized_canned_phrase_rejected": not canned_phrase.succeeded,
+        "canned_generalization_failure_rejected": (
+            not canned_generalization_fail.succeeded
+        ),
         "always_agree_rejected": not always_agree.succeeded,
         "zero_communication_silence_rejected": not silence.succeeded,
         "stale_state_after_refusal_or_correction_rejected": (
