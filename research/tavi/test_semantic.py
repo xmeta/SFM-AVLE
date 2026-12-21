@@ -28,7 +28,7 @@ class MeaningTests(unittest.TestCase):
         self.assertNotEqual(analyze('va kasu xu "gu" buka'), analyze('va kasu xu "gi" buka'))
         for text in ["va ta mi", "va no pani", "va suki rani", "va doli mi tu hi",
                      "va pa hi", "va ni pani rani", "va kasu mi pani", 'va xu "lazagigigu"',
-                     "va ri pana re", 'va ta xo "ka"', "va momo mi pani"]:
+                     "va ri pana re", "va ri buka me re re", 'va ta xo "ka"', "va momo mi pani"]:
             parse(text)
             with self.assertRaises(ValueError):
                 analyze(text)

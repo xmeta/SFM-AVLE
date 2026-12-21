@@ -33,7 +33,7 @@ class Unified(unittest.TestCase):
 
     def test_invalid(self):
         for text in ["va", "va  mi", "va mi mi", "va re", "va ri buka mi",
-                     "va ri buka me re re", "va pa doli tu mi", "va za mi",
+                     "va ri buka me re ru re", "va ri pana mafu mi da re kaba", "va pa doli tu mi", "va za mi",
                      'va zi " "', 'va za "X" mi', 'va za "\\u000a"',
                      'va tima xu "bibuga" xu "ga"', 'va data xu "bibebebubugi" xu "gu" xu "bibegi"',
                      'va xu "bagu"', 'va xu "lagi"', 'va xu "lagigu" mi',
@@ -41,3 +41,14 @@ class Unified(unittest.TestCase):
                      *(f'va {tag} "!"' for tag in TAGS if tag not in ("za", "zi"))]:
             with self.subTest(text=text[:50]), self.assertRaises(ValueError):
                 parse(text)
+
+    def test_generalized_relative_gaps(self):
+        # Multiple local gaps (#244 counterexample), self-relation, and nested inner+outer refs.
+        samples = [
+            "va ri pana me mafu mi re sira tu re",
+            "va ri pana miru re re",
+            "va ri pana me mafu mi re sira mu ri kaba me miru re tu miru ru re re",
+        ]
+        for text in samples:
+            with self.subTest(text=text):
+                self.assertEqual(render(parse(text)), text)
