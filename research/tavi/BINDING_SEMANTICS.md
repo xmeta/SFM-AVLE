@@ -22,7 +22,7 @@
 | **明示的拒否（範囲外）** | 様相（`fo` 等）、時間・相、依頼・感謝等の語用発話行為、未登録述語 | 暗黙に偽へ補完せず `ValueError` を送出 |
 
 * **事前全体検証**: `evaluate_node` は評価前に `validate_node` で意味木全体を走査するため、短絡評価（`False AND 未登録述語` / `True OR 未対応様相`）や空候補の `relative` 本体であっても明示的に `ValueError` で拒否します。
-* **世界の不変性と範囲**: `FiniteWorld` は構築時に外延が `entities` / `entities × entities` に属すること・`props` が厳密な `bool` であることを検証し、内部辞書を `MappingProxyType` と `frozenset` で凍結します。単一の有限世界テストの一致は、その世界での動作確認であり、全世界での一般的な意味同値の証明ではありません。
+* **世界の不変性と名前空間**: `FiniteWorld` は構築時に外延が `entities` / `entities × entities` に属すること・`props` が厳密な `bool` であること・`constants` と `unary` で同一名が衝突しないことを検証し、内部辞書を `MappingProxyType` と `frozenset` で凍結します。また、`evaluate_node` は評価前に `env` が `tuple` であり全要素が `world.entities` に属することを検証します。単一の有限世界テストの一致は、その世界での動作確認であり、全世界での一般的な意味同値の証明ではありません。
 
 ## 3. 検証方法
 

@@ -56,6 +56,10 @@ class FiniteWorld:
                 frozen_pairs.add((x, y))
             binary[name] = frozenset(frozen_pairs)
 
+        overlap = set(constants) & set(unary)
+        if overlap:
+            raise ValueError(f"ambiguous names in both constants and unary: {sorted(overlap)}")
+
         props = dict(self.props)
         for name, value in props.items():
             if type(value) is not bool:
@@ -177,6 +181,11 @@ def _eval_prop(node: Meaning, world: FiniteWorld, env: tuple[str, ...]) -> bool:
 
 def evaluate_node(node: Meaning, world: FiniteWorld, env: tuple[str, ...] = ()) -> Any:
     """Validate completely, then evaluate a supported `Meaning` node over `world`."""
+    if not isinstance(env, tuple):
+        raise ValueError("env must be a tuple of entity strings")
+    for item in env:
+        if type(item) is not str or item not in world.entities:
+            raise ValueError(f"env contains out-of-domain entity: {item!r}")
     validate_node(node, world, len(env))
     if node.kind == "entity":
         return _eval_entity(node, world, env)

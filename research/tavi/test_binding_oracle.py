@@ -1,7 +1,7 @@
 import unittest
 
-from research.tavi.binding_oracle import FiniteWorld, evaluate
-from research.tavi.semantic import analyze
+from research.tavi.binding_oracle import FiniteWorld, evaluate, evaluate_node
+from research.tavi.semantic import Meaning, analyze
 from research.tavi.unified import parse
 
 
@@ -133,6 +133,25 @@ class BindingOracleTests(unittest.TestCase):
         self.assertEqual(world.unary["person"], frozenset({"alice"}))
         with self.assertRaises(TypeError):
             world.unary["person"] = frozenset()
+
+    def test_env_domain_validation_and_namespace_collision(self):
+        world = FiniteWorld(entities=frozenset({"alice"}))
+        gap0 = Meaning("entity", "gap", (0,))
+        # Valid in-domain binding succeeds.
+        self.assertEqual(evaluate_node(gap0, world, ("alice",)), frozenset({"alice"}))
+        # Out-of-domain entity in env is explicitly rejected.
+        with self.assertRaises(ValueError):
+            evaluate_node(gap0, world, ("ghost",))
+        # Non-tuple env (e.g. bare string) is explicitly rejected.
+        with self.assertRaises(ValueError):
+            evaluate_node(gap0, world, "alice")
+        # Name collision between constants and unary is explicitly rejected.
+        with self.assertRaises(ValueError):
+            FiniteWorld(
+                entities=frozenset({"alice"}),
+                constants={"person": "alice"},
+                unary={"person": frozenset({"alice"})},
+            )
 
     def test_negative_controls(self):
         world = sample_world()
