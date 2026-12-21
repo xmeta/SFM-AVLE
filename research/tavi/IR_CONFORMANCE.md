@@ -17,7 +17,7 @@
 2. **選択制限の助言（`selection_warnings`）**: `semantic.selection_warnings` による非拒否の助言。有効な型を持つ文は警告があっても拒否しません。
 3. **有限世界評価（`world_status` / `world_value` / `world_reason` / `world_error_kind`）**: 任意の `FiniteWorld` を明示指定した場合のみ `#244` の `binding_oracle.evaluate_node` を実行し、非対応理由は `world_error_kind` で分類します:
    * `opaque_legacy`: 不透明な旧形式埋め込み（`binding` / `chain` / `refer` / `daily`）
-   * `unsupported_operator`: 様相など `#244` オラクル非対応演算子
+   * `unsupported_operator`: `semantic.RULES` 由来の時間・相・様相等の `P -> P` 演算子（`not` を除く `UNSUPPORTED_ORACLE_OPS`）および `#244` オラクル非対応発話行為（`propose` 等）
    * `unknown_symbol`: 指定した `FiniteWorld` に未登録の述語・記号
    * `evaluation_error`: その他の評価エラー（入力不備・未束縛 `gap` 等）
 

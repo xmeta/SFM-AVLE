@@ -6,8 +6,10 @@ from research.tavi.concepts import context, join, scope
 from research.tavi.ir_conformance import (
     EMBEDDING_STATUS,
     OPAQUE_LEGACY_OPS,
+    _classify_world_error,
     classify_embedding,
     find_opaque_legacy_ops,
+    find_unsupported_oracle_ops,
     inspect_layers,
 )
 from research.tavi.semantic import E, Meaning, P, analyze
@@ -151,11 +153,15 @@ class IRConformanceTests(unittest.TestCase):
         self.assertEqual(unknown.world_status, "out_of_scope")
         self.assertEqual(unknown.world_error_kind, "unknown_symbol")
 
-        # 6. Modal `fo` (`maybe`) is not in #244 oracle's unary table -> rejected explicitly.
+        # 6. Modal `fo` (`probably`) explicitly classified as unsupported_operator (not unknown_symbol).
         modal = inspect_layers("va ta fo rani", world=world)
         self.assertIsNone(modal.type_error)
         self.assertEqual(modal.world_status, "out_of_scope")
-        self.assertEqual(modal.world_error_kind, "unknown_symbol")
+        self.assertEqual(modal.world_error_kind, "unsupported_operator")
+        self.assertEqual(find_unsupported_oracle_ops(modal.meaning), ("probably",))
+
+        # 7. Fallback evaluation_error branch verified explicitly.
+        self.assertEqual(_classify_world_error("unbound gap index 0 at depth 0"), "evaluation_error")
 
     def test_connected_to_typed_definitions_and_binding_oracle(self):
         world = sample_world()

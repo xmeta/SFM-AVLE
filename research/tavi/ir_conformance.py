@@ -12,8 +12,9 @@ from dataclasses import dataclass
 from typing import Any
 
 from .binding_oracle import FiniteWorld, evaluate_node
-from .semantic import Meaning, analyze, selection_warnings
+from .semantic import Meaning, RULES, analyze, selection_warnings
 from .typed_definitions import Session as TypedSession
+from .unified import WORDS
 
 
 # Explicit mapping of every embedded tag in `unified.TAGS`.
@@ -43,6 +44,13 @@ OPAQUE_LEGACY_OPS = frozenset(
     op for op, status in EMBEDDING_STATUS.items() if status == "opaque_legacy"
 )
 
+# Unary proposition operators (tense/aspect/modal/degree/wish) excluded from #244 oracle.
+UNSUPPORTED_ORACLE_OPS = frozenset(
+    WORDS[form][0]
+    for form, (res, args) in RULES.items()
+    if res == "proposition" and args == ("proposition",) and WORDS[form][0] != "not"
+)
+
 
 @dataclass(frozen=True)
 class LayerReport:
@@ -57,6 +65,23 @@ class LayerReport:
     world_reason: str | None
     world_error_kind: str | None  # None | "opaque_legacy" | "unsupported_operator" | "unknown_symbol" | "evaluation_error"
     opaque_legacy_ops: tuple[str, ...]
+
+
+def find_unsupported_oracle_ops(node: Meaning) -> tuple[str, ...]:
+    """Return sorted tense/aspect/modal/degree operators unsupported by the #244 oracle."""
+    found: set[str] = set()
+
+    def visit(cur: Meaning) -> None:
+        if not isinstance(cur, Meaning):
+            return
+        if cur.op in UNSUPPORTED_ORACLE_OPS:
+            found.add(cur.op)
+        for arg in cur.args:
+            if isinstance(arg, Meaning):
+                visit(arg)
+
+    visit(node)
+    return tuple(sorted(found))
 
 
 def find_opaque_legacy_ops(node: Meaning) -> tuple[str, ...]:
@@ -177,6 +202,20 @@ def inspect_layers(
             world_reason=f"opaque legacy embedding(s) not lowered into #244 oracle: {', '.join(opaque)}",
             world_error_kind="opaque_legacy",
             opaque_legacy_ops=opaque,
+        )
+
+    unsupported = find_unsupported_oracle_ops(meaning)
+    if unsupported:
+        return LayerReport(
+            text=expanded,
+            meaning=meaning,
+            type_error=None,
+            selection_warnings=warnings,
+            world_status="out_of_scope",
+            world_value=None,
+            world_reason=f"unsupported operator(s) in #244 oracle: {', '.join(unsupported)}",
+            world_error_kind="unsupported_operator",
+            opaque_legacy_ops=(),
         )
 
     try:
