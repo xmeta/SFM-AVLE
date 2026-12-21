@@ -227,13 +227,17 @@ def rank_candidates_by_split(
     total_turns: int = 1,
     max_critical_misunderstand_rate: Fraction | None = None,
     min_critical_correct_rate: Fraction | None = None,
+    min_low_freq_correct_rate: Fraction | None = None,
     min_overall_correct_rate: Fraction | None = None,
+    low_freq_threshold: Fraction = Fraction(1, 10),
 ) -> dict[str, object]:
     """Select the lowest-cost eligible candidate on `dev_probs`, then evaluate on held-out `eval_probs`.
 
     Notes:
     - Calling without fidelity lower bounds (`min_*_correct_rate`) performs a
       cost-only diagnostic ranking where unachieved candidates can still compete.
+    - When a subset (`critical` or `low_freq`) has zero probability mass, its
+      rate is `None` and the corresponding bound is vacuously satisfied.
     - `overhead_by_candidate` maps candidate name to `(def_cost_D, sync_cost)`,
       amortized over the single shared `total_turns` horizon for fair comparison.
     - `rank_reversed` is True ONLY when `dev` had a unique winner that remains
@@ -248,7 +252,9 @@ def rank_candidates_by_split(
     _assert_shared_comparison_terms(candidates)
     _check_prob_bound(max_critical_misunderstand_rate, "max_critical_misunderstand_rate")
     _check_prob_bound(min_critical_correct_rate, "min_critical_correct_rate")
+    _check_prob_bound(min_low_freq_correct_rate, "min_low_freq_correct_rate")
     _check_prob_bound(min_overall_correct_rate, "min_overall_correct_rate")
+    _check_prob_bound(low_freq_threshold, "low_freq_threshold")
 
     dev_results = {}
     eval_results = {}
@@ -261,10 +267,12 @@ def rank_candidates_by_split(
         else:
             def_d, sync_c = Fraction(0), Fraction(0)
         dev_results[name] = evaluate_cost(
-            specs, dev_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=total_turns
+            specs, dev_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=total_turns,
+            low_freq_threshold=low_freq_threshold,
         )
         eval_results[name] = evaluate_cost(
-            specs, eval_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=total_turns
+            specs, eval_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=total_turns,
+            low_freq_threshold=low_freq_threshold,
         )
 
     def _eligible(res: dict[str, object]) -> bool:
@@ -275,6 +283,10 @@ def rank_candidates_by_split(
         if min_critical_correct_rate is not None:
             crit_ok = res["critical_correct_rate"]
             if crit_ok is not None and crit_ok < min_critical_correct_rate:
+                return False
+        if min_low_freq_correct_rate is not None:
+            low_ok = res["low_freq_correct_rate"]
+            if low_ok is not None and low_ok < min_low_freq_correct_rate:
                 return False
         if min_overall_correct_rate is not None:
             if res["overall_correct_rate"] < min_overall_correct_rate:

@@ -135,6 +135,40 @@ class FreqCostTests(unittest.TestCase):
         self.assertTrue(no_eval["selected_eval_ineligible"])
         self.assertFalse(no_eval["rank_reversed"])
 
+        # 90% normal intent achieved + 10% rare non-critical intent unachieved
+        # passes overall >= 0.9, but MUST be excluded by min_low_freq_correct_rate=1.
+        rare_probs = {"common": Fraction(9, 10), "rare": Fraction(1, 10)}
+        rare_candidates = {
+            "drops_rare": [
+                IntentSpec("common", "request", Fraction(1), achieved=True, budget_penalty=Fraction(20)),
+                IntentSpec("rare", "request", Fraction(2), achieved=False, budget_penalty=Fraction(20)),
+            ],
+            "keeps_rare": [
+                IntentSpec("common", "request", Fraction(4), achieved=True, budget_penalty=Fraction(20)),
+                IntentSpec("rare", "request", Fraction(4), achieved=True, budget_penalty=Fraction(20)),
+            ],
+        }
+        overall_only = rank_candidates_by_split(
+            rare_probs, rare_probs, rare_candidates,
+            min_overall_correct_rate=Fraction(9, 10),
+        )
+        self.assertEqual(overall_only["selected_on_dev"], "drops_rare")
+        with_low_bound = rank_candidates_by_split(
+            rare_probs, rare_probs, rare_candidates,
+            min_overall_correct_rate=Fraction(9, 10),
+            min_low_freq_correct_rate=Fraction(1),
+        )
+        self.assertEqual(with_low_bound["selected_on_dev"], "keeps_rare")
+
+        # Zero mass in low_freq subset (all intents > threshold) leaves bound vacuously satisfied.
+        vacuous = rank_candidates_by_split(
+            {"only": Fraction(1)}, {"only": Fraction(1)},
+            {"ok": [IntentSpec("only", "request", Fraction(2), achieved=True)]},
+            min_low_freq_correct_rate=Fraction(1),
+            low_freq_threshold=Fraction(1, 10),
+        )
+        self.assertEqual(vacuous["selected_on_dev"], "ok")
+
         # Mismatched budget_penalty across candidates is explicitly rejected.
         bad_candidates = {
             "honest": [IntentSpec("a", "request", Fraction(2), budget_penalty=Fraction(20))],
