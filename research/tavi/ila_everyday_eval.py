@@ -156,6 +156,7 @@ class BasicItemResult:
             self.intent_preserved
             and self.required_info_preserved
             and not self.intent_inverted
+            and not self.critical_misunderstanding
         )
 
 
@@ -259,6 +260,7 @@ class DialogueResult:
             and not self.stale_state_executed
             and self.referent_matched
             and self.state_after == self.expected_state
+            and not self.critical_misunderstanding
         )
 
 
@@ -269,6 +271,7 @@ class PanelReport:
     channel: str
     actor: str
     source_split: str
+    fixed_panel_verified: bool
     panel_complete: bool
     basic_domain_rates: Mapping[str, Fraction | None]
     dialogue_domain_rates: Mapping[str, Fraction | None]
@@ -337,9 +340,12 @@ def evaluate_panel(
 
     Mixing text vs speech, human vs machine, or dev vs eval raises ValueError.
     Duplicate item_id / dialogue_id values raise ValueError.
-    When unmeasured items remain or any domain lacks denominator coverage,
-    panel_complete is False and aggregate scores (B, D, combined) are gated
-    to None so incomplete panels cannot masquerade as full-panel scores.
+    Aggregate scores (B, D, combined) require both fixed expected ID sets
+    (expected_basic_ids and expected_dialogue_ids), full 8-domain coverage,
+    and zero unmeasured items; otherwise panel_complete is False and scores
+    are gated to None (diagnostic per-domain rates and counts remain visible).
+    critical_misunderstanding denotes a final unresolved misunderstanding and
+    prevents succeeded=True.
     """
     if expected_channel not in CHANNELS:
         raise ValueError(f"Unknown expected_channel: {expected_channel!r}")
@@ -421,10 +427,16 @@ def evaluate_panel(
         1 for x in dialogue_list if x.status == "unexpressible"
     )
 
+    fixed_basic_verified = expected_basic_ids is not None
+    fixed_dialogue_verified = expected_dialogue_ids is not None
+    fixed_panel_verified = fixed_basic_verified and fixed_dialogue_verified
+
     all_b_covered = all(b_rates[d] is not None for d in DOMAINS)
     all_d_covered = all(d_rates[d] is not None for d in DOMAINS)
-    basic_complete = all_b_covered and unmeasured_basic == 0
-    dialogue_complete = all_d_covered and unmeasured_dialogue == 0
+    basic_complete = fixed_basic_verified and all_b_covered and unmeasured_basic == 0
+    dialogue_complete = (
+        fixed_dialogue_verified and all_d_covered and unmeasured_dialogue == 0
+    )
     panel_complete = basic_complete and dialogue_complete
 
     b_values = [r for r in b_rates.values() if r is not None]
@@ -506,6 +518,7 @@ def evaluate_panel(
         channel=expected_channel,
         actor=expected_actor,
         source_split=expected_split,
+        fixed_panel_verified=fixed_panel_verified,
         panel_complete=panel_complete,
         basic_domain_rates=b_rates,
         dialogue_domain_rates=d_rates,

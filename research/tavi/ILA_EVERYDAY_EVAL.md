@@ -14,8 +14,9 @@
 * **暫定 8 領域**: `people_relationships`（人と関係）、`food_health`（食事・体調）、`location_movement`（位置・移動）、`time_schedule`（時刻・予定）、`shopping_quantity`（買物・数量）、`home_work`（家庭・仕事）、`emotion_smalltalk`（気持ち・雑談）、`help_safety`（助け・危険回避）。
 * **発話行為**: `question`・`request`・`refusal`・`agreement`・`apology`・`thanks`・`conjecture`・`correction`。
 * **厳密有理数集計（`fractions.Fraction`）**:
-  * `B` / `D` は 8 領域すべてに有効分母があり、かつ `unmeasured == 0`（`panel_complete=True`）のときのみ等重み平均を返します。不完全パネルでは診断用の領域別値・件数・測定率（`*_measurement_rate`）のみ返し、統合点 `100√(B×D)` も `None` とします。
-  * `expected_basic_ids` / `expected_dialogue_ids` を指定すると固定パネル ID の過不足を検証し、`item_id` / `dialogue_id` の重複は常に拒否します。
+  * `B` は `expected_basic_ids` 指定・全 8 領域に有効分母・`unmeasured_basic_count == 0` のときのみ算出します。`D` も同様に `expected_dialogue_ids` 指定・全 8 領域に有効分母・`unmeasured_dialogue_count == 0` のときのみ算出します。
+  * `panel_complete=True` は上記 `B` / `D` 両方が算出可能（かつ `fixed_panel_verified=True`）な場合のみ成立し、統合点 `100√(B×D)` もその場合のみ返します。固定パネル ID 未指定または不完全パネルでは診断用の領域別値・件数・測定率（`*_measurement_rate`）のみ返します。
+  * `item_id` / `dialogue_id` の重複は常に拒否します。`critical_misunderstanding=True` は修復されなかった最終的な重大誤解と定義し、`succeeded=False`（および `first_try_success` / `post_repair_success` 禁止）を強制します。
   * 発話不要で成功する対照（`requires_communication=False`）は `D` 分母から除外します。
 * **チャネル・主体・分割の厳密分離**: `channel`（`text` / `speech`）、`actor`（`human` / `machine`）、`source_split`（`dev` / `eval`）の混在は `ValueError` で拒否します。
 * **成功フラグの不変条件**:

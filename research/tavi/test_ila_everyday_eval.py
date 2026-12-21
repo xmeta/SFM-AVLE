@@ -90,7 +90,9 @@ class IlaEverydayEvalTest(unittest.TestCase):
             expected_channel="speech",
             expected_actor="human",
             expected_split="eval",
+            expected_basic_ids=[x.item_id for x in basic],
         )
+        self.assertFalse(report.fixed_panel_verified)
         self.assertFalse(report.panel_complete)
         self.assertEqual(report.basic_score_b, Fraction(1, 1))
         self.assertIsNone(report.dialogue_score_d)
@@ -187,7 +189,10 @@ class IlaEverydayEvalTest(unittest.TestCase):
             expected_channel="text",
             expected_actor="machine",
             expected_split="eval",
+            expected_basic_ids=[x.item_id for x in basic],
+            expected_dialogue_ids=[x.dialogue_id for x in dialogue],
         )
+        self.assertTrue(report.fixed_panel_verified)
         self.assertTrue(report.panel_complete)
         self.assertEqual(report.basic_measurement_rate, Fraction(1, 1))
         self.assertEqual(report.basic_score_b, Fraction(15, 16))
@@ -359,6 +364,8 @@ class IlaEverydayEvalTest(unittest.TestCase):
             expected_channel="text",
             expected_actor="human",
             expected_split="dev",
+            expected_basic_ids=[x.item_id for x in basic],
+            expected_dialogue_ids=[x.dialogue_id for x in dialogue],
         )
         self.assertEqual(report.zero_utterance_controls_excluded, 1)
         self.assertEqual(report.dialogue_score_d, Fraction(1, 1))
@@ -393,11 +400,70 @@ class IlaEverydayEvalTest(unittest.TestCase):
             expected_channel="text",
             expected_actor="human",
             expected_split="dev",
+            expected_basic_ids=[x.item_id for x in basic],
+            expected_dialogue_ids=[x.dialogue_id for x in updated],
         )
         self.assertEqual(report.dialogue_domain_rates["time_schedule"], Fraction(0, 1))
         self.assertEqual(report.dialogue_score_d, Fraction(7, 8))
         self.assertEqual(report.dialogue_domain_min, Fraction(0, 1))
         self.assertEqual(report.critical_misunderstanding_rate, Fraction(1, 16))
+
+
+
+    def test_missing_fixed_panel_ids_gates_scores_to_diagnostic_only(self) -> None:
+        basic, dialogue = build_synthetic_8domain_panel(
+            channel="text", actor="human", source_split="dev"
+        )
+        report = evaluate_panel(
+            basic,
+            dialogue,
+            expected_channel="text",
+            expected_actor="human",
+            expected_split="dev",
+        )
+        self.assertFalse(report.fixed_panel_verified)
+        self.assertFalse(report.panel_complete)
+        self.assertIsNone(report.basic_score_b)
+        self.assertIsNone(report.dialogue_score_d)
+        self.assertIsNone(report.combined_score)
+        self.assertEqual(report.basic_domain_rates["time_schedule"], Fraction(1, 1))
+
+    def test_final_critical_misunderstanding_blocks_success(self) -> None:
+        item = BasicItemResult(
+            item_id="b_crit_err",
+            domain="help_safety",
+            speech_act="refusal",
+            channel="text",
+            actor="human",
+            expression_kind="dedicated",
+            status="measured",
+            intent_preserved=True,
+            required_info_preserved=True,
+            intent_inverted=False,
+            critical_misunderstanding=True,
+            utterance_units=4,
+            first_try_success=False,
+            post_repair_success=False,
+        )
+        self.assertFalse(item.succeeded)
+
+        with self.assertRaisesRegex(ValueError, "require final success"):
+            BasicItemResult(
+                item_id="b_crit_flag_conflict",
+                domain="help_safety",
+                speech_act="refusal",
+                channel="text",
+                actor="human",
+                expression_kind="dedicated",
+                status="measured",
+                intent_preserved=True,
+                required_info_preserved=True,
+                intent_inverted=False,
+                critical_misunderstanding=True,
+                utterance_units=4,
+                first_try_success=True,
+                post_repair_success=True,
+            )
 
 
 if __name__ == "__main__":
