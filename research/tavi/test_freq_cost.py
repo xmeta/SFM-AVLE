@@ -5,6 +5,7 @@ from research.tavi.freq_cost import (
     IntentSpec,
     evaluate_cost,
     expected_intent_cost,
+    intent_success_prob,
     rank_candidates_by_split,
 )
 from research.tavi.typed_definitions import breakeven_report
@@ -12,7 +13,6 @@ from research.tavi.typed_definitions import breakeven_report
 
 class FreqCostTests(unittest.TestCase):
     def test_issue_226_canonical_water_control(self):
-        # Exact #226 synthetic control: water 90%, sparkling water 10%.
         probs = {"water": Fraction(9, 10), "sparkling": Fraction(1, 10)}
         c_2_6 = [
             IntentSpec("water", "request", Fraction(2)),
@@ -29,24 +29,32 @@ class FreqCostTests(unittest.TestCase):
         self.assertEqual(evaluate_cost(c_2_6, probs)["total_expected_cost"], Fraction(24, 10))
         self.assertEqual(evaluate_cost(c_6_2, probs)["total_expected_cost"], Fraction(56, 10))
         self.assertEqual(evaluate_cost(c_2_2, probs)["total_expected_cost"], Fraction(20, 10))
-        # Uniform baseline is identical for 2/6 and 6/2 (both 4).
         self.assertEqual(evaluate_cost(c_2_6, probs)["uniform_cost"], Fraction(4))
         self.assertEqual(evaluate_cost(c_6_2, probs)["uniform_cost"], Fraction(4))
 
-    def test_unachieved_stays_in_denominator_with_penalty(self):
+    def test_unachieved_and_retry_exhaustion_in_achievement_rate(self):
         probs = {"water": Fraction(9, 10), "cancel": Fraction(1, 10)}
-        specs = [
+        specs_unach = [
             IntentSpec("water", "request", Fraction(2), achieved=True),
             IntentSpec("cancel", "cancel", Fraction(2), achieved=False, budget_penalty=Fraction(20)),
         ]
-        res = evaluate_cost(specs, probs, low_freq_threshold=Fraction(1, 10))
+        res = evaluate_cost(specs_unach, probs, low_freq_threshold=Fraction(1, 10))
         self.assertEqual(res["total_expected_cost"], Fraction(38, 10))
         self.assertEqual(res["low_freq_achievement_rate"], Fraction(0))
-        self.assertEqual(res["low_freq_p95_cost"], Fraction(20))
+        self.assertEqual(res["low_freq_expected_cost_p95"], Fraction(20))
+
+        # error_prob=1 must yield achievement rate 0 even when achieved=True.
+        specs_err1 = [
+            IntentSpec("water", "request", Fraction(2), error_prob=Fraction(0)),
+            IntentSpec("cancel", "cancel", Fraction(2), error_prob=Fraction(1), max_retries=1),
+        ]
+        self.assertEqual(intent_success_prob(specs_err1[1]), Fraction(0))
+        self.assertEqual(
+            evaluate_cost(specs_err1, probs, low_freq_threshold=Fraction(1, 10))["low_freq_achievement_rate"],
+            Fraction(0),
+        )
 
     def test_short_form_confusion_reverses_advantage(self):
-        # Short 2-syllable form with 30% error rate + retry_cost=2 + budget_penalty=20
-        # becomes MORE expensive than clear 4-syllable form with 0% error rate.
         short_confusable = IntentSpec(
             "water", "request", Fraction(2),
             error_prob=Fraction(3, 10),
@@ -61,7 +69,7 @@ class FreqCostTests(unittest.TestCase):
         )
         self.assertGreater(expected_intent_cost(short_confusable), expected_intent_cost(clear_long))
 
-    def test_dev_eval_split_detects_frequency_inversion(self):
+    def test_dev_eval_split_inversion_ties_and_fidelity_filter(self):
         dev_probs = {"a": Fraction(9, 10), "b": Fraction(1, 10)}
         eval_probs = {"a": Fraction(1, 10), "b": Fraction(9, 10)}
         candidates = {
@@ -72,9 +80,35 @@ class FreqCostTests(unittest.TestCase):
         self.assertEqual(report["selected_on_dev"], "short_a")
         self.assertEqual(report["best_on_eval"], "short_b")
         self.assertTrue(report["rank_reversed"])
+        self.assertFalse(report["tie_on_dev"])
+
+        # Exact tie must NOT be flagged as rank_reversed.
+        tied_eval = {"a": Fraction(1, 2), "b": Fraction(1, 2)}
+        tied_report = rank_candidates_by_split(dev_probs, tied_eval, candidates)
+        self.assertTrue(tied_report["tie_on_eval"])
+        self.assertFalse(tied_report["rank_reversed"])
+
+        # Candidate with high misunderstanding rate on critical intent is filtered out.
+        crit_probs = {"emg": Fraction(1)}
+        crit_candidates = {
+            "unsafe_short": [IntentSpec("emg", "emergency", Fraction(1), misunderstand_prob=Fraction(1))],
+            "safe_long": [IntentSpec("emg", "emergency", Fraction(4), misunderstand_prob=Fraction(0))],
+        }
+        safe_report = rank_candidates_by_split(
+            crit_probs, crit_probs, crit_candidates,
+            max_critical_misunderstand_rate=Fraction(0),
+        )
+        self.assertEqual(safe_report["selected_on_dev"], "safe_long")
+
+        # Mismatched budget_penalty across candidates is explicitly rejected.
+        bad_candidates = {
+            "honest": [IntentSpec("a", "request", Fraction(2), budget_penalty=Fraction(20))],
+            "cheater": [IntentSpec("a", "request", Fraction(2), achieved=False, budget_penalty=Fraction(0))],
+        }
+        with self.assertRaises(ValueError):
+            rank_candidates_by_split({"a": Fraction(1)}, {"a": Fraction(1)}, bad_candidates)
 
     def test_amortized_definition_cost_matches_245(self):
-        # #245 breakeven: D=10, sync=2, L=8, l=2, n=3 -> overhead 12, net saving 6.
         b = breakeven_report(def_cost_D=10, normal_len_L=8, ref_len_l=2, uses_n=3, sync_cost=2)
         self.assertTrue(b["profitable"])
         probs = {"item": Fraction(1)}
@@ -86,11 +120,21 @@ class FreqCostTests(unittest.TestCase):
             sync_cost=Fraction(2),
             total_turns=3,
         )
-        # Per-turn savings = 8 - (2 + 12/3) = 2; over 3 turns = 6.
         self.assertEqual(
             (plain["total_expected_cost"] - defined["total_expected_cost"]) * 3,
             Fraction(b["net_saving"]),
         )
+        # Also test overhead_by_candidate inside rank_candidates_by_split.
+        ranked = rank_candidates_by_split(
+            probs, probs,
+            {
+                "plain": [IntentSpec("item", "request", Fraction(8))],
+                "defined": [IntentSpec("item", "request", Fraction(2))],
+            },
+            overhead_by_candidate={"defined": (Fraction(10), Fraction(2), 3)},
+        )
+        self.assertEqual(ranked["selected_on_dev"], "defined")
+        self.assertEqual(ranked["dev_scores"]["defined"], Fraction(6))
 
     def test_critical_rare_event_rate(self):
         probs = {"water": Fraction(8, 10), "emergency": Fraction(1, 10), "quantity": Fraction(1, 10)}
@@ -100,8 +144,6 @@ class FreqCostTests(unittest.TestCase):
             IntentSpec("quantity", "quantity", Fraction(4), misunderstand_prob=Fraction(3, 20)),
         ]
         res = evaluate_cost(specs, probs)
-        # Critical mass = 2/10; weighted misunderstand = (1/10)*(1/20) + (1/10)*(3/20) = 4/200 = 1/50
-        # Conditional critical misunderstand rate = (1/50) / (2/10) = 1/10.
         self.assertEqual(res["critical_misunderstand_rate"], Fraction(1, 10))
 
     def test_invalid_inputs_rejected(self):
