@@ -76,8 +76,8 @@ def parse(text):
         if form in ("da", "di") and parts[0][1]:
             raise ValueError("modifier cannot capture a relative gap")
         if form == "ri":
-            if parts[1][1].count(0) != 1:
-                raise ValueError("relative clause requires one local gap")
+            if parts[1][1].count(0) < 1:
+                raise ValueError("relative clause requires at least one local gap")
             gaps = parts[0][1] + tuple(i-1 for i in parts[1][1] if i)
         return Node(form, tuple(child for child, _ in parts)), gaps
 
