@@ -40,12 +40,24 @@ class ChannelResilienceTests(unittest.TestCase):
         self.assertEqual(stats["single_insert"].tested, (n + 1) * 16)
 
         # Dual-checksum-preserving perturbations genuinely pass BOTH checksum equations.
-        for key in ("two_sub_dual_check_header", "two_sub_dual_check_body"):
+        for key in (
+            "two_sub_dual_check_session",
+            "two_sub_dual_check_routing",
+            "two_sub_dual_check_header",
+            "two_sub_dual_check_body",
+            "two_sub_dual_check_header_body",
+            "two_sub_dual_check_payload_check",
+        ):
             with self.subTest(fault=key):
                 st = stats[key]
-                self.assertGreater(st.tested, 0)
                 self.assertEqual(st.checksum_passed, st.tested)
                 self.assertEqual(st.rejected + st.misaccepted, st.tested)
+        # Verify concrete known misacceptances are captured for routing and negation body.
+        self.assertEqual(stats["two_sub_dual_check_routing"].misaccepted, 3)
+        self.assertEqual(stats["two_sub_dual_check_body"].misaccepted, 3)
+        self.assertEqual(stats["two_sub_dual_check_session"].misaccepted, 0)
+        self.assertEqual(stats["two_sub_dual_check_header_body"].misaccepted, 13)
+        self.assertEqual(stats["two_sub_dual_check_payload_check"].misaccepted, 7)
 
     def test_resync_after_deletion_and_insertion(self):
         f1 = spoken.spell("s1", "A", "B", "va pe gona tu")

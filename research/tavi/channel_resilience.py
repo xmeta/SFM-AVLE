@@ -79,12 +79,14 @@ def _passes_spoken_checksum(syls: list[str]) -> bool:
     return spoken._checks(digits[:-2]) == digits[-2:]
 
 
-def _probe_dual_check_preserving(
+def _probe_dual_check_pairs(
     syls: list[str],
-    positions: range,
+    left_positions: range,
+    right_positions: range,
     *,
     session: str,
     kind: str,
+    check_equation_only: bool = True,
     max_decoded_samples: int = 3,
 ) -> PerturbationStats:
     """Exhaustively probe 2-syllable payload perturbations preserving BOTH mod-16 checks:
@@ -93,14 +95,25 @@ def _probe_dual_check_preserving(
     alpha = protected.SHORT
     tested = rejected = misaccepted = checksum_passed = 0
     collisions: list[tuple[str, str, str]] = []
-    pos_list = list(positions)
-    for idx_a, i in enumerate(pos_list):
+    left_list = list(left_positions)
+    right_set = list(right_positions)
+    same_range = left_list == right_set
+    for idx_a, i in enumerate(left_list):
         orig_i = alpha.index(syls[i])
-        for j in pos_list[idx_a + 1:]:
+        targets = left_list[idx_a + 1:] if same_range else right_set
+        for j in targets:
+            if j <= i:
+                continue
             orig_j = alpha.index(syls[j])
             for d in range(1, 16):
-                if ((i - j) * d) % 16 != 0:
+                if check_equation_only and ((i - j) * d) % 16 != 0:
                     continue
+                if not check_equation_only:
+                    mut_tmp = list(syls)
+                    mut_tmp[i] = alpha[(orig_i + d) % 16]
+                    mut_tmp[j] = alpha[(orig_j - d) % 16]
+                    if not _passes_spoken_checksum(mut_tmp):
+                        continue
                 mut = list(syls)
                 mut[i] = alpha[(orig_i + d) % 16]
                 mut[j] = alpha[(orig_j - d) % 16]
@@ -137,6 +150,7 @@ def audit_spoken_frame(
     syls = _split_cv(frame)
     n = len(syls)
     alpha = protected.SHORT
+    session_end = 2 * len(session.encode("utf8"))
     header_len = 2 * len("\n".join((session, speaker, listener, "")).encode("utf8"))
     payload_end = n - 2  # exclude 2 trailing check syllables
 
@@ -201,11 +215,30 @@ def audit_spoken_frame(
 
     # 5. Dual-checksum-preserving 2-syllable substitutions stratified by region:
     #    header (session/speaker/listener) vs. body (canonical Unified text).
-    two_header = _probe_dual_check_preserving(
-        syls, range(0, header_len), session=session, kind="two_sub_dual_check_header"
+    two_session = _probe_dual_check_pairs(
+        syls, range(0, session_end), range(0, session_end),
+        session=session, kind="two_sub_dual_check_session",
     )
-    two_body = _probe_dual_check_preserving(
-        syls, range(header_len, payload_end), session=session, kind="two_sub_dual_check_body"
+    two_routing = _probe_dual_check_pairs(
+        syls, range(session_end, header_len), range(session_end, header_len),
+        session=session, kind="two_sub_dual_check_routing",
+    )
+    two_header = _probe_dual_check_pairs(
+        syls, range(0, header_len), range(0, header_len),
+        session=session, kind="two_sub_dual_check_header",
+    )
+    two_body = _probe_dual_check_pairs(
+        syls, range(header_len, payload_end), range(header_len, payload_end),
+        session=session, kind="two_sub_dual_check_body",
+    )
+    two_header_body = _probe_dual_check_pairs(
+        syls, range(0, header_len), range(header_len, payload_end),
+        session=session, kind="two_sub_dual_check_header_body",
+    )
+    two_payload_check = _probe_dual_check_pairs(
+        syls, range(0, payload_end), range(payload_end, n),
+        session=session, kind="two_sub_dual_check_payload_check",
+        check_equation_only=False,
     )
 
     return {
@@ -213,8 +246,12 @@ def audit_spoken_frame(
         "adj_transpose": PerturbationStats("adj_transpose", tr_tested, tr_rej, tr_mis, tr_chk),
         "single_delete": PerturbationStats("single_delete", del_tested, del_rej, del_mis),
         "single_insert": PerturbationStats("single_insert", ins_tested, ins_rej, ins_mis),
+        "two_sub_dual_check_session": two_session,
+        "two_sub_dual_check_routing": two_routing,
         "two_sub_dual_check_header": two_header,
         "two_sub_dual_check_body": two_body,
+        "two_sub_dual_check_header_body": two_header_body,
+        "two_sub_dual_check_payload_check": two_payload_check,
     }
 
 
