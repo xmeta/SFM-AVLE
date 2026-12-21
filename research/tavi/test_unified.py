@@ -19,14 +19,14 @@ class Unified(unittest.TestCase):
         self.assertEqual(parse('va zu "pani"').meaning(), ("daily", ("request", "stay")))
 
     def test_lexicon(self):
-        self.assertEqual(len(WORDS), 192)
+        self.assertEqual(len(WORDS), 193)
         self.assertEqual(len({v[0] for v in WORDS.values()}), len(WORDS))
         table = Path(__file__).with_name("EVERYDAY.md").read_text(encoding="utf8")
         for word, (name, n, gloss) in LEXICON.items():
             self.assertRegex(word, r"^(?:[bcdfghjklmnpqrstwy][aiueo]){1,2}$")
             self.assertIn(f"|{word}|{name}|{n}|{gloss}|", table)
         for word, (_, n) in WORDS.items():
-            if word in ("data", "tima", "ri", "re"):
+            if word in ("data", "tima", "ri", "re", "ru"):
                 continue
             sample = "va " + word + " mi"*n
             self.assertEqual(render(parse(sample)), sample)

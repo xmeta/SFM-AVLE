@@ -86,3 +86,5 @@ group(2, """
 reka/designed_for/容器→想定内容物 noka/contains/容器→実際の内容物
 da/purpose_term/想定内容物→容器 di/content_term/実際の内容物→容器
 """)
+
+group(1, "ru/outer/外側の関係節を参照")

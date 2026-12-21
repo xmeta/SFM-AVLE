@@ -20,7 +20,7 @@ def _predicate(term):
         raise ValueError("specify the relation explicitly")
     head, clause = term.args
     if (clause.kind != P or clause.op not in ("designed_for", "contains")
-            or clause.args[0] != Meaning(E, "gap")):
+            or clause.args[0] != Meaning(E, "gap", (0,))):
         raise ValueError("expected a relation with a subject gap")
     base = _predicate(head)
     modifier = _predicate(clause.args[1])

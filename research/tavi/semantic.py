@@ -58,7 +58,7 @@ rule("doli tori", P, E, E, E)
 rule("teru", P, E, E, (U, P, E))
 # One explicit domain bridge: a property is a constraint, not an assertion.
 RULES["seta"] = (P, (E, (P, "property")))
-if RULES.keys() | {"re"} != WORDS.keys():
+if RULES.keys() | {"re", "ru"} != WORDS.keys():
     raise RuntimeError("missing semantic signatures")
 
 
@@ -72,7 +72,7 @@ def _number(tree):
     return Meaning(N if op in ("+", "-", "*", "/", "size") else P, op, args)
 
 
-def _visit(node, bound=False):
+def _visit(node, depth=0):
     if node.form in TAGS:
         tag, value = node.meaning()
         if tag in ("physical", "compact", "checked16", "checked40"):
@@ -82,12 +82,16 @@ def _visit(node, bound=False):
         kind = {"name": E, "loan": E, "scope": P, "join": P, "context": "packet",
                 "binding": "bound", "chain": "sequence", "daily": U, "refer": "discourse"}[tag]
         return Meaning(kind, tag, (value,))
-    if node.form == "re":
-        if not bound:
+    if node.form in ("ru", "re"):
+        index = 0
+        while node.form == "ru":
+            index += 1
+            node = node.children[0]
+        if index >= depth:
             raise ValueError("unbound relative reference")
-        return Meaning(E, "gap")
+        return Meaning(E, "gap", (index,))
     result, expected = RULES[node.form]
-    args = tuple(_visit(child, bound or (node.form == "ri" and i == 1))
+    args = tuple(_visit(child, depth + (node.form == "ri" and i == 1))
                  for i, child in enumerate(node.children))
     for index, (arg, types) in enumerate(zip(args, expected)):
         if arg.kind not in (types if isinstance(types, tuple) else (types,)):
@@ -96,7 +100,7 @@ def _visit(node, bound=False):
     if node.form in ("da", "di"):
         modifier, head = args
         relation = "designed_for" if node.form == "da" else "contains"
-        return Meaning(E, "relative", (head, Meaning(P, relation, (Meaning(E, "gap"), modifier))))
+        return Meaning(E, "relative", (head, Meaning(P, relation, (Meaning(E, "gap", (0,)), modifier))))
     if op == "receive":
         return Meaning(P, "give", (args[1], args[0], args[2]))
     return Meaning(result, op, args)
@@ -140,3 +144,27 @@ def receive(frame):
         raise ValueError("missing check")
     verify(_surface(text) + cv)
     return analyze(text)
+
+
+def selection_warnings(text):
+    """Advisory only. Unknown referents carry no default world assumptions."""
+    warnings = []
+    concrete = {"water", "tea", "coffee", "rice", "book", "cup", "box", "bag", "bread"}
+    places = {"station", "shop", "school", "town", "home", "here", "there"}
+    people = {"i", "you", "we", "he", "she", "person", "child", "friend"}
+
+    def visit(node, path):
+        if not isinstance(node, Meaning):
+            return
+        if node.op in ("give", "go", "meet", "think", "hungry", "remember"):
+            if node.args[0].op in concrete | places:
+                warnings.append((path + (0,), "unusual agent"))
+        if node.op == "go" and node.args[1].op in concrete | people:
+            warnings.append((path + (1,), "unusual destination"))
+        if node.op == "give" and node.args[1].op in concrete:
+            warnings.append((path + (1,), "unusual recipient"))
+        for i, child in enumerate(node.args):
+            visit(child, path + (i,))
+
+    visit(analyze(text), ())
+    return tuple(warnings)
