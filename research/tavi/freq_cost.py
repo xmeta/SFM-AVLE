@@ -5,10 +5,11 @@ Uses `fractions.Fraction` for exact arithmetic across:
 - uniform (equal-weight) baseline average,
 - detected-error repair / bounded-retry expected cost keeping failed attempts in
   the denominator with an explicit `budget_penalty`,
-- exact success probability `s_i = 1 - e_i^(max_retries + 1)` (0 if not achieved),
-- critical rare-event misunderstanding rate (emergency/refusal/cancel/quantity/time),
-- low-frequency expected-cost p95 quantile and effective achievement rate,
-- amortized dynamic-definition overhead linking to #245 (`typed_definitions.breakeven_report`).
+- exact success probability `s_i = achieved * (1 - e_i^(max_retries + 1))` and
+  correct-delivery probability `s_i * (1 - misunderstand_prob_i)`,
+- critical rare-event metrics (emergency/refusal/cancel/quantity/time),
+- low-frequency expected-cost p95 quantile, achievement rate, and correct rate,
+- shared-horizon amortized dynamic-definition overhead linking to #245.
 
 Important: All inputs in this module are synthetic sensitivity-analysis controls.
 Real-world conversational frequency distributions (e.g., CEJC / Switchboard) are
@@ -77,6 +78,11 @@ def intent_success_prob(spec: IntentSpec) -> Fraction:
     return Fraction(1) - (spec.error_prob ** (spec.max_retries + 1))
 
 
+def intent_correct_prob(spec: IntentSpec) -> Fraction:
+    """Exact probability of an accepted AND correctly understood delivery: `s_i * (1 - m_i)`."""
+    return intent_success_prob(spec) * (Fraction(1) - spec.misunderstand_prob)
+
+
 def expected_intent_cost(spec: IntentSpec) -> Fraction:
     """Exact expected cost for one intent with bounded retries and failure penalty.
 
@@ -118,16 +124,7 @@ def evaluate_cost(
     total_turns: int = 1,
     low_freq_threshold: Fraction = Fraction(1, 10),
 ) -> dict[str, object]:
-    """Compute frequency-weighted cost, uniform baseline, tail & critical metrics.
-
-    Definitions:
-    - `low_freq_achievement_rate`: weighted average of `s_i = achieved * (1 - e_i^(r_i + 1))`
-      over intents with `p_i <= low_freq_threshold`.
-    - `low_freq_expected_cost_p95`: weighted 95th percentile of *per-intent expected costs*
-      (not realized single-attempt/retry outcome costs) over the low-frequency subset.
-    - `critical_misunderstand_rate`: `Σ_{crit} p_i * s_i * misunderstand_prob_i / Σ_{crit} p_i`
-      where `misunderstand_prob_i` is `P(misunderstand | accepted)`.
-    """
+    """Compute frequency-weighted cost, uniform baseline, correct-delivery & tail metrics."""
     dist = validate_distribution(probs)
     if type(total_turns) is not int or total_turns <= 0:
         raise ValueError("total_turns must be a positive int")
@@ -148,40 +145,52 @@ def evaluate_cost(
 
     weighted_cost = Fraction(0)
     uniform_sum = Fraction(0)
+    overall_correct = Fraction(0)
     critical_mass = Fraction(0)
+    critical_correct = Fraction(0)
     critical_misunderstand = Fraction(0)
     low_mass = Fraction(0)
     low_achieved = Fraction(0)
+    low_correct = Fraction(0)
     low_items: list[tuple[Fraction, Fraction]] = []
 
     for intent_id, p in dist.items():
         spec = by_id[intent_id]
         c = expected_intent_cost(spec)
         s_i = intent_success_prob(spec)
+        ok_i = intent_correct_prob(spec)
         weighted_cost += p * c
         uniform_sum += c
+        overall_correct += p * ok_i
         if spec.category in CRITICAL_CATEGORIES:
             critical_mass += p
+            critical_correct += p * ok_i
             critical_misunderstand += p * s_i * spec.misunderstand_prob
         if p <= low_freq_threshold:
             low_mass += p
             low_achieved += p * s_i
+            low_correct += p * ok_i
             low_items.append((c, p))
 
     amortized_overhead = (def_cost_D + sync_cost) / total_turns
     uniform_cost = uniform_sum / len(dist)
     low_p95 = _weighted_quantile(low_items, Fraction(95, 100) * low_mass) if low_mass > 0 else None
     low_achieve_rate = (low_achieved / low_mass) if low_mass > 0 else None
-    crit_rate = (critical_misunderstand / critical_mass) if critical_mass > 0 else None
+    low_correct_rate = (low_correct / low_mass) if low_mass > 0 else None
+    crit_correct_rate = (critical_correct / critical_mass) if critical_mass > 0 else None
+    crit_misunderstand_rate = (critical_misunderstand / critical_mass) if critical_mass > 0 else None
 
     return {
         "weighted_cost": weighted_cost,
         "amortized_overhead": amortized_overhead,
         "total_expected_cost": weighted_cost + amortized_overhead,
         "uniform_cost": uniform_cost,
+        "overall_correct_rate": overall_correct,
         "low_freq_achievement_rate": low_achieve_rate,
+        "low_freq_correct_rate": low_correct_rate,
         "low_freq_expected_cost_p95": low_p95,
-        "critical_misunderstand_rate": crit_rate,
+        "critical_correct_rate": crit_correct_rate,
+        "critical_misunderstand_rate": crit_misunderstand_rate,
     }
 
 
@@ -202,72 +211,117 @@ def _assert_shared_comparison_terms(candidates: Mapping[str, Sequence[IntentSpec
             )
 
 
+def _check_prob_bound(value: Fraction | None, label: str) -> None:
+    if value is not None and (
+        not isinstance(value, Fraction) or not (Fraction(0) <= value <= Fraction(1))
+    ):
+        raise ValueError(f"{label} must be a Fraction in [0, 1]")
+
+
 def rank_candidates_by_split(
     dev_probs: Mapping[str, Fraction],
     eval_probs: Mapping[str, Fraction],
     candidates: Mapping[str, Sequence[IntentSpec]],
     *,
-    overhead_by_candidate: Mapping[str, tuple[Fraction, Fraction, int]] | None = None,
+    overhead_by_candidate: Mapping[str, tuple[Fraction, Fraction]] | None = None,
+    total_turns: int = 1,
     max_critical_misunderstand_rate: Fraction | None = None,
+    min_critical_correct_rate: Fraction | None = None,
+    min_overall_correct_rate: Fraction | None = None,
 ) -> dict[str, object]:
     """Select the lowest-cost eligible candidate on `dev_probs`, then evaluate on held-out `eval_probs`.
 
-    Enforces shared `(category, budget_penalty, max_retries)` across all candidates,
-    optionally filters by `critical_misunderstand_rate <= max_critical_misunderstand_rate`,
-    accepts optional per-candidate `(def_cost_D, sync_cost, total_turns)` amortization,
-    and distinguishes strict rank reversals from ties.
+    Notes:
+    - Calling without fidelity lower bounds (`min_*_correct_rate`) performs a
+      cost-only diagnostic ranking where unachieved candidates can still compete.
+    - `overhead_by_candidate` maps candidate name to `(def_cost_D, sync_cost)`,
+      amortized over the single shared `total_turns` horizon for fair comparison.
+    - `rank_reversed` is True ONLY when `dev` had a unique winner that remains
+      eligible on `eval` yet scores strictly worse than `eval`'s best eligible candidate.
     """
     validate_distribution(dev_probs)
     validate_distribution(eval_probs)
     if not candidates:
         raise ValueError("candidates must be non-empty")
+    if type(total_turns) is not int or total_turns <= 0:
+        raise ValueError("total_turns must be a positive int")
     _assert_shared_comparison_terms(candidates)
-    if max_critical_misunderstand_rate is not None and (
-        not isinstance(max_critical_misunderstand_rate, Fraction)
-        or not (Fraction(0) <= max_critical_misunderstand_rate <= Fraction(1))
-    ):
-        raise ValueError("max_critical_misunderstand_rate must be a Fraction in [0, 1]")
+    _check_prob_bound(max_critical_misunderstand_rate, "max_critical_misunderstand_rate")
+    _check_prob_bound(min_critical_correct_rate, "min_critical_correct_rate")
+    _check_prob_bound(min_overall_correct_rate, "min_overall_correct_rate")
 
     dev_results = {}
     eval_results = {}
     for name, specs in candidates.items():
         if overhead_by_candidate and name in overhead_by_candidate:
-            def_d, sync_c, turns = overhead_by_candidate[name]
+            entry = overhead_by_candidate[name]
+            if not isinstance(entry, tuple) or len(entry) != 2:
+                raise ValueError(f"overhead for {name!r} must be a 2-tuple (def_cost_D, sync_cost)")
+            def_d, sync_c = entry
         else:
-            def_d, sync_c, turns = Fraction(0), Fraction(0), 1
+            def_d, sync_c = Fraction(0), Fraction(0)
         dev_results[name] = evaluate_cost(
-            specs, dev_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=turns
+            specs, dev_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=total_turns
         )
         eval_results[name] = evaluate_cost(
-            specs, eval_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=turns
+            specs, eval_probs, def_cost_D=def_d, sync_cost=sync_c, total_turns=total_turns
         )
 
     def _eligible(res: dict[str, object]) -> bool:
-        if max_critical_misunderstand_rate is None:
-            return True
-        crit = res["critical_misunderstand_rate"]
-        return crit is None or crit <= max_critical_misunderstand_rate
+        if max_critical_misunderstand_rate is not None:
+            crit_m = res["critical_misunderstand_rate"]
+            if crit_m is not None and crit_m > max_critical_misunderstand_rate:
+                return False
+        if min_critical_correct_rate is not None:
+            crit_ok = res["critical_correct_rate"]
+            if crit_ok is not None and crit_ok < min_critical_correct_rate:
+                return False
+        if min_overall_correct_rate is not None:
+            if res["overall_correct_rate"] < min_overall_correct_rate:
+                return False
+        return True
 
     dev_eligible = {n: r["total_expected_cost"] for n, r in dev_results.items() if _eligible(r)}
-    eval_eligible = {n: r["total_expected_cost"] for n, r in eval_results.items() if _eligible(r)}
-    if not dev_eligible or not eval_eligible:
-        raise ValueError("no candidates satisfy max_critical_misunderstand_rate")
+    if not dev_eligible:
+        raise ValueError("no candidates satisfy fidelity constraints on dev_probs")
 
     dev_best_score = min(dev_eligible.values())
-    eval_best_score = min(eval_eligible.values())
     dev_winners = sorted(n for n, v in dev_eligible.items() if v == dev_best_score)
-    eval_winners = sorted(n for n, v in eval_eligible.items() if v == eval_best_score)
+    tie_on_dev = len(dev_winners) > 1
     selected = dev_winners[0]
 
-    # Strict reversal only if the dev-selected candidate is strictly worse on eval (not tied).
-    rank_reversed = (selected not in eval_eligible) or (eval_eligible[selected] > eval_best_score)
+    eval_eligible = {n: r["total_expected_cost"] for n, r in eval_results.items() if _eligible(r)}
+    if not eval_eligible:
+        return {
+            "selected_on_dev": selected,
+            "best_on_eval": None,
+            "dev_winners": dev_winners,
+            "eval_winners": [],
+            "tie_on_dev": tie_on_dev,
+            "tie_on_eval": False,
+            "selected_eval_ineligible": True,
+            "selected_worse_on_eval": False,
+            "rank_reversed": False,
+            "dev_scores": {n: r["total_expected_cost"] for n, r in dev_results.items()},
+            "eval_scores": {n: r["total_expected_cost"] for n, r in eval_results.items()},
+        }
+
+    eval_best_score = min(eval_eligible.values())
+    eval_winners = sorted(n for n, v in eval_eligible.items() if v == eval_best_score)
+    tie_on_eval = len(eval_winners) > 1
+    selected_eval_ineligible = selected not in eval_eligible
+    selected_worse_on_eval = (not selected_eval_ineligible) and (eval_eligible[selected] > eval_best_score)
+    rank_reversed = (not tie_on_dev) and selected_worse_on_eval
+
     return {
         "selected_on_dev": selected,
         "best_on_eval": eval_winners[0],
         "dev_winners": dev_winners,
         "eval_winners": eval_winners,
-        "tie_on_dev": len(dev_winners) > 1,
-        "tie_on_eval": len(eval_winners) > 1,
+        "tie_on_dev": tie_on_dev,
+        "tie_on_eval": tie_on_eval,
+        "selected_eval_ineligible": selected_eval_ineligible,
+        "selected_worse_on_eval": selected_worse_on_eval,
         "rank_reversed": rank_reversed,
         "dev_scores": {n: r["total_expected_cost"] for n, r in dev_results.items()},
         "eval_scores": {n: r["total_expected_cost"] for n, r in eval_results.items()},
