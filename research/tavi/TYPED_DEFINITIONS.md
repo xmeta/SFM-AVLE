@@ -14,6 +14,8 @@
 | `function` | `(T1, ...) -> E/P/T/N` | 1 引数以上の関数定義 |
 
 * **再帰的 IR 検証**: `define` および `call` の実引数は、`semantic.RULES` / `unified.WORDS` 由来の演算子登録表に対して演算子・項数・子ノードの型・束縛を再帰的に検証します（未登録概念 `unknown_concept` や不正な子型は `origin="composition"` でも拒否します）。
+* **厳密タプル不変条件**: 全ノードで `Meaning.args` が厳密に `tuple` であることを要求し（`list` 等の可変シーケンスは拒否）、登録時・呼び出し時に深いコピー（`_freeze_ir`）を行うことで登録後の IR 改ざんとダイジェスト変動を防ぎます。
+* **`number` 演算子の範囲**: 現時点の `_OP_SIGNATURES` は `integer` リテラルと `semantic.RULES` 由来の演算子に対応しており、`semantic._number` が生成する算術・比較演算子（`+`, `-`, `*`, `/`, `size` 等）は範囲外として明示的に拒否します。
 * **非再帰・上限**: 先行定義のみ展開可能とし、最大定義数 `MAX_DEFS = 64`・最大ノード数 `MAX_NODES = 256` を超過する場合は `ValueError` で拒否します。
 * **変数捕獲防止**: 仮引数は `Meaning(kind, "param", (idx,))`、関係節の局所参照は `Meaning("entity", "gap", (idx,))` と演算子名を分離し、さらに呼び出し時の実引数に未束縛 `param` または `gap` が含まれる場合は拒否します。
 * **既知合成と未知原子の区別**: 既知概念合成（`origin="composition"`）のみ登録でき、外部接地が必要な未知原子概念（`origin="new_atom"` 等）は `UnknownAtomError` で明示的に拒否します。

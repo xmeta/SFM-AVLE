@@ -104,6 +104,8 @@ def _validate_ir(
     """Recursively validate operator registration, arity, child kinds, and bindings."""
     if not isinstance(node, Meaning):
         raise ValueError(f"expected Meaning node, got {node!r}")
+    if type(node.args) is not tuple:
+        raise ValueError(f"Meaning.args must be a tuple, got {type(node.args).__name__}")
     budget[0] += 1
     if budget[0] > MAX_NODES:
         raise ValueError(f"IR exceeds max node limit ({MAX_NODES})")
@@ -166,6 +168,15 @@ def _validate_ir(
             raise ValueError(
                 f"operator {op!r} arg {i} expected kind in {allowed_kinds}, got {arg.kind!r}"
             )
+
+
+def _freeze_ir(node: Meaning) -> Meaning:
+    """Return a fresh deep copy with strict `tuple` args to isolate stored/returned IR."""
+    new_args = tuple(
+        _freeze_ir(a) if isinstance(a, Meaning) else a
+        for a in node.args
+    )
+    return Meaning(node.kind, node.op, new_args)
 
 
 def _instantiate(node: Meaning, args: tuple[Meaning, ...], budget: list[int]) -> Meaning:
@@ -367,13 +378,14 @@ class Session:
             raise ValueError(f"invalid or duplicate def_id: {resolved_id!r}")
 
         _validate_ir(body, params, depth=0, budget=[0])
+        frozen_body = _freeze_ir(body)
         entry = Definition(
             def_id=resolved_id,
             name=name,
             category=category,
             params=params,
             return_kind=return_kind,
-            body=body,
+            body=frozen_body,
             origin=origin,
             surface=surface,
         )
@@ -446,6 +458,7 @@ class Session:
         entry = self._by_name[name]
         if len(args) != len(entry.params):
             raise ValueError(f"{name!r} expects {len(entry.params)} args, got {len(args)}")
+        frozen_args = []
         for i, (arg, expected_kind) in enumerate(zip(args, entry.params)):
             if not isinstance(arg, Meaning):
                 raise ValueError(f"argument {i} must be a Meaning node")
@@ -453,7 +466,8 @@ class Session:
             _validate_ir(arg, params=(), depth=0, budget=[0])
             if arg.kind != expected_kind:
                 raise ValueError(f"argument {i} expected kind {expected_kind!r}, got {arg.kind!r}")
-        return _instantiate(entry.body, args, budget=[0])
+            frozen_args.append(_freeze_ir(arg))
+        return _instantiate(entry.body, tuple(frozen_args), budget=[0])
 
 
 def encode_synced_turn(session: Session, speaker: str, listener: str, text: str) -> TypedTurnFrame:

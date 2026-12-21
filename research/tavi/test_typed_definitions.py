@@ -266,6 +266,22 @@ class TypedDefinitionsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.define("bu", "entity", (), E, big)
 
+    def test_strict_tuple_args_and_immutability(self):
+        s = Session("imm1")
+        # Mutable list in Meaning.args rejected on define().
+        mutable_args = [Meaning(E, "i"), param(0, E)]
+        with self.assertRaises(ValueError):
+            s.define("pa", "unary_predicate", (E,), P, Meaning(P, "meet", mutable_args))
+        # Valid tuple definition stays immutable after registration.
+        entry = s.define("pa", "unary_predicate", (E,), P, Meaning(P, "meet", (Meaning(E, "i"), param(0, E))))
+        digest_before = s.state_digest()
+        with self.assertRaises(TypeError):
+            entry.body.args[0] = Meaning(E, "unknown_concept")
+        self.assertEqual(s.state_digest(), digest_before)
+        # Mutable list in Meaning.args rejected on call() arguments.
+        with self.assertRaises(ValueError):
+            s.call("pa", Meaning(E, "relative", [Meaning(E, "person"), Meaning(P, "rain")]))
+
     def test_breakeven_model(self):
         r1 = breakeven_report(def_cost_D=10, normal_len_L=8, ref_len_l=2, uses_n=2, sync_cost=2, repair_cost=0)
         self.assertEqual(r1["overhead"], 12)
