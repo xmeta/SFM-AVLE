@@ -27,16 +27,15 @@ def sample_world():
 
 class BindingOracleTests(unittest.TestCase):
     def test_multiple_local_gaps_counterexample(self):
-        # Exact #244 counterexample: person whom I meet AND you know.
+        # Exact #244 counterexample on this finite world: person whom I meet AND you know.
         world = sample_world()
         text = "va ri pana me mafu mi re sira tu re"
-        self.assertEqual(evaluate(text, world), frozenset({"carol"}))
-        # Independent set comprehension gold:
         gold = frozenset(
             x for x in world.unary["person"]
             if (world.constants["i"], x) in world.binary["meet"]
             and (world.constants["you"], x) in world.binary["know"]
         )
+        self.assertEqual(gold, frozenset({"carol"}))
         self.assertEqual(evaluate(text, world), gold)
 
     def test_self_relation(self):
@@ -50,9 +49,6 @@ class BindingOracleTests(unittest.TestCase):
         self.assertEqual(evaluate(text, world), gold)
 
     def test_nested_inner_and_outer_refs(self):
-        # Person x such that I meet x AND there is a bag y such that
-        # you see y AND y is designed for... wait: use direct person-person
-        # binary relation `see` so types stay strictly E->E->P.
         world = FiniteWorld(
             entities=frozenset({"a", "b", "c"}),
             constants={"i": "a"},
@@ -64,25 +60,24 @@ class BindingOracleTests(unittest.TestCase):
             },
         )
         # Outer gap ru re = x, inner gap re = y:
-        # person x such that (a meets x) and there exists person y such that
-        # (x sees y) and (y knows x)
-        text = "va ri pana me mafu mi re miru re ri pana me miru ru re re sira re ru re"
-        # Wait: miru takes E, E so simplify to:
-        # ri pana ri pana me miru ru re re sira re ru re
+        # person x such that I meet x AND there exists person y such that
+        # x meets y AND x sees y AND y knows x.
         nested = "va ri pana me mafu mi re mafu re ri pana me miru ru re re sira re ru re"
         self.assertEqual(parse(nested).meaning()[0], "relative")
         gold = frozenset(
             x for x in world.unary["person"]
             if ("a", x) in world.binary["meet"]
             and any(
-                (x, y) in world.binary["meet"] and (x, y) in world.binary["see"] and (y, x) in world.binary["know"]
+                (x, y) in world.binary["meet"]
+                and (x, y) in world.binary["see"]
+                and (y, x) in world.binary["know"]
                 for y in world.unary["person"]
             )
         )
         self.assertEqual(gold, frozenset({"b"}))
         self.assertEqual(evaluate(nested, world), gold)
 
-    def test_da_di_desugaring_equivalence(self):
+    def test_da_di_desugaring_equivalence_on_sample_world(self):
         world = sample_world()
         self.assertEqual(
             evaluate("va da buka kaba", world),
@@ -100,6 +95,44 @@ class BindingOracleTests(unittest.TestCase):
         self.assertEqual(evaluate("va ta no me rani sena", world), ("assert", True))
         self.assertEqual(evaluate("va ta me no rani sena", world), ("assert", False))
         self.assertEqual(evaluate("va ke la rani no sena", world), ("question", True))
+
+    def test_short_circuit_and_empty_head_still_rejected(self):
+        world = sample_world()
+        # False AND <unknown predicate> must still raise ValueError.
+        with self.assertRaises(ValueError):
+            evaluate("va ta me sena kiku mi buka", world)
+        # True OR <unsupported modal> must still raise ValueError.
+        with self.assertRaises(ValueError):
+            evaluate("va ta so rani fo rani", world)
+        # False BUT <unsupported modal> must still raise ValueError.
+        with self.assertRaises(ValueError):
+            evaluate("va ta la sena fo rani", world)
+        # Relative clause with empty head candidate set must still validate its body.
+        empty_bag_world = FiniteWorld(
+            entities=frozenset({"alice"}),
+            constants={"i": "alice"},
+            unary={"bag": frozenset()},
+        )
+        with self.assertRaises(ValueError):
+            evaluate("va ri kaba kiku mi re", empty_bag_world)
+
+    def test_world_domain_validation_and_immutability(self):
+        # Out-of-domain unary element rejected.
+        with self.assertRaises(ValueError):
+            FiniteWorld(entities=frozenset({"alice"}), unary={"person": frozenset({"ghost"})})
+        # Out-of-domain binary pair rejected.
+        with self.assertRaises(ValueError):
+            FiniteWorld(entities=frozenset({"alice"}), binary={"see": frozenset({("alice", "ghost")})})
+        # Non-bool proposition value rejected.
+        with self.assertRaises(ValueError):
+            FiniteWorld(entities=frozenset({"alice"}), props={"rain": 1})
+        # Post-construction mutation blocked and caller dict mutation isolated.
+        raw_unary = {"person": {"alice"}}
+        world = FiniteWorld(entities=frozenset({"alice"}), unary=raw_unary)
+        raw_unary["person"].add("ghost")
+        self.assertEqual(world.unary["person"], frozenset({"alice"}))
+        with self.assertRaises(TypeError):
+            world.unary["person"] = frozenset()
 
     def test_negative_controls(self):
         world = sample_world()
